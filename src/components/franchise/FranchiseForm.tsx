@@ -9,7 +9,7 @@ import { buildMailtoUrl } from "../../utils/mailto";
 import { advanceOnEnter } from "../../utils/enterToNext";
 import { getApiErrorMessage, getApiFieldErrors } from "../../utils/apiError";
 import { OTHER_OPTION } from "../../constants/masters";
-import { EMAIL_REGEX, MOBILE_REGEX, PAN_REGEX, PINCODE_REGEX, isAtLeastAge } from "../../utils/validation";
+import { COMPANY_NAME_REGEX, EMAIL_REGEX, MOBILE_REGEX, PAN_REGEX, PINCODE_REGEX, isAtLeastAge } from "../../utils/validation";
 import { registerFranchise, verifyFranchiseOTP } from "../../api/franchise";
 import type { FranchiseEntryPayload } from "../../api/franchise";
 import { useFranchisePlans } from "../../hooks/useFranchisePlans";
@@ -156,6 +156,20 @@ const FranchiseForm = ({
     if (!vals.pan.trim()) e.pan = "PAN number is required";
     else if (!PAN_REGEX.test(vals.pan.trim().toUpperCase()))
       e.pan = "Enter a valid PAN number (e.g. ABCDE1234F)";
+
+    if (!vals.yearsInBusiness.trim()) e.yearsInBusiness = "Enter the years you have been in business";
+
+    if (!vals.businessName.trim()) e.businessName = "Business name is required";
+    else if (!COMPANY_NAME_REGEX.test(vals.businessName.trim()))
+      e.businessName = "Enter a valid business name";
+
+    if (!vals.businessType) e.businessType = "Select your business type";
+    else if (vals.businessType === OTHER_OPTION && !vals.businessTypeOther.trim())
+      e.businessTypeOther = "Mention your business type";
+
+    if (!vals.address.trim()) e.address = "Enter the business office address";
+    else if (vals.address.trim().length < 10)
+      e.address = "Enter the full business office address";
 
     if (isFranchisee) {
       if (!vals.continent) e.continent = "Continent is required";
