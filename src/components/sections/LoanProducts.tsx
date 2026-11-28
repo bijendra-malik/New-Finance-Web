@@ -353,7 +353,7 @@ const LoanProducts = () => {
           </button>
 
           <p className="text-xs text-slate-400 font-medium whitespace-nowrap">
-            Swipe to see more
+            Swipe To See More
           </p>
 
           <button

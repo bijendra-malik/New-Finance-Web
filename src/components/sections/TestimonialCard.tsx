@@ -31,7 +31,7 @@ const TestimonialCard = ({ review }: { review: GoogleReview }) => (
       <div className="min-w-0">
         <p className="truncate text-[13.5px] font-bold text-slate-900">{review.name}</p>
         <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-slate-500">
-          <GoogleG size={12} /> Google review
+          <GoogleG size={12} /> Google Review
         </p>
       </div>
       <a
@@ -40,7 +40,7 @@ const TestimonialCard = ({ review }: { review: GoogleReview }) => (
         rel="noopener noreferrer"
         className="ml-auto shrink-0 rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-(--brand-navy) transition-colors hover:border-slate-300 hover:bg-slate-50"
       >
-        See review
+        See Review
       </a>
     </figcaption>
   </figure>

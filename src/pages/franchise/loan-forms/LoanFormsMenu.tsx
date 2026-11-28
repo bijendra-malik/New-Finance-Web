@@ -20,16 +20,16 @@ const LoanFormsMenu = ({
   <div className="mt-8">
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 className="text-xl font-extrabold text-slate-800">Loan products</h2>
+        <h2 className="text-xl font-extrabold text-slate-800">Loan Products</h2>
         <p className="mt-1 text-[13px] text-slate-500">
-          {LOAN_PRODUCTS.length} products · filed under <span className="font-bold">{session.franchiseId}</span>
+          {LOAN_PRODUCTS.length} Products · Filed Under <span className="font-bold">{session.franchiseId}</span>
         </p>
       </div>
 
       {filingFor && (
         <div className="flex items-center gap-3 rounded-xl px-3.5 py-2" style={{ background: "var(--brand-navy-14)" }}>
           <div className="min-w-0">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Filing for</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Filing For</p>
             <p className="truncate text-[12.5px] font-bold text-slate-700">
               {filingFor.fullName}
               {filingFor.mobile ? ` · ${filingFor.mobile}` : ""}
@@ -85,7 +85,7 @@ const LoanFormsMenu = ({
             </div>
             {canSubmit && (
               <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                Start filing
+                Start Filing
               </span>
             )}
           </div>

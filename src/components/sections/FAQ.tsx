@@ -24,16 +24,16 @@ const STEP_ICONS: Record<string, LucideIcon> = { "📝": FilePenLine, "✅": Bad
 const FAQ_ICONS:  Record<string, LucideIcon> = { "📝": FileText, "📄": Files, "📊": BarChart3, "💰": Wallet };
 
 const STEPS = [
-  { id: 1, title: "Apply Online",   desc: "Share basic details & loan amount. Takes under 2 minutes — no paperwork, no hassle.",        color: NAVY_HEX,  icon: "📝", tag: "Step 1" },
-  { id: 2, title: "Get Verified",   desc: "Instant eligibility & CIBIL check. Our smart system verifies documents in real-time.",       color: TEAL_HEX,  icon: "✅", tag: "Step 2" },
-  { id: 3, title: "Funds Disbursement",  desc: "Amount disbursed to your account in 24–48 hours. Safe, secure & direct transfer.",          color: DARK_HEX,  icon: "💳", tag: "Step 3" },
+  { id: 1, title: "Apply Online",   desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.",        color: NAVY_HEX,  icon: "📝", tag: "Step 1" },
+  { id: 2, title: "Get Verified",   desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.",       color: TEAL_HEX,  icon: "✅", tag: "Step 2" },
+  { id: 3, title: "Funds Disbursement",  desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.",          color: DARK_HEX,  icon: "💳", tag: "Step 3" },
 ];
 
 const FAQS = [
-  { id: 1, q: "How do I apply for a loan?",    a: "Fill the quick form, verify OTP, complete eligibility check & submit docs. Approval in 48 hours!", icon: "📝" },
-  { id: 2, q: "Which documents are required?", a: "Aadhar/PAN, address proof, income proof, 6 months bank statements & employment letter.",             icon: "📄" },
-  { id: 3, q: "What is CIBIL Score?",           a: "A 3-digit number (300–900) showing creditworthiness. Higher score = better rates & faster approval.", icon: "📊" },
-  { id: 4, q: "What is the processing fee?",    a: "0.5% to 1.5% of loan amount — deducted from approved amount. Fully transparent, no hidden charges.", icon: "💰" },
+  { id: 1, q: "How Do I Apply For A Loan?",    a: "Fill The Quick Form, Verify OTP, Complete Eligibility Check & Submit Docs. Approval In 48 Hours!", icon: "📝" },
+  { id: 2, q: "Which Documents Are Required?", a: "Aadhar/PAN, Address Proof, Income Proof, 6 Months Bank Statements & Employment Letter.",             icon: "📄" },
+  { id: 3, q: "What Is CIBIL Score?",           a: "A 3-Digit Number (300–900) Showing Creditworthiness. Higher Score = Better Rates & Faster Approval.", icon: "📊" },
+  { id: 4, q: "What Is The Processing Fee?",    a: "0.5% To 1.5% Of Loan Amount — Deducted From Approved Amount. Fully Transparent, No Hidden Charges.", icon: "💰" },
 ];
 
 // ── Main ──────────────────────────────────────────────────────────────────────
@@ -81,9 +81,9 @@ const FAQ = () => {
           {/* Checklist — glass chips with check discs */}
           <ul className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 text-left w-full max-w-3xl mt-8">
             {[
-              ["Instant Eligibility Check",  "Know if you qualify in seconds"],
-              ["Quick Approval in 48 Hours", "Get funds directly to your account"],
-              ["Transparent Process",        "Clear steps at every stage"],
+              ["Instant Eligibility Check",  "Know If You Qualify In Seconds"],
+              ["Quick Approval In 48 Hours", "Get Funds Directly To Your Account"],
+              ["Transparent Process",        "Clear Steps At Every Stage"],
             ].map(([title, desc]) => (
               <li
                 key={title}
@@ -308,7 +308,7 @@ const FAQ = () => {
 
               <div className="flex items-center justify-center gap-4 px-3 pt-4 pb-1 border-t border-slate-100">
                 <p className="text-xs" style={{ color: C.grey }}>
-                  Still have questions?
+                  Still Have Questions?
                 </p>
                 <Link
                   to="/faqs"

@@ -67,12 +67,12 @@ const labelIcons = {
 
 // ── Label config (plain English text + tooltip) ────────────────────────
 const labelDefs: { text: string; tip: string; side: "left" | "right"; iconKey: keyof typeof labelIcons }[] = [
-  { text: "Payment History",         tip: "Your track record of on-time bill & EMI payments",                          side: "left",  iconKey: "paymentHistory"  },
-  { text: "Age & Type of Credit",    tip: "Length of your credit history and variety of credit types",                side: "left",  iconKey: "ageType"         },
-  { text: "% of Credit Utilization", tip: "How much of your available credit limit you are currently using",          side: "left",  iconKey: "utilization"     },
-  { text: "Total Balances/Debt",     tip: "Total outstanding amount across all your loans and credit cards",          side: "right", iconKey: "totalBalances"   },
-  { text: "Recent Credit Behavior",  tip: "New credit applications and recent account openings",                      side: "right", iconKey: "recentBehavior"  },
-  { text: "Available Credit",        tip: "Total credit limit minus current outstanding balance",                     side: "right", iconKey: "availableCredit" },
+  { text: "Payment History",         tip: "Your Track Record Of On-Time Bill & EMI Payments",                          side: "left",  iconKey: "paymentHistory"  },
+  { text: "Age & Type Of Credit",    tip: "Length Of Your Credit History And Variety Of Credit Types",                side: "left",  iconKey: "ageType"         },
+  { text: "% Of Credit Utilization", tip: "How Much Of Your Available Credit Limit You Are Currently Using",          side: "left",  iconKey: "utilization"     },
+  { text: "Total Balances/Debt",     tip: "Total Outstanding Amount Across All Your Loans And Credit Cards",          side: "right", iconKey: "totalBalances"   },
+  { text: "Recent Credit Behavior",  tip: "New Credit Applications And Recent Account Openings",                      side: "right", iconKey: "recentBehavior"  },
+  { text: "Available Credit",        tip: "Total Credit Limit Minus Current Outstanding Balance",                     side: "right", iconKey: "availableCredit" },
 ];
 
 // ── LabelItem with tooltip ────────────────────────────────────────────────────
@@ -179,12 +179,12 @@ const CreditScore = () => {
     >
 
       {/* Heading */}
-      <p className="section-eyebrow mb-2 text-center">Credit health</p>
+      <p className="section-eyebrow mb-2 text-center">Credit Health</p>
       <h2 className="mx-auto max-w-2xl text-center text-2xl font-extrabold tracking-tight text-slate-800 sm:text-3xl md:text-4xl">
         Get Your <span style={{ color: "var(--brand-navy)" }}>Credit Score</span> and Report
       </h2>
       <p className="mt-2 text-center text-sm text-slate-500">
-        Powered by TransUnion · Updated instantly · No impact on score
+        Powered By TransUnion · Updated Instantly · No Impact On Score
       </p>
 
       {/* Main card */}
@@ -205,7 +205,7 @@ const CreditScore = () => {
             progress={started ? progressForScore(score) : 0}
             label={ratingLabel}
             tip={ratingTip}
-            caption={`Better than ${comparison}% of users`}
+            caption={`Better Than ${comparison}% Of Users`}
             interactive
             onProgressChange={handleProgressChange}
           />
@@ -240,14 +240,14 @@ const CreditScore = () => {
 
         {/* Disclaimer */}
         <p className="mt-1 text-[11px] text-slate-400 text-center max-w-xs mb-4">
-          Checking your own credit score doesn't affect it.
+          Checking Your Own Credit Score Doesn't Affect It.
         </p>
 
         <Link
           to="/how-to-improve-credit-score"
           className="mt-3 text-[12.5px] font-bold text-(--brand-navy) underline decoration-(--brand-teal) decoration-2 underline-offset-4 transition-colors hover:text-(--brand-teal) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) rounded"
         >
-          How to improve your credit score →
+          How To Improve Your Credit Score →
         </Link>
       </div>
     </section>

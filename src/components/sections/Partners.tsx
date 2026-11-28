@@ -113,7 +113,7 @@ const Partners = () => {
 
       {/* Heading — two lines only */}
       <div className="mx-auto mb-8 max-w-3xl px-4 text-center">
-        <p className="section-eyebrow mb-2">Our lending network</p>
+        <p className="section-eyebrow mb-2">Our Lending Network</p>
         <h2 className="text-2xl font-extrabold leading-snug tracking-tight text-slate-800 sm:text-3xl md:text-4xl">
           Trusted by India's Leading Institutions —{" "}
           <span className="bg-linear-to-r from-(--brand-teal) to-(--brand-navy) bg-clip-text text-transparent">
@@ -121,7 +121,7 @@ const Partners = () => {
           </span>
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-slate-500">
-          43+ top banks &amp; NBFCs bringing you the best loan offers at the lowest rates
+          43+ Top Banks &amp; NBFCs Bringing You The Best Loan Offers At The Lowest Rates
         </p>
       </div>
 

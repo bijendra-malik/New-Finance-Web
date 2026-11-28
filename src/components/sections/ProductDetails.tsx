@@ -154,7 +154,7 @@ const ProductDetails = () => {
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--brand-teal)" }} aria-hidden="true" />
               <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/85">
-                Product-wise checklist
+                Product-Wise Checklist
               </span>
             </span>
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
@@ -166,7 +166,7 @@ const ProductDetails = () => {
               <span className="h-0.5 w-10 rounded-full" style={{ background: "linear-gradient(90deg, var(--brand-teal), transparent)" }} />
             </div>
             <p className="max-w-xl text-xs sm:text-sm text-white/70">
-              Pick a product to see exactly what to keep ready before you apply.
+              Pick A Product To See Exactly What To Keep Ready Before You Apply.
             </p>
           </div>
 

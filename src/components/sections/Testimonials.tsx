@@ -68,7 +68,7 @@ const Testimonials = () => {
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="section-eyebrow mb-2">Customer reviews</p>
+            <p className="section-eyebrow mb-2">Customer Reviews</p>
             <h2
               className="text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl"
               style={{ color: "var(--brand-navy)" }}
@@ -87,9 +87,9 @@ const Testimonials = () => {
               Say
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
-              Real reviews from our Google Business Profile —{" "}
+              Real Reviews From Our Google Business Profile —{" "}
               <span className="font-semibold" style={{ color: "var(--brand-teal)" }}>
-                nothing written for us
+                Nothing Written For Us
               </span>
               .
             </p>
@@ -110,7 +110,7 @@ const Testimonials = () => {
             <div className="h-10 w-px bg-slate-200" />
             <div>
               <p className="text-[12.5px] font-bold text-slate-800">
-                {GOOGLE_BUSINESS.reviewCount} Google reviews
+                {GOOGLE_BUSINESS.reviewCount} Google Reviews
               </p>
               <a
                 href={GOOGLE_BUSINESS.reviewsUrl}
@@ -118,7 +118,7 @@ const Testimonials = () => {
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) transition-colors hover:underline"
               >
-                Read all on Google <ArrowUpRight size={12} strokeWidth={2.4} />
+                Read All On Google <ArrowUpRight size={12} strokeWidth={2.4} />
               </a>
             </div>
           </div>
@@ -129,7 +129,7 @@ const Testimonials = () => {
           className="mt-8"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Customer reviews"
+          aria-label="Customer Reviews"
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => setPaused(false)}
           onFocusCapture={(event) => {
