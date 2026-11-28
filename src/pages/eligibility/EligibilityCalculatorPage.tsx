@@ -235,7 +235,7 @@ const EligibilityCalculatorPage = () => {
       assetType: product.key === "lap" ? lapAssetType : undefined,
       cityCategory: product.key === "lap" ? form.lapCity : undefined,
       existingLoanOnAsset: product.key === "lap" ? num(form.lapExistingLoan) : 0,
-      rentalIncome: product.key === "lap" && form.lapUsage === "Rented out" ? num(form.lapRent) : 0,
+      rentalIncome: product.key === "lap" && form.lapUsage === "Rented Out" ? num(form.lapRent) : 0,
       creditScore: num(form.creditScore),
     });
   };
@@ -256,7 +256,7 @@ const EligibilityCalculatorPage = () => {
       if (product.key === "lap" && form.lapPropertyType === "Other" && !form.lapPropertyOther.trim()) {
         next.lapPropertyOther = "Name the property type";
       }
-      if (product.key === "lap" && form.lapUsage === "Rented out" && num(form.lapRent) <= 0) {
+      if (product.key === "lap" && form.lapUsage === "Rented Out" && num(form.lapRent) <= 0) {
         next.lapRent = "Enter the monthly rent received";
       }
     }

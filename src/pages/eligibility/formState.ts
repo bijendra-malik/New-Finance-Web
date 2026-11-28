@@ -18,7 +18,7 @@ export const LAP_CITIES = [
   { value: "B", label: "Large City" },
   { value: "C", label: "Smaller Town" },
 ] as const;
-export const LAP_USAGES = ["Self-occupied", "Rented out"] as const;
+export const LAP_USAGES = ["Self-occupied", "Rented Out"] as const;
 
 export const CARATS = [24, 22, 20, 18] as const;
 

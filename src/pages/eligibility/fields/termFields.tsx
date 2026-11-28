@@ -135,7 +135,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
             )}
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {form.lapUsage === "Rented out" && (
+              {form.lapUsage === "Rented Out" && (
                 <AmountField
                   id="elig-lap-rent"
                   label="Monthly rent received"
@@ -148,7 +148,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                   required
                 />
               )}
-              <div className={form.lapUsage === "Rented out" ? undefined : "sm:col-span-2"}>
+              <div className={form.lapUsage === "Rented Out" ? undefined : "sm:col-span-2"}>
                 <AmountField
                   id="elig-lap-existing-loan"
                   label="Existing loan on this property (optional)"
