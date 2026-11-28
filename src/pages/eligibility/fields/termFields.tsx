@@ -102,6 +102,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapPropertyType}
                 onChange={(next) => set("lapPropertyType", next)}
                 options={LAP_PROPERTY_TYPES.map((option) => ({ value: option, label: option }))}
+                tone="navy"
                 required
               />
               <SelectField
@@ -110,6 +111,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapCity}
                 onChange={(next) => set("lapCity", next)}
                 options={LAP_CITIES}
+                tone="navy"
                 required
               />
               <SelectField
@@ -118,23 +120,23 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapUsage}
                 onChange={(next) => set("lapUsage", next)}
                 options={LAP_USAGES.map((option) => ({ value: option, label: option }))}
+                tone="navy"
                 required
               />
             </div>
 
-            {form.lapPropertyType === "Other" && (
-              <PlainField
-                id="elig-lap-property-other"
-                label="Property type"
-                value={form.lapPropertyOther}
-                onChange={(next) => set("lapPropertyOther", next)}
-                placeholder="e.g. Agricultural Land, Warehouse"
-                error={errors.lapPropertyOther}
-                required
-              />
-            )}
-
             <div className="grid gap-4 sm:grid-cols-2">
+              {form.lapPropertyType === "Other" && (
+                <PlainField
+                  id="elig-lap-property-other"
+                  label="Property type"
+                  value={form.lapPropertyOther}
+                  onChange={(next) => set("lapPropertyOther", next)}
+                  placeholder="e.g. Agricultural Land, Warehouse"
+                  error={errors.lapPropertyOther}
+                  required
+                />
+              )}
               {form.lapUsage === "Rented Out" && (
                 <AmountField
                   id="elig-lap-rent"
@@ -148,7 +150,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                   required
                 />
               )}
-              <div className={form.lapUsage === "Rented Out" ? undefined : "sm:col-span-2"}>
+              <div className={(form.lapUsage === "Rented Out") === (form.lapPropertyType === "Other") ? "sm:col-span-2" : undefined}>
                 <AmountField
                   id="elig-lap-existing-loan"
                   label="Existing loan on this property (optional)"

@@ -150,11 +150,19 @@ export const PlainField = ({
   );
 };
 
+const SELECT_TONES = {
+  surface: { background: undefined, textColor: undefined },
+  teal: { background: "bg-(--brand-teal-14)", textColor: undefined },
+  navy: { background: "bg-(--brand-navy)", textColor: "text-white" },
+} as const;
+
 export const SelectField = ({
-  id, label, value, onChange, options, error, required = false,
+  id, label, value, onChange, options, error, required = false, tone = "surface",
 }: {
   id: string; label: string; value: string; onChange: (next: string) => void;
   options: readonly { value: string; label: string }[]; error?: string; required?: boolean;
+  /** Tinted surfaces, so a dropdown reads as a picker rather than a text input. */
+  tone?: keyof typeof SELECT_TONES;
 }) => (
   <div>
     <FieldLabel htmlFor={id} required={required}>{label}</FieldLabel>
@@ -163,10 +171,15 @@ export const SelectField = ({
       aria-required={required || undefined}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className={`${fieldClass(error)} cursor-pointer`}
+      className={`${fieldClass(error, SELECT_TONES[tone].background, SELECT_TONES[tone].textColor)} cursor-pointer`}
     >
       {options.map((option) => (
-        <option key={option.value} value={option.value}>
+        // A dark select still needs readable rows in the open list.
+        <option
+          key={option.value}
+          value={option.value}
+          className={tone === "navy" ? "bg-white text-slate-900" : undefined}
+        >
           {option.label}
         </option>
       ))}
