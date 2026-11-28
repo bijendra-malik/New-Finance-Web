@@ -9,7 +9,7 @@ import { buildMailtoUrl } from "../../utils/mailto";
 import { advanceOnEnter } from "../../utils/enterToNext";
 import { getApiErrorMessage, getApiFieldErrors } from "../../utils/apiError";
 import { OTHER_OPTION } from "../../constants/masters";
-import { COMPANY_NAME_REGEX, EMAIL_REGEX, MOBILE_REGEX, PAN_REGEX, PINCODE_REGEX, isAtLeastAge } from "../../utils/validation";
+import { COMPANY_NAME_REGEX, EMAIL_REGEX, GSTIN_REGEX, MOBILE_REGEX, PAN_REGEX, PINCODE_REGEX, isAtLeastAge } from "../../utils/validation";
 import { registerFranchise, verifyFranchiseOTP } from "../../api/franchise";
 import type { FranchiseEntryPayload } from "../../api/franchise";
 import { useFranchisePlans } from "../../hooks/useFranchisePlans";
@@ -170,6 +170,9 @@ const FranchiseForm = ({
     if (!vals.address.trim()) e.address = "Enter the business office address";
     else if (vals.address.trim().length < 10)
       e.address = "Enter the full business office address";
+
+    if (vals.gstNumber.trim() && !GSTIN_REGEX.test(vals.gstNumber.trim().toUpperCase()))
+      e.gstNumber = "Enter a valid GST number (15-character GSTIN)";
 
     if (isFranchisee) {
       if (!vals.continent) e.continent = "Continent is required";
