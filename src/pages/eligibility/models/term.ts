@@ -1,5 +1,5 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { CREDIT_SCORE_FLOOR, MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, VEHICLE_FOIR, VEHICLE_LTV, assetLtvFor, creditPolicyFor, emiForPrincipal, holding, maturityAgeFor, money, monthsToMaturity, principalForEmi, roundTo } from "./core";
+import { FOIR_CAP, MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, VEHICLE_LTV, assetLtvFor, creditPolicyFor, emiForPrincipal, holding, maturityAgeFor, money, monthsToMaturity, principalForEmi, roundTo } from "./core";
 
 // ── Term loans ────────────────────────────────────────────────────────────────
 
@@ -39,18 +39,7 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
     );
   }
 
-  if (!credit.eligible) {
-    return holding(
-      "Indicative loan amount",
-      `A score of ${Math.round(input.creditScore ?? 0)} sits below the ${CREDIT_SCORE_FLOOR} most lenders need to sanction a loan.`,
-      [
-        "Clear overdue dues, keep card utilisation under 30% and check the report for errors.",
-        "A secured loan on property, gold or shares is judged on the asset rather than the score.",
-      ],
-    );
-  }
-
-  const vehicleFoirPct = Math.min(80, Math.max(20, input.foirPct ?? VEHICLE_FOIR * 100));
+  const vehicleFoirPct = Math.min(80, Math.max(20, input.foirPct ?? FOIR_CAP * 100));
   const foirCap = isVehicle
     ? vehicleFoirPct / 100
     : product.unsecured
