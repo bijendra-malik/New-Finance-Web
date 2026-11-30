@@ -1,12 +1,12 @@
-import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState, useMemo } from "react";
 import Container from "../../components/common/Container";
 import PageBanner from "../../components/common/PageBanner";
 import useSEO from "../../hooks/useSEO";
-import { T, serif, loanTypes, fmt } from "./emiCalculatorData";
+import { T, serif, loanTypes, fmt, applyProductKeys } from "./emiCalculatorData";
 import { Icon } from "./emiCalculatorIcons";
 import { Slider } from "./emiCalculatorControls";
 import { useCountUp } from "../../hooks/useCountUp";
+import { useApplyGate } from "../../hooks/useApplyGate";
 import { amountInWords, digitsOnly, formatIndianNumber } from "../../utils/formatters";
 
 const EMICalculatorPage = () => {
@@ -17,13 +17,14 @@ const EMICalculatorPage = () => {
     path: "/emi-calculator",
   });
 
-  const navigate = useNavigate();
+  const { requestApply, gate } = useApplyGate();
 
   const [selectedLoanId, setSelectedLoanId] = useState("personal");
   const [loanAmount,     setLoanAmount]     = useState(500000);
   const [interestRate,   setInterestRate]   = useState(11.0);
   const [loanTenure,     setLoanTenure]     = useState(3);
   const [tenureUnit,     setTenureUnit]     = useState<"months" | "years">("years");
+  const [hasEstimate,    setHasEstimate]    = useState(false);
 
   const loan = useMemo(() => loanTypes.find(l => l.id === selectedLoanId)!, [selectedLoanId]);
 
@@ -57,6 +58,11 @@ const EMICalculatorPage = () => {
   const emiAnimated      = useCountUp(emi);
   const interestAnimated = useCountUp(totalInterest);
   const totalAnimated    = useCountUp(totalPayment);
+
+  useEffect(() => {
+    if (!hasEstimate) return;
+    document.getElementById("emi-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [hasEstimate]);
 
   const tenureLabel = tenureInMonths > 0
     ? tenureInMonths % 12 === 0
@@ -164,7 +170,7 @@ const EMICalculatorPage = () => {
               </div>
             </section>
 
-            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div className="mx-auto max-w-3xl space-y-5">
 
               {/* CONTROLS */}
               <div
@@ -329,9 +335,27 @@ const EMICalculatorPage = () => {
                 </p>
               </div>
 
-              {/* SUMMARY */}
+              {/* ESTIMATE ACTION */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setHasEstimate(true)}
+                  className="w-full cursor-pointer rounded-2xl px-6 py-4 text-sm font-bold transition-all hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0"
+                  style={{ background: T.navy, color: "#fff", boxShadow: "0 20px 40px -26px rgba(4,78,116,0.95)" }}
+                >
+                  {hasEstimate ? "Recalculate EMI" : "Estimate EMI"} →
+                </button>
+                <p className="mt-2 text-center text-[11px]" style={{ color: T.inkSoft }}>
+                  Adjust any meter above and the result updates with it.
+                </p>
+              </div>
+
+              {/* RESULT — revealed below the meters after Estimate EMI */}
+              {hasEstimate && (
               <aside
-                className="overflow-hidden rounded-3xl lg:sticky lg:top-24"
+                id="emi-result"
+                aria-live="polite"
+                className="scroll-mt-24 overflow-hidden rounded-3xl"
                 style={{
                   background: "linear-gradient(158deg,#044e74 0%,#066a9c 58%,#0a6f7f 100%)",
                   color: "#fff",
@@ -375,43 +399,37 @@ const EMICalculatorPage = () => {
                       <div style={{ width: `${interestShare}%`, background: T.gold, transition: "width .35s ease" }} />
                     </div>
 
-                    <div className="mt-3 grid grid-cols-2 gap-2.5">
+                    <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                       <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
                         <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
                           <span className="h-2 w-2 rounded-full" style={{ background: T.emerald }} />
                           Principal
                         </p>
-                        <p className="mt-1 text-[13px] font-bold tabular-nums">{fmt(loanAmount)}</p>
+                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(loanAmount)}</p>
                         <p className="text-[10px]" style={{ color: T.onNavyMuted }}>{principalShare.toFixed(0)}% of payments</p>
                       </div>
                       <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
                         <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
                           <span className="h-2 w-2 rounded-full" style={{ background: T.gold }} />
-                          Interest
+                          Total interest
                         </p>
-                        <p className="mt-1 text-[13px] font-bold tabular-nums">{fmt(interestAnimated)}</p>
+                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(interestAnimated)}</p>
                         <p className="text-[10px]" style={{ color: T.onNavyMuted }}>{interestShare.toFixed(0)}% of payments</p>
+                      </div>
+                      <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
+                        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
+                          <span className="h-2 w-2 rounded-full" style={{ background: T.goldSoft }} />
+                          Total repayment
+                        </p>
+                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(totalAnimated)}</p>
+                        <p className="text-[10px]" style={{ color: T.onNavyMuted }}>over {tenureInMonths} monthly payments</p>
                       </div>
                     </div>
                   </div>
 
-                  <dl
-                    className="mt-5 space-y-2 border-t pt-4 text-[13px]"
-                    style={{ borderColor: T.onNavyLine }}
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <dt style={{ color: T.onNavyMuted }}>Total interest</dt>
-                      <dd className="font-bold tabular-nums">{fmt(interestAnimated)}</dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <dt style={{ color: T.onNavyMuted }}>Total of {tenureInMonths} payments</dt>
-                      <dd className="font-bold tabular-nums" style={{ color: T.goldSoft }}>{fmt(totalAnimated)}</dd>
-                    </div>
-                  </dl>
-
                   <button
                     type="button"
-                    onClick={() => navigate("/")}
+                    onClick={() => requestApply(applyProductKeys[selectedLoanId] ?? "personal")}
                     className="mt-5 w-full cursor-pointer rounded-xl py-3.5 text-sm font-bold transition-all hover:opacity-90 active:scale-[0.98]"
                     style={{ background: T.gold, color: T.navyDeep }}
                   >
@@ -419,12 +437,14 @@ const EMICalculatorPage = () => {
                   </button>
                 </div>
               </aside>
+              )}
             </div>
           </div>
         </div>
       </Container>
 
-      {/* YEAR-BY-YEAR SCHEDULE */}
+      {/* YEAR-BY-YEAR SCHEDULE — only after an estimate */}
+      {hasEstimate && (
       <div style={{ background: T.paper, borderTop: `1px solid ${T.line}` }}>
         <Container>
           <div className="px-4 py-10 md:px-8">
@@ -491,6 +511,9 @@ const EMICalculatorPage = () => {
           </div>
         </Container>
       </div>
+      )}
+
+      {gate}
 
       {/* FAQ */}
       <div style={{ background: T.cream, borderTop: `1px solid ${T.line}` }}>
