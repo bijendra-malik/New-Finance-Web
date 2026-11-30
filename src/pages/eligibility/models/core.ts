@@ -11,8 +11,7 @@ type ModelFamily =
 type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
 
 export const FOIR_CAP = 0.7;
-export const EDUCATION_FOIR_CAP = 0.7;
-export const VEHICLE_FOIR = 0.5;
+export const EDUCATION_LTV = 0.9;
 export const VEHICLE_LTV = 0.9;
 export const MIN_HEADROOM = 500;
 export const MIN_LOAN = 50_000;
@@ -80,7 +79,7 @@ export const PRODUCTS: readonly ProductSpec[] = [
     },
   },
   {
-    key: "vehicleLoan", label: "Vehicle Loan", family: "term", roi: 8, maxTenureMonths: 60,
+    key: "vehicleLoan", label: "Vehicle Loan", family: "term", roi: 8.5, maxTenureMonths: 60,
     asset: { field: "vehiclePrice", label: "On-Road Vehicle Price", ltv: 0.9 },
   },
   { key: "educationLoan", label: "Education Loan", family: "education", roi: 6, maxTenureMonths: 120, unsecured: true },
@@ -238,15 +237,15 @@ interface CreditPolicy {
   band: string;
   foirCap: number;
   securedFoirCap: number;
-  eligible: boolean;
+  lowScore: boolean;
 }
 
 export const creditPolicyFor = (score: number): CreditPolicy | null => {
   if (!Number.isFinite(score) || score <= 0) return null;
-  if (score >= 750) return { band: "750 and above, excellent", foirCap: 0.65, securedFoirCap: 0.7, eligible: true };
-  if (score >= 700) return { band: "700 to 749, good", foirCap: 0.55, securedFoirCap: 0.65, eligible: true };
-  if (score >= CREDIT_SCORE_FLOOR) return { band: "650 to 699, fair", foirCap: 0.45, securedFoirCap: 0.6, eligible: true };
-  return { band: `under ${CREDIT_SCORE_FLOOR}`, foirCap: 0, securedFoirCap: 0, eligible: false };
+  if (score >= 750) return { band: "750 and above, excellent", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
+  if (score >= 700) return { band: "700 to 749, good", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
+  if (score >= CREDIT_SCORE_FLOOR) return { band: "650 to 699, fair", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
+  return { band: `under ${CREDIT_SCORE_FLOOR}`, foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: true };
 };
 
 export const creditRefusal = (
@@ -259,16 +258,6 @@ export const creditRefusal = (
       headlineLabel,
       "Add your credit bureau score and we will estimate the loan you can service.",
       ["A score of 750 or above usually gets the widest repayment room and the best rate."],
-    );
-  }
-  if (!policy.eligible) {
-    return holding(
-      headlineLabel,
-      `A score of ${Math.round(score ?? 0)} sits below the ${CREDIT_SCORE_FLOOR} most lenders need to sanction a loan.`,
-      [
-        "Clear overdue dues, keep card utilisation under 30% and check the report for errors.",
-        "A secured loan on property, gold or shares is judged on the asset rather than the score.",
-      ],
     );
   }
   return null;
