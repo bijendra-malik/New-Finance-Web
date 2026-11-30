@@ -419,7 +419,7 @@ const EligibilityCalculatorPage = () => {
               ]
             : result.product.family === "turnover"
               ? [
-                  { label: "Working capital requirement", value: formatINRRounded(num(form.turnover) * WC_TURNOVER_NORM) },
+                  { label: "Turnover-based limit", value: formatINRRounded(num(form.turnover) * WC_TURNOVER_NORM) },
                   { label: "Margin", value: `${Math.round(WC_MARGIN * 100)}% (standard)` },
                   { label: "Rate", value: `${result.outcome.roi}% p.a.` },
                 ]
@@ -453,10 +453,12 @@ const EligibilityCalculatorPage = () => {
             ]
         : [
             { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-            { label: "Interest rate", value: `${result.outcome.roi}% p.a.` },
-            { label: "Tenure", value: tenureText(result.outcome.months) },
+            { label: "Total interest", value: formatINRRounded(Math.max(0, result.outcome.monthly * result.outcome.months - result.outcome.headline)) },
+            { label: "Total repayment", value: formatINRRounded(result.outcome.monthly * result.outcome.months) },
           ]
     : [];
+
+  const summary = stats.filter((stat) => !/^(tenure|interest rate|repayment tenure|remaining lease|rate)$/i.test(stat.label));
 
   return (
     <div className="min-h-screen bg-(--surface-muted)">
@@ -510,7 +512,7 @@ const EligibilityCalculatorPage = () => {
                 <div className="p-6 md:p-7">
                   {result.outcome.eligible && (
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      {stats.map((stat) => (
+                      {summary.map((stat) => (
                         <div key={stat.label} className="min-w-0 rounded-xl border border-(--brand-teal-14) bg-(--brand-teal-14) px-3.5 py-3">
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">{stat.label}</p>
                           <p className="mt-1 text-[15px] font-bold text-(--brand-navy)">{stat.value}</p>
@@ -519,9 +521,11 @@ const EligibilityCalculatorPage = () => {
                     </div>
                   )}
 
-                  <p className={`text-sm leading-6 text-slate-600 ${result.outcome.eligible ? "mt-5" : ""}`}>
-                    {result.outcome.message}
-                  </p>
+                  {result.outcome.message && (
+                    <p className={`text-sm leading-6 text-slate-600 ${result.outcome.eligible ? "mt-5" : ""}`}>
+                      {result.outcome.message}
+                    </p>
+                  )}
 
                   {result.outcome.suggestions.length > 0 && (
                     <ul className="mt-3 space-y-1.5 rounded-xl bg-amber-50 p-4 text-[13px] leading-5 text-amber-900">

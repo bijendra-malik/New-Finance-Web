@@ -1,4 +1,3 @@
-import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
 import { MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, roundTo } from "./core";
 
@@ -122,7 +121,7 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
       income: netRent,
       existing: 0,
     },
-    message: `Rent of ${money(rent)} a month less a ${Math.round(deduction * 100)}% deduction leaves ${money(netRent)}; at ${Math.round(coverage * 100)}% coverage the EMI can be ${money(supportedEmi)}, which discounts to ${money(rentalLimit)} over the remaining lease at ${roi}% p.a. The ${money(propertyValue)} property caps lending at ${money(propertyLimit)}${lenderLimit > 0 ? `, and the lender's scheme caps it at ${money(lenderLimit)}` : ""}, so the estimate is ${money(value)}, repayable at about ${money(emi)} a month over ${tenureText(months)}.`,
+    message: `Rent less a ${Math.round(deduction * 100)}% deduction leaves ${money(netRent)}; at ${Math.round(coverage * 100)}% coverage the EMI can be ${money(supportedEmi)}, which discounts over the remaining lease to the rental-based limit. The lowest of the rental${lenderLimit > 0 ? ", property and lender" : " and property"} caps sets the estimate.`,
     suggestions: [],
     lease,
   };

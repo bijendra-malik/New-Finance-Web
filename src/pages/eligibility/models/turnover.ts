@@ -114,9 +114,9 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
     foir: null,
     message:
       (mode === "workingCapital"
-        ? `Current assets of ${money(currentAssets)} less ${money(currentLiabilities)} of current liabilities leave a ${money(gap)} gap; after a ${Math.round(marginPct * 100) / 100}% margin that is ${money(financed)}, against a ${money(turnoverLimit)} turnover-based limit`
-        : `A ${money(turnover)} turnover at ${Math.round(pct * 100) / 100}% supports ${money(turnoverLimit)}`) +
-      (caps.length > 1 ? `. ${binding} binds it.` : ".") +
+        ? "The turnover norm and the working-capital gap after your margin are compared, and the lower one sets the limit"
+        : "The turnover norm sets the limit") +
+      (lenderLimit > 0 ? ", unless the lender's cap is lower." : ".") +
       existingNote,
     suggestions: [],
   };

@@ -1,4 +1,3 @@
-import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
 import { COMMERCIAL_LTV, DSCR_MIN, FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
@@ -70,6 +69,8 @@ export const commercialEligibility = (input: CommercialInput): EligibilityOutcom
 
   const loan = Math.min(...caps.map((cap) => cap.value));
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
+  const dscrCap = caps.find((cap) => cap.key === "dscr")?.value ?? 0;
+  const incomeCap = caps.find((cap) => cap.key === "foir")?.value ?? 0;
   const emi = emiForPrincipal(loan, roi, months);
 
   if (loan < MIN_LOAN) {
@@ -102,8 +103,8 @@ export const commercialEligibility = (input: CommercialInput): EligibilityOutcom
         : null,
     message:
       rent > 0
-        ? `A ${money(propertyValue)} commercial property at ${Math.round(ltv * 100)}% LTV and ${money(rent)} of monthly rent supports about ${money(loan)} at ${roi}% p.a. over ${tenureText(months)}.`
-        : `A ${money(propertyValue)} commercial property at ${Math.round(ltv * 100)}% LTV supports about ${money(loan)} over ${tenureText(months)}. Add the rent to test the DSCR.`,
+        ? `The rent supports ${money(dscrCap)} at a ${DSCR_MIN}× debt-service cover${incomeCap > 0 ? `, and your income supports ${money(incomeCap)}` : ""}; the lowest cap sets the loan.`
+        : `Add the rent the property earns to test the loan against a ${DSCR_MIN}× debt-service cover.`,
     suggestions: [],
   };
 };

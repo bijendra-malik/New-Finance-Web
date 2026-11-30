@@ -130,8 +130,8 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
         }
       : null,
     message: income > 0
-      ? `A ${money(cost)} course less ${money(scholarships)} of scholarships and ${money(margin)} of margin leaves ${money(value)}; the co-applicant's income supports ${money(capacity)}, so the estimate is ${money(loan)}, repayable over ${tenureText(months)}.`
-      : `A course costing ${money(cost)} less ${money(scholarships)} of scholarships and ${money(margin)} of margin supports about ${money(loan)}, repayable over ${tenureText(months)}.`,
+      ? `${binding} is the tighter limit, so it sets the estimate.`
+      : "Scholarships and the family's margin are deducted from the course cost, and the balance is the indicative loan.",
     suggestions: [],
   };
 };

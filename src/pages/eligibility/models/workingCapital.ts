@@ -118,12 +118,11 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
     foir: null,
     message:
       (mode === "drawingPower"
-        ? `The ${money(grossLimit)} limit is the lowest of the turnover norm (${money(turnoverLimit)}), the ${money(drawingPower)} drawing power on stock and receivables after ${money(margin)} of margin and the ${money(mpbf)} cash-flow (MPBF) reading`
-        : `A ${money(grossLimit)} limit is ${Math.round(WC_TURNOVER_NORM * 10000) / 100}% of your ${money(turnover)} turnover${hasBalanceSheet ? `, with ${money(usable)} drawable against stock and debtors` : ""}`) +
-      (caps.length > 1 ? `. ${binding} binds it.` : ".") +
+        ? `Turnover gives ${money(turnoverLimit)}, stock and receivables support ${money(drawingPower)} of drawing power after margin${mpbf > 0 ? `, and MPBF reads ${money(mpbf)}` : ""}; the lowest of these sets the gross limit`
+        : `The turnover norm gives ${money(turnoverLimit)}${hasBalanceSheet ? `, stock and receivables support ${money(drawingPower)} after margin` : ""}${mpbf > 0 ? `, and MPBF reads ${money(mpbf)}` : ""}; the lowest cap sets the gross limit`) +
       (existingLimit > 0
-        ? ` After ${money(existingLimit)} of existing OD/CC limit, ${money(limit)} remains available.`
-        : ""),
+        ? `. After ${money(existingLimit)} of existing OD/CC limit, ${money(limit)} remains available.`
+        : "."),
     suggestions: [
       ...(hasBalanceSheet && currentRatio < 1.33
         ? ["A current ratio below 1.33:1 usually needs more long-term funds in the business before sanction."]

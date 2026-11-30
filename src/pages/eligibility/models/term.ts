@@ -157,7 +157,7 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
       existing,
     },
     credit: credit ? { score: Math.round(input.creditScore ?? 0), band: credit.band, foirCap } : undefined,
-    message: `You can service about ${money(loan)} at ${roi}% p.a. over ${tenureText(months)}.`,
+    message: "",
     suggestions: [],
   };
 };

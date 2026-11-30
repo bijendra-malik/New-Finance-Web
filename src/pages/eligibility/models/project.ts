@@ -1,4 +1,3 @@
-import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
 import { DSCR_MIN, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
@@ -56,6 +55,7 @@ export const projectEligibility = (input: ProjectInput): EligibilityOutcome => {
   }
   const loan = Math.min(...caps.map((cap) => cap.value));
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
+  const dscrCap = caps.find((cap) => cap.key === "dscr")?.value ?? loan;
   const emi = emiForPrincipal(loan, roi, months);
 
   if (loan < MIN_LOAN) {
@@ -85,8 +85,8 @@ export const projectEligibility = (input: ProjectInput): EligibilityOutcome => {
     foir: null,
     message:
       cashFlow > 0
-        ? `A ${money(cost)} project with ${money(contribution)} of promoter funds needs ${money(cost - contribution)}; projected cash flow of ${money(cashFlow)} a month supports ${money(loan)} at a ${dscr}× DSCR.`
-        : `A ${money(cost)} project with ${money(contribution)} of promoter funds needs ${money(loan)}, repayable over ${tenureText(months)}. Add projected cash flow to test the DSCR.`,
+        ? `The funding gap is ${money(cost - contribution)}; projected cash flow of ${money(cashFlow)} a month supports ${money(dscrCap)} at a ${dscr}× DSCR, and the lower of the two sets the loan.`
+        : `The funding gap is ${money(cost - contribution)}; add projected cash flow to test it against a ${DSCR_MIN}× DSCR.`,
     suggestions: [],
   };
 };

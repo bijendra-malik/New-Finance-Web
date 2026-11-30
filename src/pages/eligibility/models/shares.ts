@@ -1,4 +1,3 @@
-import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
 import { FOIR_CAP, MIN_HEADROOM, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
@@ -113,10 +112,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
     foir: income > 0
       ? { used: (existing + emi) / income, headroom: Math.max(0, income * FOIR_CAP - existing - emi), income, existing }
       : null,
-    message:
-      exposure > 0
-        ? `Shares worth ${money(value)} at a ${Math.round(ltv * 100)}% LTV support ${money(grossLoan)}; after ${money(exposure)} of existing exposure, ${money(loan)} remains, repayable over ${tenureText(months)}.`
-        : `Shares worth ${money(value)} at a ${Math.round(ltv * 100)}% LTV support ${money(loan)}, repayable over ${tenureText(months)}.`,
+    message: `The pledge is valued at ${Math.round(ltv * 100)}% LTV${income > 0 ? " and capped by your repayment capacity" : ""}${lenderLimit > 0 ? " and the lender's limit" : ""}${exposure > 0 ? "; existing exposure is deducted from the result" : ""}.`,
     suggestions: [],
     share: { value, ltv, gross: grossLoan, existingExposure: exposure },
   };
