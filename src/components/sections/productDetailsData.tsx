@@ -272,7 +272,7 @@ export const PRODUCT_META: Record<string, { rate: string; tagColor: string }> = 
   "home-loan":        { rate: "From 8.4% p.a.",tagColor: "#22d3ee" },
   "loanAP-loan":      { rate: "From 9.5% p.a.", tagColor: "#f472b6" },
   "balance-loan":     { rate: "Save Up To 40%",  tagColor: "#fb923c" },
-  "vehicle-loan":    { rate: "From 7.5% p.a.",  tagColor: "#fbbf24" },
+  "vehicle-loan":    { rate: "From 8.5% p.a.",  tagColor: "#fbbf24" },
   "credit-card":      { rate: "0% Interest",   tagColor: "#f59e0b" },
   "education-loan":   { rate: "From 8.5% p.a.", tagColor: "#22d3ee" },
   "project-loan":     { rate: "From 13% p.a.",tagColor: "#ec4899" },
