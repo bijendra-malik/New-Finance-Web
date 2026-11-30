@@ -463,9 +463,13 @@ const EligibilityCalculatorPage = () => {
   return (
     <div className="min-h-screen bg-(--surface-muted)">
       <PageBanner
-        breadcrumb="Loan Eligibility"
-        title="How Much"
-        highlight="Loan Can You Borrow?"
+        breadcrumb={`Loan Eligibility / ${product.label.replace(/\s*\/\s*/g, " ")}`}
+        titleParts={[
+          { text: "How Much" },
+          { text: "Loan", accent: true },
+          { text: "Can You" },
+          { text: "Borrow?", accent: true },
+        ]}
         tagline="Answer a few questions and get an instant estimate result. No documents, no waiting."
       />
 
