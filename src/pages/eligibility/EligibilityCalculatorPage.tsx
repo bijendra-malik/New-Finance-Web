@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import NotFoundPage from "../NotFoundPage";
 import PageBanner from "../../components/common/PageBanner";
@@ -105,6 +105,17 @@ const EligibilityCalculatorPage = () => {
       });
     }
   }, [result]);
+
+  const shownProductKey = useRef(product.key);
+  useEffect(() => {
+    if (shownProductKey.current === product.key) return;
+    shownProductKey.current = product.key;
+    setForm(INITIAL_FORM);
+    setErrors({});
+    setResult(null);
+    setSubmitError("");
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [product.key]);
 
   if (!routeProduct) {
     return <NotFoundPage />;
