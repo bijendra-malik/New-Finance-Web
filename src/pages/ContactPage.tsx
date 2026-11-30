@@ -269,7 +269,7 @@ const ContactPage = () => {
                     { name: "email", label: "Email Address", type: "email", required: true, placeholder: "your@email.com" },
                     {
                       name: "topic",
-                      label: "I'm interested in",
+                      label: "I'm Interested In",
                       type: "select",
                       required: true,
                       placeholder: "Select A Topic",
