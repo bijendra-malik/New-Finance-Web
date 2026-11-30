@@ -78,7 +78,7 @@ const EducationFields = ({ product, form, errors, set }: Props) => (
           />
           <AmountField
             id="elig-edu-emi"
-            label="Total monthly EMI"
+            label="Total Existing Monthly EMI"
             value={form.existingEmi}
             onChange={(next) => set("existingEmi", next)}
             error={errors.existingEmi}

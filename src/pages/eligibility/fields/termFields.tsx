@@ -59,7 +59,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
           />
           <AmountField
             id="elig-emi"
-            label="Total monthly EMI"
+            label="Total Existing Monthly EMI"
             value={form.existingEmi}
             onChange={(next) => set("existingEmi", next)}
             error={errors.existingEmi}
