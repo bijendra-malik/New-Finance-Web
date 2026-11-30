@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 
 interface PageBannerProps {
   breadcrumb: string;
-  title: string;
+  title?: string;
   highlight?: string;
+  titleParts?: { text: string; accent?: boolean }[];
   tagline?: string;
 }
 
-const PageBanner = ({ breadcrumb, title, highlight, tagline }: PageBannerProps) => (
+const PageBanner = ({ breadcrumb, title, highlight, titleParts, tagline }: PageBannerProps) => (
   <section className="relative mt-(--header-h) flex min-h-64 w-full items-center overflow-hidden">
     <div
       aria-hidden="true"
@@ -48,8 +49,17 @@ const PageBanner = ({ breadcrumb, title, highlight, tagline }: PageBannerProps) 
       </nav>
 
       <h1 className="max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl">
-        {title}{" "}
-        {highlight && <span style={{ color: "var(--brand-yellow)" }}>{highlight}</span>}
+        {titleParts
+          ? titleParts.map((part, index) => (
+              <span
+                key={`${part.text}-${index}`}
+                style={part.accent ? { color: "var(--brand-yellow)" } : undefined}
+              >
+                {part.text}
+                {index < titleParts.length - 1 ? " " : ""}
+              </span>
+            ))
+          : <>{title}{" "}{highlight && <span style={{ color: "var(--brand-yellow)" }}>{highlight}</span>}</>}
       </h1>
 
       {tagline && (
