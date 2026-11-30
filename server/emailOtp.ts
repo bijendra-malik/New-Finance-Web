@@ -1,11 +1,11 @@
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { createMailTransport, escapeHtml, mailFrom } from "./mail.ts";
 
-export const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_LENGTH = 6;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export interface EmailOtpResult {
+interface EmailOtpResult {
   status: number;
   body: Record<string, unknown> & { success: boolean; message: string };
 }

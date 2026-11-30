@@ -12,7 +12,7 @@ const CONTENT_TYPES: Record<string, string> = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 
-export interface CareersApiResult {
+interface CareersApiResult {
   status: number;
   body: Record<string, unknown> & { success: boolean; message: string };
 }

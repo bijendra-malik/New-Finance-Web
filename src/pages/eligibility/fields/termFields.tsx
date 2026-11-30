@@ -102,7 +102,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapPropertyType}
                 onChange={(next) => set("lapPropertyType", next)}
                 options={LAP_PROPERTY_TYPES.map((option) => ({ value: option, label: option }))}
-                tone="navy"
                 required
               />
               <SelectField
@@ -111,7 +110,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapCity}
                 onChange={(next) => set("lapCity", next)}
                 options={LAP_CITIES}
-                tone="navy"
                 required
               />
               <SelectField
@@ -120,7 +118,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 value={form.lapUsage}
                 onChange={(next) => set("lapUsage", next)}
                 options={LAP_USAGES.map((option) => ({ value: option, label: option }))}
-                tone="navy"
                 required
               />
             </div>
