@@ -80,7 +80,7 @@ export const FieldLabel = ({
   htmlFor, children, required, tooltip,
 }: { htmlFor: string; children: ReactNode; required?: boolean; tooltip?: ReactNode }) => (
   <div className="mb-1.5 flex items-center gap-1.5">
-    <label htmlFor={htmlFor} className="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+    <label htmlFor={htmlFor} className="block text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">
       {children}
       {required && <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>}
     </label>

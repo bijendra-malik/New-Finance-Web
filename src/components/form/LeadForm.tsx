@@ -99,7 +99,7 @@ const LeadForm = ({
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {fields.map((f) => (
           <div key={f.name} className={f.half === false ? "md:col-span-2" : ""}>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            <label className="mb-1.5 block text-sm font-semibold text-(--brand-dark)">
               {f.label} {f.required && <span className="text-red-500">*</span>}
             </label>
 

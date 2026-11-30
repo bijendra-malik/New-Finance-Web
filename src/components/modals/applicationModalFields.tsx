@@ -7,7 +7,7 @@ export const Field = ({
   onChange: (v: string) => void; placeholder?: string; error?: string; disabled?: boolean; maxLength?: number; min?: string; max?: string; extraCls?: string; containerCls?: string; required?: boolean;
 }) => (
   <div className={containerCls}>
-    <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+    <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
       {label} {required && <span className="text-red-500 ml-0.5">*</span>}
     </label>
     <input
@@ -31,7 +31,7 @@ export const Select = ({
   options: string[]; placeholder: string; error?: string; disabled?: boolean;
 }) => (
   <div>
-    <label htmlFor={name} className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+    <label htmlFor={name} className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
       {label} <span className="text-red-500 ml-0.5">*</span>
     </label>
     <select

@@ -83,7 +83,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
         )}
         {!isLoginMode && (
           <div>
-            <label htmlFor="apply-dob-day" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+            <label htmlFor="apply-dob-day" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
               Date of Birth <span className="text-red-500 ml-0.5">*</span>
             </label>
             <DateOfBirthPicker
@@ -97,7 +97,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
         {!isLoginMode && (
           <>
             <div>
-              <label htmlFor="apply-email" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+              <label htmlFor="apply-email" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
                 Email Address <span className="text-red-500 ml-0.5">*</span>
               </label>
               <div className="flex items-start gap-2">
@@ -159,7 +159,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
 
         {/* Mobile — the backend issues the code, entered right here */}
         <div className={isLoginMode ? "sm:col-span-2" : ""}>
-          <label htmlFor="apply-mobile" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+          <label htmlFor="apply-mobile" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
             Mobile Number <span className="text-red-500 ml-0.5">*</span>
           </label>
           <div className="flex items-start gap-2">

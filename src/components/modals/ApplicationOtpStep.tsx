@@ -41,7 +41,7 @@ const ApplicationOtpStep = ({ form }: { form: ApplicationModalForm }) => {
       </div>
 
       <div>
-        <label htmlFor="apply-otp-0" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--form-dark)">
+        <label htmlFor="apply-otp-0" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
           Enter OTP <span className="text-red-500 ml-0.5">*</span>
         </label>
         <CodeBoxes
