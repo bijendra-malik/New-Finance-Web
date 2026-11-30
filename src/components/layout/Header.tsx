@@ -151,7 +151,7 @@ const Header = () => {
               {logoVideoReady ? (
                 <video
                   src={WebmLogo}
-                  className="absolute left-1/2 top-1/2 h-24 w-auto max-w-none -translate-x-1/2 -translate-y-1/2 p-2"
+                  className="absolute left-1/2 top-1/2 h-24 w-auto max-w-none -translate-x-1/2 -translate-y-1/2"
                   autoPlay
                   muted
                   loop
@@ -162,7 +162,7 @@ const Header = () => {
                   src={LogoAlphaWebp}
                   alt="Indexia Finance"
                   decoding="async"
-                  className="absolute left-1/2 top-1/2 h-24 w-auto max-w-none -translate-x-1/2 -translate-y-1/2 p-2"
+                  className="absolute left-1/2 top-1/2 h-24 w-auto max-w-none -translate-x-1/2 -translate-y-1/2 p-4"
                 />
               )}
             </Link>
