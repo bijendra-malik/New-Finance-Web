@@ -111,7 +111,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Assessment method</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Assessment method</p>
           <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
             {([
               ["turnover", "Turnover method"],
@@ -288,7 +288,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           />
         </div>
         <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Assessment method</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Assessment method</p>
           <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
             {([
               ["turnover", "Turnover method"],

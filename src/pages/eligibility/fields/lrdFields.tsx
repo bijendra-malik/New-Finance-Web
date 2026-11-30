@@ -17,7 +17,7 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
     {product.family === "lrd" && (
       <div className="space-y-4">
         <div className="flex items-center gap-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Lease details</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Lease details</p>
           <InfoTooltip label="What is lease rental discounting?">
             Lease Rental Discounting lets a property owner borrow against the rent a tenant pays. Rent for the remaining
             lease is discounted to today's value at the loan rate, the lender funds a slice of that value, and the loan
@@ -75,11 +75,11 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
         </div>
 
         {lrdLive && (
-          <div className="rounded-xl border border-(--brand-teal-33) bg-(--surface-muted) px-4 py-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-400">Live estimate</p>
+          <div className="rounded-xl border border-(--brand-navy-22) bg-(--surface-muted) px-4 py-3">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">Live estimate</p>
             {lrdLive.eligible ? (
               <>
-                <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-lg font-bold tabular-nums text-slate-900">
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-lg font-bold tabular-nums text-(--brand-navy)">
                   <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
                     Approx.
                   </span>

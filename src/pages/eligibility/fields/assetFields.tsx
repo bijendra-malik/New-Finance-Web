@@ -44,7 +44,7 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Gold purity</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Gold purity</p>
           <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
             {CARATS.map((carat) => {
               const active = carat === form.goldCarat;

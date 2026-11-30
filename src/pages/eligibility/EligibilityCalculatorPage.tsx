@@ -462,8 +462,8 @@ const EligibilityCalculatorPage = () => {
     <div className="min-h-screen bg-(--surface-muted)">
       <PageBanner
         breadcrumb="Loan Eligibility"
-        title="How Much Can You"
-        highlight="Borrow?"
+        title="How Much"
+        highlight="Loan Can You Borrow?"
         tagline="Answer a few questions and get an instant estimate result. No documents, no waiting."
       />
 
@@ -478,11 +478,11 @@ const EligibilityCalculatorPage = () => {
                   className="px-6 py-7 text-white"
                   style={{
                     background: result.outcome.eligible
-                      ? "linear-gradient(135deg,#044e74 0%,#066a9c 58%,#0f7f7a 100%)"
+                      ? "linear-gradient(135deg,var(--brand-teal-deep) 0%,#13908a 60%,var(--brand-teal) 100%)"
                       : "linear-gradient(135deg,#7c2d12 0%,#b45309 100%)",
                   }}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+                  <p className="inline-flex rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
                     {result.outcome.eligible ? result.outcome.headlineLabel : "Your estimate"}
                   </p>
                   {result.outcome.eligible ? (
@@ -511,9 +511,9 @@ const EligibilityCalculatorPage = () => {
                   {result.outcome.eligible && (
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {stats.map((stat) => (
-                        <div key={stat.label} className="min-w-0 rounded-xl bg-(--surface-muted) px-3.5 py-3">
-                          <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-400">{stat.label}</p>
-                          <p className="mt-1 text-[15px] font-bold text-slate-900">{stat.value}</p>
+                        <div key={stat.label} className="min-w-0 rounded-xl border border-(--brand-teal-14) bg-(--brand-teal-14) px-3.5 py-3">
+                          <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">{stat.label}</p>
+                          <p className="mt-1 text-[15px] font-bold text-(--brand-navy)">{stat.value}</p>
                         </div>
                       ))}
                     </div>
@@ -556,7 +556,7 @@ const EligibilityCalculatorPage = () => {
                     <button
                       type="button"
                       onClick={editDetails}
-                      className="flex-1 cursor-pointer rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-bold text-slate-600 transition-colors hover:border-(--brand-teal-33) hover:text-(--brand-navy)"
+                      className="flex-1 cursor-pointer rounded-xl border border-(--brand-navy-22) bg-white px-5 py-3.5 text-sm font-bold text-(--brand-navy) transition-colors hover:border-(--brand-navy-44) hover:bg-(--brand-navy-14)"
                     >
                       {result.outcome.eligible ? "Change details" : "Try again"}
                     </button>
@@ -576,7 +576,7 @@ const EligibilityCalculatorPage = () => {
             <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="scroll-mt-28 space-y-4">
 
               <Card
-                title="Loan Details"
+                title="Required Details"
                 note="Tell us the numbers behind the loan you have in mind."
                 badge={product.label}
               >
@@ -611,7 +611,7 @@ const EligibilityCalculatorPage = () => {
                       <FieldError>{errors.creditScore}</FieldError>
                       <Link
                         to="/know-your-score"
-                        className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-teal)"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
                       >
                         Don't know your score? Check your credit score →
                       </Link>
