@@ -12,6 +12,8 @@ import { DateOfBirthPicker } from "../../components/form/FormControls";
 import { formatINRRounded } from "../../utils/formatters";
 import {
   COMMERCIAL_LTV,
+  CREDIT_SCORE_FLOOR,
+  EDUCATION_LTV,
   PROJECT_MIN_CONTRIBUTION,
   assetLtvFor,
   commercialEligibility,
@@ -139,7 +141,6 @@ const EligibilityCalculatorPage = () => {
         hostelCost: num(form.eduHostel),
         otherCost: num(form.eduOther),
         scholarships: num(form.eduScholarship),
-        marginMoney: num(form.eduMargin),
         coApplicantIncome: num(form.monthlyIncome),
         existingEmi: num(form.existingEmi),
         creditScore: num(form.creditScore),
@@ -363,10 +364,11 @@ const EligibilityCalculatorPage = () => {
   const assetLtv = asset ? assetLtvFor(asset, num(form[asset.field]), lapAssetType, form.lapCity) : 0;
 
   const incomeNoun = annualProfit ? "net profit a month" : incomeLabel.toLowerCase();
+  const lowCreditScore = num(form.creditScore) > 0 && num(form.creditScore) < CREDIT_SCORE_FLOOR;
 
   const basedOn = result
     ? result.product.family === "education"
-      ? `Based on ${formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther))} of course cost, less ${formatINRRounded(num(form.eduScholarship) + num(form.eduMargin))} of scholarships and margin${num(form.monthlyIncome) > 0 ? `, and a co-applicant income of ${formatINRRounded(num(form.monthlyIncome))}` : ""}.`
+      ? `Based on ${formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther))} of course cost, less ${formatINRRounded(num(form.eduScholarship))} of scholarships${num(form.monthlyIncome) > 0 ? `, and a co-applicant income of ${formatINRRounded(num(form.monthlyIncome))}` : ""}.`
       : result.product.family === "project"
         ? `Based on a ${formatINRRounded(num(form.projectCost))} project with ${formatINRRounded(num(form.projectContribution))} from the promoters.`
         : result.product.family === "commercial"
@@ -397,6 +399,10 @@ const EligibilityCalculatorPage = () => {
         ? [
             { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
             { label: "Scholarships", value: formatINRRounded(num(form.eduScholarship)) },
+            {
+              label: `Loan at ${Math.round(EDUCATION_LTV * 100)}% of cost`,
+              value: formatINRRounded(result.outcome.caps.find((cap) => cap.key === "cost")?.value ?? 0),
+            },
             ...(result.outcome.caps.some((cap) => cap.key === "foir")
               ? [{
                   label: "Repayment capacity",
@@ -531,6 +537,28 @@ const EligibilityCalculatorPage = () => {
                     </p>
                   )}
 
+                  {result.outcome.eligible && lowCreditScore && (
+                    <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
+                      <p className="text-[13px] leading-5 text-red-700">
+                        As per your income and existing EMI obligations, your estimated loan eligibility is{" "}
+                        {formatINRRounded(result.outcome.headline)}. However, your CIBIL score is below{" "}
+                        {CREDIT_SCORE_FLOOR}. In such cases, the lender may offer a higher interest rate (ROI), reduce the
+                        eligible loan amount, or reject the application altogether. The final decision rests solely with
+                        the bank or NBFC.
+                      </p>
+                      <p className="mt-2 text-[13px] font-semibold leading-5 text-red-700">
+                        Suggestion:{" "}
+                        <Link
+                          to="/how-to-improve-credit-score"
+                          className="underline underline-offset-2 hover:text-red-900"
+                        >
+                          need to improve your credit score
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                  )}
+
                   {result.outcome.suggestions.length > 0 && (
                     <ul className="mt-3 space-y-1.5 rounded-xl bg-amber-50 p-4 text-[13px] leading-5 text-amber-900">
                       {result.outcome.suggestions.map((suggestion) => (
@@ -634,6 +662,7 @@ const EligibilityCalculatorPage = () => {
                         err={errors.dob}
                         minAge={18}
                         maxAge={65}
+                        variant="page"
                       />
                       {!errors.dob && (
                         <p className="mt-1 text-[11px] leading-4 text-slate-400">
