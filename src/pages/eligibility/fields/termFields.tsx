@@ -1,5 +1,5 @@
 import type { FormState } from "../formState";
-import { FOIR_CAP, RENTAL_HAIRCUT, VEHICLE_FOIR, type ProductSpec } from "../models";
+import { FOIR_CAP, RENTAL_HAIRCUT, type ProductSpec } from "../models";
 import { AmountField, PlainField, SelectField } from "../fieldControls";
 import { FoirTooltip, LtvTooltip, RentalHaircutTooltip } from "./policyTooltips";
 import { LAP_CITIES, LAP_PROPERTY_TYPES, LAP_USAGES } from "../formState";
@@ -24,7 +24,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
       <div className="space-y-5">
         {occupationOptions.length > 0 && (
           <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Occupation</p>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Occupation</p>
             <div className="flex flex-col gap-1.5 rounded-xl bg-slate-100 p-1 sm:flex-row sm:flex-wrap">
               {occupationOptions.map((option) => {
                 const active = option === occupation;
@@ -54,7 +54,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
             error={errors.monthlyIncome}
             placeholder={occupation === SALARIED ? "e.g. 75,000" : "e.g. 12,00,000"}
             hint={incomeHint}
-            tooltip={<FoirTooltip cap={product.key === "vehicleLoan" ? VEHICLE_FOIR : FOIR_CAP} />}
+            tooltip={<FoirTooltip cap={FOIR_CAP} />}
             required
           />
           <AmountField
@@ -68,6 +68,27 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
             required
           />
         </div>
+
+        {product.key === "vehicleLoan" && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <PlainField
+              id="elig-vehicle-company"
+              label="Vehicle company name"
+              value={form.vehicleCompany}
+              onChange={(next) => set("vehicleCompany", next)}
+              placeholder="e.g. Maruti Suzuki"
+              error={errors.vehicleCompany}
+            />
+            <PlainField
+              id="elig-vehicle-model"
+              label="Model number"
+              value={form.vehicleModel}
+              onChange={(next) => set("vehicleModel", next)}
+              placeholder="e.g. Swift VXi"
+              error={errors.vehicleModel}
+            />
+          </div>
+        )}
 
         {asset && (
           <AmountField
