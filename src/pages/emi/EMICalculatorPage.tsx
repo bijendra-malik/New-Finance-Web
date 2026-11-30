@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Container from "../../components/common/Container";
 import PageBanner from "../../components/common/PageBanner";
 import useSEO from "../../hooks/useSEO";
-import { T, serif, loanTypes, banks, bankById, fmt } from "./emiCalculatorData";
+import { T, serif, loanTypes, fmt } from "./emiCalculatorData";
 import { Icon } from "./emiCalculatorIcons";
 import { Slider } from "./emiCalculatorControls";
 import { useCountUp } from "../../hooks/useCountUp";
@@ -20,7 +20,6 @@ const EMICalculatorPage = () => {
   const navigate = useNavigate();
 
   const [selectedLoanId, setSelectedLoanId] = useState("personal");
-  const [selectedBank,   setSelectedBank]   = useState("");
   const [loanAmount,     setLoanAmount]     = useState(500000);
   const [interestRate,   setInterestRate]   = useState(11.0);
   const [loanTenure,     setLoanTenure]     = useState(3);
@@ -28,37 +27,18 @@ const EMICalculatorPage = () => {
 
   const loan = useMemo(() => loanTypes.find(l => l.id === selectedLoanId)!, [selectedLoanId]);
 
-  const rateFor = (bankId: string, loanId: string, fallback: number) => {
-    const rate = bankById(bankId)?.rates[loanId];
-    return typeof rate === "number" ? rate : fallback;
-  };
-
   const handleLoanTypeChange = (id: string) => {
     const l = loanTypes.find(x => x.id === id)!;
-    const bankRate = bankById(selectedBank)?.rates[id];
-    if (selectedBank && typeof bankRate !== "number") setSelectedBank("");
     setSelectedLoanId(id);
-    setInterestRate(typeof bankRate === "number" ? bankRate : l.rate);
+    setInterestRate(l.rate);
     setLoanAmount(Math.round((l.minAmt + l.maxAmt) / 10 / 1000) * 1000);
     setLoanTenure(Math.round((l.minTenure + l.maxTenure) / 2));
     setTenureUnit("years");
   };
 
-  const handleBankChange = (id: string) => {
-    setSelectedBank(id);
-    setInterestRate(rateFor(id, loan.id, loan.rate));
-  };
-
   const handleRateChange = (rate: number) => {
-    setSelectedBank("");
     setInterestRate(rate);
   };
-
-  const selectedBankOffer = bankById(selectedBank);
-  const selectedBankRate = selectedBankOffer?.rates[loan.id];
-  const bankRateVerified = selectedBankOffer ? selectedBankOffer.verified.includes(loan.id) : false;
-  const showsBankRate = selectedBankOffer !== undefined && typeof selectedBankRate === "number";
-  const banksForLoan = banks.filter(b => typeof b.rates[loan.id] === "number");
 
   const amountSliderMax = Math.max(loan.maxAmt, loanAmount);
 
@@ -275,59 +255,6 @@ const EMICalculatorPage = () => {
                       <span>36%</span>
                     </div>
 
-                    {banksForLoan.length > 0 && (
-                    <div className="mt-4 rounded-xl px-3 py-2.5" style={{ background: T.cream }}>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label htmlFor="emi-bank" className="text-[11.5px] font-bold" style={{ color: T.ink }}>
-                          Not sure? Start from a bank
-                        </label>
-                        <div className="relative">
-                          <select
-                            id="emi-bank"
-                            value={selectedBank}
-                            onChange={e => handleBankChange(e.target.value)}
-                            className="cursor-pointer appearance-none rounded-lg border bg-white py-1.5 pl-3 pr-8 text-[12px] font-bold focus:outline-none"
-                            style={{ borderColor: T.line, color: T.ink }}
-                          >
-                            <option value="">Select a bank</option>
-                            {banksForLoan.map(b => (
-                              <option key={b.id} value={b.id}>{b.label}</option>
-                            ))}
-                          </select>
-                          <svg
-                            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
-                            fill="none"
-                            stroke={T.inkSoft}
-                            strokeWidth="2"
-                            viewBox="0 0 24 24"
-                          >
-                            <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </div>
-                      </div>
-                      <p className="mt-1.5 text-[11px] leading-4" style={{ color: T.inkSoft }}>
-                        {showsBankRate && selectedBankOffer ? (
-                          <>
-                            {selectedBankOffer.label} {loan.full} at{" "}
-                            <strong style={{ color: T.navy }}>{interestRate}% p.a.</strong>
-                            {!bankRateVerified && (
-                              <span
-                                className="ml-1.5 inline-block whitespace-nowrap rounded-full px-2 py-0.5 align-middle text-[10px] font-bold"
-                                style={{ background: "#FDF3D8", color: "#8A6100" }}
-                              >
-                                indicative — confirm with the lender
-                              </span>
-                            )}
-                          </>
-                        ) : (
-                          <>
-                            {loan.full} at <strong style={{ color: T.navy }}>{interestRate}% p.a.</strong>
-                            {interestRate !== loan.rate ? " (your rate)" : ""} — pick a bank above to compare.
-                          </>
-                        )}
-                      </p>
-                    </div>
-                    )}
                   </div>
 
                   {/* Tenure */}
