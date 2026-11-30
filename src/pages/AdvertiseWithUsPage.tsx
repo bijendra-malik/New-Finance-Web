@@ -230,7 +230,7 @@ const AdvertiseWithUsPage = () => {
                   id="advertise-enquiry-heading"
                   className="mt-1 text-xl font-extrabold tracking-tight text-slate-900"
                 >
-                  Send an enquiry
+                  Send An Enquiry
                 </h2>
               </div>
 

@@ -238,7 +238,7 @@ const ContactPage = () => {
                       id="enquiry-form-heading"
                       className="mt-1 text-xl font-extrabold tracking-tight text-slate-900"
                     >
-                      Send an enquiry
+                      Send An Enquiry
                     </h2>
                   </div>
                   <p className="max-w-xs text-[11.5px] leading-5 text-slate-500">
