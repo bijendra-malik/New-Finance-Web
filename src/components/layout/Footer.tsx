@@ -152,8 +152,7 @@ const Footer = () => {
               </p>
 
               <p className="mt-4 max-w-110 text-[15px] leading-[1.7] text-white/74 max-sm:text-sm">
-                We serve &amp; deal with Banks, NBFCs, FDI, Investors in secured &amp; Unsecured
-                financial solutions.
+                We specialize in providing secured &amp; unsecured financial solutions, catering to Banks, NBFCs, FDI institutions, and Investors.
               </p>
 
               <div className="mt-5.5 flex flex-col gap-2.5">
