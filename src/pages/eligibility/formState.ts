@@ -50,7 +50,6 @@ export interface FormState {
   eduHostel: string;
   eduOther: string;
   eduScholarship: string;
-  eduMargin: string;
   projectCost: string;
   projectContribution: string;
   projectCashFlow: string;
@@ -59,6 +58,8 @@ export interface FormState {
   propertyValue: string;
   turnover: string;
   vehiclePrice: string;
+  vehicleCompany: string;
+  vehicleModel: string;
   commercialCoApplicant: string;
   wcCurrentAssets: string;
   wcCurrentLiabilities: string;
@@ -111,7 +112,6 @@ export const INITIAL_FORM: FormState = {
   eduHostel: "",
   eduOther: "",
   eduScholarship: "",
-  eduMargin: "",
   projectCost: "",
   projectContribution: "",
   projectCashFlow: "",
@@ -120,6 +120,8 @@ export const INITIAL_FORM: FormState = {
   propertyValue: "",
   turnover: "",
   vehiclePrice: "",
+  vehicleCompany: "",
+  vehicleModel: "",
   goldGrams: "",
   goldCarat: 22,
   goldRate: "",
