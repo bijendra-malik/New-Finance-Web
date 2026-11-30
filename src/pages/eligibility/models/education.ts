@@ -1,6 +1,6 @@
 import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { EDUCATION_FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { EDUCATION_LTV, FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
 // ── Education loans ───────────────────────────────────────────────────────────
 
@@ -12,7 +12,6 @@ interface EducationInput {
   hostelCost: number;
   otherCost: number;
   scholarships: number;
-  marginMoney: number;
   coApplicantIncome?: number;
   existingEmi?: number;
   creditScore?: number;
@@ -29,7 +28,6 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
   const hostel = Math.max(0, input.hostelCost);
   const other = Math.max(0, input.otherCost);
   const scholarships = Math.max(0, input.scholarships);
-  const margin = Math.max(0, input.marginMoney);
   const cost = fees + hostel + other;
 
   if (cost <= 0) {
@@ -38,7 +36,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
       "Add the course fees for the programme, and any hostel or other eligible costs, and we will work out what can be borrowed.",
       [
         "Tuition, hostel and living costs count when they are part of the course.",
-        "Scholarships and the margin your family funds are deducted before the loan is worked out.",
+        "Scholarships are deducted before the loan is worked out.",
       ],
     );
   }
@@ -51,16 +49,16 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
     );
   }
 
-  const claim = Math.max(0, cost - scholarships);
-  const value = roundTo(Math.max(0, claim - margin), 1000);
+  const netCost = Math.max(0, cost - scholarships);
+  const value = roundTo(netCost * EDUCATION_LTV, 1000);
 
   const income = Math.max(0, input.coApplicantIncome ?? 0);
   const existing = Math.max(0, input.existingEmi ?? 0);
-  const headroom = income > 0 ? Math.max(0, income * EDUCATION_FOIR_CAP - existing) : 0;
+  const headroom = income > 0 ? Math.max(0, income * FOIR_CAP - existing) : 0;
   const capacity = income > 0 ? roundTo(principalForEmi(headroom, roi, months), 1000) : 0;
 
   const caps: Cap[] = [
-    { key: "cost", label: "Course cost less scholarships and margin", value },
+    { key: "cost", label: `Course cost less scholarships × ${Math.round(EDUCATION_LTV * 100)}%`, value },
   ];
   if (income > 0) {
     caps.unshift({
@@ -74,7 +72,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
     return {
       ...holding(
         "Indicative education loan",
-        `Scholarships and margin cover most of this ${money(cost)} cost, leaving less than the ${money(MIN_LOAN)} most lenders will sanction.`,
+        `Scholarships leave a ${money(netCost)} course cost, and ${Math.round(EDUCATION_LTV * 100)}% of that is under the ${money(MIN_LOAN)} most lenders will sanction.`,
         ["A larger loan can still be arranged against a longer course or additional eligible expenses."],
       ),
       roi,
@@ -124,14 +122,14 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
     foir: income > 0
       ? {
           used: (existing + emi) / income,
-          headroom: Math.max(0, income * EDUCATION_FOIR_CAP - existing - emi),
+          headroom: Math.max(0, income * FOIR_CAP - existing - emi),
           income,
           existing,
         }
       : null,
     message: income > 0
       ? `${binding} is the tighter limit, so it sets the estimate.`
-      : "Scholarships and the family's margin are deducted from the course cost, and the balance is the indicative loan.",
+      : `Scholarships are deducted from the course cost, ${Math.round(EDUCATION_LTV * 100)}% of the balance is lent, and that sets the indicative loan.`,
     suggestions: [],
   };
 };
