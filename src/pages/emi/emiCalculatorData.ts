@@ -1,4 +1,5 @@
 import { LOAN_AMOUNT_RANGES } from "../../constants/masters";
+import type { LoanKey } from "../../constants/loanSlugs";
 import { formatINRRounded } from "../../utils/formatters";
 
 export const T = {
@@ -40,6 +41,24 @@ export const loanTypes = [
   { id: "gold",      label: "Gold",       full: "Gold Loan",            rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.gold.min,                maxAmt: 5_000_000,   minTenure: 1, maxTenure: 3  },
   { id: "shares",    label: "Shares",     full: "Loan Against Shares",  rate: 11.0, minAmt: LOAN_AMOUNT_RANGES.loanAgainstShare.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 10 },
 ];
+
+// EMI calculator loan types → canonical product keys the application form expects.
+export const applyProductKeys: Readonly<Record<string, LoanKey>> = {
+  personal: "personal",
+  home: "home",
+  vehicle: "vehicleLoan",
+  business: "business",
+  education: "educationLoan",
+  lap: "lap",
+  balance: "balanceTransfer",
+  credit: "creditCard",
+  project: "projectLoan",
+  commercial: "commercialPurchase",
+  working: "workingCapital",
+  lrd: "leaseRentalDiscounting",
+  gold: "goldLoan",
+  shares: "loanAgainstShare",
+};
 
 type BankRates = Record<string, number>;
 
