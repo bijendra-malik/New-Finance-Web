@@ -171,10 +171,12 @@ interface DateOfBirthPickerProps {
   minAge?: number;
   maxAge?: number | null;
   showError?: boolean;
+  variant?: "form" | "page";
 }
 
 export const DateOfBirthPicker = memo(({
   value, onChange, err, disabled = false, id, minAge = 18, maxAge = 65, showError = true,
+  variant = "form",
 }: DateOfBirthPickerProps) => {
   const initial = splitBirthDate(value);
   const [day, setDay] = useState(initial.day);
@@ -186,8 +188,6 @@ export const DateOfBirthPicker = memo(({
   const calendarRef = useRef<HTMLInputElement>(null);
   const emittedRef = useRef(value);
 
-  // A prefill, reset or calendar pick changes the parent value; mirror it into
-  // the three typed parts without clobbering what the user is currently typing.
   useEffect(() => {
     if (value === emittedRef.current) return;
     emittedRef.current = value;
@@ -267,6 +267,10 @@ export const DateOfBirthPicker = memo(({
   const errorId = id ? `${id}-error` : undefined;
   const describedBy = shownError && errorId ? errorId : undefined;
 
+  const onPage = variant === "page";
+  const partStyle = onPage ? undefined : { color: C.dark };
+  const partTextClass = onPage ? " text-slate-900" : "";
+
   const openCalendar = () => {
     const input = calendarRef.current;
     if (!input || disabled) return;
@@ -276,7 +280,6 @@ export const DateOfBirthPicker = memo(({
         picker.showPicker();
         return;
       } catch {
-        // Fall back to a normal click where the picker API is unavailable.
       }
     }
     input.focus();
@@ -290,10 +293,14 @@ export const DateOfBirthPicker = memo(({
         aria-label="Date of birth"
         aria-invalid={shownError ? true : undefined}
         aria-describedby={describedBy}
-        className={`flex items-center overflow-hidden rounded-(--form-field-radius) border transition-all focus-within:border-(--brand-teal) focus-within:ring-2 focus-within:ring-(--brand-teal-20) ${
-          shownError ? "border-(--form-error)" : "border-(--form-field-border)"
+        className={`flex items-center overflow-hidden border transition-all focus-within:border-(--brand-teal) focus-within:ring-2 focus-within:ring-(--brand-teal-20) ${
+          onPage ? "rounded-xl" : "rounded-(--form-field-radius)"
+        } ${
+          shownError
+            ? onPage ? "border-red-300" : "border-(--form-error)"
+            : onPage ? "border-slate-200" : "border-(--form-field-border)"
         } ${disabled ? "cursor-not-allowed" : ""}`}
-        style={{ background: disabled ? FORM.fieldBgDisabled : FORM.fieldBg }}
+        style={{ background: disabled ? FORM.fieldBgDisabled : onPage ? "var(--surface-muted)" : FORM.fieldBg }}
       >
         <input
           ref={dayRef}
@@ -308,8 +315,8 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-day"
           aria-label="Day of birth"
           maxLength={2}
-          className={`${DOB_PART_CLASS} w-11`}
-          style={{ color: C.dark }}
+          className={`${DOB_PART_CLASS} w-11${partTextClass}`}
+          style={partStyle}
         />
         <span aria-hidden="true" className="text-sm text-slate-400">
           /
@@ -332,8 +339,8 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-month"
           aria-label="Month of birth"
           maxLength={2}
-          className={`${DOB_PART_CLASS} w-11`}
-          style={{ color: C.dark }}
+          className={`${DOB_PART_CLASS} w-11${partTextClass}`}
+          style={partStyle}
         />
         <span aria-hidden="true" className="text-sm text-slate-400">
           /
@@ -355,8 +362,8 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-year"
           aria-label="Year of birth"
           maxLength={4}
-          className={`${DOB_PART_CLASS} w-16`}
-          style={{ color: C.dark }}
+          className={`${DOB_PART_CLASS} w-16${partTextClass}`}
+          style={partStyle}
         />
         <button
           type="button"
