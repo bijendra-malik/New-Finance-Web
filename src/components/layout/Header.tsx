@@ -45,6 +45,23 @@ const Header = () => {
 
   const loanProducts = LOAN_MENU_ORDER.map((key) => ({ key, ...LOAN_ROUTES[key] }));
 
+  const DROPDOWN_COLUMNS = 3;
+  const dropdownColumns = (dropdown: string) => {
+    const items =
+      dropdown === "loans"
+        ? loanProducts.map((item) => ({ key: item.key, label: item.label, to: item.detail }))
+        : PRODUCTS.map((item) => ({ key: item.key, label: item.label, to: productPath(item.key) }));
+    const base = Math.floor(items.length / DROPDOWN_COLUMNS);
+    const remainder = items.length % DROPDOWN_COLUMNS;
+    let cursor = 0;
+    return Array.from({ length: DROPDOWN_COLUMNS }, (_, index) => {
+      const size = base + (index < remainder ? 1 : 0);
+      const column = items.slice(cursor, cursor + size);
+      cursor += size;
+      return column;
+    }).filter((column) => column.length > 0);
+  };
+
   const { pathname } = useLocation();
   const isRouteActive = (href: string, match?: string) =>
     match
@@ -243,31 +260,32 @@ const Header = () => {
                         }`}
                       >
                         {link.dropdown ? (
-                          <div className="w-[min(40rem,calc(100vw-3rem))] rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl">
+                          <div className="w-[min(42rem,calc(100vw-3rem))] rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xl">
                             <p className="mb-4 text-[10.5px] font-bold uppercase tracking-[0.16em] text-(--brand-teal)">
                               {link.dropdown === "loans" ? "Loan Products" : "Loan Eligibility"}
                             </p>
-                            <div className="grid grid-cols-3 gap-x-6 gap-y-1">
-                              {(link.dropdown === "loans"
-                                ? loanProducts.map((item) => ({ key: item.key, label: item.label, to: item.detail }))
-                                : PRODUCTS.map((item) => ({ key: item.key, label: item.label, to: productPath(item.key) }))
-                              ).map((item) => (
-                                <Link
-                                  key={item.key}
-                                  to={item.to}
-                                  onClick={() => setOpenDropdown(null)}
-                                  aria-current={pathname === item.to ? "page" : undefined}
-                                  className={`loan-item py-2 text-[12.5px] ${
-                                    pathname === item.to
-                                      ? "font-bold text-(--brand-navy)"
-                                      : "text-slate-600"
-                                  }`}
-                                >
-                                  <svg className="arrow-icon" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L10.745 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
-                                  </svg>
-                                  {item.label}
-                                </Link>
+                            <div className="grid max-h-[min(70vh,calc(100vh-9rem))] grid-cols-3 gap-x-6 overflow-y-auto">
+                              {dropdownColumns(link.dropdown).map((column, columnIndex) => (
+                                <div key={columnIndex} className="flex flex-col gap-y-1">
+                                  {column.map((item) => (
+                                    <Link
+                                      key={item.key}
+                                      to={item.to}
+                                      onClick={() => setOpenDropdown(null)}
+                                      aria-current={pathname === item.to ? "page" : undefined}
+                                      className={`loan-item py-2 text-[12.5px] ${
+                                        pathname === item.to
+                                          ? "font-bold text-(--brand-navy)"
+                                          : "text-slate-600"
+                                      }`}
+                                    >
+                                      <svg className="arrow-icon" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L10.745 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
+                                      </svg>
+                                      {item.label}
+                                    </Link>
+                                  ))}
+                                </div>
                               ))}
                             </div>
                           </div>
