@@ -212,7 +212,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           />
           <AmountField
             id="elig-commercial-rent"
-            label="Monthly rent received (optional)"
+            label="Monthly total rent received"
             value={form.commercialRent}
             onChange={(next) => set("commercialRent", next)}
             placeholder="e.g. 1,00,000"
@@ -223,7 +223,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-commercial-income"
-            label="Monthly Net Income (optional)"
+            label="Applicant Monthly Net Income"
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
             placeholder="e.g. 1,50,000"
