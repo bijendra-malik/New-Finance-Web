@@ -441,6 +441,8 @@ const EligibilityCalculatorPage = () => {
           : result.product.family === "commercial"
             ? [
                 ...capStats,
+                { label: "Property price", value: formatINRRounded(num(form.propertyValue)) },
+                { label: "Down payment", value: formatINRRounded(Math.max(0, num(form.propertyValue) - shownHeadline)) },
                 { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
               ]
             : result.product.family === "turnover"
