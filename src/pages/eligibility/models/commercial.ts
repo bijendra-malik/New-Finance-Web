@@ -58,7 +58,7 @@ export const commercialEligibility = (input: CommercialInput): EligibilityOutcom
     if (headroom >= MIN_HEADROOM) {
       caps.push({
         key: "foir",
-        label: "Indicative loan amount",
+        label: "Repayment capacity",
         value: roundTo(principalForEmi(headroom, roi, months), 1000),
       });
     } else {
