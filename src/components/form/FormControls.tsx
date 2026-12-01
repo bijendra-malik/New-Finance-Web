@@ -280,6 +280,7 @@ export const DateOfBirthPicker = memo(({
         picker.showPicker();
         return;
       } catch {
+        // Some browsers reject showPicker() outside a user gesture; fall back to focus + click below.
       }
     }
     input.focus();
