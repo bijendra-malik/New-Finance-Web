@@ -88,7 +88,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
         "Indicative loan against shares",
         exposure > 0 && grossLoan >= MIN_SHARE_LOAN
           ? `These shares support ${money(grossLoan)}, and ${money(exposure)} of existing exposure is already drawn against them.`
-          : `A ${money(value)} holding at ${Math.round(ltv * 100)}% LTV supports less than the ${money(MIN_SHARE_LOAN)} most lenders will sanction.`,
+          : `A ${money(value)} holding supports less than the ${money(MIN_SHARE_LOAN)} most lenders will sanction against pledged shares.`,
         ["Pledge a larger holding, or add a Monthly Net Income so repayment capacity sets the limit."],
       ),
       caps,
