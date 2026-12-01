@@ -11,8 +11,7 @@ type ModelFamily =
 type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
 
 export const FOIR_CAP = 0.7;
-export const EDUCATION_LTV = 0.9;
-export const VEHICLE_LTV = 0.9;
+export const SECURED_LTV = 0.9;
 export const MIN_HEADROOM = 500;
 export const MIN_LOAN = 50_000;
 export const MIN_GOLD_LOAN = 10_000;
@@ -23,7 +22,6 @@ export const DEBTOR_MARGIN = 0.3;
 export const RENTAL_HAIRCUT = 0.75;
 
 export const DSCR_MIN = 1.25;
-export const COMMERCIAL_LTV = 0.7;
 export const PROJECT_MIN_CONTRIBUTION = 0.2;
 export const WC_MARGIN = 0.25;
 export const WC_TURNOVER_REQUIREMENT = 0.25;
@@ -42,7 +40,6 @@ export interface ProductSpec {
   family: ModelFamily;
   roi: number;
   maxTenureMonths: number;
-  maturityAge?: number;
   asset?: {
     field: AssetField;
     label: string;
@@ -60,11 +57,11 @@ export const PRODUCTS: readonly ProductSpec[] = [
   { key: "personal", label: "Personal Loan", family: "term", roi: 12, maxTenureMonths: 60, unsecured: true },
   { key: "business", label: "Business Loan", family: "term", roi: 14, maxTenureMonths: 60, unsecured: true },
   {
-    key: "home", label: "Home Loan", family: "term", roi: 8, maxTenureMonths: 360, maturityAge: 70,
+    key: "home", label: "Home Loan", family: "term", roi: 8, maxTenureMonths: 360,
     asset: {
       field: "propertyValue",
       label: "Property Current Market Value",
-      ltv: 0.8,
+      ltv: SECURED_LTV,
     },
   },
   {
@@ -80,7 +77,7 @@ export const PRODUCTS: readonly ProductSpec[] = [
   },
   {
     key: "vehicleLoan", label: "Vehicle Loan", family: "term", roi: 8.5, maxTenureMonths: 60,
-    asset: { field: "vehiclePrice", label: "On-Road Vehicle Price", ltv: 0.9 },
+    asset: { field: "vehiclePrice", label: "On-Road Vehicle Price", ltv: SECURED_LTV },
   },
   { key: "educationLoan", label: "Education Loan", family: "education", roi: 6, maxTenureMonths: 120, unsecured: true },
   { key: "projectLoan", label: "Project Loan", family: "project", roi: 10.5, maxTenureMonths: 60 },
@@ -204,15 +201,6 @@ export const goldLtvFor = (value: number): number => {
   const slab = GOLD_LTV_SLABS.find(({ upTo, ltv }) => value * ltv <= upTo);
   return slab ? slab.ltv : 0.75;
 };
-
-const retirementAgeFor = (occupation: string): number =>
-  occupation === "Salaried" ? 60 : 65;
-
-export const maturityAgeFor = (product: ProductSpec, occupation: string): number =>
-  product.maturityAge ?? retirementAgeFor(occupation);
-
-export const monthsToMaturity = (age: number, product: ProductSpec, occupation: string): number =>
-  Math.max(0, (maturityAgeFor(product, occupation) - age) * 12);
 
 export const holding = (headlineLabel: string, message: string, suggestions: string[]): EligibilityOutcome => ({
   eligible: false,
