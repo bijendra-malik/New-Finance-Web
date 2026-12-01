@@ -1,6 +1,6 @@
 import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { EDUCATION_LTV, FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { SECURED_LTV, FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
 // ── Education loans ───────────────────────────────────────────────────────────
 
@@ -50,7 +50,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
   }
 
   const netCost = Math.max(0, cost - scholarships);
-  const value = roundTo(netCost * EDUCATION_LTV, 1000);
+  const value = roundTo(netCost * SECURED_LTV, 1000);
 
   const income = Math.max(0, input.coApplicantIncome ?? 0);
   const existing = Math.max(0, input.existingEmi ?? 0);
@@ -58,7 +58,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
   const capacity = income > 0 ? roundTo(principalForEmi(headroom, roi, months), 1000) : 0;
 
   const caps: Cap[] = [
-    { key: "cost", label: `Course cost less scholarships × ${Math.round(EDUCATION_LTV * 100)}%`, value },
+    { key: "cost", label: "Course cost less scholarships", value },
   ];
   if (income > 0) {
     caps.unshift({
@@ -72,7 +72,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
     return {
       ...holding(
         "Indicative education loan",
-        `Scholarships leave a ${money(netCost)} course cost, and ${Math.round(EDUCATION_LTV * 100)}% of that is under the ${money(MIN_LOAN)} most lenders will sanction.`,
+        `Scholarships leave a ${money(netCost)} course cost, and the share that can be borrowed against it is under the ${money(MIN_LOAN)} most lenders will sanction.`,
         ["A larger loan can still be arranged against a longer course or additional eligible expenses."],
       ),
       roi,
@@ -129,7 +129,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
       : null,
     message: income > 0
       ? `${binding} is the tighter limit, so it sets the estimate.`
-      : `Scholarships are deducted from the course cost, ${Math.round(EDUCATION_LTV * 100)}% of the balance is lent, and that sets the indicative loan.`,
+      : "Scholarships are deducted from the course cost, and the balance that can be borrowed sets the indicative loan.",
     suggestions: [],
   };
 };
