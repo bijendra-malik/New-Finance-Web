@@ -1,11 +1,11 @@
-import { useState } from "react";
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import {
   DSCR_MIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT,
   WC_BANK_SHARE, WC_TURNOVER_NORM, WC_TURNOVER_REQUIREMENT,
 } from "../models";
-import { AddFieldButton, AmountField, InfoTooltip, RemoveButton } from "../fieldControls";
+import { AmountField, InfoTooltip } from "../fieldControls";
+import CoApplicantFields from "./coApplicantFields";
 
 interface Props {
   product: ProductSpec;
@@ -21,44 +21,6 @@ const DscrTooltip = () => (
     monthly figure ÷ {DSCR_MIN} and the loan is sized from that EMI over the tenure.
   </InfoTooltip>
 );
-
-const CommercialCoApplicantFields = ({ form, set }: Pick<Props, "form" | "set">) => {
-  const [open, setOpen] = useState(false);
-  const remove = () => {
-    set("commercialCoApplicant", "");
-    set("coApplicantEmi", "");
-    setOpen(false);
-  };
-
-  if (!open) return <AddFieldButton label="Add Co-Applicant" onClick={() => setOpen(true)} />;
-
-  return (
-    <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Co-applicant</p>
-        <RemoveButton label="Remove" onClick={remove} />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <AmountField
-          id="elig-commercial-coapplicant"
-          label="Monthly Net Income (optional)"
-          value={form.commercialCoApplicant}
-          onChange={(next) => set("commercialCoApplicant", next)}
-          placeholder="e.g. 60,000"
-          hint="Added To Your Income"
-        />
-        <AmountField
-          id="elig-commercial-coapplicant-emi"
-          label="Total Existing Monthly EMI (optional)"
-          value={form.coApplicantEmi}
-          onChange={(next) => set("coApplicantEmi", next)}
-          placeholder="e.g. 5,000"
-          hint="Counted With Your EMIs"
-        />
-      </div>
-    </div>
-  );
-};
 
 const BusinessFields = ({ product, form, errors, set }: Props) => (
   <>
@@ -247,7 +209,16 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
-        <CommercialCoApplicantFields form={form} set={set} />
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="commercialCoApplicant"
+          id="elig-commercial-coapplicant"
+          incomeLabel="Monthly Net Income (optional)"
+          incomeHint="Added To Your Income"
+          emiLabel="Total Existing Monthly EMI (optional)"
+          emiHint="Counted With Your EMIs"
+        />
       </div>
     )}
 

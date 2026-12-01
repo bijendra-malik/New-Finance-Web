@@ -1,7 +1,7 @@
-import { useState } from "react";
 import type { FormState } from "../formState";
 import { RENTAL_HAIRCUT, type ProductSpec } from "../models";
-import { AddFieldButton, AmountField, PlainField, RemoveButton, SelectField } from "../fieldControls";
+import { AmountField, PlainField, SelectField } from "../fieldControls";
+import CoApplicantFields from "./coApplicantFields";
 import { LAP_CITIES, LAP_PROPERTY_TYPES, LAP_USAGES } from "../formState";
 import { SALARIED } from "../../../constants/masters";
 
@@ -17,44 +17,6 @@ interface Props {
   asset: ProductSpec["asset"];
   assetLtv: number;
 }
-
-const CoApplicantFields = ({ form, set }: Pick<Props, "form" | "set">) => {
-  const [open, setOpen] = useState(false);
-  const remove = () => {
-    set("coApplicantIncome", "");
-    set("coApplicantEmi", "");
-    setOpen(false);
-  };
-
-  if (!open) return <AddFieldButton label="Add Co-Applicant" onClick={() => setOpen(true)} />;
-
-  return (
-    <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Co-applicant</p>
-        <RemoveButton label="Remove" onClick={remove} />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <AmountField
-          id="elig-coapplicant"
-          label="Monthly Net Income (optional)"
-          value={form.coApplicantIncome}
-          onChange={(next) => set("coApplicantIncome", next)}
-          placeholder="e.g. 60,000"
-          hint="Added To The Applicant's Income"
-        />
-        <AmountField
-          id="elig-coapplicant-emi"
-          label="Total Existing Monthly EMI (optional)"
-          value={form.coApplicantEmi}
-          onChange={(next) => set("coApplicantEmi", next)}
-          placeholder="e.g. 5,000"
-          hint="Counted With The Applicant's EMIs"
-        />
-      </div>
-    </div>
-  );
-};
 
 const TermFields = ({ product, form, errors, set, occupation, occupationOptions, incomeLabel, incomeHint, asset, assetLtv }: Props) => (
   <>
@@ -106,7 +68,18 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
           />
         </div>
 
-        {(product.key === "home" || product.key === "lap") && <CoApplicantFields form={form} set={set} />}
+        {(product.key === "home" || product.key === "lap") && (
+          <CoApplicantFields
+            form={form}
+            set={set}
+            incomeField="coApplicantIncome"
+            id="elig-coapplicant"
+            incomeLabel="Monthly Net Income (optional)"
+            incomeHint="Added To The Applicant's Income"
+            emiLabel="Total Existing Monthly EMI (optional)"
+            emiHint="Counted With The Applicant's EMIs"
+          />
+        )}
 
         {product.key === "vehicleLoan" && (
           <div className="grid gap-4 sm:grid-cols-2">
