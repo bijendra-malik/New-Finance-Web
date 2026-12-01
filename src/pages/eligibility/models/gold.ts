@@ -34,7 +34,7 @@ export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
   const ltv = goldLtvFor(value);
   const ltvCap = roundTo(value * ltv, 1000);
 
-  const caps: Cap[] = [{ key: "gold", label: `Gold value × ${Math.round(ltv * 100)}%`, value: ltvCap }];
+  const caps: Cap[] = [{ key: "gold", label: "Loan supported by the gold", value: ltvCap }];
 
   if (income > 0) {
     const headroom = Math.max(0, income * FOIR_CAP - existing);
@@ -97,7 +97,7 @@ export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
     caps,
     binding,
     foir,
-    message: `${Math.round(netWeight)} g of gold values at ${money(value)}; RBI's ${Math.round(ltv * 100)}% LTV allows ${money(loan)}.`,
+    message: `${Math.round(netWeight)} g of gold values at ${money(value)}; the share RBI permits against that value supports ${money(loan)}.`,
     suggestions: [],
     gold: { value, ltv, netWeight },
   };
