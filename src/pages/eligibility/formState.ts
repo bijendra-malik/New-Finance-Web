@@ -1,4 +1,4 @@
-import { monthsToMaturity, type ProductSpec } from "./models";
+import { type ProductSpec } from "./models";
 import { ALL_EMPLOYMENT_TYPES, SALARIED, SELF_EMPLOYMENT } from "../../constants/masters";
 
 export const OCCUPATIONS = ALL_EMPLOYMENT_TYPES;
@@ -27,9 +27,9 @@ export const num = (value: string): number => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
 };
 
-export const maxTenureFor = (product: ProductSpec, age: number, occupation: string): number => {
+export const maxTenureFor = (product: ProductSpec): number => {
   if (product.family === "gold") return 12;
-  return Math.max(12, Math.min(product.maxTenureMonths, monthsToMaturity(age, product, occupation) || 12));
+  return product.maxTenureMonths;
 };
 
 export interface FormState {
@@ -55,6 +55,7 @@ export interface FormState {
   commercialRent: string;
   existingEmi: string;
   coApplicantIncome: string;
+  coApplicantEmi: string;
   propertyValue: string;
   turnover: string;
   vehiclePrice: string;
@@ -115,6 +116,7 @@ export const INITIAL_FORM: FormState = {
   commercialRent: "",
   existingEmi: "",
   coApplicantIncome: "",
+  coApplicantEmi: "",
   propertyValue: "",
   turnover: "",
   vehiclePrice: "",
