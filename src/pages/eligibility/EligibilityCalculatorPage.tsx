@@ -131,7 +131,6 @@ const EligibilityCalculatorPage = () => {
     propertyValue: num(form.lrdPropertyValue),
     repaymentMonths: LRD_TENURE_YEARS * 12,
     creditScore: num(form.creditScore),
-    lenderLimit: num(form.lrdLenderLimit),
   };
   const lrdReady =
     lrdInput.monthlyRent > 0 &&
@@ -191,7 +190,6 @@ const EligibilityCalculatorPage = () => {
         currentAssets: num(form.wcCurrentAssets),
         currentLiabilities: num(form.wcCurrentLiabilities),
         mode: form.wcMethod,
-        lenderLimit: num(form.wcLenderLimit),
         existingLimit: num(form.wcExistingLimit),
         creditScore: num(form.creditScore),
       });
@@ -295,6 +293,7 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "commercial") {
       if (num(form.propertyValue) <= 0) next.propertyValue = "Enter the commercial property's market value";
+      if (num(form.monthlyIncome) <= 0) next.monthlyIncome = "Enter the applicant's monthly net income";
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "turnover") {
@@ -560,11 +559,11 @@ const EligibilityCalculatorPage = () => {
                         eligible loan amount, or reject the application altogether. The final decision rests solely with
                         the bank or NBFC.
                       </p>
-                      <p className="mt-2 text-[13px] font-semibold leading-5 text-red-700">
+                      <p className="mt-2 text-[13px] font-semibold leading-5 text-emerald-700">
                         Suggestion:{" "}
                         <Link
                           to="/how-to-improve-credit-score"
-                          className="underline underline-offset-2 hover:text-red-900"
+                          className="underline underline-offset-2 hover:text-emerald-900"
                         >
                           need to improve your credit score
                         </Link>

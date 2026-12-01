@@ -209,7 +209,7 @@ const EMICalculatorPage = () => {
                             style={{ color: T.emerald }}
                           />
                         </div>
-                        <p className="text-[11px] tabular-nums" style={{ color: T.inkSoft }}>
+                        <p className="text-[11px] tabular-nums" style={{ color: T.rust }}>
                           {amountInWords(loanAmount)}
                         </p>
                       </div>
