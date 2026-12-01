@@ -175,6 +175,27 @@ export const SelectField = ({
   </div>
 );
 
+export const AddFieldButton = ({ label, onClick }: { label: string; onClick: () => void }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="inline-flex cursor-pointer justify-items-center gap-1.5 rounded-full border border-dashed border-slate-300 bg-white px-3 py-1.5 text-[11.5px] font-bold text-(--brand-teal-deep) transition-colors hover:border-(--brand-teal) hover:bg-(--brand-teal-14)"
+  >
+    <span aria-hidden="true" className="text-[13px] leading-none">+</span>
+    {label}
+  </button>
+);
+
+export const RemoveButton = ({ label, onClick }: { label: string; onClick: () => void }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="cursor-pointer text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-400 transition-colors hover:text-red-500"
+  >
+    {label}
+  </button>
+);
+
 export const Card = ({ title, note, badge, children }: { title: string; note: string; badge?: string; children: ReactNode }) => (
   <section className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-7">
     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
