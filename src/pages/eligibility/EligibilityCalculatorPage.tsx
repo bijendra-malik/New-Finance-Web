@@ -401,6 +401,7 @@ const EligibilityCalculatorPage = () => {
     : "";
 
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
+  const shownHeadline = caps.find((cap) => cap.key === "foir")?.value ?? result?.outcome.headline ?? 0;
   const hasCapacityCap = caps.some((cap) => cap.key === "foir");
   const hasSecurityCap = caps.some((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
   const capStats: ResultStat[] = caps.map((cap) => ({
@@ -504,7 +505,7 @@ const EligibilityCalculatorPage = () => {
                       <span className="text-[10px] font-semibold uppercase tracking-widest text-white/70 sm:text-[12px] sm:tracking-[0.14em]">
                         Approx.
                       </span>
-                      <span className="whitespace-nowrap">{formatINRRounded(caps.find((cap) => cap.key === "foir")?.value ?? result.outcome.headline)}</span>
+                      <span className="whitespace-nowrap">{formatINRRounded(shownHeadline)}</span>
                     </p>
                   ) : (
                     <p className="mt-2 text-[26px] font-bold leading-tight">We can't estimate an amount yet</p>
@@ -548,7 +549,7 @@ const EligibilityCalculatorPage = () => {
                     <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
                       <p className="text-[13px] leading-5 text-red-700">
                         As per your income and existing EMI obligations, your estimated loan eligibility is{" "}
-                        {formatINRRounded(result.outcome.headline)}. However, your CIBIL score is below{" "}
+                        {formatINRRounded(shownHeadline)}. However, your CIBIL score is below{" "}
                         {CREDIT_SCORE_FLOOR}. In such cases, the lender may offer a higher interest rate (ROI), reduce the
                         eligible loan amount, or reject the application altogether. The final decision rests solely with
                         the bank or NBFC.
