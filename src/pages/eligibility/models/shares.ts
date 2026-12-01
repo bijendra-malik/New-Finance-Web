@@ -43,7 +43,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
   const exposure = Math.max(0, input.existingExposure ?? 0);
 
   const caps: Cap[] = [
-    { key: "asset", label: `Pledged shares × ${Math.round(ltv * 100)}%`, value: roundTo(value * ltv, 1000) },
+    { key: "asset", label: "Loan supported by the pledged shares", value: roundTo(value * ltv, 1000) },
   ];
 
   if (lenderLimit > 0) {
@@ -112,9 +112,8 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
     foir: income > 0
       ? { used: (existing + emi) / income, headroom: Math.max(0, income * FOIR_CAP - existing - emi), income, existing }
       : null,
-    message: `The pledge is valued at ${Math.round(ltv * 100)}% LTV${income > 0 ? " and capped by your repayment capacity" : ""}${lenderLimit > 0 ? " and the lender's limit" : ""}${exposure > 0 ? "; existing exposure is deducted from the result" : ""}.`,
+    message: `The pledged shares set the loan${income > 0 ? ", and your repayment capacity can lower it" : ""}${lenderLimit > 0 ? ", as can the lender's limit" : ""}${exposure > 0 ? "; existing exposure is deducted from the result" : ""}.`,
     suggestions: [],
     share: { value, ltv, gross: grossLoan, existingExposure: exposure },
   };
 };
-
