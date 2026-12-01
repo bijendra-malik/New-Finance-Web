@@ -70,15 +70,25 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
         </div>
 
         {(product.key === "home" || product.key === "lap") && (
-          <AmountField
-            id="elig-coapplicant"
-            label="Co-Applicant Monthly Net Income (optional)"
-            value={form.coApplicantIncome}
-            onChange={(next) => set("coApplicantIncome", next)}
-            placeholder="e.g. 60,000"
-            hint="Added To The Applicant's Income"
-            tooltip={<FoirTooltip cap={FOIR_CAP} />}
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <AmountField
+              id="elig-coapplicant"
+              label="Co-Applicant Monthly Net Income (optional)"
+              value={form.coApplicantIncome}
+              onChange={(next) => set("coApplicantIncome", next)}
+              placeholder="e.g. 60,000"
+              hint="Added To The Applicant's Income"
+              tooltip={<FoirTooltip cap={FOIR_CAP} />}
+            />
+            <AmountField
+              id="elig-coapplicant-emi"
+              label="Co-Applicant Existing Monthly EMI (optional)"
+              value={form.coApplicantEmi}
+              onChange={(next) => set("coApplicantEmi", next)}
+              placeholder="e.g. 5,000"
+              hint="Counted With The Applicant's EMIs"
+            />
+          </div>
         )}
 
         {product.key === "vehicleLoan" && (
