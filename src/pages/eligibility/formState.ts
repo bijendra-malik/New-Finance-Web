@@ -45,7 +45,6 @@ export interface FormState {
   lrdRent: string;
   lrdLeaseYears: string;
   lrdPropertyValue: string;
-  lrdLenderLimit: string;
   eduFees: string;
   eduHostel: string;
   eduOther: string;
@@ -67,7 +66,6 @@ export interface FormState {
   odMode: "turnover" | "drawingPower";
   odMargin: string;
   wcMethod: "turnover" | "workingCapital";
-  wcLenderLimit: string;
   wcExistingLimit: string;
   goldGrams: string;
   goldCarat: number;
@@ -100,14 +98,12 @@ export const INITIAL_FORM: FormState = {
   lrdRent: "",
   lrdLeaseYears: "",
   lrdPropertyValue: "",
-  lrdLenderLimit: "",
   commercialCoApplicant: "",
   wcCurrentAssets: "",
   wcCurrentLiabilities: "",
   odMode: "turnover",
   odMargin: "",
   wcMethod: "turnover",
-  wcLenderLimit: "",
   wcExistingLimit: "",
   eduFees: "",
   eduHostel: "",

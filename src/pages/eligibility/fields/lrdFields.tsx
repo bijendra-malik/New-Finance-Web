@@ -64,14 +64,6 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
             }
             required
           />
-          <AmountField
-            id="elig-lrd-lender-limit"
-            label="Lender's maximum limit (optional)"
-            value={form.lrdLenderLimit}
-            onChange={(next) => set("lrdLenderLimit", next)}
-            placeholder="e.g. 5,00,00,000"
-            hint="Scheme Cap For This Loan"
-          />
         </div>
 
         {lrdLive && (
