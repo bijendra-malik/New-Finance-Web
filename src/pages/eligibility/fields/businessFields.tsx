@@ -1,11 +1,11 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import {
-  COMMERCIAL_LTV, DSCR_MIN, DEBTOR_MARGIN, PROJECT_MIN_CONTRIBUTION, STOCK_MARGIN,
+  SECURED_LTV, DSCR_MIN, DEBTOR_MARGIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT, STOCK_MARGIN,
   WC_BANK_SHARE, WC_MARGIN, WC_TURNOVER_NORM, WC_TURNOVER_REQUIREMENT,
 } from "../models";
 import { AmountField, InfoTooltip } from "../fieldControls";
-import { FoirTooltip, LtvTooltip, TurnoverNormTooltip } from "./policyTooltips";
+import { FoirTooltip, LtvTooltip, RentalHaircutTooltip, TurnoverNormTooltip } from "./policyTooltips";
 
 interface Props {
   product: ProductSpec;
@@ -16,9 +16,9 @@ interface Props {
 
 const DscrTooltip = () => (
   <InfoTooltip label="What is DSCR?">
-    DSCR (Debt Service Coverage Ratio) is the monthly rent or projected cash flow divided by the loan's EMI, so it
-    shows how many times over the income covers the repayment. Lenders want at least {DSCR_MIN}× cover, so the EMI
-    is capped at that monthly figure ÷ {DSCR_MIN} and the loan is sized from that EMI over the tenure.
+    DSCR (Debt Service Coverage Ratio) is the projected cash flow divided by the loan's EMI, so it shows how many
+    times over the income covers the repayment. Lenders want at least {DSCR_MIN}× cover, so the EMI is capped at that
+    monthly figure ÷ {DSCR_MIN} and the loan is sized from that EMI over the tenure.
   </InfoTooltip>
 );
 
@@ -192,9 +192,8 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
 
     {product.family === "commercial" && (
       <div className="space-y-5">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-commercial-value"
+        <AmountField
+          id="elig-commercial-value"
             label="Property current market value"
             value={form.propertyValue}
             onChange={(next) => set("propertyValue", next)}
@@ -203,23 +202,22 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             hint="Today's Market Value"
             tooltip={
               <LtvTooltip
-                pct={COMMERCIAL_LTV}
+                pct={SECURED_LTV}
                 subject="property value"
-                note="The DSCR limit on the rent and your repayment capacity can only lower the final figure."
+                note="Your repayment capacity can only lower the final figure."
               />
             }
-            required
-          />
-          <AmountField
-            id="elig-commercial-rent"
-            label="Monthly total rent received"
-            value={form.commercialRent}
-            onChange={(next) => set("commercialRent", next)}
-            placeholder="e.g. 1,00,000"
-            hint={`Caps At A ${DSCR_MIN}× DSCR On The Rent`}
-            tooltip={<DscrTooltip />}
-          />
-        </div>
+          required
+        />
+        <AmountField
+          id="elig-commercial-rent"
+          label="Expected monthly rent (optional)"
+          value={form.commercialRent}
+          onChange={(next) => set("commercialRent", next)}
+          placeholder="e.g. 1,20,000"
+          hint={`${Math.round(RENTAL_HAIRCUT * 100)}% Of Rent Counts As Income`}
+          tooltip={<RentalHaircutTooltip />}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-commercial-income"
@@ -243,15 +241,25 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
-        <AmountField
-          id="elig-commercial-coapplicant"
-          label="Co-applicant Monthly Net Income (optional)"
-          value={form.commercialCoApplicant}
-          onChange={(next) => set("commercialCoApplicant", next)}
-          placeholder="e.g. 60,000"
-          hint="Added To Your Income"
-          tooltip={<FoirTooltip />}
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AmountField
+            id="elig-commercial-coapplicant"
+            label="Co-applicant Monthly Net Income (optional)"
+            value={form.commercialCoApplicant}
+            onChange={(next) => set("commercialCoApplicant", next)}
+            placeholder="e.g. 60,000"
+            hint="Added To Your Income"
+            tooltip={<FoirTooltip />}
+          />
+          <AmountField
+            id="elig-commercial-coapplicant-emi"
+            label="Co-applicant Existing Monthly EMI (optional)"
+            value={form.coApplicantEmi}
+            onChange={(next) => set("coApplicantEmi", next)}
+            placeholder="e.g. 5,000"
+            hint="Counted With Your EMIs"
+          />
+        </div>
       </div>
     )}
 
@@ -319,16 +327,14 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-wct-existing-limit"
-            label="Existing working capital loans (optional)"
-            value={form.wcExistingLimit}
-            onChange={(next) => set("wcExistingLimit", next)}
-            placeholder="e.g. 10,00,000"
-            hint="Deducted From The Limit"
-          />
-        </div>
+        <AmountField
+          id="elig-wct-existing-limit"
+          label="Existing working capital loans (optional)"
+          value={form.wcExistingLimit}
+          onChange={(next) => set("wcExistingLimit", next)}
+          placeholder="e.g. 10,00,000"
+          hint="Deducted From The Limit"
+        />
       </div>
     )}
 
