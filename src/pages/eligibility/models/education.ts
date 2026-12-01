@@ -58,7 +58,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
   const capacity = income > 0 ? roundTo(principalForEmi(headroom, roi, months), 1000) : 0;
 
   const caps: Cap[] = [
-    { key: "cost", label: "Course cost less scholarships", value },
+    { key: "cost", label: "Loan supported by the course cost", value },
   ];
   if (income > 0) {
     caps.unshift({

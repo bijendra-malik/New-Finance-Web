@@ -62,7 +62,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
 
   const caps: Cap[] = [
-    { key: "turnover", label: `Turnover method (${Math.round(WC_TURNOVER_NORM * 10000) / 100}%)`, value: turnoverLimit },
+    { key: "turnover", label: "Turnover method", value: turnoverLimit },
   ];
   if (hasBalanceSheet) {
     caps.push({ key: "drawing", label: "Drawing power on stock and receivables", value: drawingPower });

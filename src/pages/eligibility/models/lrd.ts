@@ -121,7 +121,7 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
       income: netRent,
       existing: 0,
     },
-    message: `Rent less a ${Math.round(deduction * 100)}% deduction leaves ${money(netRent)}; at ${Math.round(coverage * 100)}% coverage the EMI can be ${money(supportedEmi)}, which discounts over the remaining lease to the rental-based limit. The lowest of the rental${lenderLimit > 0 ? ", property and lender" : " and property"} caps sets the estimate.`,
+    message: `Rent after the usual deduction leaves ${money(netRent)}; the EMI that rent can carry is ${money(supportedEmi)}, which discounts over the remaining lease to the rental-based limit. The lowest of the rental${lenderLimit > 0 ? ", property and lender" : " and property"} caps sets the estimate.`,
     suggestions: [],
     lease,
   };

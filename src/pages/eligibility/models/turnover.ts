@@ -64,12 +64,12 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
   }
 
   const caps: Cap[] = [
-    { key: "turnover", label: `${Math.round(pct * 100) / 100}% of turnover`, value: turnoverLimit },
+    { key: "turnover", label: "Turnover-based limit", value: turnoverLimit },
   ];
   if (mode === "workingCapital") {
     caps.push({
       key: "drawing",
-      label: `Current assets − current liabilities, less ${Math.round(marginPct * 100) / 100}% margin`,
+      label: "Working-capital gap after your margin",
       value: financed,
     });
   }
@@ -90,7 +90,7 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
       ...holding(
         "Indicative working capital limit",
         mode === "workingCapital"
-          ? `A ${money(gap)} gap between current assets and liabilities, less a ${Math.round(marginPct * 100) / 100}% margin, supports less than the ${money(MIN_LOAN)} banks open.`
+          ? `A ${money(gap)} gap between current assets and liabilities, after your own contribution, supports less than the ${money(MIN_LOAN)} banks open.`
           : `A ${money(turnoverLimit)} limit on this turnover leaves less than the ${money(MIN_LOAN)} banks open after existing facilities.`,
         ["A lower margin, a higher projected turnover or a larger working-capital gap lifts the limit."],
       ),
