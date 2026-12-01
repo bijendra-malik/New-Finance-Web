@@ -1,7 +1,6 @@
 import type { FormState } from "../formState";
-import { LRD_DEFAULT_LTV, LRD_LTV_MAX, type ProductSpec, type EligibilityOutcome } from "../models";
+import { type ProductSpec, type EligibilityOutcome } from "../models";
 import { AmountField, InfoTooltip, PlainField } from "../fieldControls";
-import { LtvTooltip } from "./policyTooltips";
 import { formatINRRounded } from "../../../utils/formatters";
 
 interface Props {
@@ -55,13 +54,6 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
             error={errors.lrdPropertyValue}
             placeholder="e.g. 2,50,00,000"
             hint="Current Market Value"
-            tooltip={
-              <LtvTooltip
-                pct={LRD_DEFAULT_LTV}
-                subject="property value"
-                note={`Lenders stretch that to ${Math.round(LRD_LTV_MAX * 100)}% at most.`}
-              />
-            }
             required
           />
         </div>

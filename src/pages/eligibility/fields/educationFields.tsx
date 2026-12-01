@@ -1,7 +1,6 @@
 import type { FormState } from "../formState";
-import { FOIR_CAP, type ProductSpec } from "../models";
+import { type ProductSpec } from "../models";
 import { AmountField } from "../fieldControls";
-import { FoirTooltip } from "./policyTooltips";
 
 interface Props {
   product: ProductSpec;
@@ -58,7 +57,6 @@ const EducationFields = ({ product, form, errors, set }: Props) => (
             onChange={(next) => set("monthlyIncome", next)}
             placeholder="e.g. 80,000"
             hint="Guardian's Monthly Net Income"
-            tooltip={<FoirTooltip cap={FOIR_CAP} />}
           />
           <AmountField
             id="elig-edu-emi"
