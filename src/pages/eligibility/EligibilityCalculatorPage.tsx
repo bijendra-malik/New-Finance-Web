@@ -48,7 +48,7 @@ import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import { SERIF, fieldClass } from "./formState";
 import EligibilityProductFields from "./productFields";
 
-type ResultStat = { label: string; value: string; note?: string };
+type ResultStat = { label: string; value: string };
 
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
@@ -406,7 +406,6 @@ const EligibilityCalculatorPage = () => {
   const capStats: ResultStat[] = caps.map((cap) => ({
     label: cap.label,
     value: formatINRRounded(cap.value),
-    note: cap.label === result?.outcome.binding ? "Sets your limit" : undefined,
   }));
 
   const stats: ResultStat[] = result
@@ -505,7 +504,7 @@ const EligibilityCalculatorPage = () => {
                       <span className="text-[10px] font-semibold uppercase tracking-widest text-white/70 sm:text-[12px] sm:tracking-[0.14em]">
                         Approx.
                       </span>
-                      <span className="whitespace-nowrap">{formatINRRounded(result.outcome.headline)}</span>
+                      <span className="whitespace-nowrap">{formatINRRounded(caps.find((cap) => cap.key === "foir")?.value ?? result.outcome.headline)}</span>
                     </p>
                   ) : (
                     <p className="mt-2 text-[26px] font-bold leading-tight">We can't estimate an amount yet</p>
@@ -526,11 +525,6 @@ const EligibilityCalculatorPage = () => {
                         <div key={stat.label} className="min-w-0 rounded-xl border border-(--brand-teal-14) bg-(--brand-teal-14) px-3.5 py-3">
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">{stat.label}</p>
                           <p className="mt-1 text-[15px] font-bold text-(--brand-navy)">{stat.value}</p>
-                          {stat.note && (
-                            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-(--brand-teal-deep)">
-                              {stat.note}
-                            </p>
-                          )}
                         </div>
                       ))}
                     </div>
@@ -539,8 +533,8 @@ const EligibilityCalculatorPage = () => {
                   {result.outcome.eligible && caps.length > 1 && (
                     <p className="mt-2.5 text-[11.5px] leading-5 text-slate-500">
                       {hasCapacityCap && hasSecurityCap
-                        ? "You get the lower of what your monthly income can repay comfortably and what the asset you offer as security can support. The cap marked with 'Sets your limit' is the one that decides your estimate."
-                        : "You get the lowest of these caps. The one marked with 'Sets your limit' decides your estimate."}
+                        ? "You get the lower of what your monthly income can repay comfortably and what the asset you offer as security can support — the smaller of the two becomes your estimate."
+                        : "You get the lowest of these — the smallest figure becomes your estimate."}
                     </p>
                   )}
 
