@@ -55,6 +55,7 @@ export interface FormState {
   projectCashFlow: string;
   commercialRent: string;
   existingEmi: string;
+  coApplicantIncome: string;
   propertyValue: string;
   turnover: string;
   vehiclePrice: string;
@@ -117,6 +118,7 @@ export const INITIAL_FORM: FormState = {
   projectCashFlow: "",
   commercialRent: "",
   existingEmi: "",
+  coApplicantIncome: "",
   propertyValue: "",
   turnover: "",
   vehiclePrice: "",

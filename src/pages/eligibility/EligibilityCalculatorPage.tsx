@@ -84,7 +84,9 @@ const EligibilityCalculatorPage = () => {
         ? BUSINESS_OCCUPATIONS
         : OCCUPATIONS;
   const incomeCopy = INCOME_COPY[occupation] ?? INCOME_COPY.Salaried;
-  const incomeLabel = incomeCopy.label;
+  const hasCoApplicant =
+    product.key === "home" || product.key === "lap" || product.family === "commercial";
+  const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
   const incomeError = `Enter your ${incomeLabel.toLowerCase()}`;
   // Self-employed applicants declare annual net profit; the models work in months.
@@ -240,6 +242,7 @@ const EligibilityCalculatorPage = () => {
       product,
       monthlyIncome: monthlyIncomeValue,
       existingEmi: num(form.existingEmi),
+      coApplicantIncome: num(form.coApplicantIncome),
       age,
       occupation,
       tenureMonths: tenure,
@@ -595,7 +598,11 @@ const EligibilityCalculatorPage = () => {
                       <button
                         type="button"
                         onClick={startApplication}
-                        className="flex-1 cursor-pointer rounded-xl bg-(--brand-navy) px-5 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0"
+                        className="flex-1 cursor-pointer rounded-xl px-5 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
+                        style={{
+                          background:
+                            "linear-gradient(135deg,var(--brand-teal-deep) 0%,#13908a 60%,var(--brand-teal) 100%)",
+                        }}
                       >
                         Apply for {result.product.label} →
                       </button>

@@ -14,6 +14,7 @@ interface TermInput {
   cityCategory?: string;
   existingLoanOnAsset?: number;
   rentalIncome?: number;
+  coApplicantIncome?: number;
   age: number;
   occupation: string;
   tenureMonths: number;
@@ -26,7 +27,7 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
   const { product, monthlyIncome, existingEmi, age, occupation } = input;
   const isVehicle = product.key === "vehicleLoan";
   const rental = Math.max(0, input.rentalIncome ?? 0) * RENTAL_HAIRCUT;
-  const income = monthlyIncome + rental;
+  const income = monthlyIncome + Math.max(0, input.coApplicantIncome ?? 0) + rental;
   const existing = existingEmi;
   const roi = input.roi && input.roi > 0 ? input.roi : product.roi;
   const credit = creditPolicyFor(input.creditScore ?? 0);
