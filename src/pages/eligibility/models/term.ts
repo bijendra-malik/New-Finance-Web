@@ -1,5 +1,5 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { FOIR_CAP, MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, VEHICLE_LTV, assetLtvFor, creditPolicyFor, emiForPrincipal, holding, maturityAgeFor, money, monthsToMaturity, principalForEmi, roundTo } from "./core";
+import { MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, SECURED_LTV, assetLtvFor, creditPolicyFor, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
 
 // ── Term loans ────────────────────────────────────────────────────────────────
 
@@ -8,15 +8,12 @@ interface TermInput {
   roi?: number;
   monthlyIncome: number;
   existingEmi: number;
-  foirPct?: number;
-  ltvPct?: number;
   assetType?: string;
   cityCategory?: string;
   existingLoanOnAsset?: number;
   rentalIncome?: number;
   coApplicantIncome?: number;
-  age: number;
-  occupation: string;
+  coApplicantEmi?: number;
   tenureMonths: number;
   assetValue: number;
   downPayment?: number;
@@ -24,11 +21,11 @@ interface TermInput {
 }
 
 export const termEligibility = (input: TermInput): EligibilityOutcome => {
-  const { product, monthlyIncome, existingEmi, age, occupation } = input;
+  const { product, monthlyIncome, existingEmi } = input;
   const isVehicle = product.key === "vehicleLoan";
   const rental = Math.max(0, input.rentalIncome ?? 0) * RENTAL_HAIRCUT;
   const income = monthlyIncome + Math.max(0, input.coApplicantIncome ?? 0) + rental;
-  const existing = existingEmi;
+  const existing = existingEmi + Math.max(0, input.coApplicantEmi ?? 0);
   const roi = input.roi && input.roi > 0 ? input.roi : product.roi;
   const credit = creditPolicyFor(input.creditScore ?? 0);
 
@@ -40,15 +37,10 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
     );
   }
 
-  const vehicleFoirPct = Math.min(80, Math.max(20, input.foirPct ?? FOIR_CAP * 100));
-  const foirCap = isVehicle
-    ? vehicleFoirPct / 100
-    : product.unsecured
-      ? credit.foirCap
-      : credit.securedFoirCap;
+  const foirCap = product.unsecured ? credit.foirCap : credit.securedFoirCap;
   const emiCap = income * foirCap;
   const headroom = Math.max(0, emiCap - existing);
-  const months = Math.min(product.maxTenureMonths, input.tenureMonths, monthsToMaturity(age, product, occupation));
+  const months = Math.min(product.maxTenureMonths, input.tenureMonths);
 
   if (income <= 0) {
     return holding(
@@ -70,32 +62,18 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
     );
   }
 
-  if (months <= 0) {
-    return holding(
-      "Indicative loan amount",
-      `Repayment has to end by age ${maturityAgeFor(product, occupation)}, and at your age there is no tenure left.`,
-      ["Most lenders will not sanction a fresh loan of this type at your age."],
-    );
-  }
-
-  if (months < 12) {
-    return holding(
-      "Indicative loan amount",
-      `Repayment has to end by age ${maturityAgeFor(product, occupation)}, which leaves less than a year of tenure.`,
-      ["A smaller loan amount can still be repaid within the time left."],
-    );
-  }
-
   const capacity = principalForEmi(headroom, roi, months);
   const caps: Cap[] = [{ key: "foir", label: "Repayment capacity", value: roundTo(capacity, 1000) }];
 
   if (product.asset && input.assetValue > 0) {
-    const vehicleLtvPct = Math.min(100, Math.max(50, input.ltvPct ?? VEHICLE_LTV * 100));
     const effectiveLtv = isVehicle
-      ? vehicleLtvPct / 100
+      ? SECURED_LTV
       : assetLtvFor(product.asset, input.assetValue, input.assetType, input.cityCategory);
     let secured = Math.max(0, input.assetValue * effectiveLtv - Math.max(0, input.existingLoanOnAsset ?? 0));
-    let assetLabel = `${product.asset.label.replace("Annual ", "")} × ${Math.round(effectiveLtv * 100)}%`;
+    let assetLabel =
+      product.asset.field === "vehiclePrice"
+        ? "Loan supported by the vehicle"
+        : "Loan supported by the property";
     if (product.asset.field === "vehiclePrice") {
       const afterDownPayment = Math.max(0, input.assetValue - Math.max(0, input.downPayment ?? 0));
       if (afterDownPayment < secured) {
