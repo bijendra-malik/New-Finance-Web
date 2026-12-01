@@ -192,8 +192,9 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
 
     {product.family === "commercial" && (
       <div className="space-y-5">
-        <AmountField
-          id="elig-commercial-value"
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AmountField
+            id="elig-commercial-value"
             label="Property current market value"
             value={form.propertyValue}
             onChange={(next) => set("propertyValue", next)}
@@ -207,17 +208,18 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
                 note="Your repayment capacity can only lower the final figure."
               />
             }
-          required
-        />
-        <AmountField
-          id="elig-commercial-rent"
-          label="Expected monthly rent (optional)"
-          value={form.commercialRent}
-          onChange={(next) => set("commercialRent", next)}
-          placeholder="e.g. 1,20,000"
-          hint={`${Math.round(RENTAL_HAIRCUT * 100)}% Of Rent Counts As Income`}
-          tooltip={<RentalHaircutTooltip />}
-        />
+            required
+          />
+          <AmountField
+            id="elig-commercial-rent"
+            label="Expected monthly rent (optional)"
+            value={form.commercialRent}
+            onChange={(next) => set("commercialRent", next)}
+            placeholder="e.g. 1,20,000"
+            hint={`${Math.round(RENTAL_HAIRCUT * 100)}% Of Rent Counts As Income`}
+            tooltip={<RentalHaircutTooltip />}
+          />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-commercial-income"
