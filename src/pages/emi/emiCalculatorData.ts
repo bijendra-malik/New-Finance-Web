@@ -25,21 +25,22 @@ export const T = {
 export const serif = { fontFamily: "'Fraunces', Georgia, serif" };
 
 // ── Loan type config ──────────────────────────────────────────────────────────
+// Order and rates mirror the eligibility calculator's PRODUCTS list.
 export const loanTypes = [
-  { id: "personal",  label: "Personal",   full: "Personal Loan",        rate: 11.0, minAmt: LOAN_AMOUNT_RANGES.personal.min,            maxAmt: 5_000_000,   minTenure: 1, maxTenure: 7  },
-  { id: "home",      label: "Home",       full: "Home Loan",            rate: 8.5,  minAmt: LOAN_AMOUNT_RANGES.home.min,                maxAmt: 100_000_000, minTenure: 5, maxTenure: 30 },
+  { id: "personal",  label: "Personal",   full: "Personal Loan",        rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.personal.min,            maxAmt: 5_000_000,   minTenure: 1, maxTenure: 7  },
+  { id: "business",  label: "Business",   full: "Business Loan",        rate: 14.0, minAmt: LOAN_AMOUNT_RANGES.business.min,            maxAmt: 10_000_000,  minTenure: 1, maxTenure: 5  },
+  { id: "home",      label: "Home",       full: "Home Loan",            rate: 8.0,  minAmt: LOAN_AMOUNT_RANGES.home.min,                maxAmt: 100_000_000, minTenure: 5, maxTenure: 30 },
+  { id: "lap",       label: "Property",   full: "Loan Against Property",rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.loanAgainstProperty.min, maxAmt: 100_000_000, minTenure: 5, maxTenure: 20 },
   { id: "vehicle",   label: "Vehicle",    full: "Vehicle Loan",         rate: 8.5,  minAmt: LOAN_AMOUNT_RANGES.vehicle.min,             maxAmt: 20_000_000,  minTenure: 1, maxTenure: 7  },
-  { id: "business",  label: "Business",   full: "Business Loan",        rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.business.min,            maxAmt: 10_000_000,  minTenure: 1, maxTenure: 5  },
-  { id: "education", label: "Education",  full: "Education Loan",       rate: 8.0,  minAmt: LOAN_AMOUNT_RANGES.education.min,           maxAmt: 30_000_000,  minTenure: 1, maxTenure: 15 },
-  { id: "lap",       label: "Property",   full: "Loan Against Property",rate: 9.5,  minAmt: LOAN_AMOUNT_RANGES.loanAgainstProperty.min, maxAmt: 100_000_000, minTenure: 5, maxTenure: 20 },
-  { id: "balance",   label: "Transfer",   full: "Balance Transfer",     rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.balanceTransfer.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 30 },
-  { id: "credit",    label: "Credit Card",full: "Credit Card",          rate: 18.0, minAmt: 10000,   maxAmt: 500000,   minTenure: 1, maxTenure: 3  },
+  { id: "education", label: "Education",  full: "Education Loan",       rate: 6.0,  minAmt: LOAN_AMOUNT_RANGES.education.min,           maxAmt: 30_000_000,  minTenure: 1, maxTenure: 15 },
   { id: "project",   label: "Project",    full: "Project Loan",         rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.project.min,             maxAmt: 500_000_000, minTenure: 1, maxTenure: 7  },
   { id: "commercial",label: "Commercial", full: "Commercial Purchase",  rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.commercialPurchase.min,    maxAmt: 100_000_000, minTenure: 1, maxTenure: 10 },
   { id: "working",   label: "Working Cap",full: "Working Capital",      rate: 12.5, minAmt: LOAN_AMOUNT_RANGES.workingCapital.min,       maxAmt: 50_000_000,  minTenure: 1, maxTenure: 5  },
   { id: "lrd",       label: "Lease Rent", full: "Lease Rental Discounting", rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.leaseRental.min,        maxAmt: 250_000_000, minTenure: 1, maxTenure: 10 },
   { id: "gold",      label: "Gold",       full: "Gold Loan",            rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.gold.min,                maxAmt: 5_000_000,   minTenure: 1, maxTenure: 3  },
   { id: "shares",    label: "Shares",     full: "Loan Against Shares",  rate: 11.0, minAmt: LOAN_AMOUNT_RANGES.loanAgainstShare.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 10 },
+  { id: "balance",   label: "Transfer",   full: "Balance Transfer",     rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.balanceTransfer.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 30 },
+  { id: "credit",    label: "Credit Card",full: "Credit Card",          rate: 18.0, minAmt: 10000,   maxAmt: 500000,   minTenure: 1, maxTenure: 3  },
 ];
 
 // EMI calculator loan types → canonical product keys the application form expects.
