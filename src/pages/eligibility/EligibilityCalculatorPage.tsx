@@ -11,16 +11,13 @@ import { EMAIL_REGEX, MOBILE_REGEX, ageOn } from "../../utils/validation";
 import { DateOfBirthPicker } from "../../components/form/FormControls";
 import { formatINRRounded } from "../../utils/formatters";
 import {
-  COMMERCIAL_LTV,
   CREDIT_SCORE_FLOOR,
-  EDUCATION_LTV,
   PROJECT_MIN_CONTRIBUTION,
   assetLtvFor,
   commercialEligibility,
   educationEligibility,
   goldEligibility,
   lrdEligibility,
-  maturityAgeFor,
   productByKey,
   productBySlug,
   productPath,
@@ -50,6 +47,8 @@ import {
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import { SERIF, fieldClass } from "./formState";
 import EligibilityProductFields from "./productFields";
+
+type ResultStat = { label: string; value: string; note?: string };
 
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
@@ -93,7 +92,7 @@ const EligibilityCalculatorPage = () => {
   const annualProfit = product.family === "term" && occupation !== SALARIED;
   const monthlyIncomeValue = annualProfit ? num(form.monthlyIncome) / 12 : num(form.monthlyIncome);
   const age = ageOn(form.dob);
-  const tenure = maxTenureFor(product, age, occupation);
+  const tenure = maxTenureFor(product);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -179,6 +178,7 @@ const EligibilityCalculatorPage = () => {
         monthlyIncome: num(form.monthlyIncome),
         existingEmi: num(form.existingEmi),
         coApplicantIncome: num(form.commercialCoApplicant),
+        coApplicantEmi: num(form.coApplicantEmi),
         creditScore: num(form.creditScore),
       });
     }
@@ -241,8 +241,7 @@ const EligibilityCalculatorPage = () => {
       monthlyIncome: monthlyIncomeValue,
       existingEmi: num(form.existingEmi),
       coApplicantIncome: num(form.coApplicantIncome),
-      age,
-      occupation,
+      coApplicantEmi: num(form.coApplicantEmi),
       tenureMonths: tenure,
       assetValue: asset ? num(form[asset.field]) : 0,
       assetType: product.key === "lap" ? lapAssetType : undefined,
@@ -397,84 +396,72 @@ const EligibilityCalculatorPage = () => {
           : result.product.family === "share"
             ? `Based on shares worth ${formatINRRounded(num(form.shareValue))} pledged as security.`
             : result.outcome.credit
-              ? `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
-              : `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi))} of existing EMIs.`
+              ? `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
+              : `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of existing EMIs.`
     : "";
 
-  const stats = result
+  const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
+  const hasCapacityCap = caps.some((cap) => cap.key === "foir");
+  const hasSecurityCap = caps.some((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
+  const capStats: ResultStat[] = caps.map((cap) => ({
+    label: cap.label,
+    value: formatINRRounded(cap.value),
+    note: cap.label === result?.outcome.binding ? "Sets your limit" : undefined,
+  }));
+
+  const stats: ResultStat[] = result
     ? result.product.family === "wc"
       ? [
-          { label: "Gross eligible limit", value: formatINRRounded(result.outcome.workCapital?.grossLimit ?? 0) },
+          ...capStats,
           { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital?.existingLimit ?? 0) },
           { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
         ]
       : result.product.family === "education"
         ? [
+            ...capStats,
             { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
             { label: "Scholarships", value: formatINRRounded(num(form.eduScholarship)) },
-            {
-              label: `Loan at ${Math.round(EDUCATION_LTV * 100)}% of cost`,
-              value: formatINRRounded(result.outcome.caps.find((cap) => cap.key === "cost")?.value ?? 0),
-            },
-            ...(result.outcome.caps.some((cap) => cap.key === "foir")
-              ? [{
-                  label: "Repayment capacity",
-                  value: formatINRRounded(result.outcome.caps.find((cap) => cap.key === "foir")?.value ?? 0),
-                }]
-              : []),
-            { label: "Repayment tenure", value: tenureText(result.outcome.months) },
           ]
         : result.product.family === "project"
           ? [
+              ...capStats,
               { label: "Project cost", value: formatINRRounded(num(form.projectCost)) },
               { label: "Promoter contribution", value: formatINRRounded(num(form.projectContribution)) },
-              { label: "Repayment tenure", value: tenureText(result.outcome.months) },
+              { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
             ]
           : result.product.family === "commercial"
             ? [
-                { label: "Property-based limit", value: formatINRRounded(num(form.propertyValue) * COMMERCIAL_LTV) },
-                { label: "Monthly rent", value: formatINRRounded(num(form.commercialRent)) },
-                { label: "Tenure", value: tenureText(result.outcome.months) },
+                ...capStats,
+                { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
               ]
             : result.product.family === "turnover"
               ? [
-                  { label: "Turnover-based limit", value: formatINRRounded(num(form.turnover) * WC_TURNOVER_NORM) },
+                  ...capStats,
                   { label: "Margin", value: `${Math.round(WC_MARGIN * 100)}% (standard)` },
-                  { label: "Rate", value: `${result.outcome.roi}% p.a.` },
                 ]
               : result.product.family === "lrd"
-          ? [
-              { label: "Monthly rental income", value: formatINRRounded(result.outcome.lease?.rent ?? 0) },
-              { label: "Annual rental income", value: formatINRRounded(result.outcome.lease?.annualRent ?? 0) },
-              { label: "Property-based limit", value: formatINRRounded(result.outcome.lease?.propertyLimit ?? 0) },
-              { label: "Rental-based limit", value: formatINRRounded(result.outcome.lease?.rentalLimit ?? 0) },
-              { label: "Applicable LTV", value: `${Math.round((result.outcome.lease?.ltv ?? 0) * 100)}%` },
-              { label: "Remaining lease", value: tenureText(result.outcome.lease?.leaseMonths ?? 0) },
-              { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-            ]
-        : result.product.family === "gold"
-          ? [
-              { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-              { label: "Gold value", value: formatINRRounded(result.outcome.gold?.value ?? 0) },
-              { label: "Tenure", value: tenureText(result.outcome.months) },
-            ]
-        : result.product.key === "vehicleLoan"
-          ? [
-              { label: "Repayment capacity", value: formatINRRounded(result.outcome.caps.find((cap) => cap.key === "foir")?.value ?? 0) },
-              { label: "Vehicle funding limit", value: formatINRRounded(result.outcome.caps.find((cap) => cap.key === "asset")?.value ?? 0) },
-              { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-            ]
-        : result.product.family === "share"
-          ? [
-              { label: "Gross eligible loan", value: formatINRRounded(result.outcome.share?.gross ?? 0) },
-              { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share?.existingExposure ?? 0) },
-              { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
-            ]
-        : [
-            { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-            { label: "Total interest", value: formatINRRounded(Math.max(0, result.outcome.monthly * result.outcome.months - result.outcome.headline)) },
-            { label: "Total repayment", value: formatINRRounded(result.outcome.monthly * result.outcome.months) },
-          ]
+                ? [
+                    ...capStats,
+                    { label: "Applicable LTV", value: `${Math.round((result.outcome.lease?.ltv ?? 0) * 100)}%` },
+                    { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                  ]
+                : result.product.family === "gold"
+                  ? [
+                      ...capStats,
+                      { label: "Gold value", value: formatINRRounded(result.outcome.gold?.value ?? 0) },
+                      { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                    ]
+                  : result.product.family === "share"
+                    ? [
+                        ...capStats,
+                        { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share?.existingExposure ?? 0) },
+                        { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+                      ]
+                    : [
+                        ...capStats,
+                        { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                        { label: "Total interest", value: formatINRRounded(Math.max(0, result.outcome.monthly * result.outcome.months - result.outcome.headline)) },
+                      ]
     : [];
 
   const summary = stats.filter((stat) => !/^(tenure|interest rate|repayment tenure|remaining lease|rate)$/i.test(stat.label));
@@ -539,9 +526,22 @@ const EligibilityCalculatorPage = () => {
                         <div key={stat.label} className="min-w-0 rounded-xl border border-(--brand-teal-14) bg-(--brand-teal-14) px-3.5 py-3">
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">{stat.label}</p>
                           <p className="mt-1 text-[15px] font-bold text-(--brand-navy)">{stat.value}</p>
+                          {stat.note && (
+                            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-(--brand-teal-deep)">
+                              {stat.note}
+                            </p>
+                          )}
                         </div>
                       ))}
                     </div>
+                  )}
+
+                  {result.outcome.eligible && caps.length > 1 && (
+                    <p className="mt-2.5 text-[11.5px] leading-5 text-slate-500">
+                      {hasCapacityCap && hasSecurityCap
+                        ? "You get the lower of what your monthly income can repay comfortably and what the asset you offer as security can support. The cap marked with 'Sets your limit' is the one that decides your estimate."
+                        : "You get the lowest of these caps. The one marked with 'Sets your limit' decides your estimate."}
+                    </p>
                   )}
 
                   {result.outcome.message && (
@@ -683,8 +683,7 @@ const EligibilityCalculatorPage = () => {
                       />
                       {!errors.dob && (
                         <p className="mt-1 text-[11px] leading-4 text-slate-400">
-                          {age >= 0 ? `You are ${age} years old. ` : ""}
-                          Repayment must end by age {maturityAgeFor(product, occupation)}.
+                          {age >= 0 ? `You are ${age} years old.` : ""}
                         </p>
                       )}
                     </div>
