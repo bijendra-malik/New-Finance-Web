@@ -226,9 +226,11 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             label="Applicant Monthly Net Income"
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
+            error={errors.monthlyIncome}
             placeholder="e.g. 1,50,000"
             hint="Caps The Loan At What You Repay"
             tooltip={<FoirTooltip />}
+            required
           />
           <AmountField
             id="elig-commercial-emi"
@@ -269,7 +271,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-wct-current-assets"
-            label="Eligible current assets"
+            label="Eligible Current Assets Value"
             value={form.wcCurrentAssets}
             onChange={(next) => set("wcCurrentAssets", next)}
             error={errors.wcCurrentAssets}
@@ -318,14 +320,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-wct-lender-limit"
-            label="Lender's maximum limit (optional)"
-            value={form.wcLenderLimit}
-            onChange={(next) => set("wcLenderLimit", next)}
-            placeholder="e.g. 1,00,00,000"
-            hint="Bank Policy Cap"
-          />
           <AmountField
             id="elig-wct-existing-limit"
             label="Existing working capital loans (optional)"
