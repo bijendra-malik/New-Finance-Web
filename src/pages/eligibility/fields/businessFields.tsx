@@ -1,11 +1,11 @@
+import { useState } from "react";
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import {
-  SECURED_LTV, DSCR_MIN, DEBTOR_MARGIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT, STOCK_MARGIN,
-  WC_BANK_SHARE, WC_MARGIN, WC_TURNOVER_NORM, WC_TURNOVER_REQUIREMENT,
+  DSCR_MIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT,
+  WC_BANK_SHARE, WC_TURNOVER_NORM, WC_TURNOVER_REQUIREMENT,
 } from "../models";
-import { AmountField, InfoTooltip } from "../fieldControls";
-import { FoirTooltip, LtvTooltip, RentalHaircutTooltip, TurnoverNormTooltip } from "./policyTooltips";
+import { AddFieldButton, AmountField, InfoTooltip, RemoveButton } from "../fieldControls";
 
 interface Props {
   product: ProductSpec;
@@ -22,27 +22,43 @@ const DscrTooltip = () => (
   </InfoTooltip>
 );
 
-const OdMarginTooltip = () => (
-  <InfoTooltip label="How is the borrower's margin applied?">
-    Stock is counted at {Math.round((1 - STOCK_MARGIN) * 100)}% and receivables at{" "}
-    {Math.round((1 - DEBTOR_MARGIN) * 100)}% after the bank's margin, and the margin you enter here is deducted on
-    top before the limit is set.
-  </InfoTooltip>
-);
+const CommercialCoApplicantFields = ({ form, set }: Pick<Props, "form" | "set">) => {
+  const [open, setOpen] = useState(false);
+  const remove = () => {
+    set("commercialCoApplicant", "");
+    set("coApplicantEmi", "");
+    setOpen(false);
+  };
 
-const WorkingCapitalMarginTooltip = () => (
-  <InfoTooltip label="How is the working-capital margin applied?">
-    The gap between current assets and current liabilities is financed after your margin — the model uses{" "}
-    {Math.round(WC_MARGIN * 100)}% unless the lender's scheme says otherwise.
-  </InfoTooltip>
-);
+  if (!open) return <AddFieldButton label="Add Co-Applicant" onClick={() => setOpen(true)} />;
 
-const ProjectMarginTooltip = () => (
-  <InfoTooltip label="How much must the promoter fund?">
-    The promoter must bring at least {Math.round(PROJECT_MIN_CONTRIBUTION * 100)}% of the project cost; the loan is
-    the balance, then trimmed to what the cash flow can service at a {DSCR_MIN}× DSCR.
-  </InfoTooltip>
-);
+  return (
+    <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Co-applicant</p>
+        <RemoveButton label="Remove" onClick={remove} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <AmountField
+          id="elig-commercial-coapplicant"
+          label="Monthly Net Income (optional)"
+          value={form.commercialCoApplicant}
+          onChange={(next) => set("commercialCoApplicant", next)}
+          placeholder="e.g. 60,000"
+          hint="Added To Your Income"
+        />
+        <AmountField
+          id="elig-commercial-coapplicant-emi"
+          label="Total Existing Monthly EMI (optional)"
+          value={form.coApplicantEmi}
+          onChange={(next) => set("coApplicantEmi", next)}
+          placeholder="e.g. 5,000"
+          hint="Counted With Your EMIs"
+        />
+      </div>
+    </div>
+  );
+};
 
 const BusinessFields = ({ product, form, errors, set }: Props) => (
   <>
@@ -57,7 +73,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.turnover}
             placeholder="e.g. 2,00,00,000"
             hint="Next 12 Months' Turnover"
-            tooltip={<TurnoverNormTooltip />}
             required
           />
           <AmountField
@@ -147,7 +162,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             onChange={(next) => set("odMargin", next)}
             placeholder="e.g. 5,00,000"
             hint="Your Own Contribution"
-            tooltip={<OdMarginTooltip />}
           />
         )}
       </div>
@@ -174,7 +188,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.projectContribution}
             placeholder="e.g. 1,50,00,000"
             hint={`Minimum ${Math.round(PROJECT_MIN_CONTRIBUTION * 100)}% Is Required`}
-            tooltip={<ProjectMarginTooltip />}
             required
           />
         </div>
@@ -201,13 +214,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.propertyValue}
             placeholder="e.g. 2,00,00,000"
             hint="Today's Market Value"
-            tooltip={
-              <LtvTooltip
-                pct={SECURED_LTV}
-                subject="property value"
-                note="Your repayment capacity can only lower the final figure."
-              />
-            }
             required
           />
           <AmountField
@@ -217,7 +223,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             onChange={(next) => set("commercialRent", next)}
             placeholder="e.g. 1,20,000"
             hint={`${Math.round(RENTAL_HAIRCUT * 100)}% Of Rent Counts As Income`}
-            tooltip={<RentalHaircutTooltip />}
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -229,7 +234,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.monthlyIncome}
             placeholder="e.g. 1,50,000"
             hint="Caps The Loan At What You Repay"
-            tooltip={<FoirTooltip />}
             required
           />
           <AmountField
@@ -243,25 +247,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-commercial-coapplicant"
-            label="Co-applicant Monthly Net Income (optional)"
-            value={form.commercialCoApplicant}
-            onChange={(next) => set("commercialCoApplicant", next)}
-            placeholder="e.g. 60,000"
-            hint="Added To Your Income"
-            tooltip={<FoirTooltip />}
-          />
-          <AmountField
-            id="elig-commercial-coapplicant-emi"
-            label="Co-applicant Existing Monthly EMI (optional)"
-            value={form.coApplicantEmi}
-            onChange={(next) => set("coApplicantEmi", next)}
-            placeholder="e.g. 5,000"
-            hint="Counted With Your EMIs"
-          />
-        </div>
+        <CommercialCoApplicantFields form={form} set={set} />
       </div>
     )}
 
@@ -275,7 +261,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           error={errors.turnover}
           placeholder="e.g. 3,00,00,000"
           hint="Next 12 Months' Turnover"
-          tooltip={<TurnoverNormTooltip />}
           required
         />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -287,7 +272,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.wcCurrentAssets}
             placeholder="e.g. 60,00,000"
             hint="Inventory Plus Receivables"
-            tooltip={<WorkingCapitalMarginTooltip />}
             required={form.wcMethod === "workingCapital"}
           />
           <AmountField

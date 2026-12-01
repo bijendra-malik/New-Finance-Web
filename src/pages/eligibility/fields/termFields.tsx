@@ -1,7 +1,7 @@
+import { useState } from "react";
 import type { FormState } from "../formState";
-import { FOIR_CAP, RENTAL_HAIRCUT, type ProductSpec } from "../models";
-import { AmountField, PlainField, SelectField } from "../fieldControls";
-import { FoirTooltip, LtvTooltip, RentalHaircutTooltip } from "./policyTooltips";
+import { RENTAL_HAIRCUT, type ProductSpec } from "../models";
+import { AddFieldButton, AmountField, PlainField, RemoveButton, SelectField } from "../fieldControls";
 import { LAP_CITIES, LAP_PROPERTY_TYPES, LAP_USAGES } from "../formState";
 import { SALARIED } from "../../../constants/masters";
 
@@ -17,6 +17,44 @@ interface Props {
   asset: ProductSpec["asset"];
   assetLtv: number;
 }
+
+const CoApplicantFields = ({ form, set }: Pick<Props, "form" | "set">) => {
+  const [open, setOpen] = useState(false);
+  const remove = () => {
+    set("coApplicantIncome", "");
+    set("coApplicantEmi", "");
+    setOpen(false);
+  };
+
+  if (!open) return <AddFieldButton label="Add Co-Applicant" onClick={() => setOpen(true)} />;
+
+  return (
+    <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Co-applicant</p>
+        <RemoveButton label="Remove" onClick={remove} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <AmountField
+          id="elig-coapplicant"
+          label="Monthly Net Income (optional)"
+          value={form.coApplicantIncome}
+          onChange={(next) => set("coApplicantIncome", next)}
+          placeholder="e.g. 60,000"
+          hint="Added To The Applicant's Income"
+        />
+        <AmountField
+          id="elig-coapplicant-emi"
+          label="Total Existing Monthly EMI (optional)"
+          value={form.coApplicantEmi}
+          onChange={(next) => set("coApplicantEmi", next)}
+          placeholder="e.g. 5,000"
+          hint="Counted With The Applicant's EMIs"
+        />
+      </div>
+    </div>
+  );
+};
 
 const TermFields = ({ product, form, errors, set, occupation, occupationOptions, incomeLabel, incomeHint, asset, assetLtv }: Props) => (
   <>
@@ -54,7 +92,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
             error={errors.monthlyIncome}
             placeholder={occupation === SALARIED ? "e.g. 75,000" : "e.g. 12,00,000"}
             hint={incomeHint}
-            tooltip={<FoirTooltip cap={FOIR_CAP} />}
             required
           />
           <AmountField
@@ -69,27 +106,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
           />
         </div>
 
-        {(product.key === "home" || product.key === "lap") && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AmountField
-              id="elig-coapplicant"
-              label="Co-Applicant Monthly Net Income (optional)"
-              value={form.coApplicantIncome}
-              onChange={(next) => set("coApplicantIncome", next)}
-              placeholder="e.g. 60,000"
-              hint="Added To The Applicant's Income"
-              tooltip={<FoirTooltip cap={FOIR_CAP} />}
-            />
-            <AmountField
-              id="elig-coapplicant-emi"
-              label="Co-Applicant Existing Monthly EMI (optional)"
-              value={form.coApplicantEmi}
-              onChange={(next) => set("coApplicantEmi", next)}
-              placeholder="e.g. 5,000"
-              hint="Counted With The Applicant's EMIs"
-            />
-          </div>
-        )}
+        {(product.key === "home" || product.key === "lap") && <CoApplicantFields form={form} set={set} />}
 
         {product.key === "vehicleLoan" && (
           <div className="grid gap-4 sm:grid-cols-2">
@@ -125,13 +142,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
               product.key === "lap"
                 ? `Up To ${Math.round(assetLtv * 100)}% Funding Against Current Market Value Of The Property`
                 : undefined
-            }
-            tooltip={
-              <LtvTooltip
-                pct={assetLtv}
-                subject={product.key === "vehicleLoan" ? "on-road price" : "property value"}
-                note={product.key === "lap" ? "Property type and city category move that percentage." : undefined}
-              />
             }
           />
         )}
@@ -186,7 +196,6 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                   error={errors.lapRent}
                   placeholder="e.g. 25,000"
                   hint={`${Math.round(RENTAL_HAIRCUT * 100)}% Of Rent Counts As Income`}
-                  tooltip={<RentalHaircutTooltip />}
                   required
                 />
               )}
