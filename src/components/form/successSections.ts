@@ -201,3 +201,22 @@ export const buildSuccessSections = (app: CommonApp, opts: SuccessSectionOptions
 
   return sections;
 };
+
+export const collateralPropertySection = (app: {
+  collateralPropertyType?: string;
+  collateralPropertyTypeOther?: string;
+  collateralPropertyMarketValue?: number;
+  collateralPropertyAge?: number;
+  collateralPropertyCity?: string;
+  collateralPropertyState?: string;
+  collateralPropertyPincode?: string;
+}): SuccessSection => ({
+  title: "Collateral Property Details",
+  rows: [
+    { label: "Property Type", value: resolveOther(app.collateralPropertyType, app.collateralPropertyTypeOther) },
+    { label: "Market Value", value: app.collateralPropertyMarketValue ? fmtINR(app.collateralPropertyMarketValue) : undefined },
+    { label: "Property Age", value: app.collateralPropertyAge ? `${app.collateralPropertyAge.toLocaleString("en-IN")} years` : undefined },
+    { label: "Location", value: [app.collateralPropertyCity, app.collateralPropertyState].filter(Boolean).join(", ") || undefined },
+    { label: "Pincode", value: app.collateralPropertyPincode },
+  ],
+});

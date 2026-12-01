@@ -1,5 +1,5 @@
 import { formatINR } from "../../../../../utils/formatters";
-import { buildSuccessSections, fmtList, resolveOther } from "../../../../../components/form/successSections";
+import { buildSuccessSections, collateralPropertySection, fmtList, resolveOther } from "../../../../../components/form/successSections";
 import type { NPAApplication } from "../../../../../api/loanApplications/NPA";
 
 export const buildProductSections = (app: NPAApplication) =>
@@ -8,16 +8,7 @@ export const buildProductSections = (app: NPAApplication) =>
       { label: "NPA Status", value: resolveOther(app.npaStatus, app.npaStatusOther) },
       { label: "OTS Offer Amount", value: app.otsOfferAmount ? formatINR(app.otsOfferAmount) : undefined },
     ],
-    productSection: {
-      title: "Collateral Property Details",
-      rows: [
-        { label: "Property Type", value: resolveOther(app.collateralPropertyType, app.collateralPropertyTypeOther) },
-        { label: "Market Value", value: app.collateralPropertyMarketValue ? formatINR(app.collateralPropertyMarketValue) : undefined },
-        { label: "Property Age", value: app.collateralPropertyAge ? `${app.collateralPropertyAge.toLocaleString("en-IN")} years` : undefined },
-        { label: "Location", value: [app.collateralPropertyCity, app.collateralPropertyState].filter(Boolean).join(", ") || undefined },
-        { label: "Pincode", value: app.collateralPropertyPincode },
-      ],
-    },
+    productSection: collateralPropertySection(app),
     extraSections: [{
       title: "NPA Account Details",
       rows: [

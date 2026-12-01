@@ -1,18 +1,8 @@
-import { formatINR } from "../../../../../utils/formatters";
-import { buildSuccessSections, resolveOther } from "../../../../../components/form/successSections";
+import { buildSuccessSections, collateralPropertySection } from "../../../../../components/form/successSections";
 import type { WorkingCapitalApplication } from "../../../../../api/loanApplications/WorkingCapital";
 
 export const buildProductSections = (app: WorkingCapitalApplication) =>
   buildSuccessSections(app, {
-    productSection: {
-      title: "Collateral Property Details",
-      rows: [
-        { label: "Property Type", value: resolveOther(app.collateralPropertyType, app.collateralPropertyTypeOther) },
-        { label: "Market Value", value: app.collateralPropertyMarketValue ? formatINR(app.collateralPropertyMarketValue) : undefined },
-        { label: "Property Age", value: app.collateralPropertyAge ? `${app.collateralPropertyAge.toLocaleString("en-IN")} years` : undefined },
-        { label: "Location", value: [app.collateralPropertyCity, app.collateralPropertyState].filter(Boolean).join(", ") || undefined },
-        { label: "Pincode", value: app.collateralPropertyPincode },
-      ],
-    },
+    productSection: collateralPropertySection(app),
 
   });
