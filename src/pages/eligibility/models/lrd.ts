@@ -70,8 +70,8 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
   const propertyLimit = roundTo(propertyValue * ltv, 1000);
   const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const caps: Cap[] = [
-    { key: "lease", label: `Rent after ${Math.round(deduction * 100)}% deduction at ${Math.round(coverage * 100)}% coverage`, value: rentalLimit },
-    { key: "asset", label: `${Math.round(ltv * 100)}% of the property value`, value: propertyLimit },
+    { key: "lease", label: "Loan supported by the rent", value: rentalLimit },
+    { key: "asset", label: "Loan supported by the property", value: propertyLimit },
   ];
   if (lenderLimit > 0) {
     caps.push({ key: "lender", label: "Lender's maximum limit", value: roundTo(lenderLimit, 1000) });
