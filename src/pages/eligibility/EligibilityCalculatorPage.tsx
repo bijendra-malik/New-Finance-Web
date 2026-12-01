@@ -16,6 +16,7 @@ import {
   assetLtvFor,
   commercialEligibility,
   educationEligibility,
+  emiForPrincipal,
   goldEligibility,
   lrdEligibility,
   productByKey,
@@ -24,8 +25,6 @@ import {
   projectEligibility,
   LRD_ROI,
   LRD_TENURE_YEARS,
-  WC_MARGIN,
-  WC_TURNOVER_NORM,
   shareEligibility,
   termEligibility,
   tenureText,
@@ -386,7 +385,7 @@ const EligibilityCalculatorPage = () => {
         : result.product.family === "commercial"
           ? `Based on a commercial property valued at ${formatINRRounded(num(form.propertyValue))}${num(form.commercialRent) > 0 ? ` let for ${formatINRRounded(num(form.commercialRent))} a month` : ""}.`
           : result.product.family === "turnover"
-            ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover, assessed at the standard ${Math.round(WC_TURNOVER_NORM * 10000) / 100}%.`
+            ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover, assessed on the standard turnover norm.`
     : result.product.family === "gold"
       ? `Based on ${form.goldGrams} g of ${form.goldCarat}K gold at ${formatINRRounded(num(form.goldRate))} per gram.`
       : result.product.family === "wc"
@@ -403,6 +402,10 @@ const EligibilityCalculatorPage = () => {
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
   const shownHeadline = caps.find((cap) => cap.key === "foir")?.value ?? result?.outcome.headline ?? 0;
   const hasCapacityCap = caps.some((cap) => cap.key === "foir");
+  const shownHeadlineLabel = hasCapacityCap ? "Your repayment capacity" : result?.outcome.headlineLabel ?? "Your estimate";
+  const shownEmi = hasCapacityCap
+    ? Math.round(emiForPrincipal(shownHeadline, result?.outcome.roi ?? 0, result?.outcome.months ?? 0))
+    : result?.outcome.monthly ?? 0;
   const hasSecurityCap = caps.some((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
   const capStats: ResultStat[] = caps.map((cap) => ({
     label: cap.label,
@@ -413,54 +416,64 @@ const EligibilityCalculatorPage = () => {
     ? result.product.family === "wc"
       ? [
           ...capStats,
-          { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital?.existingLimit ?? 0) },
-          { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+          { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
+          ...(result.outcome.workCapital?.existingLimit
+            ? [
+                { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital.existingLimit) },
+                { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+              ]
+            : []),
         ]
       : result.product.family === "education"
         ? [
             ...capStats,
             { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
             { label: "Scholarships", value: formatINRRounded(num(form.eduScholarship)) },
+            { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
           ]
         : result.product.family === "project"
           ? [
               ...capStats,
               { label: "Project cost", value: formatINRRounded(num(form.projectCost)) },
               { label: "Promoter contribution", value: formatINRRounded(num(form.projectContribution)) },
-              { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+              { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
             ]
           : result.product.family === "commercial"
             ? [
                 ...capStats,
-                { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
               ]
             : result.product.family === "turnover"
               ? [
                   ...capStats,
-                  { label: "Margin", value: `${Math.round(WC_MARGIN * 100)}% (standard)` },
+                  { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
                 ]
               : result.product.family === "lrd"
                 ? [
                     ...capStats,
-                    { label: "Applicable LTV", value: `${Math.round((result.outcome.lease?.ltv ?? 0) * 100)}%` },
-                    { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                    { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
                   ]
                 : result.product.family === "gold"
                   ? [
                       ...capStats,
                       { label: "Gold value", value: formatINRRounded(result.outcome.gold?.value ?? 0) },
-                      { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
+                      { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
                     ]
                   : result.product.family === "share"
                     ? [
                         ...capStats,
-                        { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share?.existingExposure ?? 0) },
-                        { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+                        { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                        ...(result.outcome.share?.existingExposure
+                          ? [
+                              { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share.existingExposure) },
+                              { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+                            ]
+                          : []),
                       ]
                     : [
                         ...capStats,
-                        { label: "Monthly EMI", value: formatINRRounded(result.outcome.monthly) },
-                        { label: "Total interest", value: formatINRRounded(Math.max(0, result.outcome.monthly * result.outcome.months - result.outcome.headline)) },
+                        { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                        { label: "Total interest", value: formatINRRounded(Math.max(0, shownEmi * result.outcome.months - shownHeadline)) },
                       ]
     : [];
 
@@ -495,7 +508,7 @@ const EligibilityCalculatorPage = () => {
                   }}
                 >
                   <p className="inline-flex rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
-                    {result.outcome.eligible ? result.outcome.headlineLabel : "Your estimate"}
+                    {result.outcome.eligible ? shownHeadlineLabel : "Your estimate"}
                   </p>
                   {result.outcome.eligible ? (
                     <p
@@ -548,7 +561,7 @@ const EligibilityCalculatorPage = () => {
                   {result.outcome.eligible && lowCreditScore && (
                     <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
                       <p className="text-[13px] leading-5 text-red-700">
-                        As per your income and existing EMI obligations, your estimated loan eligibility is{" "}
+                        As per your income and existing EMI obligations, {shownHeadlineLabel.toLowerCase()} is{" "}
                         {formatINRRounded(shownHeadline)}. However, your CIBIL score is below{" "}
                         {CREDIT_SCORE_FLOOR}. In such cases, the lender may offer a higher interest rate (ROI), reduce the
                         eligible loan amount, or reject the application altogether. The final decision rests solely with
