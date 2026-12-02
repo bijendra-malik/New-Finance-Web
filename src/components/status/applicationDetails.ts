@@ -103,7 +103,7 @@ const LABELS: Readonly<Record<string, string>> = {
   // Product specifics
   typeOfLoan: "Type of loan",
   goldCarats: "Gold purity (carats)",
-  goldWeight: "Gold weight (grams)",
+  goldWeight: "Net Gold weight (grams)",
   vehicleType: "Vehicle type",
   manufacturer: "Manufacturer",
   model: "Model",
