@@ -68,24 +68,14 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             hint="Excluding Bank Loans"
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-wc-lender-limit"
-            label="Lender's maximum limit (optional)"
-            value={form.odLenderLimit}
-            onChange={(next) => set("odLenderLimit", next)}
-            placeholder="e.g. 50,00,000"
-            hint="Bank Policy Cap"
-          />
-          <AmountField
-            id="elig-wc-existing-limit"
-            label="Existing OD/CC limit (optional)"
-            value={form.odExistingLimit}
-            onChange={(next) => set("odExistingLimit", next)}
-            placeholder="e.g. 5,00,000"
-            hint="Deducted From The Limit"
-          />
-        </div>
+        <AmountField
+          id="elig-wc-existing-limit"
+          label="Existing OD/CC limit (optional)"
+          value={form.odExistingLimit}
+          onChange={(next) => set("odExistingLimit", next)}
+          placeholder="e.g. 5,00,000"
+          hint="Deducted From The Limit"
+        />
 
         <div>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Assessment method</p>

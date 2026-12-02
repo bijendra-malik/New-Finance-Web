@@ -74,11 +74,9 @@ export interface FormState {
   stock: string;
   debtors: string;
   otherCurrentLiabilities: string;
-  odLenderLimit: string;
   odExistingLimit: string;
   creditScore: string;
   shareValue: string;
-  shareLenderLimit: string;
   shareExposure: string;
   fullName: string;
   mobile: string;
@@ -128,11 +126,9 @@ export const INITIAL_FORM: FormState = {
   stock: "",
   debtors: "",
   otherCurrentLiabilities: "",
-  odLenderLimit: "",
   odExistingLimit: "",
   creditScore: "",
   shareValue: "",
-  shareLenderLimit: "",
   shareExposure: "",
   fullName: "",
   mobile: "",

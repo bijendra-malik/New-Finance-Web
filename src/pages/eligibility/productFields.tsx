@@ -1,4 +1,4 @@
-import type { EligibilityOutcome, ProductSpec } from "./models";
+import type { ProductSpec } from "./models";
 import type { FormState } from "./formState";
 import TermFields from "./fields/termFields";
 import AssetFields from "./fields/assetFields";
@@ -11,7 +11,6 @@ interface EligibilityProductFieldsProps {
   form: FormState;
   errors: Record<string, string>;
   set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
-  lrdLive: EligibilityOutcome | null;
   occupation: string;
   occupationOptions: readonly string[];
   incomeLabel: string;
@@ -25,7 +24,6 @@ const EligibilityProductFields = ({
   form,
   errors,
   set,
-  lrdLive,
   occupation,
   occupationOptions,
   incomeLabel,
@@ -49,7 +47,7 @@ const EligibilityProductFields = ({
     <AssetFields product={product} form={form} errors={errors} set={set} />
     <EducationFields product={product} form={form} errors={errors} set={set} />
     <BusinessFields product={product} form={form} errors={errors} set={set} />
-    <LrdFields product={product} form={form} errors={errors} set={set} lrdLive={lrdLive} />
+    <LrdFields product={product} form={form} errors={errors} set={set} />
   </>
 );
 

@@ -1,17 +1,15 @@
 import type { FormState } from "../formState";
-import { type ProductSpec, type EligibilityOutcome } from "../models";
+import { type ProductSpec } from "../models";
 import { AmountField, PlainField } from "../fieldControls";
-import { formatINRRounded } from "../../../utils/formatters";
 
 interface Props {
   product: ProductSpec;
   form: FormState;
   errors: Record<string, string>;
   set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
-  lrdLive: EligibilityOutcome | null;
 }
 
-const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
+const LrdFields = ({ product, form, errors, set }: Props) => (
   <>
     {product.family === "lrd" && (
       <div className="space-y-4">
@@ -37,41 +35,19 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
             error={errors.lrdLeaseYears}
             required
           />
-          <AmountField
-            id="elig-lrd-property"
-            label="Property market value"
-            value={form.lrdPropertyValue}
-            onChange={(next) => set("lrdPropertyValue", next)}
-            error={errors.lrdPropertyValue}
-            placeholder="e.g. 2,50,00,000"
-            hint="Current Market Value"
-            required
-          />
-        </div>
-
-        {lrdLive && (
-          <div className="rounded-xl border border-(--brand-navy-22) bg-(--surface-muted) px-4 py-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">Live Estimate</p>
-            {lrdLive.eligible ? (
-              <>
-                <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-lg font-bold tabular-nums text-(--brand-navy)">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                    Approx.
-                  </span>
-                  <span className="whitespace-nowrap">{formatINRRounded(lrdLive.headline)}</span>
-                </p>
-                <p className="mt-1 text-[11px] leading-4 text-slate-500">
-                  {formatINRRounded(lrdLive.lease?.rentalLimit ?? 0)} from the discounted rent ·{" "}
-                  {formatINRRounded(lrdLive.lease?.propertyLimit ?? 0)} from the property value
-                </p>
-              </>
-            ) : (
-              <p className="mt-1 text-[11.5px] leading-4 text-slate-500">
-                The rent and property together support less than the smallest loan lenders sanction.
-              </p>
-            )}
+          <div className="sm:col-span-2">
+            <AmountField
+              id="elig-lrd-property"
+              label="Property market value"
+              value={form.lrdPropertyValue}
+              onChange={(next) => set("lrdPropertyValue", next)}
+              error={errors.lrdPropertyValue}
+              placeholder="e.g. 2,50,00,000"
+              hint="Current Market Value"
+              required
+            />
           </div>
-        )}
+        </div>
       </div>
     )}
   </>

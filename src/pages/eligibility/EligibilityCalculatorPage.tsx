@@ -130,14 +130,6 @@ const EligibilityCalculatorPage = () => {
     repaymentMonths: LRD_TENURE_YEARS * 12,
     creditScore: num(form.creditScore),
   };
-  const lrdReady =
-    lrdInput.monthlyRent > 0 &&
-    lrdInput.leaseMonths > 0 &&
-    lrdInput.propertyValue > 0 &&
-    lrdInput.creditScore >= 300 &&
-    lrdInput.creditScore <= 900;
-  const lrdLive = product.family === "lrd" && lrdReady ? lrdEligibility(lrdInput) : null;
-
   const computeOutcome = (): EligibilityOutcome => {
     if (product.family === "lrd") {
       return lrdEligibility(lrdInput);
@@ -216,7 +208,6 @@ const EligibilityCalculatorPage = () => {
         margin: num(form.odMargin),
         mode: form.odMode,
         creditScore: num(form.creditScore),
-        lenderLimit: num(form.odLenderLimit),
         existingLimit: num(form.odExistingLimit),
       });
     }
@@ -229,7 +220,6 @@ const EligibilityCalculatorPage = () => {
         existingEmi: num(form.existingEmi),
         months: tenure,
         creditScore: num(form.creditScore),
-        lenderLimit: num(form.shareLenderLimit),
         existingExposure: num(form.shareExposure),
       });
     }
@@ -649,7 +639,6 @@ const EligibilityCalculatorPage = () => {
                     form={form}
                     errors={errors}
                     set={set}
-                    lrdLive={lrdLive}
                     occupation={occupation}
                     occupationOptions={occupationOptions}
                     incomeLabel={incomeLabel}
