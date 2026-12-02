@@ -6,7 +6,7 @@ import { useMasters } from "../../../../../hooks/useMasters";
 import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
 import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { validateEmployment, employmentPayload } from "../../../../../components/form/employmentForm";
+import { validateEmployment, employmentPayload, resetEmploymentFields } from "../../../../../components/form/employmentForm";
 import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
 import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSection";
 import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
@@ -100,16 +100,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
   const setEmploymentType = (v:string) => {
     setForm(p=>({
       ...p, employmentType:v,
-      companyName:"", companyType:"", companyTypeOther:"", monthlyNetSalary:0, salaryReceivedAs:"", salaryBankName:"", salaryBankNameOther:"",
-      businessName:"", businessType:"", businessTypeOther:"",
-      gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-      industryType:"", industryTypeOther:"", subIndustry:"",
-      businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-      lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-      profession:"", professionOther:"",
-      currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-      businessState:"", businessCity:"",
-      businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
+      ...resetEmploymentFields(true),
     }));
     touch("employmentType");
     untouch(employmentBranchFields);

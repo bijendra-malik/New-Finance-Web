@@ -118,6 +118,51 @@ export const validateEmployment = (
   }
 };
 
+export const resetEmploymentFields = (
+  includeBusinessLocation = false,
+): Partial<EmploymentFormValues> => ({
+  companyName: "",
+  companyType: "",
+  companyTypeOther: "",
+  monthlyNetSalary: 0,
+  salaryReceivedAs: "",
+  salaryBankName: "",
+  salaryBankNameOther: "",
+  businessName: "",
+  businessType: "",
+  businessTypeOther: "",
+  gstNumber: "",
+  companyPanNumber: "",
+  natureOfBusiness: "",
+  natureOfBusinessOther: "",
+  industryType: "",
+  industryTypeOther: "",
+  subIndustry: "",
+  businessEstablishedDate: "",
+  transactionBankName: "",
+  transactionBankNameOther: "",
+  transactionBanks: [],
+  lastYearTurnover: 0,
+  last2YearsTurnover: 0,
+  lastYearNetIncome: 0,
+  last2YearsNetIncome: 0,
+  profession: "",
+  professionOther: "",
+  currentYearTurnover: 0,
+  priorYearTurnover: 0,
+  currentYearNetIncome: 0,
+  previousYearNetIncome: 0,
+  ...(includeBusinessLocation
+    ? {
+        businessState: "",
+        businessCity: "",
+        businessPincode: "",
+        businessPlaceStatus: "",
+        businessPlaceStatusOther: "",
+      }
+    : {}),
+});
+
 export interface EmploymentPayload {
   employmentType: string;
   companyName?: string;
