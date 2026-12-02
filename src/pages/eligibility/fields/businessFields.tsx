@@ -180,7 +180,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           onChange={(next) => set("turnover", next)}
           error={errors.turnover}
           placeholder="e.g. 3,00,00,000"
-          hint="Previous 12 Months' Turnover"
+          hint="Next 12 Months' Turnover"
           required
         />
         <div className="grid gap-4 sm:grid-cols-2">
