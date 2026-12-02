@@ -7,16 +7,17 @@ import { useMasters } from "../../../../../hooks/useMasters";
 import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
 import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
+import { validateEmployment } from "../../../../../components/form/employmentForm";
 import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
 import { BusinessPlaceSection } from "../../../../../components/form/BusinessPlaceSection";
 import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { amountInWords, formatGSTIN, formatIndianNumber, formatPAN } from "../../../../../utils/formatters";
+import { amountInWords, formatGSTIN, formatPAN } from "../../../../../utils/formatters";
 import { AmountField, DateOfBirthPicker, FieldError, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, OtherOptionList, PincodeInputField, SelectField, SelectWithOther, TenureYearsField, TextField } from "../../../../../components/form/FormControls";
 import { DateField } from "../../../../../components/form/DateField";
 import { buildProductSections } from "./receiptSections";
 import { applyEducationLoan } from "../../../../../api/loanApplications";
 import type { EducationLoanApplication } from "../../../../../api/loanApplications";
-import { PAN_REGEX, MOBILE_REGEX, NAME_REGEX, COMPANY_NAME_REGEX, GSTIN_REGEX, stripOther, validateLoanAmount, validateTenure } from "../../../../../utils/validation";
+import { PAN_REGEX, MOBILE_REGEX, NAME_REGEX, stripOther, validateLoanAmount, validateTenure } from "../../../../../utils/validation";
 import { exposureState } from "../../shared/exposure";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's EducationLoan document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
@@ -165,68 +166,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
 
     if(!draft.employmentType) e.employmentType="Employment type is required";
 
-    if(draft.employmentType===SALARIED){
-      if(!draft.companyName.trim()) e.companyName="Company name is required";
-      else if(!COMPANY_NAME_REGEX.test(draft.companyName.trim())) e.companyName="Enter a valid company name";
-      if(!draft.companyType) e.companyType="Company type is required";
-      else if(draft.companyType===OTHER_OPTION&&!draft.companyTypeOther.trim()) e.companyTypeOther="Please mention company type";
-      if(!draft.monthlyNetSalary) e.monthlyNetSalary="Monthly net salary is required";
-      else if(draft.monthlyNetSalary<12000) e.monthlyNetSalary="Monthly net salary must be at least ₹12,000";
-      else if(parseInt(draft.existingEMI)>=draft.monthlyNetSalary*0.7) e.existingEMI=`Total monthly EMI should not be more than ₹${formatIndianNumber(String(Math.floor(draft.monthlyNetSalary*0.7)))}`; // 70% FOIR rule
-      if(!draft.salaryReceivedAs) e.salaryReceivedAs="Select how salary is received";
-      else if(draft.salaryReceivedAs!=="Cash"){
-        if(!draft.salaryBankName) e.salaryBankName="Select salary bank name";
-        else if(draft.salaryBankName===OTHER_OPTION&&!draft.salaryBankNameOther.trim()) e.salaryBankNameOther="Please mention salary bank name";
-      }
-    }
-
-    if(draft.employmentType===SELF_EMPLOYED_BUSINESS){
-      if(!draft.businessName.trim()) e.businessName="Company full name is required";
-      else if(!COMPANY_NAME_REGEX.test(draft.businessName.trim())) e.businessName="Enter a valid business name";
-      if(!draft.businessType) e.businessType="Company type is required";
-      else if(draft.businessType===OTHER_OPTION&&!draft.businessTypeOther.trim()) e.businessTypeOther="Please mention company type";
-
-      if(draft.gstNumber.trim()&&!GSTIN_REGEX.test(draft.gstNumber.toUpperCase())) e.gstNumber="Enter a valid GST number (15-character GSTIN)";
-      const lastYearGstBase = Math.max(draft.lastYearTurnover, draft.currentYearTurnover, draft.priorYearTurnover);
-      if(lastYearGstBase>=4000000&&!draft.gstNumber.trim()) e.gstNumber="GST number is required for annual turnover of ₹40 lakh or more";
-      if(!draft.companyPanNumber.trim()) e.companyPanNumber="Company PAN Number is required";
-      else if(!PAN_REGEX.test(draft.companyPanNumber.toUpperCase())) e.companyPanNumber="Invalid PAN format";
-      if(!draft.natureOfBusiness) e.natureOfBusiness="Nature of business is required";
-      else if(draft.natureOfBusiness===OTHER_OPTION&&!draft.natureOfBusinessOther.trim()) e.natureOfBusinessOther="Please mention nature of business";
-      if(!draft.industryType) e.industryType="Industry type is required";
-      else if(draft.industryType===OTHER_OPTION&&!draft.industryTypeOther.trim()) e.industryTypeOther="Please mention industry type";
-      if(!draft.businessEstablishedDate) e.businessEstablishedDate="Date of business establishment is required";
-      else if(new Date(draft.businessEstablishedDate+"T00:00:00")>new Date()) e.businessEstablishedDate="Business establishment date cannot be in the future";
-      if(draft.transactionBankName===OTHER_OPTION&&!draft.transactionBankNameOther.trim()) e.transactionBankNameOther="Please mention bank name";
-      else if(draft.transactionBankName===MULTIPLE_TRANSACTION_BANKS&&draft.transactionBanks.length===0) e.transactionBanks="Please add at least one bank";
-      if(!draft.lastYearTurnover) e.lastYearTurnover="Last year turnover is required";
-      else if(draft.lastYearTurnover>10000000000) e.lastYearTurnover="Last year turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.lastYearTurnover&&draft.lastYearNetIncome>draft.lastYearTurnover) e.lastYearNetIncome="Last year net income cannot be greater than last year turnover";
-      if(draft.last2YearsTurnover>10000000000) e.last2YearsTurnover="Turnover cannot exceed ₹1,00,00,00,000";
-      if(!draft.lastYearNetIncome) e.lastYearNetIncome="Annual income cannot be zero";
-    }
-
-    if(draft.employmentType===SELF_EMPLOYED_PROFESSIONAL){
-      if(!draft.profession) e.profession="Profession is required";
-      else if(draft.profession===OTHER_OPTION&&!draft.professionOther.trim()) e.professionOther="Please mention profession";
-      if(!draft.currentYearTurnover) e.currentYearTurnover="Current year turnover is required";
-      else if(draft.currentYearTurnover>10000000000) e.currentYearTurnover="Current year turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.currentYearTurnover&&draft.currentYearNetIncome>draft.currentYearTurnover) e.currentYearNetIncome="Current year net income cannot be greater than current year turnover";
-      if(!draft.priorYearTurnover) e.priorYearTurnover="Last (2 years old) turnover is required";
-      else if(draft.priorYearTurnover>10000000000) e.priorYearTurnover="Last (2 years old) turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.priorYearTurnover&&draft.previousYearNetIncome>draft.priorYearTurnover) e.previousYearNetIncome="Previous year net income cannot be greater than prior year turnover";
-      if(!draft.currentYearNetIncome) e.currentYearNetIncome="Current year net income is required";
-      if(!draft.previousYearNetIncome) e.previousYearNetIncome="Previous year net income is required";
-    }
-
-    if(draft.employmentType===SELF_EMPLOYED_BUSINESS||draft.employmentType===SELF_EMPLOYED_PROFESSIONAL){
-      if(!draft.businessState) e.businessState="Business state is required";
-      if(!draft.businessCity) e.businessCity="Business city is required";
-      if(!draft.businessPincode) e.businessPincode="Business pincode is required";
-      else if(!/^[1-9]\d{5}$/.test(draft.businessPincode)) e.businessPincode="Enter valid 6-digit pincode";
-      if(!draft.businessPlaceStatus) e.businessPlaceStatus="Status of business place is required";
-      else if(draft.businessPlaceStatus===OTHER_OPTION&&!draft.businessPlaceStatusOther.trim()) e.businessPlaceStatusOther="Please mention status of business place";
-    }
+    validateEmployment(draft, e);
 
     if(!draft.existingEMI.trim()) e.existingEMI="Existing Total EMI is required (enter 0 if none)";
     if(!draft.existingLoanAmount.trim()) e.existingLoanAmount="Existing Loan Amount is required (enter 0 if none)";
@@ -298,6 +238,8 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
     submit: async () => {
       const app = {
         product:"educationLoan" as const,
+
+        employmentType:form.employmentType,
         fullName:form.fullName, mobile:form.mobile, email:form.email,
             dob:new Date(form.dob).toISOString(), panNumber:form.panNumber.trim()?form.panNumber.toUpperCase():undefined,
             state:form.state, city:form.city, pincode:form.pincode,
@@ -319,7 +261,6 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
             enrollmentStatus:form.enrollmentStatus===OTHER_OPTION?OTHER_OPTION:form.enrollmentStatus,
             enrollmentStatusOther:form.enrollmentStatus===OTHER_OPTION?(form.enrollmentStatusOther.trim()||undefined):undefined,
             courseDuration:parseInt(form.courseDuration)||0, educationCost:parseFloat(form.educationCost)||0,
-            employmentType:form.employmentType,
             companyName:form.employmentType===SALARIED?form.companyName:undefined,
             companyType:form.employmentType===SALARIED
               ?(form.companyType===OTHER_OPTION?OTHER_OPTION:form.companyType)
