@@ -1,3 +1,4 @@
+export * from "./config";
 export * from "./core";
 export * from "./term";
 export * from "./gold";

@@ -1,5 +1,15 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { DEBTOR_MARGIN, MIN_LOAN, STOCK_MARGIN, TURNOVER_METHOD_CAP, WC_TURNOVER_NORM, creditRefusal, holding, money, roundTo } from "./core";
+import { creditRefusal, holding, money, roundTo } from "./core";
+import {
+  DEBTOR_MARGIN,
+  MIN_CURRENT_RATIO,
+  MIN_LOAN,
+  MPBF_SHARE,
+  STOCK_MARGIN,
+  TURNOVER_METHOD_CAP,
+  WC_TENURE_MONTHS,
+  WC_TURNOVER_NORM,
+} from "./config";
 
 // ── OD / CC working capital ───────────────────────────────────────────────────
 
@@ -30,8 +40,8 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
     Math.max(0, stock * (1 - STOCK_MARGIN) + debtors * (1 - DEBTOR_MARGIN)),
     1000,
   );
-  const mpbfMethodI = roundTo(Math.max(0, 0.75 * workingCapitalGap), 1000);
-  const mpbfMethodII = roundTo(Math.max(0, 0.75 * currentAssets - otherCurrentLiabilities), 1000);
+  const mpbfMethodI = roundTo(Math.max(0, MPBF_SHARE * workingCapitalGap), 1000);
+  const mpbfMethodII = roundTo(Math.max(0, MPBF_SHARE * currentAssets - otherCurrentLiabilities), 1000);
   const mpbf = Math.min(mpbfMethodI, mpbfMethodII);
   const hasBalanceSheet = currentAssets > 0 || otherCurrentLiabilities > 0;
 
@@ -71,7 +81,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
       caps,
       binding,
       roi: roi,
-      months: 12,
+      months: WC_TENURE_MONTHS,
       workCapital: {
         turnoverLimit,
         mpbf,
@@ -80,7 +90,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
         drawingPower,
         usable,
         currentRatio,
-        currentRatioRequired: 1.33,
+        currentRatioRequired: MIN_CURRENT_RATIO,
         grossLimit,
         existingLimit,
       },
@@ -94,7 +104,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
     monthly: monthlyInterest,
     monthlyLabel: "Interest at full draw",
     roi: roi,
-    months: 12,
+    months: WC_TENURE_MONTHS,
     caps,
     binding,
     foir: null,
@@ -104,8 +114,10 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
         ? `. After ${money(existingLimit)} of existing OD/CC limit, ${money(limit)} remains available.`
         : "."),
     suggestions: [
-      ...(hasBalanceSheet && currentRatio < 1.33
-        ? ["A current ratio below 1.33:1 usually needs more long-term funds in the business before sanction."]
+      ...(hasBalanceSheet && currentRatio < MIN_CURRENT_RATIO
+        ? [
+            `A current ratio below ${MIN_CURRENT_RATIO.toFixed(2)}:1 usually needs more long-term funds in the business before sanction.`,
+          ]
         : []),
       ...(!withinTurnoverMethod
         ? [`Above ${money(TURNOVER_METHOD_CAP)} of turnover the turnover norm is only indicative; banks usually assess such cases on MPBF or a cash budget.`]
@@ -119,7 +131,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
       drawingPower,
       usable,
       currentRatio,
-      currentRatioRequired: 1.33,
+      currentRatioRequired: MIN_CURRENT_RATIO,
       grossLimit,
       existingLimit,
     },

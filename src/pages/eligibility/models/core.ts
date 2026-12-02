@@ -1,3 +1,5 @@
+import { CREDIT_BANDS, CREDIT_SCORE_FLOOR, FOIR_CAP, GOLD_LTV, MIN_ASSET_LTV, PRODUCTS } from "./config";
+
 type ModelFamily =
   | "term"
   | "gold"
@@ -9,26 +11,6 @@ type ModelFamily =
   | "commercial"
   | "turnover";
 type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
-
-export const FOIR_CAP = 0.7;
-export const SECURED_LTV = 0.9;
-export const MIN_HEADROOM = 500;
-export const MIN_LOAN = 50_000;
-export const MIN_GOLD_LOAN = 10_000;
-export const TURNOVER_METHOD_CAP = 5_00_00_000;
-
-export const STOCK_MARGIN = 0.25;
-export const DEBTOR_MARGIN = 0.3;
-export const RENTAL_HAIRCUT = 0.75;
-
-export const DSCR_MIN = 1.25;
-export const PROJECT_MIN_CONTRIBUTION = 0.2;
-export const WC_MARGIN = 0.25;
-export const WC_TURNOVER_REQUIREMENT = 0.25;
-export const WC_BANK_SHARE = 0.75;
-export const WC_TURNOVER_NORM = WC_TURNOVER_REQUIREMENT * WC_BANK_SHARE;
-
-export const GOLD_LTV = 0.7;
 
 export interface ProductSpec {
   key: string;
@@ -48,42 +30,6 @@ export interface ProductSpec {
   };
   unsecured?: boolean;
 }
-
-export const PRODUCTS: readonly ProductSpec[] = [
-  { key: "personal", label: "Personal Loan", family: "term", roi: 12, maxTenureMonths: 60, unsecured: true },
-  { key: "business", label: "Business Loan", family: "term", roi: 14, maxTenureMonths: 60, unsecured: true },
-  {
-    key: "home", label: "Home Loan", family: "term", roi: 8, maxTenureMonths: 360,
-    asset: {
-      field: "propertyValue",
-      label: "Property Current Market Value",
-      ltv: SECURED_LTV,
-    },
-  },
-  {
-    key: "lap", label: "Loan Against Property", family: "term", roi: 10.5, maxTenureMonths: 120,
-    asset: {
-      field: "propertyValue",
-      label: "Property Current Market Value",
-      ltv: 0.65,
-      ltvByType: { Residential: 0.8, Commercial: 0.7, Industrial: 0.65 },
-      ltvForOtherType: 0.7,
-      cityAdjustment: { A: 0, B: 0.05, C: 0.1 },
-    },
-  },
-  {
-    key: "vehicleLoan", label: "Vehicle Loan", family: "term", roi: 8.5, maxTenureMonths: 60,
-    asset: { field: "vehiclePrice", label: "On-Road Vehicle Price", ltv: SECURED_LTV },
-  },
-  { key: "educationLoan", label: "Education Loan", family: "education", roi: 6, maxTenureMonths: 120, unsecured: true },
-  { key: "projectLoan", label: "Project Loan", family: "project", roi: 10.5, maxTenureMonths: 60 },
-  { key: "commercialPurchase", label: "Commercial Purchase", family: "commercial", roi: 12, maxTenureMonths: 120 },
-  { key: "workingCapital", label: "Working Capital", family: "turnover", roi: 12.5, maxTenureMonths: 12 },
-  { key: "leaseRentalDiscounting", label: "Lease Rental Discounting", family: "lrd", roi: 10.5, maxTenureMonths: 120 },
-  { key: "odCcLimit", label: "OD / CC Limit", family: "wc", roi: 10, maxTenureMonths: 12 },
-  { key: "goldLoan", label: "Gold Loan", family: "gold", roi: 9, maxTenureMonths: 12 },
-  { key: "loanAgainstShares", label: "Loan Against Shares", family: "share", roi: 11, maxTenureMonths: 120 },
-];
 
 export const productByKey = (key: string): ProductSpec =>
   PRODUCTS.find((product) => product.key === key) ?? (PRODUCTS.find((product) => product.key === "personal") as ProductSpec);
@@ -189,7 +135,7 @@ export const assetLtvFor = (
     if (slab) ltv = slab.ltv;
   }
   if (city && asset.cityAdjustment) ltv -= asset.cityAdjustment[city] ?? 0;
-  return Math.max(0.3, ltv);
+  return Math.max(MIN_ASSET_LTV, ltv);
 };
 
 export const goldLtvFor = (value: number): number => (value > 0 ? GOLD_LTV : 0);
@@ -211,8 +157,6 @@ export const holding = (headlineLabel: string, message: string, suggestions: str
 
 // ── Credit score policy (unsecured loans) ─────────────────────────────────────
 
-export const CREDIT_SCORE_FLOOR = 650;
-
 interface CreditPolicy {
   band: string;
   foirCap: number;
@@ -222,9 +166,15 @@ interface CreditPolicy {
 
 export const creditPolicyFor = (score: number): CreditPolicy | null => {
   if (!Number.isFinite(score) || score <= 0) return null;
-  if (score >= 750) return { band: "750 and above, excellent", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
-  if (score >= 700) return { band: "700 to 749, good", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
-  if (score >= CREDIT_SCORE_FLOOR) return { band: "650 to 699, fair", foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: false };
+  const band = CREDIT_BANDS.find((candidate) => score >= candidate.minScore);
+  if (band) {
+    return {
+      band: band.label,
+      foirCap: band.foirCap,
+      securedFoirCap: band.securedFoirCap,
+      lowScore: band.lowScore,
+    };
+  }
   return { band: `under ${CREDIT_SCORE_FLOOR}`, foirCap: FOIR_CAP, securedFoirCap: FOIR_CAP, lowScore: true };
 };
 

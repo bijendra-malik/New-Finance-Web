@@ -1,5 +1,6 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { FOIR_CAP, MIN_GOLD_LOAN, MIN_HEADROOM, creditRefusal, emiForPrincipal, goldLtvFor, holding, money, principalForEmi, roundTo } from "./core";
+import { creditRefusal, emiForPrincipal, goldLtvFor, holding, money, principalForEmi, roundTo } from "./core";
+import { FOIR_CAP, GOLD_MAX_TENURE_MONTHS, MIN_GOLD_LOAN, MIN_HEADROOM } from "./config";
 
 // ── Gold loans ────────────────────────────────────────────────────────────────
 
@@ -19,7 +20,7 @@ export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
   const refusal = creditRefusal(input.creditScore, "Indicative gold loan");
   if (refusal) return refusal;
   const roi = input.roi && input.roi > 0 ? input.roi : product.roi;
-  const months = Math.max(1, Math.min(12, Math.round(input.months) || 12));
+  const months = Math.max(1, Math.min(GOLD_MAX_TENURE_MONTHS, Math.round(input.months) || GOLD_MAX_TENURE_MONTHS));
   const netWeight = Math.max(0, grams);
 
   if (netWeight <= 0 || ratePerGram <= 0) {

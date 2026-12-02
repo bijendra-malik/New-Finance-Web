@@ -1,4 +1,5 @@
 import { type ProductSpec } from "./models";
+import { GOLD_MAX_TENURE_MONTHS } from "./models/config";
 import { ALL_EMPLOYMENT_TYPES, SALARIED, SELF_EMPLOYMENT } from "../../constants/masters";
 
 export const OCCUPATIONS = ALL_EMPLOYMENT_TYPES;
@@ -27,10 +28,8 @@ export const num = (value: string): number => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
 };
 
-export const maxTenureFor = (product: ProductSpec): number => {
-  if (product.family === "gold") return 12;
-  return product.maxTenureMonths;
-};
+export const maxTenureFor = (product: ProductSpec): number =>
+  product.family === "gold" ? GOLD_MAX_TENURE_MONTHS : product.maxTenureMonths;
 
 export interface FormState {
   occupation: string;

@@ -1,6 +1,7 @@
 import { tenureText } from "./term";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { SECURED_LTV, FOIR_CAP, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { FOIR_CAP, MIN_LOAN, SECURED_LTV } from "./config";
 
 // ── Education loans ───────────────────────────────────────────────────────────
 

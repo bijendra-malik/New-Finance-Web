@@ -1,17 +1,6 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import {
-  FOIR_CAP,
-  MIN_HEADROOM,
-  MIN_LOAN,
-  RENTAL_HAIRCUT,
-  SECURED_LTV,
-  creditRefusal,
-  emiForPrincipal,
-  holding,
-  money,
-  principalForEmi,
-  roundTo,
-} from "./core";
+import { creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { FOIR_CAP, MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, SECURED_LTV } from "./config";
 
 // ── Commercial purchase ───────────────────────────────────────────────────────
 

@@ -1,15 +1,18 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, roundTo } from "./core";
+import { creditRefusal, emiForPrincipal, holding, money, roundTo } from "./core";
+import {
+  LRD_COVERAGE_MAX,
+  LRD_COVERAGE_MIN,
+  LRD_DEFAULT_COVERAGE,
+  LRD_DEFAULT_DEDUCTION,
+  LRD_DEFAULT_LTV,
+  LRD_DEDUCTION_MAX,
+  LRD_LTV_MAX,
+  LRD_LTV_MIN,
+  MIN_LOAN,
+} from "./config";
 
 // ── Lease rental discounting ──────────────────────────────────────────────────
-
-const LRD_LTV_MIN = 0.5;
-export const LRD_LTV_MAX = 0.9;
-export const LRD_DEFAULT_LTV = 0.7;
-export const LRD_ROI = 10.5;
-export const LRD_TENURE_YEARS = 10;
-const LRD_DEFAULT_DEDUCTION = 0.1;
-const LRD_DEFAULT_COVERAGE = 0.7;
 
 const presentValueOfAnnuity = (payment: number, annualRate: number, months: number): number => {
   if (payment <= 0 || months <= 0) return 0;
@@ -59,8 +62,11 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
     );
   }
 
-  const deduction = Math.min(50, Math.max(0, input.deductionPct ?? LRD_DEFAULT_DEDUCTION * 100)) / 100;
-  const coverage = Math.min(100, Math.max(20, input.coveragePct ?? LRD_DEFAULT_COVERAGE * 100)) / 100;
+  const deduction =
+    Math.min(LRD_DEDUCTION_MAX * 100, Math.max(0, input.deductionPct ?? LRD_DEFAULT_DEDUCTION * 100)) / 100;
+  const coverage =
+    Math.min(LRD_COVERAGE_MAX * 100, Math.max(LRD_COVERAGE_MIN * 100, input.coveragePct ?? LRD_DEFAULT_COVERAGE * 100)) /
+    100;
   const netRent = rent * (1 - deduction);
   const supportedEmi = netRent * coverage;
   const annualRent = rent * 12;

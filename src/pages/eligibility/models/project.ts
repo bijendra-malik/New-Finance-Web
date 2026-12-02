@@ -1,5 +1,6 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { DSCR_MIN, MIN_LOAN, creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { creditRefusal, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { DSCR_CEILING, DSCR_FLOOR, DSCR_MIN, MIN_LOAN } from "./config";
 
 // ── Project loans ─────────────────────────────────────────────────────────────
 
@@ -41,7 +42,7 @@ export const projectEligibility = (input: ProjectInput): EligibilityOutcome => {
     );
   }
 
-  const dscr = Math.min(3, Math.max(1, input.dscr ?? DSCR_MIN));
+  const dscr = Math.min(DSCR_CEILING, Math.max(DSCR_FLOOR, input.dscr ?? DSCR_MIN));
   const financeable = roundTo(cost - contribution, 1000);
   const caps: Cap[] = [
     { key: "cost", label: "Project cost − promoter contribution", value: financeable },

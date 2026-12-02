@@ -1,5 +1,6 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, SECURED_LTV, assetLtvFor, creditPolicyFor, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { assetLtvFor, creditPolicyFor, emiForPrincipal, holding, money, principalForEmi, roundTo } from "./core";
+import { MIN_HEADROOM, MIN_LOAN, RENTAL_HAIRCUT, SECURED_LTV } from "./config";
 
 // ── Term loans ────────────────────────────────────────────────────────────────
 

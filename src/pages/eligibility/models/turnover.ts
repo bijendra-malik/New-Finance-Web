@@ -1,5 +1,6 @@
 import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { MIN_LOAN, WC_MARGIN, WC_TURNOVER_NORM, creditRefusal, holding, money, roundTo } from "./core";
+import { creditRefusal, holding, money, roundTo } from "./core";
+import { MIN_LOAN, WC_MARGIN, WC_TENURE_MONTHS, WC_TURNOVER_NORM } from "./config";
 
 // ── Working capital loan ──────────────────────────────────────────────────────
 
@@ -91,7 +92,7 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
       caps,
       binding,
       roi,
-      months: 12,
+      months: WC_TENURE_MONTHS,
     };
   }
 
@@ -102,7 +103,7 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
     monthly: Math.round(value * (roi / 1200)),
     monthlyLabel: "Interest at full draw",
     roi,
-    months: 12,
+    months: WC_TENURE_MONTHS,
     caps,
     binding,
     foir: null,
