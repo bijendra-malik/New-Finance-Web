@@ -143,8 +143,8 @@ const DashboardShell = <T,>({
               {icon}
             </div>
             <div>
-              <p className="font-extrabold text-white text-sm leading-tight">{productName}</p>
-              <p className="text-[10px] font-semibold mt-0.5" style={{ color:"rgba(255,255,255,0.45)" }}>Application Portal</p>
+              <p className="font-extrabold text-(--brand-yellow) text-xl leading-tight">{productName}</p>
+              <p className="text-[12px] font-semibold mt-0.5" style={{ color:"rgba(255,255,255,0.45)" }}>Application Portal</p>
             </div>
           </div>
         </div>
