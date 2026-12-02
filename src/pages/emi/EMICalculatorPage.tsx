@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import Container from "../../components/common/Container";
 import PageBanner from "../../components/common/PageBanner";
 import useSEO from "../../hooks/useSEO";
@@ -7,7 +7,14 @@ import { Icon } from "./emiCalculatorIcons";
 import { Slider } from "./emiCalculatorControls";
 import { useCountUp } from "../../hooks/useCountUp";
 import { useApplyGate } from "../../hooks/useApplyGate";
-import { amountInWords, digitsOnly, formatIndianNumber } from "../../utils/formatters";
+import { digitsOnly, formatIndianNumber } from "../../utils/formatters";
+
+type EmiEstimate = {
+  loanId: string;
+  amount: number;
+  rate: number;
+  months: number;
+};
 
 const EMICalculatorPage = () => {
   useSEO({
@@ -20,11 +27,11 @@ const EMICalculatorPage = () => {
   const { requestApply, gate } = useApplyGate();
 
   const [selectedLoanId, setSelectedLoanId] = useState("personal");
-  const [loanAmount,     setLoanAmount]     = useState(500000);
-  const [interestRate,   setInterestRate]   = useState(11.0);
-  const [loanTenure,     setLoanTenure]     = useState(3);
-  const [tenureUnit,     setTenureUnit]     = useState<"months" | "years">("years");
-  const [hasEstimate,    setHasEstimate]    = useState(false);
+  const [loanAmount, setLoanAmount] = useState(500000);
+  const [interestRate, setInterestRate] = useState(11.0);
+  const [loanTenure, setLoanTenure] = useState(3);
+  const [tenureUnit, setTenureUnit] = useState<"months" | "years">("years");
+  const [estimate, setEstimate] = useState<EmiEstimate | null>(null);
 
   const loan = useMemo(() => loanTypes.find(l => l.id === selectedLoanId)!, [selectedLoanId]);
 
@@ -43,54 +50,55 @@ const EMICalculatorPage = () => {
 
   const amountSliderMax = Math.max(loan.maxAmt, loanAmount);
 
-  const tenureInMonths = tenureUnit === "years" ? loanTenure * 12 : loanTenure;
-  const monthlyRate    = interestRate / 12 / 100;
-  const emi = loanAmount <= 0 || tenureInMonths <= 0
+  // Everything below is computed from the last submitted estimate, not the live
+  // control values, so the result only changes when Estimate EMI is pressed.
+  const estimateLoan = estimate ? loanTypes.find(l => l.id === estimate.loanId)! : loan;
+  const estAmount = estimate?.amount ?? 0;
+  const estRate = estimate?.rate ?? 0;
+  const estMonths = estimate?.months ?? 0;
+
+  const monthlyRate = estRate / 12 / 100;
+  const emi = estAmount <= 0 || estMonths <= 0
     ? 0
     : monthlyRate === 0
-      ? loanAmount / tenureInMonths
-      : (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, tenureInMonths)) /
-        (Math.pow(1 + monthlyRate, tenureInMonths) - 1);
+      ? estAmount / estMonths
+      : (estAmount * monthlyRate * Math.pow(1 + monthlyRate, estMonths)) /
+      (Math.pow(1 + monthlyRate, estMonths) - 1);
 
-  const totalPayment  = emi * tenureInMonths;
-  const totalInterest = totalPayment - loanAmount;
+  const totalPayment = emi * estMonths;
+  const totalInterest = totalPayment - estAmount;
 
-  const emiAnimated      = useCountUp(emi);
+  const emiAnimated = useCountUp(emi);
   const interestAnimated = useCountUp(totalInterest);
-  const totalAnimated    = useCountUp(totalPayment);
+  const totalAnimated = useCountUp(totalPayment);
 
-  useEffect(() => {
-    if (!hasEstimate) return;
-    document.getElementById("emi-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [hasEstimate]);
-
-  const tenureLabel = tenureInMonths > 0
-    ? tenureInMonths % 12 === 0
-      ? `${tenureInMonths / 12} year${tenureInMonths === 12 ? "" : "s"}`
-      : `${tenureInMonths} months`
+  const tenureLabel = estMonths > 0
+    ? estMonths % 12 === 0
+      ? `${estMonths / 12} year${estMonths === 12 ? "" : "s"}`
+      : `${estMonths} months`
     : "0 months";
 
-  const interestShare  = totalPayment > 0 ? (totalInterest / totalPayment) * 100 : 0;
+  const interestShare = totalPayment > 0 ? (totalInterest / totalPayment) * 100 : 0;
   const principalShare = 100 - interestShare;
 
   const amortRows = useMemo(() => {
     const rows = [];
-    const totalYears = Math.ceil(tenureInMonths / 12);
-    let balance = loanAmount;
+    const totalYears = Math.ceil(estMonths / 12);
+    let balance = estAmount;
     for (let yr = 1; yr <= totalYears; yr++) {
-      const mths = yr < totalYears ? 12 : tenureInMonths - (totalYears - 1) * 12;
+      const mths = yr < totalYears ? 12 : estMonths - (totalYears - 1) * 12;
       let yPrincipal = 0, yInterest = 0;
       for (let m = 0; m < mths; m++) {
         const ip = balance * monthlyRate;
         const pp = emi - ip;
-        yInterest  += ip;
+        yInterest += ip;
         yPrincipal += pp;
-        balance    -= pp;
+        balance -= pp;
       }
       rows.push({ yr, yPrincipal, yInterest, balance: Math.max(0, balance) });
     }
     return rows;
-  }, [loanAmount, monthlyRate, emi, tenureInMonths]);
+  }, [estAmount, monthlyRate, emi, estMonths]);
 
   return (
     <div className="min-h-screen" style={{ background: T.cream }}>
@@ -121,6 +129,13 @@ const EMICalculatorPage = () => {
           cursor: pointer;
         }
         .emi-slider::-moz-range-track { background: transparent; }
+        .emi-no-spin::-webkit-outer-spin-button,
+        .emi-no-spin::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          appearance: none;
+          margin: 0;
+        }
+        .emi-no-spin { -moz-appearance: textfield; appearance: textfield; }
       `}</style>
 
       <PageBanner
@@ -135,7 +150,7 @@ const EMICalculatorPage = () => {
           <div className="mx-auto max-w-6xl">
 
             {/* STEP 1 — loan type */}
-            <section aria-labelledby="emi-step-loan" className="mb-5">
+            <section aria-labelledby="emi-step-loan" className="mb-4">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                 <label htmlFor="emi-loan-type" className="text-sm font-bold" style={{ color: T.ink }}>
                   What are you borrowing for?
@@ -153,7 +168,7 @@ const EMICalculatorPage = () => {
                   >
                     {loanTypes.map(l => (
                       <option key={l.id} value={l.id}>
-                        {l.full} · from {l.rate}% p.a.
+                        {l.full}
                       </option>
                     ))}
                   </select>
@@ -170,273 +185,338 @@ const EMICalculatorPage = () => {
               </div>
             </section>
 
-            <div className="mx-auto max-w-3xl space-y-5">
+            <div className="grid gap-4 lg:grid-cols-2 lg:items-stretch">
 
-              {/* CONTROLS */}
-              <div
-                className="rounded-3xl border p-4 md:p-6"
-                style={{ background: T.paper, borderColor: T.line, boxShadow: "0 18px 44px -34px rgba(4,78,116,0.5)" }}
-              >
-                <div className="space-y-3">
+              {/* LEFT — the three parameters */}
+              <div className="space-y-4">
 
-                  {/* Loan amount */}
-                  <div className="rounded-2xl p-4" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <p className="text-[10.5px] font-bold uppercase tracking-[0.16em]" style={{ color: T.inkSoft }}>
-                          Step 1
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold" style={{ color: T.ink }}>How much do you need?</p>
-                        <p className="mt-0.5 text-[11.5px]" style={{ color: T.inkSoft }}>
-                          The loan amount, before interest.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-end gap-1">
-                        <div
-                          className="flex items-center gap-1 rounded-xl border bg-white px-3 py-2"
-                          style={{ borderColor: T.emerald }}
-                        >
-                          <span className="text-sm font-bold" style={{ color: T.emerald }}>{"\u20B9"}</span>
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="off"
-                            aria-label="Loan amount"
-                            value={formatIndianNumber(String(loanAmount))}
-                            onChange={e => setLoanAmount(Number(digitsOnly(e.target.value)) || 0)}
-                            onBlur={() => setLoanAmount(v => Math.max(0, v))}
-                            className="w-32 bg-transparent text-right text-lg font-extrabold tabular-nums focus:outline-none"
-                            style={{ color: T.emerald }}
-                          />
+                {/* CONTROLS */}
+                <div
+                  className="rounded-3xl border px-4 py-4 md:px-5 md:py-5"
+                  style={{ background: T.paper, borderColor: T.line, boxShadow: "0 18px 44px -34px rgba(4,78,116,0.5)" }}
+                >
+                  <div className="space-y-2.5">
+
+                    {/* Loan amount */}
+                    <div className="rounded-2xl px-4 py-3" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold" style={{ color: T.ink }}>
+                            <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
+                              Step 1
+                            </span>
+                            How much do you need?
+                          </p>
+                          <p className="mt-0.5 text-[11px]" style={{ color: T.inkSoft }}>
+                            The loan amount, before interest.
+                          </p>
                         </div>
-                        <p className="text-[11px] tabular-nums" style={{ color: T.rust }}>
-                          {amountInWords(loanAmount)}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <div
+                            className="flex items-center gap-1 rounded-xl border bg-white px-2.5 py-1.5"
+                            style={{ borderColor: T.emerald }}
+                          >
+                            <span className="text-sm font-bold" style={{ color: T.emerald }}>{"\u20B9"}</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              autoComplete="off"
+                              aria-label="Loan amount"
+                              value={formatIndianNumber(String(loanAmount))}
+                              onChange={e => setLoanAmount(Number(digitsOnly(e.target.value)) || 0)}
+                              onBlur={() => setLoanAmount(v => Math.max(0, v))}
+                              className="w-28 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
+                              style={{ color: T.emerald }}
+                            />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="mt-4">
-                      <Slider value={loanAmount} min={0} max={amountSliderMax} step={1000} onChange={setLoanAmount} color={T.emerald} />
-                    </div>
-                    <div className="mt-1.5 flex justify-between text-[11px]" style={{ color: T.inkSoft }}>
-                      <span>{fmt(0)}</span>
-                      <span>{fmt(amountSliderMax)}</span>
-                    </div>
-                  </div>
-
-                  {/* Interest rate + bank */}
-                  <div className="rounded-2xl p-4" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <p className="text-[10.5px] font-bold uppercase tracking-[0.16em]" style={{ color: T.inkSoft }}>
-                          Step 2
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold" style={{ color: T.ink }}>At what interest rate?</p>
-                        <p className="mt-0.5 text-[11.5px]" style={{ color: T.inkSoft }}>
-                          % per year, on the reducing balance.
-                        </p>
+                      <div className="mt-2 flex items-center gap-2.5">
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>{fmt(0)}</span>
+                        <div className="min-w-0 flex-1">
+                          <Slider value={loanAmount} min={0} max={amountSliderMax} step={1000} onChange={setLoanAmount} color={T.emerald} />
+                        </div>
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>{fmt(amountSliderMax)}</span>
                       </div>
-                      <div
-                        className="flex items-center gap-1 rounded-xl border bg-white px-3 py-2"
-                        style={{ borderColor: T.rust }}
-                      >
-                        <input
-                          type="number"
-                          min={1}
-                          max={36}
-                          step={0.1}
-                          aria-label="Interest rate"
-                          value={interestRate}
-                          onChange={e => handleRateChange(Math.min(36, Math.max(1, Number(e.target.value))))}
-                          className="w-16 bg-transparent text-right text-lg font-extrabold tabular-nums focus:outline-none"
-                          style={{ color: T.rust }}
-                        />
-                        <span className="text-sm font-bold" style={{ color: T.rust }}>%</span>
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      <Slider value={interestRate} min={1} max={36} step={0.1} onChange={handleRateChange} color={T.rust} />
-                    </div>
-                    <div className="mt-1.5 flex justify-between text-[11px]" style={{ color: T.inkSoft }}>
-                      <span>1%</span>
-                      <span>36%</span>
                     </div>
 
-                  </div>
-
-                  {/* Tenure */}
-                  <div className="rounded-2xl p-4" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <p className="text-[10.5px] font-bold uppercase tracking-[0.16em]" style={{ color: T.inkSoft }}>
-                          Step 3
-                        </p>
-                        <p className="mt-0.5 text-sm font-bold" style={{ color: T.ink }}>Over how long?</p>
-                        <p className="mt-0.5 text-[11.5px]" style={{ color: T.inkSoft }}>
-                          A longer tenure lowers the EMI but costs more in interest.
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
+                    {/* Interest rate + bank */}
+                    <div className="rounded-2xl px-4 py-3" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold" style={{ color: T.ink }}>
+                            <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
+                              Step 2
+                            </span>
+                            At what interest rate?
+                          </p>
+                          <p className="mt-0.5 text-[11px]" style={{ color: T.inkSoft }}>
+                            % per year, on the reducing balance.
+                          </p>
+                        </div>
                         <div
-                          className="flex items-center rounded-xl border bg-white px-3 py-2"
-                          style={{ borderColor: T.limeDark }}
+                          className="flex items-center gap-1 rounded-xl border bg-white px-2.5 py-1.5"
+                          style={{ borderColor: T.rust }}
                         >
                           <input
                             type="number"
-                            aria-label="Loan tenure"
+                            min={1}
+                            max={36}
+                            step={0.1}
+                            aria-label="Interest rate"
+                            className="emi-no-spin w-14 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
+                            value={interestRate}
+                            onChange={e => handleRateChange(Math.min(36, Math.max(1, Number(e.target.value))))}
+                            style={{ color: T.rust }}
+                          />
+                          <span className="text-sm font-bold" style={{ color: T.rust }}>%</span>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center gap-2.5">
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>1%</span>
+                        <div className="min-w-0 flex-1">
+                          <Slider value={interestRate} min={1} max={36} step={0.1} onChange={handleRateChange} color={T.rust} />
+                        </div>
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>36%</span>
+                      </div>
+
+                    </div>
+
+                    {/* Tenure */}
+                    <div className="rounded-2xl px-4 py-3" style={{ background: "#FBFDFD", border: `1px solid ${T.line}` }}>
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold" style={{ color: T.ink }}>
+                            <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
+                              Step 3
+                            </span>
+                            Over how long?
+                          </p>
+                          <p className="mt-0.5 text-[11px]" style={{ color: T.inkSoft }}>
+                            A longer tenure lowers the EMI but costs more in interest.
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div
+                            className="flex items-center rounded-xl border bg-white px-2.5 py-1.5"
+                            style={{ borderColor: T.limeDark }}
+                          >
+                            <input
+                              type="number"
+                              aria-label="Loan tenure"
+                              min={tenureUnit === "years" ? loan.minTenure : loan.minTenure * 12}
+                              max={tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12}
+                              value={loanTenure}
+                              onChange={e => setLoanTenure(Number(e.target.value))}
+                              className="emi-no-spin w-12 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
+                              style={{ color: T.limeDark }}
+                            />
+                          </div>
+                          <div className="flex rounded-xl p-0.5 text-[11px] font-bold" style={{ background: T.cream }}>
+                            {(["years", "months"] as const).map(u => (
+                              <button
+                                key={u}
+                                type="button"
+                                onClick={() => {
+                                  setTenureUnit(u);
+                                  setLoanTenure(u === "months" ? loanTenure * 12 : Math.round(loanTenure / 12));
+                                }}
+                                className="cursor-pointer rounded-lg px-2.5 py-1 transition-all"
+                                style={{
+                                  background: tenureUnit === u ? T.paper : "transparent",
+                                  color: tenureUnit === u ? T.navy : T.inkSoft,
+                                  boxShadow: tenureUnit === u ? "0 1px 3px rgba(0,0,0,0.12)" : "none",
+                                }}
+                              >
+                                {u === "years" ? "Yr" : "Mo"}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center gap-2.5">
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>
+                          {tenureUnit === "years" ? `${loan.minTenure} Yr` : `${loan.minTenure * 12} Mo`}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <Slider
+                            value={loanTenure}
                             min={tenureUnit === "years" ? loan.minTenure : loan.minTenure * 12}
                             max={tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12}
-                            value={loanTenure}
-                            onChange={e => setLoanTenure(Number(e.target.value))}
-                            className="w-12 bg-transparent text-right text-lg font-extrabold tabular-nums focus:outline-none"
-                            style={{ color: T.limeDark }}
+                            step={1}
+                            onChange={setLoanTenure}
+                            color={T.limeDark}
                           />
                         </div>
-                        <div className="flex rounded-xl p-0.5 text-[11px] font-bold" style={{ background: T.cream }}>
-                          {(["years", "months"] as const).map(u => (
-                            <button
-                              key={u}
-                              type="button"
-                              onClick={() => {
-                                setTenureUnit(u);
-                                setLoanTenure(u === "months" ? loanTenure * 12 : Math.round(loanTenure / 12));
-                              }}
-                              className="cursor-pointer rounded-lg px-2.5 py-1.5 transition-all"
-                              style={{
-                                background: tenureUnit === u ? T.paper : "transparent",
-                                color: tenureUnit === u ? T.navy : T.inkSoft,
-                                boxShadow: tenureUnit === u ? "0 1px 3px rgba(0,0,0,0.12)" : "none",
-                              }}
-                            >
-                              {u === "years" ? "Yr" : "Mo"}
-                            </button>
-                          ))}
-                        </div>
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>
+                          {tenureUnit === "years" ? `${loan.maxTenure} Yr` : `${loan.maxTenure * 12} Mo`}
+                        </span>
                       </div>
-                    </div>
-                    <div className="mt-4">
-                      <Slider
-                        value={loanTenure}
-                        min={tenureUnit === "years" ? loan.minTenure : loan.minTenure * 12}
-                        max={tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12}
-                        step={1}
-                        onChange={setLoanTenure}
-                        color={T.limeDark}
-                      />
-                    </div>
-                    <div className="mt-1.5 flex justify-between text-[11px]" style={{ color: T.inkSoft }}>
-                      <span>{tenureUnit === "years" ? `${loan.minTenure} Yr` : `${loan.minTenure * 12} Mo`}</span>
-                      <span>{tenureUnit === "years" ? `${loan.maxTenure} Yr` : `${loan.maxTenure * 12} Mo`}</span>
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-4 text-[11px] leading-5" style={{ color: T.inkSoft }}>
-                  Estimates use the reducing-balance method and exclude processing fees, insurance and taxes.
-                </p>
-              </div>
-
-              {/* ESTIMATE ACTION */}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setHasEstimate(true)}
-                  className="w-full cursor-pointer rounded-2xl px-6 py-4 text-sm font-bold transition-all hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0"
-                  style={{ background: T.navy, color: "#fff", boxShadow: "0 20px 40px -26px rgba(4,78,116,0.95)" }}
-                >
-                  {hasEstimate ? "Recalculate EMI" : "Estimate EMI"} →
-                </button>
-                <p className="mt-2 text-center text-[11px]" style={{ color: T.inkSoft }}>
-                  Adjust any meter above and the result updates with it.
-                </p>
-              </div>
-
-              {/* RESULT — revealed below the meters after Estimate EMI */}
-              {hasEstimate && (
-              <aside
-                id="emi-result"
-                aria-live="polite"
-                className="scroll-mt-24 overflow-hidden rounded-3xl"
-                style={{
-                  background: "linear-gradient(158deg,#044e74 0%,#066a9c 58%,#0a6f7f 100%)",
-                  color: "#fff",
-                  boxShadow: "0 26px 60px -32px rgba(4,78,116,0.75)",
-                }}
-              >
-                <div className="p-6 md:p-7">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.18em]" style={{ color: T.goldSoft }}>
-                      Your monthly EMI
-                    </p>
-                    <span
-                      className="rounded-full px-2.5 py-1 text-[10px] font-bold leading-none"
-                      style={{ background: "rgba(255,255,255,0.16)" }}
-                    >
-                      {loan.full}
-                    </span>
-                  </div>
-
-                  <p className="mt-2 text-[2.5rem] font-bold leading-none tabular-nums md:text-[2.9rem]" style={serif}>
-                    {fmt(emiAnimated)}
-                  </p>
-                  <p className="mt-2 text-[12.5px]" style={{ color: T.onNavyMuted }}>
-                    paid every month for {tenureLabel} at {interestRate}% p.a.
-                  </p>
-
-                  <div className="mt-6">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-[10.5px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
-                        What you pay back
-                      </p>
-                      <p className="text-sm font-bold tabular-nums">{fmt(totalAnimated)}</p>
-                    </div>
-                    <div
-                      className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full"
-                      style={{ background: "rgba(255,255,255,0.16)" }}
-                      role="img"
-                      aria-label={`Principal ${principalShare.toFixed(0)}%, interest ${interestShare.toFixed(0)}%`}
-                    >
-                      <div style={{ width: `${principalShare}%`, background: T.emerald, transition: "width .35s ease" }} />
-                      <div style={{ width: `${interestShare}%`, background: T.gold, transition: "width .35s ease" }} />
-                    </div>
-
-                    <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-                      <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
-                        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
-                          <span className="h-2 w-2 rounded-full" style={{ background: T.emerald }} />
-                          Principal
-                        </p>
-                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(loanAmount)}</p>
-                        <p className="text-[10px]" style={{ color: T.onNavyMuted }}>{principalShare.toFixed(0)}% of payments</p>
-                      </div>
-                      <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
-                        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
-                          <span className="h-2 w-2 rounded-full" style={{ background: T.gold }} />
-                          Total interest
-                        </p>
-                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(interestAnimated)}</p>
-                        <p className="text-[10px]" style={{ color: T.onNavyMuted }}>{interestShare.toFixed(0)}% of payments</p>
-                      </div>
-                      <div className="rounded-xl px-3 py-2.5" style={{ background: "rgba(255,255,255,0.09)" }}>
-                        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: T.onNavyMuted }}>
-                          <span className="h-2 w-2 rounded-full" style={{ background: T.goldSoft }} />
-                          Total repayment
-                        </p>
-                        <p className="mt-1 text-[15px] font-bold tabular-nums">{fmt(totalAnimated)}</p>
-                        <p className="text-[10px]" style={{ color: T.onNavyMuted }}>over {tenureInMonths} monthly payments</p>
-                      </div>
-                    </div>
-                  </div>
-
+                {/* ESTIMATE ACTION */}
+                <div>
                   <button
                     type="button"
-                    onClick={() => requestApply(applyProductKeys[selectedLoanId] ?? "personal")}
-                    className="mt-5 w-full cursor-pointer rounded-xl py-3.5 text-sm font-bold transition-all hover:opacity-90 active:scale-[0.98]"
-                    style={{ background: T.gold, color: T.navyDeep }}
+                    onClick={() => setEstimate({
+                      loanId: selectedLoanId,
+                      amount: loanAmount,
+                      rate: interestRate,
+                      months: tenureUnit === "years" ? loanTenure * 12 : loanTenure,
+                    })}
+                    className="w-full cursor-pointer rounded-2xl px-6 py-3.5 text-sm font-bold transition-all hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0"
+                    style={{ background: T.navy, color: "#fff", boxShadow: "0 20px 40px -26px rgba(4,78,116,0.95)" }}
                   >
-                    Apply Now →
+                    {estimate ? "Recalculate EMI" : "Estimate EMI"} →
                   </button>
                 </div>
-              </aside>
+              </div>
+
+              {/* RESULT — right column, shown only after Estimate EMI */}
+              {estimate ? (
+                <aside
+                  id="emi-result"
+                  aria-live="polite"
+                  className="scroll-mt-24 flex h-full flex-col overflow-hidden rounded-3xl"
+                  style={{
+                    background: "linear-gradient(158deg,#044e74 0%,#066a9c 58%,#0a6f7f 100%)",
+                    color: "#fff",
+                    boxShadow: "0 26px 60px -32px rgba(4,78,116,0.75)",
+                  }}
+                >
+                  <div className="flex h-full flex-col justify-between gap-5 p-5 md:p-6">
+                    {/* Headline */}
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.18em]" style={{ color: T.goldSoft }}>
+                          Estimated monthly EMI
+                        </p>
+                        <span
+                          className="rounded-full px-2.5 py-1 text-[10px] font-bold leading-none"
+                          style={{ background: "rgba(255,255,255,0.16)" }}
+                        >
+                          {estimateLoan.full}
+                        </span>
+                      </div>
+
+                      <p className="mt-3 text-[2.5rem] font-bold leading-none tabular-nums md:text-[2.9rem]" style={serif}>
+                        {fmt(emiAnimated)}
+                      </p>
+                      <p className="mt-2 text-[12.5px]" style={{ color: T.onNavyMuted }}>
+                        per month · {tenureLabel} · {estRate}% p.a.
+                      </p>
+                    </div>
+
+                    {/* Split of every payment — ring chart */}
+                    <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
+                      <div className="relative h-36 w-36 shrink-0">
+                        <svg
+                          viewBox="0 0 100 100"
+                          className="h-full w-full -rotate-90"
+                          role="img"
+                          aria-label={`Of the total payment, ${principalShare.toFixed(0)}% is principal and ${interestShare.toFixed(0)}% is interest`}
+                        >
+                          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="11" />
+                          <circle
+                            cx="50" cy="50" r="42" fill="none"
+                            stroke={T.emerald}
+                            strokeWidth="11"
+                            strokeDasharray={`${(principalShare / 100) * 263.9} 263.9`}
+                            style={{ transition: "stroke-dasharray .4s ease" }}
+                          />
+                          <circle
+                            cx="50" cy="50" r="42" fill="none"
+                            stroke={T.gold}
+                            strokeWidth="11"
+                            strokeDasharray={`${(interestShare / 100) * 263.9} 263.9`}
+                            strokeDashoffset={`${-(principalShare / 100) * 263.9}`}
+                            style={{ transition: "stroke-dasharray .4s ease, stroke-dashoffset .4s ease" }}
+                          />
+                        </svg>
+                        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                          <span className="text-[9px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
+                            Interest
+                          </span>
+                          <span className="text-xl font-bold leading-tight tabular-nums">{interestShare.toFixed(0)}%</span>
+                          <span className="text-[9px]" style={{ color: T.onNavyMuted }}>of total</span>
+                        </div>
+                      </div>
+
+                      <div className="w-full space-y-2">
+                        <div className="rounded-xl px-3 py-2" style={{ background: "rgba(255,255,255,0.09)" }}>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="flex items-center gap-2 text-[11px] font-semibold" style={{ color: T.onNavyMuted }}>
+                              <span className="h-2 w-2 rounded-full" style={{ background: T.emerald }} />
+                              Principal
+                            </span>
+                            <span className="text-[13px] font-bold tabular-nums">{fmt(estAmount)}</span>
+                          </div>
+                          <p className="mt-0.5 pl-4 text-[10px]" style={{ color: T.onNavyMuted }}>
+                            {principalShare.toFixed(0)}% of every payment
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl px-3 py-2" style={{ background: "rgba(255,255,255,0.09)" }}>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="flex items-center gap-2 text-[11px] font-semibold" style={{ color: T.onNavyMuted }}>
+                              <span className="h-2 w-2 rounded-full" style={{ background: T.gold }} />
+                              Interest
+                            </span>
+                            <span className="text-[13px] font-bold tabular-nums">{fmt(interestAnimated)}</span>
+                          </div>
+                          <p className="mt-0.5 pl-4 text-[10px]" style={{ color: T.onNavyMuted }}>
+                            {interestShare.toFixed(0)}% of every payment
+                          </p>
+                        </div>
+
+                        <div
+                          className="flex items-center justify-between gap-3 border-t px-1 pt-2"
+                          style={{ borderColor: "rgba(255,255,255,0.22)" }}
+                        >
+                          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
+                            Total repayment
+                          </span>
+                          <span className="text-sm font-bold tabular-nums">{fmt(totalAnimated)}</span>
+                        </div>
+                        <p className="px-1 text-[10px]" style={{ color: T.onNavyMuted }}>
+                          over {estMonths} monthly payments
+                        </p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => requestApply(applyProductKeys[estimate.loanId] ?? "personal")}
+                        className="w-full cursor-pointer rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 active:scale-[0.98]"
+                        style={{ background: T.gold, color: T.navyDeep }}
+                      >
+                        Apply Now →
+                      </button>
+                    </div>
+                  </div>
+                </aside>
+              ) : (
+                <aside
+                  aria-label="EMI result placeholder"
+                  className="flex h-full flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-10 text-center"
+                  style={{ borderColor: T.line, background: "rgba(255,255,255,0.5)" }}
+                >
+                  <div
+                    className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
+                    style={{ background: T.cream, border: `1px solid ${T.line}` }}
+                  >
+                    <span className="text-lg font-bold" style={{ color: T.navy }}>{"\u20B9"}</span>
+                  </div>
+                  <p className="mt-4 text-sm font-bold" style={{ color: T.ink }}>
+                    Your EMI will appear here
+                  </p>
+                  <p className="mx-auto mt-1 max-w-xs text-[12px] leading-5" style={{ color: T.inkSoft }}>
+                    Set the loan amount, interest rate and tenure, then press Estimate EMI to see your monthly instalment, total interest and repayment schedule.
+                  </p>
+                </aside>
               )}
             </div>
           </div>
@@ -444,73 +524,73 @@ const EMICalculatorPage = () => {
       </Container>
 
       {/* YEAR-BY-YEAR SCHEDULE — only after an estimate */}
-      {hasEstimate && (
-      <div style={{ background: T.paper, borderTop: `1px solid ${T.line}` }}>
-        <Container>
-          <div className="px-4 py-10 md:px-8">
-            <div className="mx-auto max-w-6xl">
-              <h3 className="text-lg font-bold" style={{ ...serif, color: T.ink }}>Year-by-year repayment</h3>
-              <p className="mt-1 text-sm" style={{ color: T.inkSoft }}>
-                How much you repay each year, and how much is still owed.
-              </p>
+      {estimate && (
+        <div style={{ background: T.paper, borderTop: `1px solid ${T.line}` }}>
+          <Container>
+            <div className="px-4 py-10 md:px-8">
+              <div className="mx-auto max-w-6xl">
+                <h3 className="text-lg font-bold" style={{ ...serif, color: T.ink }}>Year-by-year repayment</h3>
+                <p className="mt-1 text-sm" style={{ color: T.inkSoft }}>
+                  How much you repay each year, and how much is still owed.
+                </p>
 
-              <div className="mt-5 overflow-x-auto rounded-2xl" style={{ border: `1px solid ${T.line}` }}>
-                <table className="w-full text-[13px] sm:text-sm">
-                  <thead>
-                    <tr style={{ background: T.navy }}>
-                      {["Year", "Principal", "Interest", "Balance"].map(h => (
-                        <th
-                          key={h}
-                          className="whitespace-nowrap px-2 py-3 sm:px-4 text-left text-[10.5px] font-semibold uppercase tracking-wide text-white"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {amortRows.map((row, i) => (
-                      <tr
-                        key={row.yr}
-                        className="transition-colors"
-                        style={{
-                          background: i % 2 === 0 ? T.paper : "#F7FBFB",
-                          borderBottom: `1px solid ${T.line}`,
-                        }}
-                      >
-                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-bold" style={{ color: T.ink }}>
-                          Year {row.yr}
-                        </td>
-                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-semibold tabular-nums" style={{ color: T.emerald }}>
-                          {fmt(Math.round(row.yPrincipal))}
-                        </td>
-                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-semibold tabular-nums" style={{ color: T.rust }}>
-                          {fmt(Math.round(row.yInterest))}
-                        </td>
-                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-bold tabular-nums" style={{ color: T.navy }}>
-                          {fmt(Math.round(row.balance))}
-                        </td>
+                <div className="mt-5 overflow-x-auto rounded-2xl" style={{ border: `1px solid ${T.line}` }}>
+                  <table className="w-full text-[13px] sm:text-sm">
+                    <thead>
+                      <tr style={{ background: T.navy }}>
+                        {["Year", "Principal", "Interest", "Balance"].map(h => (
+                          <th
+                            key={h}
+                            className="whitespace-nowrap px-2 py-3 sm:px-4 text-left text-[10.5px] font-semibold uppercase tracking-wide text-white"
+                          >
+                            {h}
+                          </th>
+                        ))}
                       </tr>
-                    ))}
-                    <tr style={{ borderTop: `2px solid ${T.gold}`, background: "#FBF7E6" }}>
-                      <td className="px-2 py-3 sm:px-4 text-[10.5px] font-extrabold uppercase tracking-wide" style={{ color: T.ink }}>
-                        Total
-                      </td>
-                      <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-extrabold tabular-nums" style={{ color: T.emerald }}>
-                        {fmt(loanAmount)}
-                      </td>
-                      <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-extrabold tabular-nums" style={{ color: T.rust }}>
-                        {fmt(Math.round(totalInterest))}
-                      </td>
-                      <td className="px-2 py-3 sm:px-4 font-extrabold" style={{ color: T.inkSoft }}>—</td>
-                    </tr>
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {amortRows.map((row, i) => (
+                        <tr
+                          key={row.yr}
+                          className="transition-colors"
+                          style={{
+                            background: i % 2 === 0 ? T.paper : "#F7FBFB",
+                            borderBottom: `1px solid ${T.line}`,
+                          }}
+                        >
+                          <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-bold" style={{ color: T.ink }}>
+                            Year {row.yr}
+                          </td>
+                          <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-semibold tabular-nums" style={{ color: T.emerald }}>
+                            {fmt(Math.round(row.yPrincipal))}
+                          </td>
+                          <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-semibold tabular-nums" style={{ color: T.rust }}>
+                            {fmt(Math.round(row.yInterest))}
+                          </td>
+                          <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-bold tabular-nums" style={{ color: T.navy }}>
+                            {fmt(Math.round(row.balance))}
+                          </td>
+                        </tr>
+                      ))}
+                      <tr style={{ borderTop: `2px solid ${T.gold}`, background: "#FBF7E6" }}>
+                        <td className="px-2 py-3 sm:px-4 text-[10.5px] font-extrabold uppercase tracking-wide" style={{ color: T.ink }}>
+                          Total
+                        </td>
+                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-extrabold tabular-nums" style={{ color: T.emerald }}>
+                          {fmt(estAmount)}
+                        </td>
+                        <td className="whitespace-nowrap px-2 py-3 sm:px-4 font-extrabold tabular-nums" style={{ color: T.rust }}>
+                          {fmt(Math.round(totalInterest))}
+                        </td>
+                        <td className="px-2 py-3 sm:px-4 font-extrabold" style={{ color: T.inkSoft }}>—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        </Container>
-      </div>
+          </Container>
+        </div>
       )}
 
       {gate}
