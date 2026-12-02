@@ -1,9 +1,6 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
-import {
-  DSCR_MIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT,
-  WC_BANK_SHARE, WC_TURNOVER_NORM, WC_TURNOVER_REQUIREMENT,
-} from "../models";
+import { DSCR_MIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT, WC_TURNOVER_NORM } from "../models";
 import { AmountField, InfoTooltip } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
 
@@ -45,7 +42,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.stock}
             placeholder="e.g. 20,00,000"
             hint="Paid Stock At Cost"
-            required={form.odMode === "drawingPower"}
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -57,7 +53,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.debtors}
             placeholder="e.g. 10,00,000"
             hint="Within The Last 90 Days"
-            required={form.odMode === "drawingPower"}
           />
           <AmountField
             id="elig-wc-ocl"
@@ -77,45 +72,9 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           hint="Deducted From The Limit"
         />
 
-        <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Assessment method</p>
-          <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
-            {([
-              ["turnover", "Turnover method"],
-              ["drawingPower", "Drawing power"],
-            ] as const).map(([value, label]) => {
-              const active = form.odMode === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => set("odMode", value)}
-                  aria-pressed={active}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
-                    }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-2 text-[11.5px] leading-4 text-slate-500">
-            {form.odMode === "turnover"
-              ? `${Math.round(WC_TURNOVER_REQUIREMENT * 100)}% of turnover is the requirement and the bank funds ${Math.round(WC_BANK_SHARE * 100)}% of it — ${Math.round(WC_TURNOVER_NORM * 10000) / 100}% of turnover.`
-              : "Stock and receivables less the bank's margin and deductions, capped by the turnover norm."}
-          </p>
-        </div>
-
-        {form.odMode === "drawingPower" && (
-          <AmountField
-            id="elig-od-margin"
-            label="Borrower's margin"
-            value={form.odMargin}
-            onChange={(next) => set("odMargin", next)}
-            placeholder="e.g. 5,00,000"
-            hint="Your Own Contribution"
-          />
-        )}
+        <p className="text-[11.5px] leading-4 text-slate-500">
+          Indicative limit is {Math.round(WC_TURNOVER_NORM * 10000) / 100}% of your projected annual turnover.
+        </p>
       </div>
     )}
 

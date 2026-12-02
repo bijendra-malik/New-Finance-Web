@@ -205,8 +205,6 @@ const EligibilityCalculatorPage = () => {
         stock: num(form.stock),
         debtors: num(form.debtors),
         otherCurrentLiabilities: num(form.otherCurrentLiabilities),
-        margin: num(form.odMargin),
-        mode: form.odMode,
         creditScore: num(form.creditScore),
         existingLimit: num(form.odExistingLimit),
       });
@@ -298,9 +296,6 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "wc") {
       if (num(form.turnover) <= 0) next.turnover = "Enter your projected annual turnover";
-      if (form.odMode === "drawingPower" && num(form.stock) + num(form.debtors) <= 0) {
-        next.stock = "Enter the stock and receivables behind the drawing power";
-      }
     }
     const score = num(form.creditScore);
     if (!form.creditScore) next.creditScore = "Enter your credit score";

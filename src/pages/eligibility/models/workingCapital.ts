@@ -10,8 +10,6 @@ interface WorkingCapitalInput {
   stock: number;
   debtors: number;
   otherCurrentLiabilities: number;
-  margin?: number;
-  mode?: "turnover" | "drawingPower";
   creditScore?: number;
   lenderLimit?: number;
   existingLimit?: number;
@@ -28,11 +26,9 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
   const currentAssets = stock + debtors;
   const workingCapitalGap = currentAssets - otherCurrentLiabilities;
 
-  const margin = Math.max(0, input.margin ?? 0);
-  const mode = input.mode === "drawingPower" ? "drawingPower" : "turnover";
   const turnoverLimit = roundTo(turnover * WC_TURNOVER_NORM, 1000);
   const drawingPower = roundTo(
-    Math.max(0, stock * (1 - STOCK_MARGIN) + debtors * (1 - DEBTOR_MARGIN) - margin),
+    Math.max(0, stock * (1 - STOCK_MARGIN) + debtors * (1 - DEBTOR_MARGIN)),
     1000,
   );
   const mpbfMethodI = roundTo(Math.max(0, 0.75 * workingCapitalGap), 1000);
@@ -49,14 +45,6 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
   }
 
   const withinTurnoverMethod = turnover <= TURNOVER_METHOD_CAP;
-
-  if (mode === "drawingPower" && !hasBalanceSheet) {
-    return holding(
-      "Indicative OD / CC limit",
-      "The drawing-power method needs the stock and receivables the bank can charge.",
-      ["Add your stock and payments due from customers, or switch back to the turnover method."],
-    );
-  }
 
   const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
@@ -117,9 +105,7 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
     binding,
     foir: null,
     message:
-      (mode === "drawingPower"
-        ? `Turnover gives ${money(turnoverLimit)}, stock and receivables support ${money(drawingPower)} of drawing power after margin${mpbf > 0 ? `, and MPBF reads ${money(mpbf)}` : ""}; the lowest of these sets the gross limit`
-        : `The turnover norm gives ${money(turnoverLimit)}${hasBalanceSheet ? `, stock and receivables support ${money(drawingPower)} after margin` : ""}${mpbf > 0 ? `, and MPBF reads ${money(mpbf)}` : ""}; the lowest cap sets the gross limit`) +
+      `The turnover norm gives ${money(turnoverLimit)}${hasBalanceSheet ? `, stock and receivables support ${money(drawingPower)}` : ""}${mpbf > 0 ? `, and MPBF reads ${money(mpbf)}` : ""}; the lowest cap sets the gross limit` +
       (existingLimit > 0
         ? `. After ${money(existingLimit)} of existing OD/CC limit, ${money(limit)} remains available.`
         : "."),

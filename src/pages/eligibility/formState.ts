@@ -64,8 +64,6 @@ export interface FormState {
   commercialCoApplicant: string;
   wcCurrentAssets: string;
   wcCurrentLiabilities: string;
-  odMode: "turnover" | "drawingPower";
-  odMargin: string;
   wcMethod: "turnover" | "workingCapital";
   wcExistingLimit: string;
   goldGrams: string;
@@ -100,8 +98,6 @@ export const INITIAL_FORM: FormState = {
   commercialCoApplicant: "",
   wcCurrentAssets: "",
   wcCurrentLiabilities: "",
-  odMode: "turnover",
-  odMargin: "",
   wcMethod: "turnover",
   wcExistingLimit: "",
   eduFees: "",
