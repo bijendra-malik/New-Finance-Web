@@ -16,7 +16,6 @@ import {
   assetLtvFor,
   commercialEligibility,
   educationEligibility,
-  emiForPrincipal,
   goldEligibility,
   lrdEligibility,
   productByKey,
@@ -385,13 +384,11 @@ const EligibilityCalculatorPage = () => {
     : "";
 
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
-  const shownHeadline = caps.find((cap) => cap.key === "foir")?.value ?? result?.outcome.headline ?? 0;
-  const hasCapacityCap = caps.some((cap) => cap.key === "foir");
-  const shownHeadlineLabel = hasCapacityCap ? "Your repayment capacity" : result?.outcome.headlineLabel ?? "Your estimate";
-  const shownEmi = hasCapacityCap
-    ? Math.round(emiForPrincipal(shownHeadline, result?.outcome.roi ?? 0, result?.outcome.months ?? 0))
-    : result?.outcome.monthly ?? 0;
-  const hasSecurityCap = caps.some((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
+  const shownHeadline = result?.outcome.headline ?? 0;
+  const shownHeadlineLabel = result?.outcome.eligible ? "A Bank or NBFC may offer" : "Your estimate";
+  const shownEmi = result?.outcome.monthly ?? 0;
+  const capacityCap = caps.find((cap) => cap.key === "foir");
+  const securityCap = caps.find((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
   const capStats: ResultStat[] = caps.map((cap) => ({
     label: cap.label,
     value: formatINRRounded(cap.value),
@@ -532,10 +529,30 @@ const EligibilityCalculatorPage = () => {
                   )}
 
                   {result.outcome.eligible && caps.length > 1 && (
-                    <p className="mt-2.5 text-[11.5px] leading-5 text-slate-500">
-                      {hasCapacityCap && hasSecurityCap
-                        ? "You get the lower of what your monthly income can repay comfortably and what the asset you offer as security can support — the smaller of the two becomes your estimate."
-                        : "You get the lowest of these — the smallest figure becomes your estimate."}
+                    <p className="mt-2.5 text-[12.5px] leading-5 text-slate-600">
+                      {capacityCap && securityCap ? (
+                        capacityCap.value > securityCap.value ? (
+                          <>
+                            Your income can repay {formatINRRounded(capacityCap.value)}, but the security you offer supports
+                            only {formatINRRounded(securityCap.value)}. A bank or NBFC can lend up to the lower figure —{" "}
+                            <strong className="font-bold text-(--brand-navy)">{formatINRRounded(shownHeadline)}</strong>.
+                          </>
+                        ) : capacityCap.value < securityCap.value ? (
+                          <>
+                            The security supports {formatINRRounded(securityCap.value)}, but your income can repay only{" "}
+                            {formatINRRounded(capacityCap.value)}. A bank or NBFC can lend up to the lower figure —{" "}
+                            <strong className="font-bold text-(--brand-navy)">{formatINRRounded(shownHeadline)}</strong>.
+                          </>
+                        ) : (
+                          <>
+                            Your income and the security you offer both support{" "}
+                            <strong className="font-bold text-(--brand-navy)">{formatINRRounded(shownHeadline)}</strong>, so
+                            that is what a bank or NBFC can lend.
+                          </>
+                        )
+                      ) : (
+                        "You get the lowest of these — the smallest figure becomes your estimate."
+                      )}
                     </p>
                   )}
 
@@ -548,8 +565,8 @@ const EligibilityCalculatorPage = () => {
                   {result.outcome.eligible && lowCreditScore && (
                     <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
                       <p className="text-[13px] leading-5 text-red-700">
-                        As per your income and existing EMI obligations, {shownHeadlineLabel.toLowerCase()} is{" "}
-                        {formatINRRounded(shownHeadline)}. However, your CIBIL score is below{" "}
+                        As per your income, existing EMI obligations and the security offered, the amount a lender may
+                        offer is {formatINRRounded(shownHeadline)}. However, your CIBIL score is below{" "}
                         {CREDIT_SCORE_FLOOR}. In such cases, the lender may offer a higher interest rate (ROI), reduce the
                         eligible loan amount, or reject the application altogether. The final decision rests solely with
                         the bank or NBFC.
