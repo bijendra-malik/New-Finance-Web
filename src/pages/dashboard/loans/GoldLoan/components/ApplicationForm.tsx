@@ -374,7 +374,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
             options={masters.goldLoanTenureYears} maxYears={GOLD_LOAN_MAX_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
           />
           <SelectWithOther
-            id="typeOfLoan" label="Type of Loan" required
+            id="typeOfLoan" label="Gold Form" required
             value={form.typeOfLoan} onChange={setTypeOfLoan}
             options={masters.goldLoanTypes} err={errors.typeOfLoan}
             otherId="typeOfLoanOther" otherLabel="Mention Type of Loan"
