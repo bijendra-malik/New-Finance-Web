@@ -32,15 +32,13 @@ export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
 
   const value = netWeight * ratePerGram;
   const ltv = goldLtvFor(value);
-  const ltvCap = roundTo(value * ltv, 1000);
+  const ltvCap = roundTo(Math.round(value * ltv), 1000);
+
+  const headroom = Math.max(0, income * FOIR_CAP - existing);
+  const capacity = income > 0 ? roundTo(principalForEmi(headroom, roi, months), 1000) : 0;
 
   const caps: Cap[] = [{ key: "gold", label: "Loan supported by the gold", value: ltvCap }];
-
-  if (income > 0) {
-    const headroom = Math.max(0, income * FOIR_CAP - existing);
-    const capacity = roundTo(principalForEmi(headroom, roi, months), 1000);
-    if (capacity > 0) caps.push({ key: "foir", label: "Repayment capacity", value: capacity });
-  }
+  if (income > 0 && capacity > 0) caps.push({ key: "foir", label: "Repayment capacity", value: capacity });
 
   const loan = Math.min(...caps.map((cap) => cap.value));
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
@@ -97,7 +95,7 @@ export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
     caps,
     binding,
     foir,
-    message: `${Math.round(netWeight)} g of gold values at ${money(value)}; the share RBI permits against that value supports ${money(loan)}.`,
+    message: `${Math.round(netWeight)} g of gold values at ${money(value)}; at ${Math.round(ltv * 100)}% LTV the pledge supports ${money(ltvCap)}.`,
     suggestions: [],
     gold: { value, ltv, netWeight },
   };
