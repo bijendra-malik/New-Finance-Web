@@ -12,7 +12,6 @@ interface TurnoverInput {
   currentAssets?: number;
   currentLiabilities?: number;
   mode?: "turnover" | "workingCapital";
-  lenderLimit?: number;
   existingLimit?: number;
   creditScore?: number;
 }
@@ -52,7 +51,6 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
   const turnoverLimit = roundTo(turnover * (pct / 100), 1000);
   // Working capital requirement less the borrower's margin contribution.
   const financed = roundTo(gap * (1 - marginPct / 100), 1000);
-  const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
 
   if (mode === "workingCapital" && !hasBalanceSheet) {
@@ -73,10 +71,6 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
       value: financed,
     });
   }
-  if (lenderLimit > 0) {
-    caps.push({ key: "lender", label: "Lender's maximum limit", value: roundTo(lenderLimit, 1000) });
-  }
-
   const grossLimit = Math.min(...caps.map((cap) => cap.value));
   const value = Math.max(0, grossLimit - existingLimit);
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
@@ -114,9 +108,8 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
     foir: null,
     message:
       (mode === "workingCapital"
-        ? "The turnover norm and the working-capital gap after your margin are compared, and the lower one sets the limit"
-        : "The turnover norm sets the limit") +
-      (lenderLimit > 0 ? ", unless the lender's cap is lower." : ".") +
+        ? "The turnover norm and the working-capital gap after your margin are compared, and the lower one sets the limit."
+        : "The turnover norm sets the limit.") +
       existingNote,
     suggestions: [],
   };

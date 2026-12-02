@@ -11,7 +11,6 @@ interface WorkingCapitalInput {
   debtors: number;
   otherCurrentLiabilities: number;
   creditScore?: number;
-  lenderLimit?: number;
   existingLimit?: number;
 }
 
@@ -46,7 +45,6 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
 
   const withinTurnoverMethod = turnover <= TURNOVER_METHOD_CAP;
 
-  const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
 
   const caps: Cap[] = [
@@ -56,10 +54,6 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
     caps.push({ key: "drawing", label: "Drawing power on stock and receivables", value: drawingPower });
     if (mpbf > 0) caps.push({ key: "mpbf", label: "Cash flow / MPBF limit", value: mpbf });
   }
-  if (lenderLimit > 0) {
-    caps.push({ key: "lender", label: "Lender's maximum limit", value: roundTo(lenderLimit, 1000) });
-  }
-
   const grossLimit = Math.min(...caps.map((cap) => cap.value));
   const limit = Math.max(0, grossLimit - existingLimit);
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;

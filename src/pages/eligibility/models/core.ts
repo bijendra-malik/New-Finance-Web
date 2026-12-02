@@ -104,7 +104,7 @@ export const productPath = (key: string): string =>
   `/eligibility-calculator/${productSlug(productByKey(key))}`;
 
 export interface Cap {
-  key: "foir" | "asset" | "gold" | "turnover" | "mpbf" | "lease" | "cost" | "dscr" | "drawing" | "lender";
+  key: "foir" | "asset" | "gold" | "turnover" | "mpbf" | "lease" | "cost" | "dscr" | "drawing";
   label: string;
   value: number;
 }

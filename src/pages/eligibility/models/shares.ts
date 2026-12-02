@@ -18,7 +18,6 @@ interface ShareInput {
   months: number;
   creditScore?: number;
   ltvPct?: number;
-  lenderLimit?: number;
   existingExposure?: number;
 }
 
@@ -39,16 +38,11 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
   }
 
   const ltv = Math.min(SHARE_LTV_MAX, Math.max(SHARE_LTV_MIN, (input.ltvPct ?? SHARE_LTV * 100) / 100));
-  const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const exposure = Math.max(0, input.existingExposure ?? 0);
 
   const caps: Cap[] = [
     { key: "asset", label: "Loan supported by the pledged shares", value: roundTo(value * ltv, 1000) },
   ];
-
-  if (lenderLimit > 0) {
-    caps.push({ key: "lender", label: "Lender's maximum limit", value: roundTo(lenderLimit, 1000) });
-  }
 
   if (income > 0) {
     const headroom = Math.max(0, income * FOIR_CAP - existing);
@@ -112,7 +106,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
     foir: income > 0
       ? { used: (existing + emi) / income, headroom: Math.max(0, income * FOIR_CAP - existing - emi), income, existing }
       : null,
-    message: `The pledged shares set the loan${income > 0 ? ", and your repayment capacity can lower it" : ""}${lenderLimit > 0 ? ", as can the lender's limit" : ""}${exposure > 0 ? "; existing exposure is deducted from the result" : ""}.`,
+    message: `The pledged shares set the loan${income > 0 ? ", and your repayment capacity can lower it" : ""}${exposure > 0 ? "; existing exposure is deducted from the result" : ""}.`,
     suggestions: [],
     share: { value, ltv, gross: grossLoan, existingExposure: exposure },
   };

@@ -29,7 +29,6 @@ interface LrdInput {
   deductionPct?: number;
   coveragePct?: number;
   creditScore?: number;
-  lenderLimit?: number;
 }
 
 export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
@@ -68,14 +67,10 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
   const discountedRent = presentValueOfAnnuity(supportedEmi, roi, leaseMonths);
   const rentalLimit = roundTo(discountedRent, 1000);
   const propertyLimit = roundTo(propertyValue * ltv, 1000);
-  const lenderLimit = Math.max(0, input.lenderLimit ?? 0);
   const caps: Cap[] = [
     { key: "lease", label: "Loan supported by the rent", value: rentalLimit },
     { key: "asset", label: "Loan supported by the property", value: propertyLimit },
   ];
-  if (lenderLimit > 0) {
-    caps.push({ key: "lender", label: "Lender's maximum limit", value: roundTo(lenderLimit, 1000) });
-  }
   const value = Math.min(...caps.map((cap) => cap.value));
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
   const emi = emiForPrincipal(value, roi, months);
@@ -121,7 +116,7 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
       income: netRent,
       existing: 0,
     },
-    message: `Rent after the usual deduction leaves ${money(netRent)}; the EMI that rent can carry is ${money(supportedEmi)}, which discounts over the remaining lease to the rental-based limit. The lowest of the rental${lenderLimit > 0 ? ", property and lender" : " and property"} caps sets the estimate.`,
+    message: `Rent after the usual deduction leaves ${money(netRent)}; the EMI that rent can carry is ${money(supportedEmi)}, which discounts over the remaining lease to the rental-based limit. The lowest of the rental and property caps sets the estimate.`,
     suggestions: [],
     lease,
   };
