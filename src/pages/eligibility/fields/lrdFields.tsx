@@ -1,6 +1,6 @@
 import type { FormState } from "../formState";
 import { type ProductSpec, type EligibilityOutcome } from "../models";
-import { AmountField, InfoTooltip, PlainField } from "../fieldControls";
+import { AmountField, PlainField } from "../fieldControls";
 import { formatINRRounded } from "../../../utils/formatters";
 
 interface Props {
@@ -15,15 +15,6 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
   <>
     {product.family === "lrd" && (
       <div className="space-y-4">
-        <div className="flex items-center gap-1.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Lease details</p>
-          <InfoTooltip label="What is lease rental discounting?">
-            Lease Rental Discounting lets a property owner borrow against the rent a tenant pays. Rent for the remaining
-            lease is discounted to today's value at the loan rate, the lender funds a slice of that value, and the loan
-            can never exceed the property's market value.
-          </InfoTooltip>
-        </div>
-
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-lrd-rent"
@@ -60,7 +51,7 @@ const LrdFields = ({ product, form, errors, set, lrdLive }: Props) => (
 
         {lrdLive && (
           <div className="rounded-xl border border-(--brand-navy-22) bg-(--surface-muted) px-4 py-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">Live estimate</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">Live Estimate</p>
             {lrdLive.eligible ? (
               <>
                 <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-lg font-bold tabular-nums text-(--brand-navy)">
