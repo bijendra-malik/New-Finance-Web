@@ -4,7 +4,7 @@ import { FOIR_CAP, MIN_HEADROOM, creditRefusal, emiForPrincipal, holding, money,
 // ── Loan against shares ───────────────────────────────────────────────────────
 
 /** Default funding against pledged shares; RBI caps individual loans at 60%. */
-export const SHARE_LTV = 0.5;
+export const SHARE_LTV = 0.6;
 const SHARE_LTV_MAX = 0.6;
 const SHARE_LTV_MIN = 0.2;
 const MIN_SHARE_LOAN = 25_000;
