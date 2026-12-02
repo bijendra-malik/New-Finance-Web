@@ -118,7 +118,7 @@ export const AmountField = ({
         />
       </div>
       <FieldError>{error}</FieldError>
-      {!error && words && <p className="mt-1 text-[11px] leading-4 text-slate-400">{words}</p>}
+      {!error && words && <p className="mt-1 text-[11px] font-medium leading-4 text-(--brand-blue)">{words}</p>}
     </div>
   );
 };
