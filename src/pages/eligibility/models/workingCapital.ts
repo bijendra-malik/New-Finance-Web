@@ -35,13 +35,17 @@ export const workingCapitalEligibility = (input: WorkingCapitalInput): Eligibili
   const currentAssets = stock + debtors;
   const workingCapitalGap = currentAssets - otherCurrentLiabilities;
 
-  const turnoverLimit = roundTo(turnover * WC_TURNOVER_NORM, 1000);
+  // Round to the rupee before flooring so float error cannot shave a thousand off.
+  const turnoverLimit = roundTo(Math.round(turnover * WC_TURNOVER_NORM), 1000);
   const drawingPower = roundTo(
-    Math.max(0, stock * (1 - STOCK_MARGIN) + debtors * (1 - DEBTOR_MARGIN)),
+    Math.round(Math.max(0, stock * (1 - STOCK_MARGIN) + debtors * (1 - DEBTOR_MARGIN))),
     1000,
   );
-  const mpbfMethodI = roundTo(Math.max(0, MPBF_SHARE * workingCapitalGap), 1000);
-  const mpbfMethodII = roundTo(Math.max(0, MPBF_SHARE * currentAssets - otherCurrentLiabilities), 1000);
+  const mpbfMethodI = roundTo(Math.round(Math.max(0, MPBF_SHARE * workingCapitalGap)), 1000);
+  const mpbfMethodII = roundTo(
+    Math.round(Math.max(0, MPBF_SHARE * currentAssets - otherCurrentLiabilities)),
+    1000,
+  );
   const mpbf = Math.min(mpbfMethodI, mpbfMethodII);
   const hasBalanceSheet = currentAssets > 0 || otherCurrentLiabilities > 0;
 

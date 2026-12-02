@@ -49,9 +49,10 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
   const currentLiabilities = Math.max(0, input.currentLiabilities ?? 0);
   const hasBalanceSheet = currentAssets > 0 || currentLiabilities > 0;
   const gap = Math.max(0, currentAssets - currentLiabilities);
-  const turnoverLimit = roundTo(turnover * (pct / 100), 1000);
+  // Round to the rupee before flooring so float error cannot shave a thousand off.
+  const turnoverLimit = roundTo(Math.round(turnover * (pct / 100)), 1000);
   // Working capital requirement less the borrower's margin contribution.
-  const financed = roundTo(gap * (1 - marginPct / 100), 1000);
+  const financed = roundTo(Math.round(gap * (1 - marginPct / 100)), 1000);
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
 
   if (mode === "workingCapital" && !hasBalanceSheet) {
