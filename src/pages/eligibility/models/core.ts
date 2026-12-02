@@ -28,11 +28,7 @@ export const WC_TURNOVER_REQUIREMENT = 0.25;
 export const WC_BANK_SHARE = 0.75;
 export const WC_TURNOVER_NORM = WC_TURNOVER_REQUIREMENT * WC_BANK_SHARE;
 
-export const GOLD_LTV_SLABS = [
-  { upTo: 2_50_000, ltv: 0.85 },
-  { upTo: 5_00_000, ltv: 0.8 },
-  { upTo: Number.POSITIVE_INFINITY, ltv: 0.75 },
-] as const;
+export const GOLD_LTV = 0.7;
 
 export interface ProductSpec {
   key: string;
@@ -196,11 +192,7 @@ export const assetLtvFor = (
   return Math.max(0.3, ltv);
 };
 
-export const goldLtvFor = (value: number): number => {
-  if (value <= 0) return 0;
-  const slab = GOLD_LTV_SLABS.find(({ upTo, ltv }) => value * ltv <= upTo);
-  return slab ? slab.ltv : 0.75;
-};
+export const goldLtvFor = (value: number): number => (value > 0 ? GOLD_LTV : 0);
 
 export const holding = (headlineLabel: string, message: string, suggestions: string[]): EligibilityOutcome => ({
   eligible: false,
