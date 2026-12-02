@@ -14,6 +14,26 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
   <>
     {product.family === "gold" && (
       <div className="space-y-5">
+        <div>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Gold purity</p>
+          <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
+            {CARATS.map((carat) => {
+              const active = carat === form.goldCarat;
+              return (
+                <button
+                  key={carat}
+                  type="button"
+                  onClick={() => set("goldCarat", carat)}
+                  aria-pressed={active}
+                  className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
+                    }`}
+                >
+                  {carat}K
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <FieldLabel htmlFor="elig-gold-weight" required>Gold weight (grams)</FieldLabel>
@@ -40,27 +60,6 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             hint="Today's Rate For This Purity"
             required
           />
-        </div>
-
-        <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Gold purity</p>
-          <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
-            {CARATS.map((carat) => {
-              const active = carat === form.goldCarat;
-              return (
-                <button
-                  key={carat}
-                  type="button"
-                  onClick={() => set("goldCarat", carat)}
-                  aria-pressed={active}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
-                    }`}
-                >
-                  {carat}K
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -102,24 +101,6 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             required
           />
           <AmountField
-            id="elig-share-income"
-            label="Monthly Net Income (optional)"
-            value={form.monthlyIncome}
-            onChange={(next) => set("monthlyIncome", next)}
-            placeholder="e.g. 1,00,000"
-            hint="Caps The Loan At What You Repay"
-          />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-share-lender-limit"
-            label="Lender's maximum limit (optional)"
-            value={form.shareLenderLimit}
-            onChange={(next) => set("shareLenderLimit", next)}
-            placeholder="e.g. 20,00,000"
-            hint="Scheme Cap For This Portfolio"
-          />
-          <AmountField
             id="elig-share-exposure"
             label="Existing loan against these shares (optional)"
             value={form.shareExposure}
@@ -128,16 +109,25 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             hint="Deducted From The Limit"
           />
         </div>
-        <AmountField
-          id="elig-share-emi"
-          label="Total Existing Monthly EMI"
-          value={form.existingEmi}
-          onChange={(next) => set("existingEmi", next)}
-          error={errors.existingEmi}
-          placeholder="e.g. 8,000"
-          hint="Enter 0 If You Have No EMI"
-          required
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AmountField
+            id="elig-share-income"
+            label="Monthly Net Income (optional)"
+            value={form.monthlyIncome}
+            onChange={(next) => set("monthlyIncome", next)}
+            placeholder="e.g. 1,00,000"
+            hint="Caps The Loan At What You Repay"
+          />
+          <AmountField
+            id="elig-share-emi"
+            label="Total Existing Monthly EMI (optional)"
+            value={form.existingEmi}
+            onChange={(next) => set("existingEmi", next)}
+            error={errors.existingEmi}
+            placeholder="e.g. 8,000"
+            hint="Enter 0 If You Have No EMI"
+          />
+        </div>
       </div>
     )}
 
