@@ -84,7 +84,7 @@ export const termEligibility = (input: TermInput): EligibilityOutcome => {
     caps.push({
       key: "asset",
       label: assetLabel,
-      value: roundTo(secured, 1000),
+      value: roundTo(Math.round(secured), 1000),
     });
   }
 

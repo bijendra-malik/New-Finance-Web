@@ -66,7 +66,7 @@ export const lrdEligibility = (input: LrdInput): EligibilityOutcome => {
   const annualRent = rent * 12;
   const discountedRent = presentValueOfAnnuity(supportedEmi, roi, leaseMonths);
   const rentalLimit = roundTo(discountedRent, 1000);
-  const propertyLimit = roundTo(propertyValue * ltv, 1000);
+  const propertyLimit = roundTo(Math.round(propertyValue * ltv), 1000);
   const caps: Cap[] = [
     { key: "lease", label: "Loan supported by the rent", value: rentalLimit },
     { key: "asset", label: "Loan supported by the property", value: propertyLimit },

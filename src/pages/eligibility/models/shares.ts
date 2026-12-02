@@ -41,7 +41,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
   const exposure = Math.max(0, input.existingExposure ?? 0);
 
   const caps: Cap[] = [
-    { key: "asset", label: "Loan supported by the pledged shares", value: roundTo(value * ltv, 1000) },
+    { key: "asset", label: "Loan supported by the pledged shares", value: roundTo(Math.round(value * ltv), 1000) },
   ];
 
   if (income > 0) {

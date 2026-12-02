@@ -50,7 +50,7 @@ export const educationEligibility = (input: EducationInput): EligibilityOutcome 
   }
 
   const netCost = Math.max(0, cost - scholarships);
-  const value = roundTo(netCost * SECURED_LTV, 1000);
+  const value = roundTo(Math.round(netCost * SECURED_LTV), 1000);
 
   const income = Math.max(0, input.coApplicantIncome ?? 0);
   const existing = Math.max(0, input.existingEmi ?? 0);
