@@ -142,7 +142,7 @@ const EMICalculatorPage = () => {
         breadcrumb="EMI Calculator"
         title="Know Your EMI"
         highlight="Before You Borrow"
-        tagline="Set the amount, rate and tenure — your monthly instalment, total interest and year-by-year schedule update as you go."
+        tagline="Set the amount, rate and tenure, then estimate to see your monthly instalment, total interest and year-by-year schedule."
       />
 
       <Container>
@@ -211,7 +211,7 @@ const EMICalculatorPage = () => {
                             The loan amount, before interest.
                           </p>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="ml-auto flex items-center gap-2">
                           <div
                             className="flex items-center gap-1 rounded-xl border bg-white px-2.5 py-1.5"
                             style={{ borderColor: T.emerald }}
@@ -255,7 +255,7 @@ const EMICalculatorPage = () => {
                           </p>
                         </div>
                         <div
-                          className="flex items-center gap-1 rounded-xl border bg-white px-2.5 py-1.5"
+                          className="ml-auto flex items-center gap-1 rounded-xl border bg-white px-2.5 py-1.5"
                           style={{ borderColor: T.rust }}
                         >
                           <input
@@ -296,7 +296,7 @@ const EMICalculatorPage = () => {
                             A longer tenure lowers the EMI but costs more in interest.
                           </p>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="ml-auto flex items-center gap-2">
                           <div
                             className="flex items-center rounded-xl border bg-white px-2.5 py-1.5"
                             style={{ borderColor: T.limeDark }}
@@ -386,7 +386,7 @@ const EMICalculatorPage = () => {
                     boxShadow: "0 26px 60px -32px rgba(4,78,116,0.75)",
                   }}
                 >
-                  <div className="flex h-full flex-col justify-between gap-5 p-5 md:p-6">
+                  <div className="flex h-full flex-col gap-5 p-5 md:p-6">
                     {/* Headline */}
                     <div>
                       <div className="flex items-center justify-between gap-3">
@@ -410,7 +410,7 @@ const EMICalculatorPage = () => {
                     </div>
 
                     {/* Split of every payment — ring chart */}
-                    <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
+                    <div className="flex flex-1 flex-col items-center justify-center gap-5 sm:flex-row sm:gap-6">
                       <div className="relative h-36 w-36 shrink-0">
                         <svg
                           viewBox="0 0 100 100"
