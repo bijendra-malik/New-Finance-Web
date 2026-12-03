@@ -15,7 +15,7 @@ import { AmountField, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, SelectWithO
 import { buildProductSections } from "./receiptSections";
 import { applyBalanceTransfer } from "../../../../../api/loanApplications";
 import type { BalanceTransferApplication } from "../../../../../api/loanApplications";
-import { exposureState } from "../../shared/exposure";
+import { exposureState, validateExistingExposure } from "../../shared/exposure";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's BalanceTransfer document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { BalanceTransferApplication } from "../../../../../api/loanApplications";
@@ -127,10 +127,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
       if(tu<1000) e.topUpAmount="Minimum top-up amount is ₹1,000";
       else if(tu>1000000000) e.topUpAmount="Top-up amount cannot exceed ₹1,00,00,00,000";
     }
-    if(!draft.existingEMI.trim()) e.existingEMI="Existing Total EMI is required (enter 0 if none)";
-    if(!draft.existingLoanAmount.trim()) e.existingLoanAmount="Existing Loan Amount is required (enter 0 if none)";
-    else if(parseInt(draft.existingEMI)>parseInt(draft.existingLoanAmount)) e.existingEMI="Existing Total EMI cannot be greater than Existing Loan Amount (Total)";
-    if((pillBanksSelected||pillLoanTypesSelected)&&!hasExposure) e.existingEMI="Since existing loan banks/types are selected, existing EMI or existing loan amount must be greater than 0 (unselect both if you have no existing loans)";
+    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
 
     if(!draft.employmentType) e.employmentType="Employment type is required";
 

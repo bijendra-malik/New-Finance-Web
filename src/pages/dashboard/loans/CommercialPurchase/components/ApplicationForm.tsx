@@ -15,7 +15,7 @@ import { AmountField, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, PincodeInpu
 import { buildProductSections } from "./receiptSections";
 import { applyCommercialPurchase } from "../../../../../api/loanApplications";
 import type { CommercialPurchaseApplication } from "../../../../../api/loanApplications";
-import { exposureState } from "../../shared/exposure";
+import { exposureState, validateExistingExposure } from "../../shared/exposure";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's CommercialPurchase document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { CommercialPurchaseApplication } from "../../../../../api/loanApplications";
@@ -132,10 +132,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
     if(!draft.buyingPropertyPincode) e.buyingPropertyPincode="Buying property pincode is required";
     else if(!/^[1-9]\d{5}$/.test(draft.buyingPropertyPincode)) e.buyingPropertyPincode="Enter valid 6-digit pincode";
 
-    if(!draft.existingEMI.trim()) e.existingEMI="Existing Total EMI is required (enter 0 if none)";
-    if(!draft.existingLoanAmount.trim()) e.existingLoanAmount="Existing Loan Amount is required (enter 0 if none)";
-    else if(parseInt(draft.existingEMI)>parseInt(draft.existingLoanAmount)) e.existingEMI="Existing Total EMI cannot be greater than Existing Loan Amount (Total)";
-    if((pillBanksSelected||pillLoanTypesSelected)&&!hasExposure) e.existingEMI="Since existing loan banks/types are selected, existing EMI or existing loan amount must be greater than 0 (unselect both if you have no existing loans)";
+    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
 
     if(!draft.employmentType) e.employmentType="Employment type is required";
     validateEmployment(draft, e);
