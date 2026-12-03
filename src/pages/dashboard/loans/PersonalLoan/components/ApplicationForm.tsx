@@ -9,10 +9,10 @@ import { useMasters } from "../../../../../hooks/useMasters";
 import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
 import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
+import { salariedEmploymentPayload, validateSalariedEmployment } from "../../../../../components/form/employmentForm";
 import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
 import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { formatIndianNumber } from "../../../../../utils/formatters";
-import { COMPANY_NAME_REGEX, stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
+import { stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
 import {
   AmountField, FieldLabel, FormCard, SelectField,
 SelectWithOther, TenureYearsField, TextField,
@@ -78,22 +78,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       e.existingEMI = "Since existing loan banks/types are selected, existing EMI or existing loan amount must be greater than 0 (unselect both if you have no existing loans)";
 
     if (!draft.employmentType) e.employmentType = "Employment type is required";
-    if (draft.employmentType === SALARIED) {
-      if (!draft.companyName.trim()) e.companyName = "Company name is required";
-      else if (!COMPANY_NAME_REGEX.test(draft.companyName.trim())) e.companyName = "Enter a valid company name";
-      if (!draft.companyType) e.companyType = "Company type is required";
-      else if (draft.companyType === OTHER_OPTION && !draft.companyTypeOther.trim()) e.companyTypeOther = "Please mention company type";
-      if (!draft.monthlyNetSalary) e.monthlyNetSalary = "Monthly net salary is required";
-      else if (draft.monthlyNetSalary < 12000) e.monthlyNetSalary = "Monthly net salary must be at least ₹12,000";
-      // 70% FOIR rule — total EMI must stay under 70% of net salary.
-      else if (parseInt(draft.existingEMI) >= draft.monthlyNetSalary * 0.7)
-        e.existingEMI = `Total monthly EMI should not be more than ₹${formatIndianNumber(String(Math.floor(draft.monthlyNetSalary * 0.7)))}`;
-      if (!draft.salaryReceivedAs) e.salaryReceivedAs = "Select how salary is received";
-      else if (draft.salaryReceivedAs !== "Cash") {
-        if (!draft.salaryBankName) e.salaryBankName = "Select salary bank name";
-        else if (draft.salaryBankName === OTHER_OPTION && !draft.salaryBankNameOther.trim()) e.salaryBankNameOther = "Please mention salary bank name";
-      }
-    }
+    validateSalariedEmployment(draft, e);
 
     validatePersonalDetails(draft, e, { maxAge: 65 });
     Object.assign(e, mismatchErrors(draft));
@@ -106,6 +91,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       if (form.existingBanksOther.length > 0) {
         await Promise.allSettled(form.existingBanksOther.map(b => addCustomBankName(b)));
       }
+      const { monthlyNetSalary, ...employment } = salariedEmploymentPayload(form);
       const res = await applyPersonalLoan({
         product: "personal",
         fullName: form.fullName, mobile: form.mobile, email: form.email,
@@ -113,16 +99,9 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         state: form.state, city: form.city, pincode: form.pincode,
         residenceStatus: form.residenceStatus === OTHER_OPTION ? OTHER_OPTION : form.residenceStatus,
         residenceStatusOther: form.residenceStatus === OTHER_OPTION ? (form.residenceStatusOther.trim() || undefined) : undefined,
-        employmentType: form.employmentType, companyName: form.companyName,
-        companyType: form.companyType === OTHER_OPTION ? OTHER_OPTION : form.companyType,
-        companyTypeOther: form.companyType === OTHER_OPTION ? (form.companyTypeOther.trim() || undefined) : undefined,
-        monthlySalary: form.monthlyNetSalary, salaryReceivedAs: form.salaryReceivedAs,
-        salaryBankName: form.salaryReceivedAs !== "Cash"
-          ? (form.salaryBankName === OTHER_OPTION ? OTHER_OPTION : form.salaryBankName)
-          : undefined,
-        salaryBankNameOther: form.salaryReceivedAs !== "Cash"
-          ? (form.salaryBankName === OTHER_OPTION ? (form.salaryBankNameOther.trim() || undefined) : undefined)
-          : undefined,
+        employmentType: form.employmentType,
+        ...employment,
+        monthlySalary: monthlyNetSalary,
         loanAmount: form.loanAmount,
         loanTenure: form.loanTenureYears,
         existingEMI: parseInt(form.existingEMI) || 0, existingLoanAmount: parseInt(form.existingLoanAmount) || 0,

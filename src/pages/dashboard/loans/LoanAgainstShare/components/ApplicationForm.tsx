@@ -220,13 +220,14 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
           datePickerPortalId="las-business-established-datepicker-portal"
           loadCities={loadCities}
           onPincodeResolved={r => onPincodeResolved("business", r)}
-          salaryError={errors.monthlyNetSalary || (form.monthlyNetSalary > 0 && form.monthlyNetSalary < 12000 ? "Monthly net salary must be at least ₹12,000" : undefined)}
+          salaryLabel="Monthly Net Income"
+          salaryError={errors.monthlyNetSalary || (form.monthlyNetSalary > 0 && form.monthlyNetSalary < 12000 ? "Monthly net income must be at least ₹12,000" : undefined)}
         />
       </FormCard>
 
       <ExistingLoanExposureSection form={form} set={(key, value) => set(key, value)} errors={errors}
         mergeForm={patch => setForm(p => ({ ...p, ...patch }))}
-        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} />
+        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} emiLabel="Total Existing Monthly EMI" />
 
       <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
         onPincodeResolved={r=>onPincodeResolved("residence",r)}

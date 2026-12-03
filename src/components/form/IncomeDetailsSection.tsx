@@ -42,12 +42,14 @@ interface IncomeDetailsSectionProps {
   loadCities: (state: string) => string[];
   onPincodeResolved: (r: { pincode: string; state: string; city: string }) => void;
   salaryError?: string;
+  salaryLabel?: string;
 }
 
 const IncomeDetailsSection = ({
   form, errors, set, masters, employmentTypeOptions, onEmploymentTypeChange,
   onClearTransactionBanks, transactionBankOptions, addTransactionBank, removeTransactionBank,
   datePickerPortalId, loadCities, onPincodeResolved, salaryError,
+  salaryLabel = "Monthly Net Salary",
 }: IncomeDetailsSectionProps) => (
   <div className={FORM.grid}>
     {form.employmentType === SELF_EMPLOYED_BUSINESS && (
@@ -73,7 +75,7 @@ const IncomeDetailsSection = ({
         otherValue={form.companyTypeOther} onOtherChange={v => set("companyTypeOther", v)}
         otherPlaceholder="Enter company type" otherErr={errors.companyTypeOther}
       />
-      <div id="monthlyNetSalary"><FieldLabel label="Monthly Net Salary" required />
+      <div id="monthlyNetSalary"><FieldLabel label={salaryLabel} required />
         <AmountField value={form.monthlyNetSalary === 0 ? "" : String(form.monthlyNetSalary)} onChange={v => set("monthlyNetSalary", parseInt(v) || 0)} placeholder="Enter Amount In INR"
           err={salaryError ?? errors.monthlyNetSalary} />
       </div>

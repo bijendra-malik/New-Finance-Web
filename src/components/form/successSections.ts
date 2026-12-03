@@ -85,6 +85,8 @@ interface CommonApp {
 interface SuccessSectionOptions {
   loanSectionTitle?: string;
   amountLabel?: string;
+  incomeLabel?: string;
+  existingEmiLabel?: string;
   extraLoanRows?: SuccessRow[];
   productSection?: Pick<SuccessSection, "title" | "rows">;
   extraSections?: SuccessSection[];
@@ -137,7 +139,7 @@ export const buildSuccessSections = (app: CommonApp, opts: SuccessSectionOptions
     employment.push(
       { label: "Company Name", value: app.companyName },
       { label: "Company Type", value: resolveOther(app.companyType, app.companyTypeOther) },
-      { label: "Monthly Net Salary", value: (app.monthlyNetSalary ?? app.monthlySalary) ? fmtINR(app.monthlyNetSalary ?? app.monthlySalary) : undefined },
+      { label: opts.incomeLabel ?? "Monthly Net Salary", value: (app.monthlyNetSalary ?? app.monthlySalary) ? fmtINR(app.monthlyNetSalary ?? app.monthlySalary) : undefined },
       { label: "Salary Received As", value: app.salaryReceivedAs },
       { label: "Salary Bank", value: app.salaryBankName },
     );
@@ -189,7 +191,7 @@ export const buildSuccessSections = (app: CommonApp, opts: SuccessSectionOptions
   sections.push({
     title: "Existing Loan Obligations",
     rows: [
-      { label: "Existing Total EMI", value: fmtINR(app.existingEMI), force: true },
+      { label: opts.existingEmiLabel ?? "Existing Total EMI", value: fmtINR(app.existingEMI), force: true },
       ...(collectsBanks ? [{ label: "Existing Banks", value: fmtList(banks) }] : []),
       { label: "Existing Loan Amount", value: fmtINR(app.existingLoanAmount), force: true },
       ...(collectsLoanTypes ? [{ label: "Existing Loan Types", value: fmtList(loanTypes) }] : []),

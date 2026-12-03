@@ -4,6 +4,8 @@ import type { LoanAgainstShareApplication } from "../../../../../api/loanApplica
 
 export const buildProductSections = (app: LoanAgainstShareApplication) =>
   buildSuccessSections(app, {
+    incomeLabel: "Monthly Net Income",
+    existingEmiLabel: "Total Existing Monthly EMI",
     productSection: {
       title: "Share Portfolio Details",
       rows: [

@@ -49,8 +49,21 @@ export interface EmploymentFormValues {
   existingEMI: string;
 }
 
-export const validateEmployment = (
-  draft: EmploymentFormValues,
+export type SalariedEmploymentValues = Pick<
+  EmploymentFormValues,
+  | "employmentType"
+  | "companyName"
+  | "companyType"
+  | "companyTypeOther"
+  | "monthlyNetSalary"
+  | "salaryReceivedAs"
+  | "salaryBankName"
+  | "salaryBankNameOther"
+  | "existingEMI"
+>;
+
+export const validateSalariedEmployment = (
+  draft: SalariedEmploymentValues,
   e: Partial<Record<string, string>>,
 ): void => {
   if (draft.employmentType === SALARIED) {
@@ -68,6 +81,13 @@ export const validateEmployment = (
       else if (draft.salaryBankName === OTHER_OPTION && !draft.salaryBankNameOther.trim()) e.salaryBankNameOther = "Please mention salary bank name";
     }
   }
+};
+
+export const validateEmployment = (
+  draft: EmploymentFormValues,
+  e: Partial<Record<string, string>>,
+): void => {
+  validateSalariedEmployment(draft, e);
 
   if (draft.employmentType === SELF_EMPLOYED_BUSINESS) {
     if (!draft.businessName.trim()) e.businessName = "Company full name is required";
@@ -203,22 +223,36 @@ export interface EmploymentPayload {
   businessPlaceStatusOther?: string;
 }
 
+export interface SalariedEmploymentPayload {
+  companyName?: string;
+  companyType?: string;
+  companyTypeOther?: string;
+  monthlyNetSalary?: number;
+  salaryReceivedAs?: string;
+  salaryBankName?: string;
+  salaryBankNameOther?: string;
+}
+
+export const salariedEmploymentPayload = (form: SalariedEmploymentValues): SalariedEmploymentPayload => ({
+  companyName: form.employmentType === SALARIED ? form.companyName : undefined,
+  companyType: form.employmentType === SALARIED
+    ? (form.companyType === OTHER_OPTION ? OTHER_OPTION : form.companyType)
+    : undefined,
+  companyTypeOther: form.employmentType === SALARIED
+    ? (form.companyType === OTHER_OPTION ? (form.companyTypeOther.trim() || undefined) : undefined)
+    : undefined,
+  monthlyNetSalary: form.employmentType === SALARIED ? form.monthlyNetSalary : undefined,
+  salaryReceivedAs: form.employmentType === SALARIED ? form.salaryReceivedAs : undefined,
+  salaryBankName: form.employmentType === SALARIED && form.salaryReceivedAs !== "Cash"
+    ? (form.salaryBankName === OTHER_OPTION ? OTHER_OPTION : form.salaryBankName)
+    : undefined,
+  salaryBankNameOther: form.employmentType === SALARIED && form.salaryReceivedAs !== "Cash"
+    ? (form.salaryBankName === OTHER_OPTION ? (form.salaryBankNameOther.trim() || undefined) : undefined)
+    : undefined,
+});
+
 export const employmentPayload = (form: EmploymentFormValues): EmploymentPayload => ({
-  companyName:form.employmentType===SALARIED?form.companyName:undefined,
-  companyType:form.employmentType===SALARIED
-  ?(form.companyType===OTHER_OPTION?OTHER_OPTION:form.companyType)
-  :undefined,
-  companyTypeOther:form.employmentType===SALARIED
-  ?(form.companyType===OTHER_OPTION?(form.companyTypeOther.trim()||undefined):undefined)
-  :undefined,
-  monthlyNetSalary:form.employmentType===SALARIED?form.monthlyNetSalary:undefined,
-  salaryReceivedAs:form.employmentType===SALARIED?form.salaryReceivedAs:undefined,
-  salaryBankName:form.employmentType===SALARIED&&form.salaryReceivedAs!=="Cash"
-  ?(form.salaryBankName===OTHER_OPTION?OTHER_OPTION:form.salaryBankName)
-  :undefined,
-  salaryBankNameOther:form.employmentType===SALARIED&&form.salaryReceivedAs!=="Cash"
-  ?(form.salaryBankName===OTHER_OPTION?(form.salaryBankNameOther.trim()||undefined):undefined)
-  :undefined,
+  ...salariedEmploymentPayload(form),
   businessName:form.employmentType===SELF_EMPLOYED_BUSINESS?form.businessName:undefined,
   businessType:form.employmentType===SELF_EMPLOYED_BUSINESS
   ?(form.businessType===OTHER_OPTION?OTHER_OPTION:form.businessType)
