@@ -390,7 +390,7 @@ const EligibilityCalculatorPage = () => {
   const capacityCap = caps.find((cap) => cap.key === "foir");
   const securityCap = caps.find((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
   const capStats: ResultStat[] = caps.map((cap) => ({
-    label: cap.label,
+    label: cap.key === "foir" ? "Your Eligibility" : cap.label,
     value: formatINRRounded(cap.value),
   }));
 
