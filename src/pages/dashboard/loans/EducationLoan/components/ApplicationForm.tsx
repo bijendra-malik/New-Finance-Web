@@ -18,7 +18,7 @@ import { buildProductSections } from "./receiptSections";
 import { applyEducationLoan } from "../../../../../api/loanApplications";
 import type { EducationLoanApplication } from "../../../../../api/loanApplications";
 import { PAN_REGEX, MOBILE_REGEX, NAME_REGEX, stripOther, validateLoanAmount, validateTenure } from "../../../../../utils/validation";
-import { exposureState } from "../../shared/exposure";
+import { exposureState, validateExistingExposure } from "../../shared/exposure";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's EducationLoan document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { EducationLoanApplication } from "../../../../../api/loanApplications";
@@ -159,10 +159,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
 
     validateEmployment(draft, e);
 
-    if(!draft.existingEMI.trim()) e.existingEMI="Existing Total EMI is required (enter 0 if none)";
-    if(!draft.existingLoanAmount.trim()) e.existingLoanAmount="Existing Loan Amount is required (enter 0 if none)";
-    else if(parseInt(draft.existingEMI)>parseInt(draft.existingLoanAmount)) e.existingEMI="Existing Total EMI cannot be greater than Existing Loan Amount (Total)";
-    if((pillBanksSelected||pillLoanTypesSelected)&&!hasExposure) e.existingEMI="Since existing loan banks/types are selected, existing EMI or existing loan amount must be greater than 0 (unselect both if you have no existing loans)";
+    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
 
     // ── Student ──
     if(!draft.fullName.trim()) e.fullName="Name is required";

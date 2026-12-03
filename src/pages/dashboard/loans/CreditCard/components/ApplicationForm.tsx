@@ -9,6 +9,7 @@ import { useLoanApplicationForm } from "../../../../../components/form/useLoanAp
 import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
 import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSection";
 import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
+import { validateExistingExposure } from "../../shared/exposure";
 import { PAN_REGEX, GSTIN_REGEX, stripOther, validatePersonalDetails, COMPANY_NAME_REGEX } from "../../../../../utils/validation";
 import { FieldLabel, FormCard, SelectField, SelectWithOther } from "../../../../../components/form/FormControls";
 import { buildProductSections } from "./receiptSections";
@@ -121,9 +122,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
     if(!draft.hasActiveCard) e.hasActiveCard="Select whether you have an active credit card";
     if(!draft.applyForBank) e.applyForBank="Select the bank you wish to apply for";
     else if(draft.applyForBank===OTHER_OPTION&&!draft.applyForBankOther.trim()) e.applyForBankOther="Please mention bank name";
-    if(!draft.existingEMI.trim()) e.existingEMI="Existing Total EMI is required (enter 0 if none)";
-    if(!draft.existingLoanAmount.trim()) e.existingLoanAmount="Existing Loan Amount is required (enter 0 if none)";
-    else if(parseInt(draft.existingEMI)>parseInt(draft.existingLoanAmount)) e.existingEMI="Existing Total EMI cannot be greater than Existing Loan Amount (Total)";
+    validateExistingExposure(draft, e);
 
     if(!draft.employmentType) e.employmentType="Employment type is required";
 
