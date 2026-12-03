@@ -70,9 +70,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
 
     validateTenure(draft, e, PERSONAL_LOAN_MAX_TENURE_YEARS);
 
-    validateExistingExposure(draft, e);
-    if ((pillBanksSelected || pillLoanTypesSelected) && !hasExposure)
-      e.existingEMI = "Since existing loan banks/types are selected, existing EMI or existing loan amount must be greater than 0 (unselect both if you have no existing loans)";
+    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
 
     if (!draft.employmentType) e.employmentType = "Employment type is required";
     validateSalariedEmployment(draft, e);
