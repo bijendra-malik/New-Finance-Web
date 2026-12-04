@@ -195,6 +195,8 @@ const EligibilityCalculatorPage = () => {
         months: tenure,
         monthlyIncome: num(form.monthlyIncome),
         existingEmi: num(form.existingEmi),
+        coApplicantIncome: num(form.coApplicantIncome),
+        coApplicantEmi: num(form.coApplicantEmi),
         creditScore: num(form.creditScore),
       });
     }
@@ -217,6 +219,8 @@ const EligibilityCalculatorPage = () => {
         marketValue: num(form.shareValue),
         monthlyIncome: num(form.monthlyIncome),
         existingEmi: num(form.existingEmi),
+        coApplicantIncome: num(form.coApplicantIncome),
+        coApplicantEmi: num(form.coApplicantEmi),
         months: tenure,
         creditScore: num(form.creditScore),
         existingExposure: num(form.shareExposure),
