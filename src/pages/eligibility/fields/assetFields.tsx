@@ -112,20 +112,23 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-share-income"
-            label="Monthly Net Income (optional)"
+            label="Monthly Net Income"
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
+            error={errors.monthlyIncome}
             placeholder="e.g. 1,00,000"
             hint="Caps The Loan At What You Repay"
+            required
           />
           <AmountField
             id="elig-share-emi"
-            label="Total Existing Monthly EMI (optional)"
+            label="Total Existing Monthly EMI"
             value={form.existingEmi}
             onChange={(next) => set("existingEmi", next)}
             error={errors.existingEmi}
             placeholder="e.g. 8,000"
             hint="Enter 0 If You Have No EMI"
+            required
           />
         </div>
       </div>
