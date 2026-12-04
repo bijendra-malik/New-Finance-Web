@@ -266,6 +266,7 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "education") {
       if (num(form.eduFees) <= 0) next.eduFees = "Enter the course fees";
+      if (num(form.monthlyIncome) <= 0) next.monthlyIncome = "Enter the guardian's monthly net income";
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "project") {
@@ -385,7 +386,7 @@ const EligibilityCalculatorPage = () => {
 
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
   const shownHeadline = result?.outcome.headline ?? 0;
-  const shownHeadlineLabel = result?.outcome.eligible ? "A Bank or NBFC may offer" : "Your estimate";
+  const shownHeadlineLabel = result?.outcome.eligible ? "A Bank or NBFC may offer" : "Your Estimate";
   const shownEmi = result?.outcome.monthly ?? 0;
   const capacityCap = caps.find((cap) => cap.key === "foir");
   const securityCap = caps.find((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
@@ -623,7 +624,7 @@ const EligibilityCalculatorPage = () => {
                       onClick={editDetails}
                       className="flex-1 cursor-pointer rounded-xl border border-(--brand-navy-22) bg-white px-5 py-3.5 text-sm font-bold text-(--brand-navy) transition-colors hover:border-(--brand-navy-44) hover:bg-(--brand-navy-14)"
                     >
-                      {result.outcome.eligible ? "Change details" : "Try again"}
+                      {result.outcome.eligible ? "Change Details" : "Try Again"}
                     </button>
                   </div>
 
@@ -778,7 +779,7 @@ const EligibilityCalculatorPage = () => {
                   aria-busy={submitting}
                   className="w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-4 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                 >
-                  {submitting ? "Checking…" : "Check my eligibility"}
+                  {submitting ? "Checking..." : "Check My Eligibility"}
                 </button>
                 <p className="mt-3 text-center text-[11.5px] text-slate-400">
                   Free and instant. No documents needed for this estimate.

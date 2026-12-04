@@ -55,8 +55,10 @@ const EducationFields = ({ product, form, errors, set }: Props) => (
             label="Co-applicant Income (guardian)"
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
+            error={errors.monthlyIncome}
             placeholder="e.g. 80,000"
             hint="Guardian's Monthly Net Income"
+            required
           />
           <AmountField
             id="elig-edu-emi"
