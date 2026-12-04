@@ -66,7 +66,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
         : "This income does not leave enough room for a new EMI.",
       [
         "Closing or part-pre-paying an existing loan frees up room for a share-backed loan.",
-        "Leave the income and EMI fields blank to value the loan on the shares alone.",
+        "Pledging a larger holding raises the loan the shares alone can support.",
       ],
     );
   }
@@ -78,7 +78,7 @@ export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
         exposure > 0 && grossLoan >= MIN_SHARE_LOAN
           ? `These shares support ${money(grossLoan)}, and ${money(exposure)} of existing exposure is already drawn against them.`
           : `A ${money(value)} holding supports less than the ${money(MIN_SHARE_LOAN)} most lenders will sanction against pledged shares.`,
-        ["Pledge a larger holding, or add a Monthly Net Income so repayment capacity sets the limit."],
+        ["Pledge a larger holding to reach the minimum ticket size."],
       ),
       caps,
       binding,
