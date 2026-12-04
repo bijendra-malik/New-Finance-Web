@@ -48,6 +48,9 @@ import EligibilityProductFields from "./productFields";
 
 type ResultStat = { label: string; value: string };
 
+const MIN_MONTHLY_INCOME = 1_000;
+const MIN_ANNUAL_INCOME = 12_000;
+
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
   const routeProduct = productBySlug(slug);
@@ -85,7 +88,6 @@ const EligibilityCalculatorPage = () => {
     product.key === "home" || product.key === "lap" || product.family === "commercial";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
-  const incomeError = `Enter your ${incomeLabel.toLowerCase()}`;
   // Self-employed applicants declare annual net profit; the models work in months.
   const annualProfit = product.family === "term" && occupation !== SALARIED;
   const monthlyIncomeValue = annualProfit ? num(form.monthlyIncome) / 12 : num(form.monthlyIncome);
@@ -244,8 +246,10 @@ const EligibilityCalculatorPage = () => {
     const next: Record<string, string> = {};
 
     if (product.family === "term") {
-      if (num(form.monthlyIncome) <= 0) {
-        next.monthlyIncome = incomeError;
+      if (num(form.monthlyIncome) < (annualProfit ? MIN_ANNUAL_INCOME : MIN_MONTHLY_INCOME)) {
+        next.monthlyIncome = annualProfit
+          ? `Enter an annual net profit of at least ${formatINRRounded(MIN_ANNUAL_INCOME)}`
+          : `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
       }
       if (product.asset && num(form[product.asset.field]) <= 0) {
         next[product.asset.field] = `Enter the ${product.asset.label.toLowerCase()}`;
@@ -266,7 +270,9 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "education") {
       if (num(form.eduFees) <= 0) next.eduFees = "Enter the course fees";
-      if (num(form.monthlyIncome) <= 0) next.monthlyIncome = "Enter the guardian's monthly net income";
+      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
+        next.monthlyIncome = `Enter the guardian's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
+      }
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "project") {
@@ -279,7 +285,9 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "commercial") {
       if (num(form.propertyValue) <= 0) next.propertyValue = "Enter the commercial property's market value";
-      if (num(form.monthlyIncome) <= 0) next.monthlyIncome = "Enter the applicant's monthly net income";
+      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
+        next.monthlyIncome = `Enter the applicant's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
+      }
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "turnover") {
@@ -291,7 +299,9 @@ const EligibilityCalculatorPage = () => {
     if (product.family === "gold") {
       if (num(form.goldGrams) <= 0) next.goldGrams = "Enter the gold weight in grams";
       if (num(form.goldRate) <= 0) next.goldRate = "Enter the rate per gram";
-      if (num(form.monthlyIncome) <= 0) next.monthlyIncome = "Enter your monthly net income";
+      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
+        next.monthlyIncome = `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
+      }
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "wc") {
@@ -302,6 +312,9 @@ const EligibilityCalculatorPage = () => {
     else if (score < 300 || score > 900) next.creditScore = "Credit scores run from 300 to 900";
     if (product.family === "share") {
       if (num(form.shareValue) <= 0) next.shareValue = "Enter the market value of the shares";
+      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
+        next.monthlyIncome = `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
+      }
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
 
