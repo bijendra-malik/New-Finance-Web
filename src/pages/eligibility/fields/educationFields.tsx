@@ -52,7 +52,7 @@ const EducationFields = ({ product, form, errors, set }: Props) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-edu-income"
-            label="Co-applicant Income (guardian)"
+            label="Guardian's Monthly Net Income"
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
             error={errors.monthlyIncome}
