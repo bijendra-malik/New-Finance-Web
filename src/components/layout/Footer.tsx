@@ -3,7 +3,7 @@ import {
   useEffect,
   useState,
   type CSSProperties,
-  type FormEvent,
+  type SyntheticEvent,
   type ReactNode,
 } from "react";
 import { Link } from "react-router-dom";
@@ -167,7 +167,7 @@ const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterError, setNewsletterError] = useState("");
 
-  const handleSubscribe = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubscribe = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     const value = newsletterEmail.trim();
     if (!value) {
