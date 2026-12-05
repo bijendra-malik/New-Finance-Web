@@ -228,7 +228,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           <p className="mt-2 text-[11.5px] leading-4 text-slate-500">
             {form.wcMethod === "turnover"
               ? `${Math.round(WC_TURNOVER_NORM * 10000) / 100}% of projected turnover sets the limit.`
-              : "Current assets less current liabilities, financed after your margin, capped by the turnover norm."
+              : "Current assets less current liabilities, financed after your margin."
             }
           </p>
         </div>
