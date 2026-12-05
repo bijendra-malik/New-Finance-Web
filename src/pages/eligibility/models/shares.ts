@@ -10,8 +10,6 @@ interface ShareInput {
   marketValue: number;
   monthlyIncome: number;
   existingEmi: number;
-  coApplicantIncome?: number;
-  coApplicantEmi?: number;
   months: number;
   creditScore?: number;
   ltvPct?: number;
@@ -20,8 +18,8 @@ interface ShareInput {
 
 export const shareEligibility = (input: ShareInput): EligibilityOutcome => {
   const { product } = input;
-  const income = Math.max(0, input.monthlyIncome) + Math.max(0, input.coApplicantIncome ?? 0);
-  const existing = Math.max(0, input.existingEmi) + Math.max(0, input.coApplicantEmi ?? 0);
+  const income = Math.max(0, input.monthlyIncome);
+  const existing = Math.max(0, input.existingEmi);
   const refusal = creditRefusal(input.creditScore, "Indicative loan against shares");
   if (refusal) return refusal;
   const roi = input.roi && input.roi > 0 ? input.roi : product.roi;
