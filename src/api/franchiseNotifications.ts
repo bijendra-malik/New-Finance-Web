@@ -1,6 +1,6 @@
 import axiosInstance from "./axiosInstance";
 import { franchisePortalError } from "./franchiseCustomers";
-import { asRecord } from "../utils/objects";
+import { asRecord, pickString } from "../utils/objects";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -39,16 +39,6 @@ interface FranchiseNotificationQuery {
 type Row = Record<string, unknown>;
 
 // ── Field readers ────────────────────────────────────────────────────────────
-
-const pickString = (record: Row | null, keys: readonly string[]): string | undefined => {
-  if (!record) return undefined;
-  for (const key of keys) {
-    const value = record[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
-    if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  }
-  return undefined;
-};
 
 const pickNumber = (record: Row | null, keys: readonly string[]): number | undefined => {
   if (!record) return undefined;

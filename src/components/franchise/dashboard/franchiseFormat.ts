@@ -1,19 +1,9 @@
 import type { FranchiseCustomerLoan } from "../../../api/franchiseCustomers";
 import { LOAN_PRODUCTS } from "../../../pages/franchise/loan-forms/loanCatalogue";
 import { formatMoney } from "../../../utils/formatters";
-import { asRecord } from "../../../utils/objects";
+import { asRecord, pickString } from "../../../utils/objects";
 
 type Row = Record<string, unknown>;
-
-const pickString = (record: Row | null, keys: readonly string[]): string | undefined => {
-  if (!record) return undefined;
-  for (const key of keys) {
-    const value = record[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
-    if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  }
-  return undefined;
-};
 
 const pickNumber = (record: Row | null, keys: readonly string[]): number | undefined => {
   if (!record) return undefined;
