@@ -4,31 +4,18 @@ import { AuthContext } from "./authContext";
 import { onAuthCleared } from "../utils/authEvents";
 import { resetSessionCaches } from "../utils/sessionReset";
 import { AUTH_TOKEN_KEY, AUTH_USER_KEY, purgeSessionCredentials } from "../utils/sessionCredentials";
+import { readStorage, writeStorage } from "../utils/storage";
 
-const readStoredToken = (): string | null => {
-  try {
-    return localStorage.getItem(AUTH_TOKEN_KEY);
-  } catch {
-    return null;
-  }
-};
+const readStoredToken = (): string | null => readStorage(AUTH_TOKEN_KEY);
 
 const readStoredUser = (): ApiUser | null => {
+  const raw = readStorage(AUTH_USER_KEY);
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(AUTH_USER_KEY);
-    if (!raw) return null;
     const parsed = JSON.parse(raw) as ApiUser;
     return parsed?._id ? parsed : null;
   } catch {
     return null;
-  }
-};
-
-const writeStorage = (key: string, value: string): void => {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // ignore storage errors so a full browser does not break the session
   }
 };
 
