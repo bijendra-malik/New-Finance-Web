@@ -21,7 +21,8 @@ interface TurnoverInput {
  * Turnover method: limit = turnover × assessment percentage.
  * Working-capital method: requirement = current assets − current liabilities,
  * financed amount = requirement × (1 − margin %).
- * Either way the lowest cap wins and existing facilities are deducted.
+ * The turnover norm only applies to the turnover method; existing facilities are
+ * deducted from the resulting limit either way.
  */
 export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome => {
   const { product } = input;
@@ -63,16 +64,10 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
     );
   }
 
-  const caps: Cap[] = [
-    { key: "turnover", label: "Turnover-based limit", value: turnoverLimit },
-  ];
-  if (mode === "workingCapital") {
-    caps.push({
-      key: "drawing",
-      label: "Working-capital gap after your margin",
-      value: financed,
-    });
-  }
+  const caps: Cap[] =
+    mode === "workingCapital"
+      ? [{ key: "drawing", label: "Working-capital gap after your margin", value: financed }]
+      : [{ key: "turnover", label: "Turnover-based limit", value: turnoverLimit }];
   const grossLimit = Math.min(...caps.map((cap) => cap.value));
   const value = Math.max(0, grossLimit - existingLimit);
   const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
@@ -110,7 +105,7 @@ export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome =>
     foir: null,
     message:
       (mode === "workingCapital"
-        ? "The turnover norm and the working-capital gap after your margin are compared, and the lower one sets the limit."
+        ? "The working-capital gap after your margin sets the limit."
         : "The turnover norm sets the limit.") +
       existingNote,
     suggestions: [],
