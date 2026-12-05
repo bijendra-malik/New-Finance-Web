@@ -2,7 +2,6 @@ import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import { AmountField, FieldLabel, FieldError } from "../fieldControls";
 import { CARATS, fieldClass } from "../formState";
-import CoApplicantFields from "./coApplicantFields";
 
 interface Props {
   product: ProductSpec;
@@ -85,16 +84,6 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
-        <CoApplicantFields
-          form={form}
-          set={set}
-          incomeField="coApplicantIncome"
-          id="elig-gold-coapplicant"
-          incomeLabel="Monthly Net Income (optional)"
-          incomeHint="Added To The Applicant's Income"
-          emiLabel="Total Existing Monthly EMI (optional)"
-          emiHint="Counted With The Applicant's EMIs"
-        />
       </div>
     )}
 
@@ -142,16 +131,6 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
-        <CoApplicantFields
-          form={form}
-          set={set}
-          incomeField="coApplicantIncome"
-          id="elig-share-coapplicant"
-          incomeLabel="Monthly Net Income (optional)"
-          incomeHint="Added To The Applicant's Income"
-          emiLabel="Total Existing Monthly EMI (optional)"
-          emiHint="Counted With The Applicant's EMIs"
-        />
       </div>
     )}
 
