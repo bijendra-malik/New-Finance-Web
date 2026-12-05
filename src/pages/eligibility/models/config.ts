@@ -1,4 +1,34 @@
-import type { ProductSpec } from "./core";
+export type ModelFamily =
+  | "term"
+  | "gold"
+  | "wc"
+  | "share"
+  | "lrd"
+  | "education"
+  | "project"
+  | "commercial"
+  | "turnover";
+
+export type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
+
+export interface ProductSpec {
+  key: string;
+  label: string;
+  family: ModelFamily;
+  roi: number;
+  maxTenureMonths: number;
+  asset?: {
+    field: AssetField;
+    label: string;
+    hint?: string;
+    ltv: number;
+    ltvSlabs?: readonly { upTo: number; ltv: number }[];
+    ltvByType?: Readonly<Record<string, number>>;
+    ltvForOtherType?: number;
+    cityAdjustment?: Readonly<Record<string, number>>;
+  };
+  unsecured?: boolean;
+}
 
 export const FOIR_CAP = 0.7;
 export const CREDIT_SCORE_FLOOR = 650;

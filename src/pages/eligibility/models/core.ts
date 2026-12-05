@@ -1,35 +1,14 @@
-import { CREDIT_BANDS, CREDIT_SCORE_FLOOR, FOIR_CAP, GOLD_LTV, MIN_ASSET_LTV, PRODUCTS } from "./config";
+import {
+  CREDIT_BANDS,
+  CREDIT_SCORE_FLOOR,
+  FOIR_CAP,
+  GOLD_LTV,
+  MIN_ASSET_LTV,
+  PRODUCTS,
+  type ProductSpec,
+} from "./config";
 
-type ModelFamily =
-  | "term"
-  | "gold"
-  | "wc"
-  | "share"
-  | "lrd"
-  | "education"
-  | "project"
-  | "commercial"
-  | "turnover";
-type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
-
-export interface ProductSpec {
-  key: string;
-  label: string;
-  family: ModelFamily;
-  roi: number;
-  maxTenureMonths: number;
-  asset?: {
-    field: AssetField;
-    label: string;
-    hint?: string;
-    ltv: number;
-    ltvSlabs?: readonly { upTo: number; ltv: number }[];
-    ltvByType?: Readonly<Record<string, number>>;
-    ltvForOtherType?: number;
-    cityAdjustment?: Readonly<Record<string, number>>;
-  };
-  unsecured?: boolean;
-}
+export type { ProductSpec } from "./config";
 
 export const productByKey = (key: string): ProductSpec =>
   PRODUCTS.find((product) => product.key === key) ?? (PRODUCTS.find((product) => product.key === "personal") as ProductSpec);
