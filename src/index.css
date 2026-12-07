@@ -268,3 +268,127 @@ footer a:focus-visible,
 .ftr-link:focus-visible {
   outline-color: var(--brand-yellow);
 }
+
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.banner-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.banner-btn:active {
+  transform: scale(0.97);
+}
+
+/* 1. Check Eligibility — solid white, navy label, teal icon */
+.banner-btn-eligibility {
+  background: #ffffff;
+  color: var(--brand-navy);
+  border-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(6, 20, 40, 0.28);
+}
+
+.banner-btn-eligibility .banner-btn-icon {
+  color: var(--brand-teal);
+}
+
+.banner-btn-eligibility:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(6, 20, 40, 0.35);
+}
+
+/* 2. Required Documents — glass outline, white label */
+.banner-btn-docs {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.banner-btn-docs:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* 3. Apply Now — yellow primary with rotating highlight ring */
+.apply-now-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 5px;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.apply-now-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 250deg,
+    var(--brand-teal) 290deg,
+    var(--brand-teal) 320deg,
+    var(--brand-teal) 345deg,
+    transparent 360deg
+  );
+  animation: applyNowSpin 2.6s linear infinite;
+}
+
+@keyframes applyNowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.apply-now-btn {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #fbfb6b 0%, var(--brand-yellow) 55%, #baba0a 100%);
+  color: #0e1e3c;
+  border-color: rgba(255, 255, 255, 0.55);
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(242, 242, 49, 0.35);
+}
+
+.apply-now-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(242, 242, 49, 0.5);
+}
+
+/* Narrow screens: the buttons stack, so give them one tidy width */
+@media (max-width: 640px) {
+  .banner-btn {
+    justify-content: center;
+  }
+
+  .banner-btn-eligibility,
+  .banner-btn-docs,
+  .apply-now-wrap {
+    width: 100%;
+    max-width: 264px;
+  }
+
+  .apply-now-btn {
+    width: 100%;
+  }
+}

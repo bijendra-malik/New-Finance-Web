@@ -2,7 +2,20 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useApplyGate } from "../../hooks/useApplyGate";
 import { DOCUMENT_PAGES } from "./documentPages";
 
-const documentSections = DOCUMENT_PAGES[""].sections;
+const DEFAULT_DOC_SLUG = "personal-loan";
+
+// Resolve the ?loan= value as a page slug or a loan name, defaulting to personal-loan.
+const resolveDocumentPage = (raw: string | null) => {
+  const value = (raw ?? "").trim();
+  if (value && DOCUMENT_PAGES[value]) return DOCUMENT_PAGES[value];
+
+  const lowered = value.toLowerCase();
+  const byName = Object.values(DOCUMENT_PAGES).find(
+    (page) => page.loanName.toLowerCase() === lowered
+  );
+
+  return byName ?? DOCUMENT_PAGES[DEFAULT_DOC_SLUG];
+};
 
 // ── Process steps ─────────────────────────────────────────────────────────────
 const steps = [
@@ -18,7 +31,9 @@ const RequiredDocumentLandingPage = () => {
   const [searchParams] = useSearchParams();
   const { requestApply, gate } = useApplyGate();
 
-  const loanName = searchParams.get("loan") || "Personal Loan";
+  const documentPage = resolveDocumentPage(searchParams.get("loan"));
+  const documentSections = documentPage.sections;
+  const loanName = documentPage.loanName;
 
   return (
     <>
@@ -69,16 +84,19 @@ const RequiredDocumentLandingPage = () => {
                 Now Right Banck will come at your doorstep
               </p>
 
-              <button
-                onClick={() => requestApply(loanName)}
-                className="inline-flex items-center gap-2 px-8 py-3 rounded-lg font-bold text-sm text-white cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
-                style={{
-                  background: "linear-gradient(135deg, var(--brand-teal) 0%,  var(--brand-navy) 100%)",
-                  boxShadow: "0 4px 18px rgba(46,139,87,0.45)",
-                }}
-              >
-                Apply Now
-              </button>
+              <div className="apply-now-wrap">
+                <button
+                  onClick={() => requestApply(loanName)}
+                  className="banner-btn apply-now-btn"
+                >
+                  <span className="banner-btn-icon">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M13 2L4.5 13.2h5.9L10 22l8.5-11.2h-5.9L13 2z" />
+                    </svg>
+                  </span>
+                  Apply Now
+                </button>
+              </div>
             </div>
 
           </div>

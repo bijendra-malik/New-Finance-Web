@@ -120,68 +120,19 @@ const DocPageLayout = ({ loanName, breadcrumb, bannerBg, sections, applySlug }: 
             {/* RIGHT — Apply button only */}
             <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
               {/* Animated spinning border button */}
-              <div className="apply-btn-wrap">
+              <div className="apply-now-wrap">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="apply-btn-inner"
+                  className="banner-btn apply-now-btn"
                 >
+                  <span className="banner-btn-icon">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M13 2L4.5 13.2h5.9L10 22l8.5-11.2h-5.9L13 2z" />
+                    </svg>
+                  </span>
                   Apply Now
                 </button>
               </div>
-
-              <style>{`
-                .apply-btn-wrap {
-                  position: relative;
-                  padding: 2px;
-                  border-radius: 12px;
-                  overflow: hidden;
-                  display: inline-block;
-                }
-                .apply-btn-wrap::before {
-                  content: "";
-                  position: absolute;
-                  inset: -80%;
-                  background: conic-gradient(
-                    from 0deg,
-                    transparent 0deg,
-                    transparent 280deg,
-                    #22d3ee 300deg,
-                    var(--brand-blue) 330deg,
-                    #10b981 355deg,
-                    transparent 360deg
-                  );
-                  animation: applyBtnSpin 2.5s linear infinite;
-                }
-                @keyframes applyBtnSpin {
-                  to { transform: rotate(360deg); }
-                }
-                .apply-btn-inner {
-                  position: relative;
-                  z-index: 1;
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 8px;
-                  padding: 12px 32px;
-                  border-radius: 10px;
-                  font-weight: 700;
-                  font-size: 14px;
-                  color: #ffffff;
-                  background: linear-gradient(135deg, var(--brand-teal) 0%,  var(--brand-navy) 100%);
-                  border: none;
-                  cursor: pointer;
-                  transition: all 0.3s ease;
-                  box-shadow: 0 4px 18px rgba(46,139,87,0.4);
-                  white-space: nowrap;
-                }
-                .apply-btn-inner:hover {
-                  transform: translateY(-2px);
-                  box-shadow: 0 8px 28px rgba(27,108,168,0.5);
-                  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%);
-                }
-                .apply-btn-inner:active {
-                  transform: scale(0.96);
-                }
-              `}</style>
             </div>
           </div>
         </div>
