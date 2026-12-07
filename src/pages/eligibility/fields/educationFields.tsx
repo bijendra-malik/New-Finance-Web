@@ -1,6 +1,7 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import { AmountField } from "../fieldControls";
+import CoApplicantFields from "./coApplicantFields";
 
 interface Props {
   product: ProductSpec;
@@ -49,28 +50,19 @@ const EducationFields = ({ product, form, errors, set }: Props) => (
             hint="Leave Blank If None"
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <AmountField
-            id="elig-edu-income"
-            label="Guardian's Monthly Net Income"
-            value={form.monthlyIncome}
-            onChange={(next) => set("monthlyIncome", next)}
-            error={errors.monthlyIncome}
-            placeholder="e.g. 80,000"
-            hint="Guardian's Monthly Net Income"
-            required
-          />
-          <AmountField
-            id="elig-edu-emi"
-            label="Total Existing Monthly EMI"
-            value={form.existingEmi}
-            onChange={(next) => set("existingEmi", next)}
-            error={errors.existingEmi}
-            placeholder="e.g. 5,000"
-            hint="Enter 0 If You Have No EMI"
-            required
-          />
-        </div>
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="monthlyIncome"
+          emiField="existingEmi"
+          title="Guardian"
+          id="elig-edu-guardian"
+          incomeLabel="Guardian's Monthly Net Income"
+          incomeHint="Supports The Education Loan"
+          emiLabel="Guardian's Total Existing Monthly EMI"
+          emiHint="Enter 0 If They Have No EMI"
+          errors={errors}
+        />
       </div>
     )}
 
