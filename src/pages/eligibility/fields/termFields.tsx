@@ -1,3 +1,4 @@
+import { Building2 } from "lucide-react";
 import type { FormState } from "../formState";
 import { RENTAL_HAIRCUT, type ProductSpec } from "../models";
 import { AmountField, PlainField, SelectField } from "../fieldControls";
@@ -120,7 +121,22 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
         )}
 
         {product.key === "lap" && (
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="rounded-xl border border-(--border-subtle) bg-white p-3.5 shadow-(--shadow-xs) sm:p-4">
+            <div className="mb-3.5 flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-(--surface-tint) text-(--brand-teal-deep) ring-1 ring-(--brand-teal-26)"
+              >
+                <Building2 className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[12.5px] font-bold leading-5 text-(--text-strong)">Property details</p>
+                <p className="text-[11.5px] leading-4 text-slate-500">
+                  The type and city set how much of the value a lender will fund.
+                </p>
+              </div>
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-3">
               <SelectField
                 id="elig-lap-property-type"
@@ -148,7 +164,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {form.lapPropertyType === "Other" && (
                 <PlainField
                   id="elig-lap-property-other"
