@@ -1,60 +1,35 @@
 import { postLoanApplication } from "./shared";
-import type { ApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, BusinessIdentity, BusinessLocation, LoanApplicationStatus } from "./shared";
+import type {
+  ApplicantDetails,
+  BusinessFinancials,
+  BusinessIdentity,
+  BusinessLocation,
+  ExistingLoanAmounts,
+  ExistingLoanPortfolio,
+  LoanApplicationStatus,
+} from "./shared";
 
 // ── Business Loan ─────────────────────────────────────────────────────────────
 
-interface BusinessLoanPayload {
+interface BusinessLoanPayload
+  extends ApplicantDetails,
+    ExistingLoanAmounts,
+    ExistingLoanPortfolio,
+    BusinessIdentity,
+    BusinessFinancials,
+    BusinessLocation {
   product: "business";
   loanAmount: number;
   loanTenure: number;
   employmentType: string;
-  // Self Employed - Business branch
-  businessName?: string;
-  businessType?: string;
+  // "<select> Other" companions the shared field groups do not carry.
   businessTypeOther?: string;
-  gstNumber?: string;
-  companyPanNumber?: string;
-  natureOfBusiness?: string;
   natureOfBusinessOther?: string;
-  industryType?: string;
   industryTypeOther?: string;
-  subIndustry?: string;
-  businessEstablishedDate?: string;
-  transactionBankName?: string;
-  transactionBanks?: string[];
-  lastYearTurnover?: number;
-  last2YearsTurnover?: number;
-  lastYearNetIncome?: number;
-  last2YearsNetIncome?: number;
-  // Self Employed - Professional branch
-  profession?: string;
   professionOther?: string;
-  currentYearTurnover?: number;
-  priorYearTurnover?: number;
-  currentYearNetIncome?: number;
-  previousYearNetIncome?: number;
-  // Business location (both self-employed branches)
-  businessState?: string;
-  businessCity?: string;
-  businessPincode?: string;
-  businessPlaceStatus?: string;
-  businessPlaceStatusOther?: string;
-  existingEMI: number;
-  existingLoanAmount: number;
-  existingBanks: string[];
-  otherBankList?: string[];
-  existingLoanTypes: string[];
-  otherLoanList?: string[];
-  fullName: string;
-  mobile: string;
-  email: string;
-  dob: string;
-  panNumber: string;
-  state: string;
-  city: string;
-  pincode: string;
-  residenceStatus: string;
   residenceStatusOther?: string;
+  businessPlaceStatusOther?: string;
+  transactionBankName?: string;
   transactionBankOther?: string;
 }
 

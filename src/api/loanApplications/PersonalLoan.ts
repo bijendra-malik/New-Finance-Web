@@ -3,7 +3,8 @@ import type { ApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, Loan
 
 // ── Types (aligned with the backend's PersonalLoan document) ──────────────────
 
-interface PersonalLoanPayload {
+interface PersonalLoanPayload
+  extends ApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio {
   product: "personal";
   loanAmount: number;
   loanTenure: number; // years
@@ -16,21 +17,6 @@ interface PersonalLoanPayload {
   salaryReceivedAsOther?: string;
   salaryBankName?: string;
   salaryBankNameOther?: string;
-  existingEMI: number;
-  existingLoanAmount: number;
-  existingBanks: string[];
-  otherBankList?: string[];
-  existingLoanTypes: string[];
-  otherLoanList?: string[];
-  fullName: string;
-  mobile: string;
-  email: string;
-  dob: string;
-  panNumber: string;
-  state: string;
-  city: string;
-  pincode: string;
-  residenceStatus: string;
   residenceStatusOther?: string;
 }
 
