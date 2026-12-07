@@ -56,9 +56,8 @@ export const InfoTooltip = ({ label, children }: { label: string; children: Reac
         onKeyDown={(event) => {
           if (event.key === "Escape") hide();
         }}
-        className={`flex h-4 w-4 cursor-help items-center justify-center rounded-full border text-[9px] font-bold leading-none transition-colors ${
-          open ? "border-(--brand-teal) text-(--brand-teal)" : "border-slate-300 text-slate-500"
-        }`}
+        className={`flex h-4 w-4 cursor-help items-center justify-center rounded-full border text-[9px] font-bold leading-none transition-colors ${open ? "border-(--brand-teal) text-(--brand-teal)" : "border-slate-300 text-slate-500"
+          }`}
       >
         i
       </button>
@@ -66,9 +65,8 @@ export const InfoTooltip = ({ label, children }: { label: string; children: Reac
         ref={panelRef}
         role="tooltip"
         style={{ transform: `translateX(${shift}px)` }}
-        className={`pointer-events-none absolute left-0 top-6 z-20 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl bg-slate-900 p-3 text-[11.5px] font-normal normal-case leading-4 tracking-normal text-white shadow-xl transition-opacity ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
+        className={`pointer-events-none absolute left-0 top-6 z-20 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl bg-slate-900 p-3 text-[11.5px] font-normal normal-case leading-4 tracking-normal text-white shadow-xl transition-opacity ${open ? "opacity-100" : "opacity-0"
+          }`}
       >
         {children}
       </span>
@@ -101,11 +99,10 @@ export const AmountField = ({
   return (
     <div>
       <FieldLabel htmlFor={id} required={required} tooltip={tooltip}>{label}</FieldLabel>
-      <div className={`flex items-center gap-1 rounded-xl border bg-(--surface-muted) px-3 py-2.5 transition focus-within:ring-2 ${
-        error
-          ? "border-red-300 focus-within:border-red-400 focus-within:ring-red-100"
-          : "border-slate-200 hover:border-slate-300 focus-within:border-(--brand-teal) focus-within:ring-(--brand-teal-33)"
-      }`}>
+      <div className={`flex items-center gap-1 rounded-xl border bg-(--surface-muted) px-3 py-2.5 transition focus-within:ring-2 ${error
+        ? "border-red-300 focus-within:border-red-400 focus-within:ring-red-100"
+        : "border-slate-200 hover:border-slate-300 focus-within:border-(--brand-teal) focus-within:ring-(--brand-teal-33)"
+        }`}>
         <span aria-hidden="true" className="text-sm font-bold text-slate-400">₹</span>
         <input
           id={id}
@@ -197,7 +194,7 @@ export const Card = ({
         <p className="mt-1 text-[12.5px] leading-5 text-(--text-muted)">{note}</p>
       </div>
       {badge && (
-        <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-(--brand-navy) sm:inline-flex">
+        <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-(--brand-navy) text-white sm:inline-flex">
           {badge}
         </span>
       )}
