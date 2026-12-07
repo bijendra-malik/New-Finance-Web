@@ -41,6 +41,7 @@ export const loanTypes = [
   { id: "shares",    label: "Shares",     full: "Loan Against Shares",  rate: 11.0, minAmt: LOAN_AMOUNT_RANGES.loanAgainstShare.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 10 },
   { id: "balance",   label: "Transfer",   full: "Balance Transfer",     rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.balanceTransfer.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 30 },
   { id: "credit",    label: "Credit Card",full: "Credit Card",          rate: 18.0, minAmt: 10000,   maxAmt: 500000,   minTenure: 1, maxTenure: 3  },
+  { id: "custom",    label: "Custom",     full: "Custom",               rate: 0,    minAmt: 0,       maxAmt: 100_000_000, minTenure: 1, maxTenure: 30 },
 ];
 
 // EMI calculator loan types → canonical product keys the application form expects.

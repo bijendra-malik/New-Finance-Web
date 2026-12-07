@@ -3,8 +3,7 @@ import Container from "../../components/common/Container";
 import PageBanner from "../../components/common/PageBanner";
 import useSEO from "../../hooks/useSEO";
 import { T, serif, loanTypes, fmt, applyProductKeys } from "./emiCalculatorData";
-import { Icon } from "./emiCalculatorIcons";
-import { Slider } from "./emiCalculatorControls";
+import { LoanTypePicker, Slider } from "./emiCalculatorControls";
 import { useCountUp } from "../../hooks/useCountUp";
 import { useApplyGate } from "../../hooks/useApplyGate";
 import { digitsOnly, formatIndianNumber } from "../../utils/formatters";
@@ -38,17 +37,39 @@ const EMICalculatorPage = () => {
   const handleLoanTypeChange = (id: string) => {
     const l = loanTypes.find(x => x.id === id)!;
     setSelectedLoanId(id);
+    // Custom keeps the figures already dialled in — nothing to reset.
+    if (id === "custom") return;
     setInterestRate(l.rate);
     setLoanAmount(Math.round((l.minAmt + l.maxAmt) / 10 / 1000) * 1000);
     setLoanTenure(Math.round((l.minTenure + l.maxTenure) / 2));
     setTenureUnit("years");
   };
 
+  // Any hand-made change to the Amount / Rate / Tenure meters flips the picker
+  // to Custom, so the loan type always matches what is on screen.
   const handleRateChange = (rate: number) => {
     setInterestRate(rate);
+    setSelectedLoanId("custom");
+  };
+
+  const handleAmountChange = (value: number) => {
+    setLoanAmount(value);
+    setSelectedLoanId("custom");
+  };
+
+  const handleTenureChange = (value: number) => {
+    setLoanTenure(value);
+    setSelectedLoanId("custom");
   };
 
   const amountSliderMax = Math.max(loan.maxAmt, loanAmount);
+
+  // Custom is open-ended: ₹0, 0% p.a. and 1 month (or 1 year) upward.
+  const isCustom = selectedLoanId === "custom";
+  const tenureMin = tenureUnit === "years"
+    ? loan.minTenure
+    : isCustom ? 1 : loan.minTenure * 12;
+  const tenureMax = tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12;
 
   // Everything below is computed from the last submitted estimate, not the live
   // control values, so the result only changes when Estimate EMI is pressed.
@@ -150,38 +171,25 @@ const EMICalculatorPage = () => {
           <div className="mx-auto max-w-6xl">
 
             {/* STEP 1 — loan type */}
-            <section aria-labelledby="emi-step-loan" className="mb-4">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                <label htmlFor="emi-loan-type" className="text-sm font-bold" style={{ color: T.ink }}>
-                  What are you borrowing for?
-                </label>
-                <div className="relative w-full sm:max-w-xs">
-                  <span className="pointer-events-none absolute left-3 top-1/2 flex -translate-y-1/2 [&>svg]:h-4 [&>svg]:w-4">
-                    <Icon id={loan.id} active={false} />
-                  </span>
-                  <select
+            <section aria-labelledby="emi-loan-type" className="mb-4">
+              <div
+                className="flex flex-col gap-3 rounded-2xl border px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-6"
+                style={{ background: T.paper, borderColor: T.line, boxShadow: "0 18px 44px -34px rgba(4,78,116,0.5)" }}
+              >
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: T.inkSoft }}>
+                    Loan type
+                  </p>
+                  <h2
                     id="emi-loan-type"
-                    value={selectedLoanId}
-                    onChange={e => handleLoanTypeChange(e.target.value)}
-                    className="w-full cursor-pointer appearance-none rounded-xl border bg-white py-2.5 pl-10 pr-9 text-[13px] font-bold focus:outline-none"
-                    style={{ borderColor: T.line, color: T.ink }}
+                    className="mt-0.5 text-base font-bold leading-tight md:text-[17px]"
+                    style={{ ...serif, color: T.ink }}
                   >
-                    {loanTypes.map(l => (
-                      <option key={l.id} value={l.id}>
-                        {l.full}
-                      </option>
-                    ))}
-                  </select>
-                  <svg
-                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2"
-                    fill="none"
-                    stroke={T.inkSoft}
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                    What are you borrowing for?
+                  </h2>
                 </div>
+
+                <LoanTypePicker value={selectedLoanId} onChange={handleLoanTypeChange} />
               </div>
             </section>
 
@@ -203,12 +211,12 @@ const EMICalculatorPage = () => {
                         <div className="min-w-0">
                           <p className="text-sm font-bold" style={{ color: T.ink }}>
                             <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
-                              Step 1
+                              Step 1 ·{" "}<span className="rounded px-1 font-extrabold" style={{ color: T.emerald, background: T.emeraldSoft }}>Amount</span>
                             </span>
                             How much do you need?
                           </p>
                           <p className="mt-0.5 text-[11px]" style={{ color: T.inkSoft }}>
-                            The loan amount, before interest.
+                            The amount you borrow, before any interest.
                           </p>
                         </div>
                         <div className="ml-auto flex items-center gap-2">
@@ -223,7 +231,7 @@ const EMICalculatorPage = () => {
                               autoComplete="off"
                               aria-label="Loan amount"
                               value={formatIndianNumber(String(loanAmount))}
-                              onChange={e => setLoanAmount(Number(digitsOnly(e.target.value)) || 0)}
+                              onChange={e => handleAmountChange(Number(digitsOnly(e.target.value)) || 0)}
                               onBlur={() => setLoanAmount(v => Math.max(0, v))}
                               className="w-28 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
                               style={{ color: T.emerald }}
@@ -234,7 +242,7 @@ const EMICalculatorPage = () => {
                       <div className="mt-2 flex items-center gap-2.5">
                         <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>{fmt(0)}</span>
                         <div className="min-w-0 flex-1">
-                          <Slider value={loanAmount} min={0} max={amountSliderMax} step={1000} onChange={setLoanAmount} color={T.emerald} />
+                          <Slider value={loanAmount} min={0} max={amountSliderMax} step={1000} onChange={handleAmountChange} color={T.emerald} />
                         </div>
                         <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>{fmt(amountSliderMax)}</span>
                       </div>
@@ -246,12 +254,12 @@ const EMICalculatorPage = () => {
                         <div className="min-w-0">
                           <p className="text-sm font-bold" style={{ color: T.ink }}>
                             <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
-                              Step 2
+                              Step 2 ·{" "}<span className="rounded px-1 font-extrabold" style={{ color: T.rust, background: T.rustSoft }}>Rate</span>
                             </span>
                             At what interest rate?
                           </p>
                           <p className="mt-0.5 text-[11px]" style={{ color: T.inkSoft }}>
-                            % per year, on the reducing balance.
+                            The rate per year, on the reducing balance.
                           </p>
                         </div>
                         <div
@@ -260,22 +268,22 @@ const EMICalculatorPage = () => {
                         >
                           <input
                             type="number"
-                            min={1}
+                            min={0}
                             max={36}
                             step={0.1}
                             aria-label="Interest rate"
                             className="emi-no-spin w-14 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
                             value={interestRate}
-                            onChange={e => handleRateChange(Math.min(36, Math.max(1, Number(e.target.value))))}
+                            onChange={e => handleRateChange(Math.min(36, Math.max(0, Number(e.target.value))))}
                             style={{ color: T.rust }}
                           />
                           <span className="text-sm font-bold" style={{ color: T.rust }}>%</span>
                         </div>
                       </div>
                       <div className="mt-2 flex items-center gap-2.5">
-                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>1%</span>
+                        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>0%</span>
                         <div className="min-w-0 flex-1">
-                          <Slider value={interestRate} min={1} max={36} step={0.1} onChange={handleRateChange} color={T.rust} />
+                          <Slider value={interestRate} min={0} max={36} step={0.1} onChange={handleRateChange} color={T.rust} />
                         </div>
                         <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>36%</span>
                       </div>
@@ -288,7 +296,7 @@ const EMICalculatorPage = () => {
                         <div className="min-w-0">
                           <p className="text-sm font-bold" style={{ color: T.ink }}>
                             <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: T.inkSoft }}>
-                              Step 3
+                              Step 3 ·{" "}<span className="rounded px-1 font-extrabold" style={{ color: T.limeDark, background: T.limeSoft }}>Tenure</span>
                             </span>
                             Over how long?
                           </p>
@@ -304,10 +312,10 @@ const EMICalculatorPage = () => {
                             <input
                               type="number"
                               aria-label="Loan tenure"
-                              min={tenureUnit === "years" ? loan.minTenure : loan.minTenure * 12}
-                              max={tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12}
+                              min={tenureMin}
+                              max={tenureMax}
                               value={loanTenure}
-                              onChange={e => setLoanTenure(Number(e.target.value))}
+                              onChange={e => handleTenureChange(Number(e.target.value))}
                               className="emi-no-spin w-12 bg-transparent text-right text-base font-extrabold tabular-nums focus:outline-none"
                               style={{ color: T.limeDark }}
                             />
@@ -320,6 +328,7 @@ const EMICalculatorPage = () => {
                                 onClick={() => {
                                   setTenureUnit(u);
                                   setLoanTenure(u === "months" ? loanTenure * 12 : Math.round(loanTenure / 12));
+                                  setSelectedLoanId("custom");
                                 }}
                                 className="cursor-pointer rounded-lg px-2.5 py-1 transition-all"
                                 style={{
@@ -336,20 +345,20 @@ const EMICalculatorPage = () => {
                       </div>
                       <div className="mt-2 flex items-center gap-2.5">
                         <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>
-                          {tenureUnit === "years" ? `${loan.minTenure} Yr` : `${loan.minTenure * 12} Mo`}
+                          {tenureUnit === "years" ? `${tenureMin} Yr` : `${tenureMin} Mo`}
                         </span>
                         <div className="min-w-0 flex-1">
                           <Slider
                             value={loanTenure}
-                            min={tenureUnit === "years" ? loan.minTenure : loan.minTenure * 12}
-                            max={tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12}
+                            min={tenureMin}
+                            max={tenureMax}
                             step={1}
-                            onChange={setLoanTenure}
+                            onChange={handleTenureChange}
                             color={T.limeDark}
                           />
                         </div>
                         <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: T.inkSoft }}>
-                          {tenureUnit === "years" ? `${loan.maxTenure} Yr` : `${loan.maxTenure * 12} Mo`}
+                          {tenureUnit === "years" ? `${tenureMax} Yr` : `${tenureMax} Mo`}
                         </span>
                       </div>
                     </div>

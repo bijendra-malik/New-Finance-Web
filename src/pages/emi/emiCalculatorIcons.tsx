@@ -97,6 +97,14 @@ const icons: Record<string, ReactElement> = {
       <path d="M9 4l1.4 5.5L12 4l1.6 5.5L15 4" />
     </>
   ),
+  custom: (
+    <>
+      <path d="M5 7h14" />
+      <path d="M5 17h14" />
+      <circle cx="9" cy="7" r="2" />
+      <circle cx="15" cy="17" r="2" />
+    </>
+  ),
   shares: (
     <>
       <path d="M4 4.5v15h15.5" />
