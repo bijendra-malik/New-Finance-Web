@@ -10,11 +10,13 @@ export const formatMoney = (
   return `${sign}₹${Math.abs(value).toLocaleString("en-IN", options)}`;
 };
 
-export const formatINR = (value: number): string =>
-  `₹${value.toLocaleString("en-IN")}`;
+const IN_NUMBER = new Intl.NumberFormat("en-IN");
 
-export const formatINRRounded = (value: number): string =>
-  `₹${Math.round(value).toLocaleString("en-IN")}`;
+export const formatNumber = (value: number): string => IN_NUMBER.format(value);
+
+export const formatINR = (value: number): string => `₹${formatNumber(value)}`;
+
+export const formatINRRounded = (value: number): string => `₹${formatNumber(Math.round(value))}`;
 
 export const formatTimestamp = (value?: string | null): string | undefined => {
   if (!value) return undefined;
