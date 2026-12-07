@@ -81,7 +81,7 @@ const RequiredDocumentLandingPage = () => {
                 className="text-lg md:text-xl font-semibold italic"
                 style={{ color: "#ffffffff" }}
               >
-                Now Right Banck will come at your doorstep
+                Now Right Bank will come at your doorstep
               </p>
 
               <div className="apply-now-wrap">
