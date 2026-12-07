@@ -102,7 +102,9 @@ export const AmountField = ({
     <div>
       <FieldLabel htmlFor={id} required={required} tooltip={tooltip}>{label}</FieldLabel>
       <div className={`flex items-center gap-1 rounded-xl border bg-(--surface-muted) px-3 py-2.5 transition focus-within:ring-2 ${
-        error ? "border-red-300 focus-within:border-red-400 focus-within:ring-red-100" : "border-slate-200 focus-within:border-(--brand-teal) focus-within:ring-(--brand-teal-33)"
+        error
+          ? "border-red-300 focus-within:border-red-400 focus-within:ring-red-100"
+          : "border-slate-200 hover:border-slate-300 focus-within:border-(--brand-teal) focus-within:ring-(--brand-teal-33)"
       }`}>
         <span aria-hidden="true" className="text-sm font-bold text-slate-400">₹</span>
         <input
@@ -175,38 +177,36 @@ export const SelectField = ({
   </div>
 );
 
-export const AddFieldButton = ({ label, onClick }: { label: string; onClick: () => void }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="inline-flex cursor-pointer justify-items-center gap-1.5 rounded-full border border-dashed border-slate-300 bg-white px-3 py-1.5 text-[11.5px] font-bold text-(--brand-teal-deep) transition-colors hover:border-(--brand-teal) hover:bg-(--brand-teal-14)"
-  >
-    <span aria-hidden="true" className="text-[13px] leading-none">+</span>
-    {label}
-  </button>
-);
-
-export const RemoveButton = ({ label, onClick }: { label: string; onClick: () => void }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="cursor-pointer text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-400 transition-colors hover:text-red-500"
-  >
-    {label}
-  </button>
-);
-
-export const Card = ({ title, note, badge, children }: { title: string; note: string; badge?: string; children: ReactNode }) => (
-  <section className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:p-7">
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-      <h2 className="text-lg font-extrabold tracking-tight text-slate-900">{title}</h2>
+export const Card = ({
+  title, note, badge, step, footer, children,
+}: {
+  title: string; note: string; badge?: string; step?: number; footer?: ReactNode; children: ReactNode;
+}) => (
+  <section className="flex h-full flex-col rounded-2xl border border-(--border-subtle) bg-white shadow-(--shadow-xs)">
+    <header className="flex items-start gap-3.5 rounded-t-2xl border-b border-(--border-subtle) bg-(--surface-tint) px-5 py-4 md:px-6">
+      {step !== undefined && (
+        <span
+          aria-hidden="true"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--brand-teal-deep) text-[11px] font-black text-white shadow-(--shadow-xs)"
+        >
+          {step}
+        </span>
+      )}
+      <div className="min-w-0 flex-1">
+        <h2 className="text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong)">{title}</h2>
+        <p className="mt-1 text-[12.5px] leading-5 text-(--text-muted)">{note}</p>
+      </div>
       {badge && (
-        <span className="rounded-full bg-(--brand-teal-deep) px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+        <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-(--brand-navy) sm:inline-flex">
           {badge}
         </span>
       )}
-    </div>
-    <p className="mt-1 text-[12.5px] leading-5 text-slate-500">{note}</p>
-    <div className="mt-5">{children}</div>
+    </header>
+
+    <div className="flex-1 px-5 py-5 md:px-6 md:py-6">{children}</div>
+
+    {footer && (
+      <div className="rounded-b-2xl border-t border-(--border-subtle) bg-white px-5 py-4 md:px-6">{footer}</div>
+    )}
   </section>
 );
