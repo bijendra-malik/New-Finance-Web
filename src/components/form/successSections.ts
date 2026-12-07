@@ -1,4 +1,4 @@
-import { formatMoney } from "../../utils/formatters";
+import { formatMoney, formatNumber } from "../../utils/formatters";
 import { stripOther } from "../../utils/validation";
 
 interface SuccessRow {
@@ -36,7 +36,7 @@ export const fmtDate = (v?: string | null) => {
 export const fmtTenure = (years?: number | null) => {
   if (years === undefined || years === null || isNaN(years) || years <= 0) return dash;
   const value = Math.round(years * 10) / 10;
-  return `${value.toLocaleString("en-IN")} ${value === 1 ? "year" : "years"}`;
+  return `${formatNumber(value)} ${value === 1 ? "year" : "years"}`;
 };
 
 export const fmtList = (arr?: string[] | null) => (arr && arr.length > 0 ? arr.join(", ") : dash);
@@ -217,7 +217,7 @@ export const collateralPropertySection = (app: {
   rows: [
     { label: "Property Type", value: resolveOther(app.collateralPropertyType, app.collateralPropertyTypeOther) },
     { label: "Market Value", value: app.collateralPropertyMarketValue ? fmtINR(app.collateralPropertyMarketValue) : undefined },
-    { label: "Property Age", value: app.collateralPropertyAge ? `${app.collateralPropertyAge.toLocaleString("en-IN")} years` : undefined },
+    { label: "Property Age", value: app.collateralPropertyAge ? `${formatNumber(app.collateralPropertyAge)} years` : undefined },
     { label: "Location", value: [app.collateralPropertyCity, app.collateralPropertyState].filter(Boolean).join(", ") || undefined },
     { label: "Pincode", value: app.collateralPropertyPincode },
   ],

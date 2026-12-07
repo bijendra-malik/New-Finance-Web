@@ -1,4 +1,4 @@
-import { formatINR } from "../../../../../utils/formatters";
+import { formatINR, formatNumber } from "../../../../../utils/formatters";
 import { buildSuccessSections, fmtDate, resolveOther } from "../../../../../components/form/successSections";
 import type { EducationLoanApplication } from "../../../../../api/loanApplications/EducationLoan";
 
@@ -13,7 +13,7 @@ export const buildProductSections = (app: EducationLoanApplication) =>
         { label: "University", value: app.university },
         { label: "Institute", value: app.instituteName },
         { label: "Enrollment Status", value: resolveOther(app.enrollmentStatus, app.enrollmentStatusOther) },
-        { label: "Course Duration", value: app.courseDuration ? `${app.courseDuration.toLocaleString("en-IN")} years` : undefined },
+        { label: "Course Duration", value: app.courseDuration ? `${formatNumber(app.courseDuration)} years` : undefined },
         { label: "Course Cost", value: app.educationCost ? formatINR(app.educationCost) : undefined },
       ],
     },

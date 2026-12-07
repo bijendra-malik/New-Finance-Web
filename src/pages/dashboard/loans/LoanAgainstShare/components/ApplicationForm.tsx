@@ -12,6 +12,7 @@ import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSe
 import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
 import { stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
 import { AmountField, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, TenureYearsField, TextField } from "../../../../../components/form/FormControls";
+import { formatNumber } from "../../../../../utils/formatters";
 import { buildProductSections } from "./receiptSections";
 import { applyLoanAgainstShare } from "../../../../../api/loanApplications";
 import type { LoanAgainstShareApplication } from "../../../../../api/loanApplications";
@@ -196,7 +197,7 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
               onChange={v=>set("quantityOfShare",Math.max(0,parseInt(v)||0))} placeholder="e.g. 500" err={errors.quantityOfShare}/>
           </div>
           <div id="totalShareValue"><FieldLabel label="Total Share Value"/>
-            <TextField value={totalShareValue===0?"":totalShareValue.toLocaleString("en-IN")} onChange={()=>{}} placeholder="Total Market Value" disabled/>
+            <TextField value={totalShareValue===0?"":formatNumber(totalShareValue)} onChange={()=>{}} placeholder="Total Market Value" disabled/>
           </div>
         </div>
       </FormCard>
