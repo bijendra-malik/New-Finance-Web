@@ -1,4 +1,4 @@
-import { AUTH_USER_KEY } from "./authStorageKeys";
+import { AUTH_USER_KEY, readStorage } from "./storage";
 
 export type Role = "Customer" | "Franchise";
 
@@ -15,7 +15,7 @@ const valueOf = (user: StoredUser, key: string): string | undefined => {
 
 export const accountFieldDefaults = (): Partial<Record<LockableField, string>> => {
   try {
-    const raw = localStorage.getItem(AUTH_USER_KEY);
+    const raw = readStorage(AUTH_USER_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return {};

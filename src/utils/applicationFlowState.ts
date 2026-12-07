@@ -1,7 +1,7 @@
-// modal, API interceptor, credit-score page, and submission hook storage logic
-const CREDIT_SCORE_WINDOW_MS = 24 * 60 * 60 * 1000;
+import { createSessionSignal } from "./sessionSignals";
+import { readStorage, removeStorage, writeStorage } from "./storage";
 
-const creditScoreWindowMs = CREDIT_SCORE_WINDOW_MS;
+const CREDIT_SCORE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 const SUBMITTED_APPLICATIONS_KEY = "indexia_submitted_applications";
 const PENDING_CREDIT_SCORE_KEY = "indexia_pending_credit_score_draft";
@@ -21,14 +21,14 @@ export const rememberSubmittedApplication = (
 ): void => {
   if (!ownerId || !productKey) return;
   try {
-    const raw = localStorage.getItem(SUBMITTED_APPLICATIONS_KEY);
+    const raw = readStorage(SUBMITTED_APPLICATIONS_KEY);
     const map: Record<string, SubmittedApplicationRecord> = raw
       ? (JSON.parse(raw) as Record<string, SubmittedApplicationRecord>) ?? {} : {};
     if (typeof map !== "object" || Array.isArray(map)) throw new Error("stored map");
     map[`${ownerId}:${productKey}`] = { at: submittedAt, outcome };
-    localStorage.setItem(SUBMITTED_APPLICATIONS_KEY, JSON.stringify(map));
+    writeStorage(SUBMITTED_APPLICATIONS_KEY, JSON.stringify(map));
   } catch {
-    // ignore storage errors so a full browser does not break the apply flow
+    // ignore malformed payloads so the apply flow is never blocked
   }
 };
 
@@ -38,7 +38,7 @@ export const readSubmittedApplication = (
 ): SubmittedApplicationRecord | null => {
   if (!ownerId || !productKey) return null;
   try {
-    const raw = localStorage.getItem(SUBMITTED_APPLICATIONS_KEY);
+    const raw = readStorage(SUBMITTED_APPLICATIONS_KEY);
     if (!raw) return null;
     const map: unknown = JSON.parse(raw);
     if (typeof map !== "object" || Array.isArray(map) || map === null) return null;
@@ -54,11 +54,7 @@ export const readSubmittedApplication = (
 };
 
 export const clearSubmittedApplications = (): void => {
-  try {
-    localStorage.removeItem(SUBMITTED_APPLICATIONS_KEY);
-  } catch {
-    // ignore storage errors so a full browser does not break the apply flow
-  }
+  removeStorage(SUBMITTED_APPLICATIONS_KEY);
 };
 
 export interface PendingCreditScoreDraft {
@@ -73,18 +69,9 @@ export interface PendingCreditScoreDraft {
 export const franchiseDraftOwner = (customerId: string): string =>
   `franchise:${customerId}`;
 
-const draftListeners = new Set<() => void>();
+const pendingDraftSignal = createSessionSignal();
 
-export const onPendingCreditScoreDraftChange = (listener: () => void): (() => void) => {
-  draftListeners.add(listener);
-  return () => {
-    draftListeners.delete(listener);
-  };
-};
-
-const notifyDraftChange = (): void => {
-  draftListeners.forEach((listener) => listener());
-};
+export const onPendingCreditScoreDraftChange = pendingDraftSignal.subscribe;
 
 export const rememberPendingCreditScoreDraft = (
   ownerId: string,
@@ -94,15 +81,11 @@ export const rememberPendingCreditScoreDraft = (
   application?: Record<string, unknown>,
 ): void => {
   if (!ownerId || !loanKey || !draftId) return;
-  try {
-    localStorage.setItem(
-      PENDING_CREDIT_SCORE_KEY,
-      JSON.stringify({ ownerId, loanKey, draftId, createdAt, application }),
-    );
-    notifyDraftChange();
-  } catch {
-    // ignore storage errors so a full browser does not break the apply flow
-  }
+  const written = writeStorage(
+    PENDING_CREDIT_SCORE_KEY,
+    JSON.stringify({ ownerId, loanKey, draftId, createdAt, application }),
+  );
+  if (written) pendingDraftSignal.notify();
 };
 
 export const readPendingCreditScoreDraft = (
@@ -110,7 +93,7 @@ export const readPendingCreditScoreDraft = (
 ): PendingCreditScoreDraft | null => {
   if (!ownerId) return null;
   try {
-    const raw = localStorage.getItem(PENDING_CREDIT_SCORE_KEY);
+    const raw = readStorage(PENDING_CREDIT_SCORE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<PendingCreditScoreDraft>;
     if (typeof parsed.ownerId !== "string" || parsed.ownerId !== ownerId) return null;
@@ -125,12 +108,8 @@ export const readPendingCreditScoreDraft = (
 };
 
 export const clearPendingCreditScoreDraft = (): void => {
-  try {
-    localStorage.removeItem(PENDING_CREDIT_SCORE_KEY);
-  } catch {
-    // ignore storage errors so a full browser does not break the apply flow
-  }
-  notifyDraftChange();
+  removeStorage(PENDING_CREDIT_SCORE_KEY);
+  pendingDraftSignal.notify();
 };
 
 export const remainingCreditScoreWindow = (
@@ -142,9 +121,9 @@ export const remainingCreditScoreWindow = (
     return { expiresAt: new Date(0), remainingMs: 0, expired: true };
   }
   const elapsed = now - createdMs;
-  const remainingMs = Math.max(0, creditScoreWindowMs - elapsed);
+  const remainingMs = Math.max(0, CREDIT_SCORE_WINDOW_MS - elapsed);
   return {
-    expiresAt: new Date(createdMs + creditScoreWindowMs),
+    expiresAt: new Date(createdMs + CREDIT_SCORE_WINDOW_MS),
     remainingMs,
     expired: remainingMs === 0,
   };

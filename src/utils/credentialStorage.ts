@@ -1,4 +1,5 @@
-import { onSessionReset } from "./sessionReset";
+import { onSessionReset } from "./sessionSignals";
+import { readSession, removeSession, removeStorage, writeSession } from "./storage";
 
 type CredentialFlow = "customer-status" | "franchise-status" | "franchisee-verification";
 
@@ -15,18 +16,14 @@ interface StoredCredentials {
 const keyFor = (flow: CredentialFlow) => `indexia_credentials_${flow}`;
 
 const purgeLegacyCopy = (flow: CredentialFlow): void => {
-  try {
-    localStorage.removeItem(keyFor(flow));
-  } catch {
-    // ignore storage errors so a locked-down browser does not break the flow
-  }
+  removeStorage(keyFor(flow));
 };
 
 export const readCredentials = (flow: CredentialFlow): StoredCredentials | null => {
   purgeLegacyCopy(flow);
+  const raw = readSession(keyFor(flow));
+  if (!raw) return null;
   try {
-    const raw = sessionStorage.getItem(keyFor(flow));
-    if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredCredentials;
     return parsed && typeof parsed === "object" ? parsed : null;
   } catch {
@@ -40,20 +37,12 @@ export const saveCredentials = (
   patch: StoredCredentials,
 ): StoredCredentials => {
   const merged: StoredCredentials = { ...(readCredentials(flow) ?? {}), ...patch };
-  try {
-    sessionStorage.setItem(keyFor(flow), JSON.stringify(merged));
-  } catch {
-    // ignore storage errors so a full browser does not break the flow
-  }
+  writeSession(keyFor(flow), JSON.stringify(merged));
   return merged;
 };
 
 export const clearCredentials = (flow: CredentialFlow): void => {
-  try {
-    sessionStorage.removeItem(keyFor(flow));
-  } catch {
-    // ignore storage errors so a full browser does not break the flow
-  }
+  removeSession(keyFor(flow));
   purgeLegacyCopy(flow);
 };
 

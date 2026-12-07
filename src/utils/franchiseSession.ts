@@ -1,4 +1,4 @@
-import { AUTH_TOKEN_KEY } from "./authStorageKeys";
+import { AUTH_TOKEN_KEY } from "./storage";
 import { readStorage, removeStorage, writeStorage } from "./storage";
 
 export interface FranchiseSession {

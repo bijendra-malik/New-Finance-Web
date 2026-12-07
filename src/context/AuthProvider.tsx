@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ApiUser } from "../api/auth";
 import { AuthContext } from "./authContext";
-import { onAuthCleared } from "../utils/authEvents";
-import { resetSessionCaches } from "../utils/sessionReset";
-import { AUTH_TOKEN_KEY, AUTH_USER_KEY, purgeSessionCredentials } from "../utils/sessionCredentials";
-import { readStorage, writeStorage } from "../utils/storage";
+import { onAuthCleared, resetSessionCaches } from "../utils/sessionSignals";
+import { purgeSessionCredentials } from "../utils/sessionCredentials";
+import { AUTH_TOKEN_KEY, AUTH_USER_KEY, readStorage, writeStorage } from "../utils/storage";
 
 const readStoredToken = (): string | null => readStorage(AUTH_TOKEN_KEY);
 

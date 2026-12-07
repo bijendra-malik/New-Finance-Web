@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { formatDate } from "./franchiseFormat";
+import { readStorage, writeStorage } from "../../../utils/storage";
 import { LOAN_PRODUCTS } from "../../../pages/franchise/loan-forms/loanCatalogue";
 import type { FranchiseNotificationOutcome } from "../../../api/franchiseNotifications";
 import type { FranchiseIconName } from "../FranchiseIcon";
@@ -144,7 +145,7 @@ const emptyReadState = (): NotificationReadState => ({ ids: [], months: {} });
 const readStoredState = (franchiseId: string): NotificationReadState => {
   if (!franchiseId) return emptyReadState();
   try {
-    const raw = localStorage.getItem(`${READ_KEY_PREFIX}${franchiseId}`);
+    const raw = readStorage(`${READ_KEY_PREFIX}${franchiseId}`);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
     if (isStringArray(parsed)) return { ids: parsed, months: {} };
     if (!parsed || typeof parsed !== "object") return emptyReadState();
@@ -168,14 +169,10 @@ const readStoredState = (franchiseId: string): NotificationReadState => {
 
 const writeStoredState = (franchiseId: string, state: NotificationReadState): void => {
   if (!franchiseId) return;
-  try {
-    localStorage.setItem(
-      `${READ_KEY_PREFIX}${franchiseId}`,
-      JSON.stringify({ ...state, ids: state.ids.slice(-MAX_STORED_IDS) }),
-    );
-  } catch {
-    // a full browser should not break the dashboard
-  }
+  writeStorage(
+    `${READ_KEY_PREFIX}${franchiseId}`,
+    JSON.stringify({ ...state, ids: state.ids.slice(-MAX_STORED_IDS) }),
+  );
 };
 
 export const useNotificationReadState = (franchiseId: string) => {
