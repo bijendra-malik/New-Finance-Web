@@ -69,16 +69,17 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
           />
         </div>
 
-        {(product.key === "home" || product.key === "lap") && (
+        {(product.key === "home" || product.key === "lap" || product.key === "vehicleLoan") && (
           <CoApplicantFields
             form={form}
             set={set}
             incomeField="coApplicantIncome"
             id="elig-coapplicant"
-            incomeLabel="Monthly Net Income (optional)"
+            incomeLabel="Monthly Net Income"
             incomeHint="Added To The Applicant's Income"
-            emiLabel="Total Existing Monthly EMI (optional)"
+            emiLabel="Total Existing Monthly EMI"
             emiHint="Counted With The Applicant's EMIs"
+            errors={errors}
           />
         )}
 

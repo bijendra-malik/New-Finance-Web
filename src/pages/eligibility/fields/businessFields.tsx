@@ -75,6 +75,18 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         <p className="text-[11.5px] leading-4 text-slate-500">
           Indicative limit is {Math.round(WC_TURNOVER_NORM * 10000) / 100}% of your projected annual turnover.
         </p>
+
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="coApplicantIncome"
+          id="elig-wc-coapplicant"
+          incomeLabel="Monthly Net Income"
+          incomeHint="Declared For The Co-Applicant"
+          emiLabel="Total Existing Monthly EMI"
+          emiHint="Counted At Credit Assessment"
+          errors={errors}
+        />
       </div>
     )}
 
@@ -163,10 +175,11 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           set={set}
           incomeField="commercialCoApplicant"
           id="elig-commercial-coapplicant"
-          incomeLabel="Monthly Net Income (optional)"
-          incomeHint="Added To Your Income"
-          emiLabel="Total Existing Monthly EMI (optional)"
-          emiHint="Counted With Your EMIs"
+          incomeLabel="Monthly Net Income"
+          incomeHint="Added To The Applicant's Income"
+          emiLabel="Total Existing Monthly EMI"
+          emiHint="Counted With The Applicant's EMIs"
+          errors={errors}
         />
       </div>
     )}
@@ -240,6 +253,18 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           onChange={(next) => set("wcExistingLimit", next)}
           placeholder="e.g. 10,00,000"
           hint="Deducted From The Limit"
+        />
+
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="coApplicantIncome"
+          id="elig-wct-coapplicant"
+          incomeLabel="Monthly Net Income"
+          incomeHint="Declared For The Co-Applicant"
+          emiLabel="Total Existing Monthly EMI"
+          emiHint="Counted At Credit Assessment"
+          errors={errors}
         />
       </div>
     )}

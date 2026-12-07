@@ -85,7 +85,9 @@ const EligibilityCalculatorPage = () => {
         : OCCUPATIONS;
   const incomeCopy = INCOME_COPY[occupation] ?? INCOME_COPY.Salaried;
   const hasCoApplicant =
-    product.key === "home" || product.key === "lap" || product.family === "commercial";
+    product.key === "home" || product.key === "lap" || product.key === "vehicleLoan" || product.family === "commercial" || product.family === "wc" || product.family === "turnover";
+  const coApplicantIncomeField =
+    product.family === "commercial" ? "commercialCoApplicant" : "coApplicantIncome";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
   // Self-employed applicants declare annual net profit; the models work in months.
@@ -306,6 +308,12 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "wc") {
       if (num(form.turnover) <= 0) next.turnover = "Enter your projected annual turnover";
+    }
+    if (hasCoApplicant) {
+      if (num(form[coApplicantIncomeField]) < MIN_MONTHLY_INCOME) {
+        next[coApplicantIncomeField] = `Enter the co-applicant's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
+      }
+      if (!form.coApplicantEmi.trim()) next.coApplicantEmi = "Enter the co-applicant's EMIs (0 if none)";
     }
     const score = num(form.creditScore);
     if (!form.creditScore) next.creditScore = "Enter your credit score";
