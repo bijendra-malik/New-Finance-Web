@@ -142,7 +142,7 @@ const EMICalculatorPage = () => {
         breadcrumb="EMI Calculator"
         title="Know Your EMI"
         highlight="Before You Borrow"
-        tagline="Set the Amount, Rate and Tenure, then estimate to see your monthly instalment (Principle & Interest), total interest and year-by-year schedule."
+        tagline="Set the Amount, Rate and Tenure, then estimate to see your monthly instalment (Principle & Interest), total interest and year-by-year repayment schedule."
       />
 
       <Container>
