@@ -384,17 +384,17 @@ const EligibilityCalculatorPage = () => {
           ? `Based on a commercial property valued at ${formatINRRounded(num(form.propertyValue))}${num(form.commercialRent) > 0 ? ` let for ${formatINRRounded(num(form.commercialRent))} a month` : ""}.`
           : result.product.family === "turnover"
             ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover, assessed on the standard turnover norm.`
-    : result.product.family === "gold"
-      ? `Based on ${form.goldGrams} g of ${form.goldCarat}K gold at ${formatINRRounded(num(form.goldRate))} per gram.`
-      : result.product.family === "wc"
-        ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover.`
-        : result.product.family === "lrd"
-          ? `Based on ${formatINRRounded(num(form.lrdRent))} of monthly rent, ${form.lrdLeaseYears} years of lease left and a property valued at ${formatINRRounded(num(form.lrdPropertyValue))}.`
-          : result.product.family === "share"
-            ? `Based on shares worth ${formatINRRounded(num(form.shareValue))} pledged as security.`
-            : result.outcome.credit
-              ? `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
-              : `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of existing EMIs.`
+            : result.product.family === "gold"
+              ? `Based on ${form.goldGrams} g of ${form.goldCarat}K gold at ${formatINRRounded(num(form.goldRate))} per gram.`
+              : result.product.family === "wc"
+                ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover.`
+                : result.product.family === "lrd"
+                  ? `Based on ${formatINRRounded(num(form.lrdRent))} of monthly rent, ${form.lrdLeaseYears} years of lease left and a property valued at ${formatINRRounded(num(form.lrdPropertyValue))}.`
+                  : result.product.family === "share"
+                    ? `Based on shares worth ${formatINRRounded(num(form.shareValue))} pledged as security.`
+                    : result.outcome.credit
+                      ? `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
+                      : `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of existing EMIs.`
     : "";
 
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
@@ -411,68 +411,68 @@ const EligibilityCalculatorPage = () => {
   const stats: ResultStat[] = result
     ? result.product.family === "wc"
       ? [
-          ...capStats,
-          { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
-          ...(result.outcome.workCapital?.existingLimit
-            ? [
-                { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital.existingLimit) },
-                { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
-              ]
-            : []),
-        ]
+        ...capStats,
+        { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
+        ...(result.outcome.workCapital?.existingLimit
+          ? [
+            { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital.existingLimit) },
+            { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+          ]
+          : []),
+      ]
       : result.product.family === "education"
         ? [
-            ...capStats,
-            { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
-            { label: "Scholarships", value: formatINRRounded(num(form.eduScholarship)) },
-            { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-          ]
+          ...capStats,
+          { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
+          { label: "Scholarships", value: formatINRRounded(num(form.eduScholarship)) },
+          { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+        ]
         : result.product.family === "project"
           ? [
-              ...capStats,
-              { label: "Project cost", value: formatINRRounded(num(form.projectCost)) },
-              { label: "Promoter contribution", value: formatINRRounded(num(form.projectContribution)) },
-              { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-            ]
+            ...capStats,
+            { label: "Project cost", value: formatINRRounded(num(form.projectCost)) },
+            { label: "Promoter contribution", value: formatINRRounded(num(form.projectContribution)) },
+            { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+          ]
           : result.product.family === "commercial"
             ? [
-                ...capStats,
-                { label: "Property price", value: formatINRRounded(num(form.propertyValue)) },
-                { label: "Down payment", value: formatINRRounded(Math.max(0, num(form.propertyValue) - shownHeadline)) },
-                { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-              ]
+              ...capStats,
+              { label: "Property price", value: formatINRRounded(num(form.propertyValue)) },
+              { label: "Down payment", value: formatINRRounded(Math.max(0, num(form.propertyValue) - shownHeadline)) },
+              { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+            ]
             : result.product.family === "turnover"
               ? [
-                  ...capStats,
-                  { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
-                ]
+                ...capStats,
+                { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
+              ]
               : result.product.family === "lrd"
                 ? [
-                    ...capStats,
-                    { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-                  ]
+                  ...capStats,
+                  { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                ]
                 : result.product.family === "gold"
                   ? [
-                      ...capStats,
-                      { label: "Gold value", value: formatINRRounded(result.outcome.gold?.value ?? 0) },
-                      { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-                    ]
+                    ...capStats,
+                    { label: "Gold value", value: formatINRRounded(result.outcome.gold?.value ?? 0) },
+                    { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                  ]
                   : result.product.family === "share"
                     ? [
-                        ...capStats,
-                        { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-                        ...(result.outcome.share?.existingExposure
-                          ? [
-                              { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share.existingExposure) },
-                              { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
-                            ]
-                          : []),
-                      ]
+                      ...capStats,
+                      { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                      ...(result.outcome.share?.existingExposure
+                        ? [
+                          { label: "Existing LAS exposure", value: formatINRRounded(result.outcome.share.existingExposure) },
+                          { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
+                        ]
+                        : []),
+                    ]
                     : [
-                        ...capStats,
-                        { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
-                        { label: "Total interest", value: formatINRRounded(Math.max(0, shownEmi * result.outcome.months - shownHeadline)) },
-                      ]
+                      ...capStats,
+                      { label: "Monthly EMI", value: formatINRRounded(shownEmi) },
+                      { label: "Total interest", value: formatINRRounded(Math.max(0, shownEmi * result.outcome.months - shownHeadline)) },
+                    ]
     : [];
 
   const summary = stats.filter((stat) => !/^(tenure|interest rate|repayment tenure|remaining lease|rate)$/i.test(stat.label));
@@ -491,14 +491,25 @@ const EligibilityCalculatorPage = () => {
       />
 
       <Container>
-        <div className="mx-auto max-w-3xl py-8 md:py-10">
+        <div className="mx-auto flex max-w-3xl flex-col gap-6 py-8 md:py-10">
 
-          {result ? (
-            /* ── Result — only shown after the form is submitted ─────────── */
-            <div id="eligibility-result" className="scroll-mt-28 space-y-4">
+          {result && (
+            /* ── Result — appears under Your Details once the form is sent ── */
+            <section id="eligibility-result" className="order-2 w-full scroll-mt-28">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-(--brand-teal-deep) text-[11px] font-black text-white shadow-(--shadow-xs)"
+                >
+                  3
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                  Your Estimate
+                </span>
+              </div>
               <div className="overflow-hidden rounded-2xl border border-(--border-subtle) bg-white shadow-[0_12px_32px_-24px_rgba(6,106,156,0.5)]">
                 <div
-                  className="px-6 py-7 text-white"
+                  className="px-6 py-6 text-white md:px-7 md:py-7"
                   style={{
                     background: result.outcome.eligible
                       ? "linear-gradient(135deg,var(--brand-teal-deep) 0%,#13908a 60%,var(--brand-teal) 100%)"
@@ -534,9 +545,9 @@ const EligibilityCalculatorPage = () => {
                   {result.outcome.eligible && (
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {summary.map((stat) => (
-                        <div key={stat.label} className="min-w-0 rounded-xl border border-(--brand-teal-14) bg-(--brand-teal-14) px-3.5 py-3">
-                          <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">{stat.label}</p>
-                          <p className="mt-1 text-[15px] font-bold text-(--brand-navy)">{stat.value}</p>
+                        <div key={stat.label} className="min-w-0 rounded-xl border border-(--border-subtle) bg-(--surface-muted) px-3.5 py-3">
+                          <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">{stat.label}</p>
+                          <p className="mt-1 text-[15px] font-bold tabular-nums text-(--brand-navy)">{stat.value}</p>
                         </div>
                       ))}
                     </div>
@@ -618,7 +629,7 @@ const EligibilityCalculatorPage = () => {
                     </p>
                   )}
 
-                  <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <div className="mt-6 flex flex-col gap-2.5 border-t border-(--border-subtle) pt-5 sm:flex-row">
                     {result.outcome.eligible && (
                       <button
                         type="button"
@@ -649,17 +660,20 @@ const EligibilityCalculatorPage = () => {
                   )}
                 </div>
               </div>
-            </div>
-          ) : (
-            /* ── Form ─────────────────────────────────────────────────────── */
-            <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="scroll-mt-28 space-y-4">
+            </section>
+          )}
 
-              <Card
-                title="Required Details"
-                note="Tell us the numbers behind the loan you have in mind."
-                badge={product.label}
-              >
-                <div className="space-y-5">
+          {/* ── Form — steps 1 and 2, always on the page ─────────────────── */}
+<form id="eligibility-form" onSubmit={handleSubmit} noValidate className="order-1 scroll-mt-28">
+              <div className="grid gap-5">
+
+                {/* Card 1 — the loan-specific numbers */}
+                <Card
+                  title="Loan Details"
+                  note="Tell us the numbers behind the loan you have in mind."
+                  badge={product.label}
+                  step={1}
+                >
                   <EligibilityProductFields
                     product={product}
                     form={form}
@@ -672,56 +686,50 @@ const EligibilityCalculatorPage = () => {
                     asset={asset}
                     assetLtv={assetLtv}
                   />
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <FieldLabel htmlFor="elig-credit" required>Credit score (CIBIL)</FieldLabel>
-                      <input
-                        id="elig-credit"
-                        type="text"
-                        inputMode="numeric"
-                        maxLength={3}
-                        autoComplete="off"
-                        placeholder="Kindly Enter Your Latest Score — 300 To 900"
-                        value={form.creditScore}
-                        onChange={(event) => set("creditScore", event.target.value.replace(/\D/g, ""))}
-                        className={`${fieldClass(errors.creditScore)} placeholder:text-[12px]`}
-                      />
-                      <FieldError>{errors.creditScore}</FieldError>
-                      <Link
-                        to="/know-your-score"
-                        className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
-                      >
-                        Don't know your score? Check your credit score →
-                      </Link>
-                    </div>
+                </Card>
 
-                    <div>
-                      <FieldLabel htmlFor="elig-dob" required>Date of birth</FieldLabel>
-                      <DateOfBirthPicker
-                        id="elig-dob"
-                        value={form.dob}
-                        onChange={(next) => set("dob", next)}
-                        err={errors.dob}
-                        minAge={18}
-                        maxAge={65}
-                        variant="page"
-                      />
-                      {!errors.dob && (
-                        <p className="mt-1 text-[11px] leading-4 text-slate-400">
-                          {age >= 0 ? `You are ${age} years old.` : ""}
+                {/* Card 2 — applicant, consent and submit */}
+                <Card
+                  title={
+                    product.family === "project"
+                      ? "Promoter's Details"
+                      : product.family === "education"
+                        ? "Guardian's Details"
+                        : "Your Details"
+                  }
+                  note="We use these only to get back to you about this estimate."
+                  step={2}
+                  footer={
+                    <>
+                      {submitError && (
+                        <p
+                          role="alert"
+                          className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700"
+                        >
+                          {submitError}
                         </p>
                       )}
-                    </div>
-                  </div>
-                </div>
-              </Card>
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        aria-busy={submitting}
+                        className="w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      >
+                        {submitting ? "Checking..." : "Check My Eligibility"}
+                      </button>
 
-              <Card
-                title={product.family === "project" ? "Promoter's Details" : product.family === "education" ? "Guardian's Details" : "Your Details"}
-                note="We use these only to get back to you about this estimate."
-              >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
+                      <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11.5px] text-slate-500">
+                        {["Free & instant", "No documents needed", "Indicative estimate"].map((item) => (
+                          <li key={item} className="flex items-center gap-1.5">
+                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-(--brand-teal)" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  }
+                >
+                  <div className="grid gap-5">
                     <PlainField
                       id="elig-name"
                       label="Full name"
@@ -731,75 +739,98 @@ const EligibilityCalculatorPage = () => {
                       error={errors.fullName}
                       required
                     />
-                  </div>
-                  <PlainField
-                    id="elig-mobile"
-                    label="Mobile number"
-                    value={form.mobile}
-                    onChange={(next) => set("mobile", next.replace(/\D/g, ""))}
-                    inputMode="tel"
-                    maxLength={10}
-                    placeholder="10-Digit Mobile Number"
-                    error={errors.mobile}
-                    required
-                  />
-                  <PlainField
-                    id="elig-email"
-                    label="Email address"
-                    value={form.email}
-                    onChange={(next) => set("email", next)}
-                    inputMode="email"
-                    placeholder="you@example.com"
-                    error={errors.email}
-                    required
-                  />
-                  <div className="sm:col-span-2">
-                    <label className="flex cursor-pointer items-start gap-3">
-                      <input
-                        type="checkbox"
-                        checked={form.authorized}
-                        onChange={(event) => set("authorized", event.target.checked)}
-                        aria-required="true"
-                        className="mt-0.5 h-4 w-4 shrink-0"
-                        style={{ accentColor: "var(--brand-navy)" }}
-                      />
-                      <span className="text-[12px] leading-5 text-slate-500">
-                        I authorise the website and its partner providers to call or SMS me about this application, and agree
-                        to the{" "}
-                        <Link to="/terms-of-use" className="font-semibold text-(--brand-navy) underline">
-                          Terms of Use
-                        </Link>
-                        .<span aria-hidden="true" className="ml-0.5 text-red-500">*</span>
-                      </span>
-                    </label>
-                    <FieldError>{errors.authorized}</FieldError>
-                  </div>
-                </div>
-              </Card>
 
-              <div className="pt-1">
-                {submitError && (
-                  <p
-                    role="alert"
-                    className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700"
-                  >
-                    {submitError}
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  aria-busy={submitting}
-                  className="w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-4 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
-                >
-                  {submitting ? "Checking..." : "Check My Eligibility"}
-                </button>
-                <p className="mt-3 text-center text-[11.5px] text-slate-400">
-                  Free and instant. No documents needed for this estimate.
-                </p>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <PlainField
+                        id="elig-mobile"
+                        label="Mobile number"
+                        value={form.mobile}
+                        onChange={(next) => set("mobile", next.replace(/\D/g, ""))}
+                        inputMode="tel"
+                        maxLength={10}
+                        placeholder="10-Digit Mobile Number"
+                        error={errors.mobile}
+                        required
+                      />
+                      <PlainField
+                        id="elig-email"
+                        label="Email address"
+                        value={form.email}
+                        onChange={(next) => set("email", next)}
+                        inputMode="email"
+                        placeholder="you@example.com"
+                        error={errors.email}
+                        required
+                      />
+                    </div>
+
+                    <div className="grid items-start gap-4 sm:grid-cols-2">
+                      <div>
+                        <FieldLabel htmlFor="elig-dob" required>Date of birth</FieldLabel>
+                        <DateOfBirthPicker
+                          id="elig-dob"
+                          value={form.dob}
+                          onChange={(next) => set("dob", next)}
+                          err={errors.dob}
+                          minAge={18}
+                          maxAge={65}
+                          variant="page"
+                        />
+                        {!errors.dob && age >= 0 && (
+                          <p className="mt-1 text-[11px] leading-4 text-slate-400">You are {age} years old.</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <FieldLabel htmlFor="elig-credit" required>Credit score (CIBIL)</FieldLabel>
+                        <input
+                          id="elig-credit"
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={3}
+                          autoComplete="off"
+                          placeholder="Your Latest Score — 300 To 900"
+                          value={form.creditScore}
+                          onChange={(event) => set("creditScore", event.target.value.replace(/\D/g, ""))}
+                          className={`${fieldClass(errors.creditScore)} placeholder:text-[12px]`}
+                        />
+                        <FieldError>{errors.creditScore}</FieldError>
+                        <Link
+                          to="/know-your-score"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
+                        >
+                          Don't know your score? Check it here →
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Consent */}
+                    <div className="rounded-xl border border-(--border-subtle) bg-(--surface-muted) p-3.5 transition-colors focus-within:border-(--brand-teal-44)">
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <input
+                          type="checkbox"
+                          checked={form.authorized}
+                          onChange={(event) => set("authorized", event.target.checked)}
+                          aria-required="true"
+                          className="mt-0.5 h-4 w-4 shrink-0"
+                          style={{ accentColor: "var(--brand-navy)" }}
+                        />
+                        <span className="text-[12px] leading-5 text-slate-500">
+                          I authorise the website and its partner providers to call or SMS me about this application, and agree to
+                          the{" "}
+                          <Link to="/terms-of-use" className="font-semibold text-(--brand-navy) underline">
+                            Terms of Use
+                          </Link>
+                          .<span aria-hidden="true" className="ml-0.5 text-red-500">*</span>
+                        </span>
+                      </label>
+                      <FieldError>{errors.authorized}</FieldError>
+                    </div>
+
+                  </div>
+                </Card>
               </div>
             </form>
-          )}
         </div>
       </Container>
 
