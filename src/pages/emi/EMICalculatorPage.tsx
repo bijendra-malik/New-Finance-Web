@@ -70,7 +70,9 @@ const EMICalculatorPage = () => {
     : isCustom ? 1 : loan.minTenure * 12;
   const tenureMax = tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12;
 
-  const estimateLoan = estimate ? loanTypes.find(l => l.id === estimate.loanId)! : loan;
+  const applyLoanFull = estimate
+    ? loanTypes.find(l => l.id === estimate.applyLoanId)?.full ?? "Personal Loan"
+    : "";
   const estAmount = estimate?.amount ?? 0;
   const estRate = estimate?.rate ?? 0;
   const estMonths = estimate?.months ?? 0;
@@ -404,7 +406,7 @@ const EMICalculatorPage = () => {
                           className="rounded-full px-2.5 py-1 text-[10px] font-bold leading-none"
                           style={{ background: "rgba(255,255,255,0.16)" }}
                         >
-                          {estimateLoan.full}
+                          {applyLoanFull}
                         </span>
                       </div>
 
