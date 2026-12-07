@@ -10,6 +10,7 @@ import { digitsOnly, formatIndianNumber } from "../../utils/formatters";
 
 type EmiEstimate = {
   loanId: string;
+  applyLoanId: string;
   amount: number;
   rate: number;
   months: number;
@@ -26,6 +27,7 @@ const EMICalculatorPage = () => {
   const { requestApply, gate } = useApplyGate();
 
   const [selectedLoanId, setSelectedLoanId] = useState("personal");
+  const [lastProductId, setLastProductId] = useState("personal");
   const [loanAmount, setLoanAmount] = useState(500000);
   const [interestRate, setInterestRate] = useState(11.0);
   const [loanTenure, setLoanTenure] = useState(3);
@@ -37,16 +39,14 @@ const EMICalculatorPage = () => {
   const handleLoanTypeChange = (id: string) => {
     const l = loanTypes.find(x => x.id === id)!;
     setSelectedLoanId(id);
-    // Custom keeps the figures already dialled in — nothing to reset.
     if (id === "custom") return;
+    setLastProductId(id);
     setInterestRate(l.rate);
     setLoanAmount(Math.round((l.minAmt + l.maxAmt) / 10 / 1000) * 1000);
     setLoanTenure(Math.round((l.minTenure + l.maxTenure) / 2));
     setTenureUnit("years");
   };
 
-  // Any hand-made change to the Amount / Rate / Tenure meters flips the picker
-  // to Custom, so the loan type always matches what is on screen.
   const handleRateChange = (rate: number) => {
     setInterestRate(rate);
     setSelectedLoanId("custom");
@@ -64,15 +64,12 @@ const EMICalculatorPage = () => {
 
   const amountSliderMax = Math.max(loan.maxAmt, loanAmount);
 
-  // Custom is open-ended: ₹0, 0% p.a. and 1 month (or 1 year) upward.
   const isCustom = selectedLoanId === "custom";
   const tenureMin = tenureUnit === "years"
     ? loan.minTenure
     : isCustom ? 1 : loan.minTenure * 12;
   const tenureMax = tenureUnit === "years" ? loan.maxTenure : loan.maxTenure * 12;
 
-  // Everything below is computed from the last submitted estimate, not the live
-  // control values, so the result only changes when Estimate EMI is pressed.
   const estimateLoan = estimate ? loanTypes.find(l => l.id === estimate.loanId)! : loan;
   const estAmount = estimate?.amount ?? 0;
   const estRate = estimate?.rate ?? 0;
@@ -371,6 +368,7 @@ const EMICalculatorPage = () => {
                     type="button"
                     onClick={() => setEstimate({
                       loanId: selectedLoanId,
+                      applyLoanId: selectedLoanId === "custom" ? lastProductId : selectedLoanId,
                       amount: loanAmount,
                       rate: interestRate,
                       months: tenureUnit === "years" ? loanTenure * 12 : loanTenure,
@@ -498,7 +496,7 @@ const EMICalculatorPage = () => {
                     <div>
                       <button
                         type="button"
-                        onClick={() => requestApply(applyProductKeys[estimate.loanId] ?? "personal")}
+                        onClick={() => requestApply(applyProductKeys[estimate.applyLoanId] ?? "personal")}
                         className="w-full cursor-pointer rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 active:scale-[0.98]"
                         style={{ background: T.gold, color: T.navyDeep }}
                       >
