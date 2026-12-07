@@ -186,8 +186,8 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
 
   return (
     <LoanApplicationFormShell
-      productName="OD CC Limit"
-      headline="Unlock the best OD CC Limit offers suitable for your needs from 43+ lenders"
+      productName="OD/CC Limit"
+      headline="Unlock the best OD/CC Limit offers suitable for your needs from 43+ lenders"
       buildSections={buildProductSections}
       {...shellProps}
     >

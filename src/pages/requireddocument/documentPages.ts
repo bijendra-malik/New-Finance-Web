@@ -686,8 +686,8 @@ export const DOCUMENT_PAGES: Record<string, DocumentPageContent> = {
   },
 
   "od-cc-limit": {
-    loanName: "OD CC Limit",
-    breadcrumb: "OD CC Limit · Required Documents",
+    loanName: "OD/CC Limit",
+    breadcrumb: "OD/CC Limit · Required Documents",
     bannerBg: businessBanner,
     sections: [
       {

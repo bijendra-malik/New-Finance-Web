@@ -88,7 +88,7 @@ export const LOAN_ROUTES: Readonly<Record<LoanKey, LoanRouteEntry>> = {
     documents: "/requireddocument/film-funding",
   },
   odCcLimit: {
-    label: "OD CC Limit",
+    label: "OD/CC Limit",
     detail: "/showdetails/od-cc-limit",
     dashboard: "/dashboard/odcclimit",
     documents: "/requireddocument/od-cc-limit",

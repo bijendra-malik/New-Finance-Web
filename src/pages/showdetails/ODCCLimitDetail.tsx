@@ -31,7 +31,7 @@ const sections: DetailSection[] = [
           </p>
         </div>
         <div className="shrink-0 w-full lg:w-80">
-          <img loading="lazy" decoding="async" src={ODCCImg} alt="OD CC Limit"
+          <img loading="lazy" decoding="async" src={ODCCImg} alt="OD/CC Limit"
             className="w-full h-72 object-contain grayscale hover:grayscale-0 transition-all duration-500" />
         </div>
       </div>
@@ -193,8 +193,8 @@ const sections: DetailSection[] = [
 
 const ODCCLimitDetail = () => (
   <ShowDetailLayout
-    loanName="OD CC Limit"
-    breadcrumb="OD CC Limit"
+    loanName="OD/CC Limit"
+    breadcrumb="OD/CC Limit"
     bannerTitle="OD / CC Limit"
     bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}

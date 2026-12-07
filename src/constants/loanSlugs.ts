@@ -39,7 +39,7 @@ const LOAN_KEY_ALIASES: Readonly<Record<string, LoanKey>> = {
   "Working Capital Loan": "workingCapital",
   "Lease Rental Discounting": "leaseRentalDiscounting",
   "Film Funding": "filmFunding",
-  "OD CC Limit": "odCcLimit",
+  "OD/CC Limit": "odCcLimit",
   "OD / CC Limit": "odCcLimit",
   "Loan Against Share": "loanAgainstShare",
   "Gold Loan": "goldLoan",

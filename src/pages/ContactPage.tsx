@@ -277,7 +277,7 @@ const ContactPage = () => {
                         "Personal Loan", "Business Loan", "Home Loan", "Loan Against Property",
                         "Balance Transfer", "Vehicle Loan", "Education Loan", "Credit Card",
                         "Project Loan", "Commercial Purchase", "Working Capital", "Lease Rental Discounting",
-                        "OD CC Limit", "Loan Against Share", "Film Funding", "NPA", "Gold Loan", "FDI",
+                        "OD/CC Limit", "Loan Against Share", "Film Funding", "NPA", "Gold Loan", "FDI",
                         "Franchisee", "Other",
                       ],
                     },

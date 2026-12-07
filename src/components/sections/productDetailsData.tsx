@@ -203,7 +203,7 @@ export const products: Product[] = [
   },
   {
     id: "odCcLimit",
-    label: "OD CC Limit",
+    label: "OD/CC Limit",
     heading: "OD & CC Limit",
     subtitle: "Flexible Overdraft And Cash Credit Limits Against Your Property — Pay Interest Only On What You Use",
     features: [
