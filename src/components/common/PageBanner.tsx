@@ -63,7 +63,7 @@ const PageBanner = ({ breadcrumb, title, highlight, titleParts, tagline }: PageB
       </h1>
 
       {tagline && (
-        <p className="mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-white/75 md:text-base">
+        <p className="mt-3 text-sm font-semibold leading-relaxed text-white/75 md:text-base">
           {tagline}
         </p>
       )}
