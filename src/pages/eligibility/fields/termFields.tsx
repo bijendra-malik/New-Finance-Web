@@ -3,6 +3,7 @@ import type { FormState } from "../formState";
 import { RENTAL_HAIRCUT, type ProductSpec } from "../models";
 import { AmountField, PlainField, SelectField } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
+import OccupationFilter from "./OccupationFilter";
 import { LAP_CITIES, LAP_PROPERTY_TYPES, LAP_USAGES } from "../formState";
 import { SALARIED } from "../../../constants/masters";
 
@@ -23,28 +24,11 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
   <>
     {product.family === "term" && (
       <div className="space-y-5">
-        {occupationOptions.length > 0 && (
-          <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-dark)">Occupation</p>
-            <div className="flex flex-col gap-1.5 rounded-xl bg-slate-100 p-1 sm:flex-row sm:flex-wrap">
-              {occupationOptions.map((option) => {
-                const active = option === occupation;
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => set("occupation", option)}
-                    aria-pressed={active}
-                    className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
-                      }`}
-                  >
-                    {option}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <OccupationFilter
+          value={occupation}
+          options={occupationOptions}
+          onChange={(next) => set("occupation", next)}
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
