@@ -1,6 +1,14 @@
-import type { Cap, EligibilityOutcome, ProductSpec } from "./core";
-import { creditRefusal, holding, money, roundTo } from "./core";
-import { MIN_LOAN, WC_MARGIN, WC_TENURE_MONTHS, WC_TURNOVER_NORM } from "./config";
+import type { Cap, EligibilityOutcome, ProductSpec, WcMethodResult } from "./core";
+import { creditPolicyFor, creditRefusal, holding, money, principalForEmi, roundTo } from "./core";
+import {
+  FOIR_CAP,
+  MIN_CURRENT_RATIO,
+  MIN_LOAN,
+  TURNOVER_METHOD_CAP,
+  WC_MARGIN,
+  WC_TENURE_MONTHS,
+  WC_TURNOVER_BANK_FINANCE,
+} from "./config";
 
 // ── Working capital loan ──────────────────────────────────────────────────────
 
@@ -8,106 +16,140 @@ interface TurnoverInput {
   product: ProductSpec;
   roi?: number;
   turnover: number;
-  assessmentPct?: number;
   marginPct?: number;
   currentAssets?: number;
   currentLiabilities?: number;
-  mode?: "turnover" | "workingCapital";
   existingLimit?: number;
   creditScore?: number;
+  applicantIncome?: number;
+  applicantEmi?: number;
+  coApplicantIncome?: number;
+  coApplicantEmi?: number;
 }
 
-/**
- * Turnover method: limit = turnover × assessment percentage.
- * Working-capital method: requirement = current assets − current liabilities,
- * financed amount = requirement × (1 − margin %).
- * The turnover norm only applies to the turnover method; existing facilities are
- * deducted from the resulting limit either way.
- */
 export const turnoverEligibility = (input: TurnoverInput): EligibilityOutcome => {
   const { product } = input;
   const refusal = creditRefusal(input.creditScore, "Indicative working capital limit");
   if (refusal) return refusal;
+
   const roi =
     input.roi !== undefined && Number.isFinite(input.roi) && input.roi >= 0 ? input.roi : product.roi;
   const turnover = Math.max(0, input.turnover);
-  const pct =
-    input.assessmentPct && input.assessmentPct > 0
-      ? Math.min(100, input.assessmentPct)
-      : WC_TURNOVER_NORM * 100;
   const marginPct = Math.min(100, Math.max(0, input.marginPct ?? WC_MARGIN * 100));
-
-  if (turnover <= 0) {
-    return holding(
-      "Indicative working capital limit",
-      "Projected annual turnover is the starting point for a working-capital limit.",
-      ["Use the turnover you expect in the next 12 months, not last year's audited figure."],
-    );
-  }
-
-  const mode = input.mode === "workingCapital" ? "workingCapital" : "turnover";
+  const bankSharePct = 100 - marginPct;
   const currentAssets = Math.max(0, input.currentAssets ?? 0);
   const currentLiabilities = Math.max(0, input.currentLiabilities ?? 0);
-  const hasBalanceSheet = currentAssets > 0 || currentLiabilities > 0;
-  const gap = Math.max(0, currentAssets - currentLiabilities);
-  // Round to the rupee before flooring so float error cannot shave a thousand off.
-  const turnoverLimit = roundTo(Math.round(turnover * (pct / 100)), 1000);
-  // Working capital requirement less the borrower's margin contribution.
-  const financed = roundTo(Math.round(gap * (1 - marginPct / 100)), 1000);
+  const hasBalanceSheet = currentAssets > 0;
   const existingLimit = Math.max(0, input.existingLimit ?? 0);
 
-  if (mode === "workingCapital" && !hasBalanceSheet) {
-    return holding(
-      "Indicative working capital limit",
-      "The working-capital method needs your eligible current assets and current liabilities.",
-      ["Add both figures, or switch back to the turnover method."],
-    );
-  }
+  const totalIncome =
+    Math.max(0, input.applicantIncome ?? 0) + Math.max(0, input.coApplicantIncome ?? 0);
+  const existingEmi = Math.max(0, input.applicantEmi ?? 0) + Math.max(0, input.coApplicantEmi ?? 0);
+  const foir = creditPolicyFor(input.creditScore ?? 0)?.foirCap ?? FOIR_CAP;
+  const maxEmi = Math.max(0, Math.round(totalIncome * foir - existingEmi));
+  const repayment =
+    totalIncome > 0
+      ? {
+          totalIncome,
+          existingEmi,
+          foir,
+          maxEmi,
+          surplus: Math.max(0, Math.round(totalIncome - existingEmi)),
+          maxLoan: roundTo(Math.round(principalForEmi(maxEmi, roi, WC_TENURE_MONTHS)), 1000),
+        }
+      : null;
 
-  const caps: Cap[] =
-    mode === "workingCapital"
-      ? [{ key: "drawing", label: "Working-capital gap after your margin", value: financed }]
-      : [{ key: "turnover", label: "Turnover-based limit", value: turnoverLimit }];
-  const grossLimit = Math.min(...caps.map((cap) => cap.value));
-  const value = Math.max(0, grossLimit - existingLimit);
-  const binding = caps.reduce((lowest, cap) => (cap.value < lowest.value ? cap : lowest)).label;
-  const existingNote =
-    existingLimit > 0
-      ? ` After ${money(existingLimit)} of existing working-capital limits, ${money(value)} remains available.`
-      : "";
+  // Round to the rupee before flooring so float error cannot shave a thousand off.
+  const turnoverFinance = roundTo(Math.round(turnover * WC_TURNOVER_BANK_FINANCE), 1000);
+  const gapFinance = roundTo(
+    Math.round(Math.max(0, currentAssets * (bankSharePct / 100) - currentLiabilities)),
+    1000,
+  );
+  const netOf = (assessed: number) => Math.max(0, assessed - existingLimit);
 
-  if (value < MIN_LOAN) {
+  const methods: WcMethodResult[] = [
+    {
+      key: "turnover",
+      label: "Turnover method",
+      net: netOf(turnoverFinance),
+      available: turnover > 0,
+    },
+    {
+      key: "gap",
+      label: "Working capital gap method",
+      net: netOf(gapFinance),
+      available: hasBalanceSheet,
+    },
+  ];
+
+  const wcLoan = { methods, existingLimit, repayment };
+
+  if (turnover <= 0) {
     return {
       ...holding(
         "Indicative working capital limit",
-        mode === "workingCapital"
-          ? `A ${money(gap)} gap between current assets and liabilities, after your own contribution, supports less than the ${money(MIN_LOAN)} banks open.`
-          : `A ${money(turnoverLimit)} limit on this turnover leaves less than the ${money(MIN_LOAN)} banks open after existing facilities.`,
-        ["A lower margin, a higher projected turnover or a larger working-capital gap lifts the limit."],
+        "Annual turnover is the starting point for a working-capital limit.",
+        ["Use the accepted turnover from your last audited financial year."],
       ),
-      caps,
-      binding,
       roi,
       months: WC_TENURE_MONTHS,
+      wcLoan,
+    };
+  }
+
+  const available = methods.filter((method) => method.available);
+  const best = available.reduce((top, method) => (method.net > top.net ? method : top), available[0]);
+  const headline = best.net;
+  const caps: Cap[] = available.map((method) => ({
+    key: method.key === "turnover" ? "turnover" : "mpbf",
+    label: method.label,
+    value: method.net,
+  }));
+  const currentRatio = currentAssets / (currentLiabilities || 1);
+  const suggestions: string[] = [
+    ...(hasBalanceSheet && currentRatio < MIN_CURRENT_RATIO
+      ? [
+          `A current ratio below ${MIN_CURRENT_RATIO.toFixed(2)}:1 usually needs more long-term funds in the business before sanction.`,
+        ]
+      : []),
+    ...(turnover > TURNOVER_METHOD_CAP
+      ? [
+          `Above ${money(TURNOVER_METHOD_CAP)} the turnover method is only a benchmark; banks usually assess large cases on MPBF or a cash budget.`,
+        ]
+      : []),
+  ];
+
+  if (headline < MIN_LOAN) {
+    return {
+      ...holding(
+        "Indicative working capital limit",
+        `Both assessments fall below the ${money(MIN_LOAN)} banks open for working-capital limits.`,
+        [
+          "A higher annual turnover or stronger eligible current assets lifts both methods.",
+          ...suggestions,
+        ],
+      ),
+      caps,
+      binding: best.label,
+      roi,
+      months: WC_TENURE_MONTHS,
+      wcLoan,
     };
   }
 
   return {
     eligible: true,
-    headline: value,
+    headline,
     headlineLabel: "Indicative working capital limit",
-    monthly: Math.round(value * (roi / 1200)),
+    monthly: Math.round(headline * (roi / 1200)),
     monthlyLabel: "Interest at full draw",
     roi,
     months: WC_TENURE_MONTHS,
     caps,
-    binding,
+    binding: best.label,
     foir: null,
-    message:
-      (mode === "workingCapital"
-        ? "The working-capital gap after your margin sets the limit."
-        : "The turnover norm sets the limit.") +
-      existingNote,
-    suggestions: [],
+    message: "",
+    suggestions,
+    wcLoan,
   };
 };
