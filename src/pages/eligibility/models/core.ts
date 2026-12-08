@@ -30,6 +30,35 @@ export interface Cap {
   value: number;
 }
 
+export interface WcMethodResult {
+  key: "turnover" | "gap";
+  label: string;
+  net: number;
+  available: boolean;
+}
+
+export interface WcRepaymentCapacity {
+  totalIncome: number;
+  existingEmi: number;
+  foir: number;
+  maxEmi: number;
+  surplus: number;
+  maxLoan: number;
+}
+
+export interface WcLimitBreakdown {
+  turnoverLimit: number;
+  eligibleCurrentAssets: number;
+  drawingPower: number;
+  repayment: WcRepaymentCapacity | null;
+}
+
+export interface WcLoanOutcome {
+  methods: WcMethodResult[];
+  existingLimit: number;
+  repayment: WcRepaymentCapacity | null;
+}
+
 export interface EligibilityOutcome {
   eligible: boolean;
   headline: number;
@@ -43,18 +72,8 @@ export interface EligibilityOutcome {
   foir: { used: number; headroom: number; income: number; existing: number } | null;
   message: string;
   suggestions: string[];
-  workCapital?: {
-    turnoverLimit: number;
-    mpbf: number;
-    mpbfMethodI: number;
-    mpbfMethodII: number;
-    drawingPower: number;
-    usable: number;
-    currentRatio: number;
-    currentRatioRequired: number;
-    grossLimit?: number;
-    existingLimit?: number;
-  };
+  workCapital?: WcLimitBreakdown;
+  wcLoan?: WcLoanOutcome;
   gold?: { value: number; ltv: number; netWeight: number };
   credit?: { score: number; band: string; foirCap: number };
   share?: { value: number; ltv: number; gross?: number; existingExposure?: number };
