@@ -95,7 +95,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
             />
             <PlainField
               id="elig-vehicle-model"
-              label="Model number"
+              label="Model"
               value={form.vehicleModel}
               onChange={(next) => set("vehicleModel", next)}
               placeholder="e.g. Swift VXi"
