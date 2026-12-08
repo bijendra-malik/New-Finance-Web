@@ -2,6 +2,11 @@ import { type ProductSpec } from "./models";
 import { GOLD_MAX_TENURE_MONTHS } from "./models/config";
 import { ALL_EMPLOYMENT_TYPES, SALARIED, SELF_EMPLOYMENT } from "../../constants/masters";
 
+import { formatINRRounded } from "../../utils/formatters";
+
+export const MIN_MONTHLY_INCOME = 1_000;
+export const MIN_ANNUAL_INCOME = MIN_MONTHLY_INCOME * 12;
+
 export const OCCUPATIONS = ALL_EMPLOYMENT_TYPES;
 export const BUSINESS_OCCUPATIONS = SELF_EMPLOYMENT;
 export const INCOME_COPY: Record<string, { label: string; hint: string }> = {
@@ -13,6 +18,21 @@ export const INCOME_COPY: Record<string, { label: string; hint: string }> = {
     ]),
   ),
 };
+export const incomeIsAnnual = (occupation: string): boolean => occupation !== SALARIED;
+
+export const incomeCopyFor = (occupation: string) => INCOME_COPY[occupation] ?? INCOME_COPY[SALARIED];
+
+export const toMonthlyIncome = (value: number, occupation: string): number =>
+  incomeIsAnnual(occupation) ? value / 12 : value;
+
+export const incomeFloorError = (value: number, occupation: string, subject = ""): string => {
+  if (toMonthlyIncome(value, occupation) >= MIN_MONTHLY_INCOME) return "";
+  const annual = incomeIsAnnual(occupation);
+  const floor = annual ? MIN_ANNUAL_INCOME : MIN_MONTHLY_INCOME;
+  const article = annual ? "an " : "a ";
+  return `Enter ${subject ? `${subject} ` : article}${annual ? "annual net profit" : "monthly net income"} of at least ${formatINRRounded(floor)}`;
+};
+
 export const LAP_PROPERTY_TYPES = ["Residential", "Commercial", "Industrial", "Other"] as const;
 export const LAP_CITIES = [
   { value: "A", label: "Metropolitan" },
@@ -54,6 +74,7 @@ export interface FormState {
   commercialRent: string;
   existingEmi: string;
   coApplicantIncome: string;
+  coApplicantOccupation: string;
   coApplicantEmi: string;
   propertyValue: string;
   turnover: string;
@@ -63,7 +84,6 @@ export interface FormState {
   commercialCoApplicant: string;
   wcCurrentAssets: string;
   wcCurrentLiabilities: string;
-  wcMethod: "turnover" | "workingCapital";
   wcExistingLimit: string;
   goldGrams: string;
   goldCarat: number;
@@ -97,7 +117,6 @@ export const INITIAL_FORM: FormState = {
   commercialCoApplicant: "",
   wcCurrentAssets: "",
   wcCurrentLiabilities: "",
-  wcMethod: "turnover",
   wcExistingLimit: "",
   eduFees: "",
   eduHostel: "",
@@ -109,6 +128,7 @@ export const INITIAL_FORM: FormState = {
   commercialRent: "",
   existingEmi: "",
   coApplicantIncome: "",
+  coApplicantOccupation: "Salaried",
   coApplicantEmi: "",
   propertyValue: "",
   turnover: "",
