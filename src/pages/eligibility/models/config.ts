@@ -85,16 +85,17 @@ export const GOLD_MAX_TENURE_MONTHS = 12;
 
 export const WC_MARGIN = 0.25;
 export const WC_TURNOVER_REQUIREMENT = 0.25;
+export const WC_TURNOVER_BORROWER_MARGIN = 0.05;
+/** 20% */
+export const WC_TURNOVER_BANK_FINANCE = WC_TURNOVER_REQUIREMENT - WC_TURNOVER_BORROWER_MARGIN;
 export const WC_BANK_SHARE = 0.75;
 /** 18.75% */
 export const WC_TURNOVER_NORM = WC_TURNOVER_REQUIREMENT * WC_BANK_SHARE;
 export const TURNOVER_METHOD_CAP = 5_00_00_000;
 
 export const STOCK_MARGIN = 0.25;
-export const DEBTOR_MARGIN = 0.3;
-export const MPBF_SHARE = 0.75;
+export const DEBTOR_MARGIN = 0.4;
 export const MIN_CURRENT_RATIO = 1.33;
-/** Working-capital and OD/CC limits are quoted over a single year. */
 export const WC_TENURE_MONTHS = 12;
 
 export const RENTAL_HAIRCUT = 0.75;
