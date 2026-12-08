@@ -38,18 +38,20 @@ import {
   INCOME_COPY,
   INITIAL_FORM,
   OCCUPATIONS,
+  incomeFloorError,
+  incomeIsAnnual,
   maxTenureFor,
   num,
+  toMonthlyIncome,
   type FormState,
 } from "./formState";
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import { SERIF, fieldClass } from "./formState";
 import EligibilityProductFields from "./productFields";
+import WorkingCapitalResult from "./WorkingCapitalResult";
+import OdCcResult from "./OdCcResult";
 
 type ResultStat = { label: string; value: string };
-
-const MIN_MONTHLY_INCOME = 1_000;
-const MIN_ANNUAL_INCOME = 12_000;
 
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
@@ -90,9 +92,13 @@ const EligibilityCalculatorPage = () => {
     product.family === "commercial" ? "commercialCoApplicant" : "coApplicantIncome";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
-  // Self-employed applicants declare annual net profit; the models work in months.
-  const annualProfit = product.family === "term" && occupation !== SALARIED;
-  const monthlyIncomeValue = annualProfit ? num(form.monthlyIncome) / 12 : num(form.monthlyIncome);
+  const annualProfit = incomeIsAnnual(occupation);
+  const applicantIncomeMonthly = toMonthlyIncome(num(form.monthlyIncome), occupation);
+  const coApplicantIncomeMonthly = toMonthlyIncome(num(form.coApplicantIncome), form.coApplicantOccupation);
+  const commercialCoApplicantMonthly = toMonthlyIncome(
+    num(form.commercialCoApplicant),
+    form.coApplicantOccupation,
+  );
   const age = ageOn(form.dob);
   const tenure = maxTenureFor(product);
 
@@ -146,7 +152,7 @@ const EligibilityCalculatorPage = () => {
         hostelCost: num(form.eduHostel),
         otherCost: num(form.eduOther),
         scholarships: num(form.eduScholarship),
-        coApplicantIncome: num(form.monthlyIncome),
+        coApplicantIncome: toMonthlyIncome(num(form.monthlyIncome), form.coApplicantOccupation),
         existingEmi: num(form.existingEmi),
         creditScore: num(form.creditScore),
       });
@@ -169,9 +175,9 @@ const EligibilityCalculatorPage = () => {
         months: tenure,
         propertyValue: num(form.propertyValue),
         monthlyRent: num(form.commercialRent),
-        monthlyIncome: num(form.monthlyIncome),
+        monthlyIncome: applicantIncomeMonthly,
         existingEmi: num(form.existingEmi),
-        coApplicantIncome: num(form.commercialCoApplicant),
+        coApplicantIncome: commercialCoApplicantMonthly,
         coApplicantEmi: num(form.coApplicantEmi),
         creditScore: num(form.creditScore),
       });
@@ -183,9 +189,12 @@ const EligibilityCalculatorPage = () => {
         turnover: num(form.turnover),
         currentAssets: num(form.wcCurrentAssets),
         currentLiabilities: num(form.wcCurrentLiabilities),
-        mode: form.wcMethod,
         existingLimit: num(form.wcExistingLimit),
         creditScore: num(form.creditScore),
+        applicantIncome: num(form.turnover) / 12,
+        applicantEmi: num(form.existingEmi),
+        coApplicantIncome: coApplicantIncomeMonthly,
+        coApplicantEmi: num(form.coApplicantEmi),
       });
     }
 
@@ -195,7 +204,7 @@ const EligibilityCalculatorPage = () => {
         grams: num(form.goldGrams),
         ratePerGram: num(form.goldRate),
         months: tenure,
-        monthlyIncome: num(form.monthlyIncome),
+        monthlyIncome: applicantIncomeMonthly,
         existingEmi: num(form.existingEmi),
         creditScore: num(form.creditScore),
       });
@@ -210,6 +219,10 @@ const EligibilityCalculatorPage = () => {
         otherCurrentLiabilities: num(form.otherCurrentLiabilities),
         creditScore: num(form.creditScore),
         existingLimit: num(form.odExistingLimit),
+        applicantIncome: num(form.turnover) / 12,
+        applicantEmi: num(form.existingEmi),
+        coApplicantIncome: coApplicantIncomeMonthly,
+        coApplicantEmi: num(form.coApplicantEmi),
       });
     }
 
@@ -217,7 +230,7 @@ const EligibilityCalculatorPage = () => {
       return shareEligibility({
         product,
         marketValue: num(form.shareValue),
-        monthlyIncome: num(form.monthlyIncome),
+        monthlyIncome: applicantIncomeMonthly,
         existingEmi: num(form.existingEmi),
         months: tenure,
         creditScore: num(form.creditScore),
@@ -228,9 +241,9 @@ const EligibilityCalculatorPage = () => {
     const asset = product.asset;
     return termEligibility({
       product,
-      monthlyIncome: monthlyIncomeValue,
+      monthlyIncome: applicantIncomeMonthly,
       existingEmi: num(form.existingEmi),
-      coApplicantIncome: num(form.coApplicantIncome),
+      coApplicantIncome: coApplicantIncomeMonthly,
       coApplicantEmi: num(form.coApplicantEmi),
       tenureMonths: tenure,
       assetValue: asset ? num(form[asset.field]) : 0,
@@ -248,11 +261,8 @@ const EligibilityCalculatorPage = () => {
     const next: Record<string, string> = {};
 
     if (product.family === "term") {
-      if (num(form.monthlyIncome) < (annualProfit ? MIN_ANNUAL_INCOME : MIN_MONTHLY_INCOME)) {
-        next.monthlyIncome = annualProfit
-          ? `Enter an annual net profit of at least ${formatINRRounded(MIN_ANNUAL_INCOME)}`
-          : `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const applicantIncomeError = incomeFloorError(num(form.monthlyIncome), occupation);
+      if (applicantIncomeError) next.monthlyIncome = applicantIncomeError;
       if (product.asset && num(form[product.asset.field]) <= 0) {
         next[product.asset.field] = `Enter the ${product.asset.label.toLowerCase()}`;
       }
@@ -272,9 +282,12 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "education") {
       if (num(form.eduFees) <= 0) next.eduFees = "Enter the course fees";
-      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
-        next.monthlyIncome = `Enter the guardian's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const guardianIncomeError = incomeFloorError(
+        num(form.monthlyIncome),
+        form.coApplicantOccupation,
+        "the guardian's",
+      );
+      if (guardianIncomeError) next.monthlyIncome = guardianIncomeError;
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "project") {
@@ -287,32 +300,39 @@ const EligibilityCalculatorPage = () => {
     }
     if (product.family === "commercial") {
       if (num(form.propertyValue) <= 0) next.propertyValue = "Enter the commercial property's market value";
-      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
-        next.monthlyIncome = `Enter the applicant's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const applicantIncomeError = incomeFloorError(
+        num(form.monthlyIncome),
+        occupation,
+        "the applicant's",
+      );
+      if (applicantIncomeError) next.monthlyIncome = applicantIncomeError;
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "turnover") {
-      if (num(form.turnover) <= 0) next.turnover = "Enter your projected annual turnover";
-      if (form.wcMethod === "workingCapital" && num(form.wcCurrentAssets) <= 0) {
-        next.wcCurrentAssets = "Enter the eligible current assets for the working capital method";
+      if (num(form.turnover) <= 0) next.turnover = "Enter your annual business turnover";
+      if (num(form.wcCurrentAssets) <= 0) {
+        next.wcCurrentAssets = "Enter the eligible current assets for the working capital gap method";
       }
+      if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "gold") {
       if (num(form.goldGrams) <= 0) next.goldGrams = "Enter the gold weight in grams";
       if (num(form.goldRate) <= 0) next.goldRate = "Enter the rate per gram";
-      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
-        next.monthlyIncome = `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const applicantIncomeError = incomeFloorError(num(form.monthlyIncome), occupation);
+      if (applicantIncomeError) next.monthlyIncome = applicantIncomeError;
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (product.family === "wc") {
-      if (num(form.turnover) <= 0) next.turnover = "Enter your projected annual turnover";
+      if (num(form.turnover) <= 0) next.turnover = "Enter your annual business turnover";
+      if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
     if (hasCoApplicant) {
-      if (num(form[coApplicantIncomeField]) < MIN_MONTHLY_INCOME) {
-        next[coApplicantIncomeField] = `Enter the co-applicant's monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const coApplicantIncomeError = incomeFloorError(
+        num(form[coApplicantIncomeField]),
+        form.coApplicantOccupation,
+        "the co-applicant's",
+      );
+      if (coApplicantIncomeError) next[coApplicantIncomeField] = coApplicantIncomeError;
       if (!form.coApplicantEmi.trim()) next.coApplicantEmi = "Enter the co-applicant's EMIs (0 if none)";
     }
     const score = num(form.creditScore);
@@ -320,9 +340,8 @@ const EligibilityCalculatorPage = () => {
     else if (score < 300 || score > 900) next.creditScore = "Credit scores run from 300 to 900";
     if (product.family === "share") {
       if (num(form.shareValue) <= 0) next.shareValue = "Enter the market value of the shares";
-      if (num(form.monthlyIncome) < MIN_MONTHLY_INCOME) {
-        next.monthlyIncome = `Enter a monthly net income of at least ${formatINRRounded(MIN_MONTHLY_INCOME)}`;
-      }
+      const applicantIncomeError = incomeFloorError(num(form.monthlyIncome), occupation);
+      if (applicantIncomeError) next.monthlyIncome = applicantIncomeError;
       if (!form.existingEmi.trim()) next.existingEmi = "Enter the EMIs you already pay (0 if none)";
     }
 
@@ -368,13 +387,6 @@ const EligibilityCalculatorPage = () => {
     requestApply(product.key);
   };
 
-  const editDetails = () => {
-    setResult(null);
-    requestAnimationFrame(() => {
-      document.getElementById("eligibility-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
-
   const asset = product.asset;
   const lapAssetType =
     form.lapPropertyType === "Other" ? form.lapPropertyOther.trim() || "Other" : form.lapPropertyType;
@@ -391,23 +403,27 @@ const EligibilityCalculatorPage = () => {
         : result.product.family === "commercial"
           ? `Based on a commercial property valued at ${formatINRRounded(num(form.propertyValue))}${num(form.commercialRent) > 0 ? ` let for ${formatINRRounded(num(form.commercialRent))} a month` : ""}.`
           : result.product.family === "turnover"
-            ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover, assessed on the standard turnover norm.`
+            ? `Based on ${formatINRRounded(num(form.turnover))} of annual turnover, ${formatINRRounded(num(form.wcCurrentAssets))} of eligible current assets and ${formatINRRounded(num(form.wcCurrentLiabilities))} of current liabilities.`
             : result.product.family === "gold"
               ? `Based on ${form.goldGrams} g of ${form.goldCarat}K gold at ${formatINRRounded(num(form.goldRate))} per gram.`
               : result.product.family === "wc"
-                ? `Based on ${formatINRRounded(num(form.turnover))} of projected annual turnover.`
+                ? `Based on ${formatINRRounded(num(form.turnover))} of annual business turnover, ${formatINRRounded(num(form.stock))} of stock and ${formatINRRounded(num(form.debtors))} of receivables${num(form.otherCurrentLiabilities) > 0 ? `, after ${formatINRRounded(num(form.otherCurrentLiabilities))} of other short-term dues` : ""}.`
                 : result.product.family === "lrd"
                   ? `Based on ${formatINRRounded(num(form.lrdRent))} of monthly rent, ${form.lrdLeaseYears} years of lease left and a property valued at ${formatINRRounded(num(form.lrdPropertyValue))}.`
                   : result.product.family === "share"
                     ? `Based on shares worth ${formatINRRounded(num(form.shareValue))} pledged as security.`
                     : result.outcome.credit
-                      ? `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
-                      : `Based on ${formatINRRounded(monthlyIncomeValue)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of existing EMIs.`
+                      ? `Based on ${formatINRRounded(applicantIncomeMonthly)} ${incomeNoun}, ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of EMIs and a credit score of ${result.outcome.credit.score}.`
+                      : `Based on ${formatINRRounded(applicantIncomeMonthly)} ${incomeNoun} and ${formatINRRounded(num(form.existingEmi) + num(form.coApplicantEmi))} of existing EMIs.`
     : "";
 
   const caps = [...(result?.outcome.caps ?? [])].sort((a, b) => Number(b.key === "foir") - Number(a.key === "foir"));
   const shownHeadline = result?.outcome.headline ?? 0;
-  const shownHeadlineLabel = result?.outcome.eligible ? "A Bank or NBFC may offer" : "Your Estimate";
+  const shownHeadlineLabel = result?.outcome.eligible
+    ? result.product.family === "wc"
+      ? result.outcome.headlineLabel
+      : "A Bank or NBFC may offer"
+    : "Your Estimate";
   const shownEmi = result?.outcome.monthly ?? 0;
   const capacityCap = caps.find((cap) => cap.key === "foir");
   const securityCap = caps.find((cap) => cap.key === "asset" || cap.key === "gold" || cap.key === "cost");
@@ -417,18 +433,7 @@ const EligibilityCalculatorPage = () => {
   }));
 
   const stats: ResultStat[] = result
-    ? result.product.family === "wc"
-      ? [
-        ...capStats,
-        { label: result.outcome.monthlyLabel, value: formatINRRounded(shownEmi) },
-        ...(result.outcome.workCapital?.existingLimit
-          ? [
-            { label: "Existing OD/CC limit", value: formatINRRounded(result.outcome.workCapital.existingLimit) },
-            { label: "Remaining eligibility", value: formatINRRounded(result.outcome.headline) },
-          ]
-          : []),
-      ]
-      : result.product.family === "education"
+    ? result.product.family === "education"
         ? [
           ...capStats,
           { label: "Course cost", value: formatINRRounded(num(form.eduFees) + num(form.eduHostel) + num(form.eduOther)) },
@@ -525,7 +530,11 @@ const EligibilityCalculatorPage = () => {
                   }}
                 >
                   <p className="inline-flex rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
-                    {result.outcome.eligible ? shownHeadlineLabel : "Your estimate"}
+                    {result.outcome.eligible
+                      ? result.product.family === "turnover"
+                        ? "Best case"
+                        : shownHeadlineLabel
+                      : "Your estimate"}
                   </p>
                   {result.outcome.eligible ? (
                     <p
@@ -550,7 +559,11 @@ const EligibilityCalculatorPage = () => {
                 </div>
 
                 <div className="p-6 md:p-7">
-                  {result.outcome.eligible && (
+                  {result.product.family === "wc" && result.outcome.workCapital ? (
+                    <OdCcResult data={result.outcome.workCapital} />
+                  ) : result.product.family === "turnover" && result.outcome.wcLoan ? (
+                    <WorkingCapitalResult data={result.outcome.wcLoan} />
+                  ) : result.outcome.eligible && (
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {summary.map((stat) => (
                         <div key={stat.label} className="min-w-0 rounded-xl border border-(--border-subtle) bg-(--surface-muted) px-3.5 py-3">
@@ -561,7 +574,7 @@ const EligibilityCalculatorPage = () => {
                     </div>
                   )}
 
-                  {result.outcome.eligible && caps.length > 1 && (
+                  {result.outcome.eligible && caps.length > 1 && result.product.family !== "turnover" && result.product.family !== "wc" && (
                     <p className="mt-2.5 text-[12.5px] leading-5 text-slate-600">
                       {capacityCap && securityCap ? (
                         capacityCap.value > securityCap.value ? (
@@ -637,8 +650,8 @@ const EligibilityCalculatorPage = () => {
                     </p>
                   )}
 
-                  <div className="mt-6 flex flex-col gap-2.5 border-t border-(--border-subtle) pt-5 sm:flex-row">
-                    {result.outcome.eligible && (
+                  {result.outcome.eligible && (
+                    <div className="mt-6 flex flex-col gap-2.5 border-t border-(--border-subtle) pt-5 sm:flex-row">
                       <button
                         type="button"
                         onClick={startApplication}
@@ -650,15 +663,8 @@ const EligibilityCalculatorPage = () => {
                       >
                         Apply for {result.product.label} →
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={editDetails}
-                      className="flex-1 cursor-pointer rounded-xl border border-(--brand-navy-22) bg-white px-5 py-3.5 text-sm font-bold text-(--brand-navy) transition-colors hover:border-(--brand-navy-44) hover:bg-(--brand-navy-14)"
-                    >
-                      {result.outcome.eligible ? "Change Details" : "Try Again"}
-                    </button>
-                  </div>
+                    </div>
+                  )}
 
                   {result.outcome.eligible && (
                     <p className="mt-4 text-[11px] leading-5 text-slate-400">
