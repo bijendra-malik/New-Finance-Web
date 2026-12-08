@@ -1,8 +1,15 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
-import { DSCR_MIN, PROJECT_MIN_CONTRIBUTION, RENTAL_HAIRCUT, WC_TURNOVER_NORM } from "../models";
+import { OCCUPATIONS, incomeCopyFor, incomeIsAnnual } from "../formState";
+import {
+  DSCR_MIN,
+  PROJECT_MIN_CONTRIBUTION,
+  RENTAL_HAIRCUT,
+  WC_TURNOVER_BANK_FINANCE,
+} from "../models";
 import { AmountField, InfoTooltip } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
+import OccupationFilter from "./OccupationFilter";
 
 interface Props {
   product: ProductSpec;
@@ -56,24 +63,38 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           />
           <AmountField
             id="elig-wc-ocl"
-            label="Other short-term dues"
+            label="Other short-term liabilities"
             value={form.otherCurrentLiabilities}
             onChange={(next) => set("otherCurrentLiabilities", next)}
             placeholder="e.g. 4,00,000"
-            hint="Excluding Bank Loans"
+            hint="Trade Creditors And Payables, Excluding Bank Loans"
           />
         </div>
-        <AmountField
-          id="elig-wc-existing-limit"
-          label="Existing OD/CC limit (optional)"
-          value={form.odExistingLimit}
-          onChange={(next) => set("odExistingLimit", next)}
-          placeholder="e.g. 5,00,000"
-          hint="Deducted From The Limit"
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AmountField
+            id="elig-wc-emi"
+            label="Total existing monthly EMI"
+            value={form.existingEmi}
+            onChange={(next) => set("existingEmi", next)}
+            error={errors.existingEmi}
+            placeholder="e.g. 30,000"
+            hint="For Repayment Capacity"
+            required
+          />
+          <AmountField
+            id="elig-wc-existing-limit"
+            label="Existing OD/CC limit (optional)"
+            value={form.odExistingLimit}
+            onChange={(next) => set("odExistingLimit", next)}
+            placeholder="e.g. 5,00,000"
+            hint="Deducted From The Limit"
+          />
+        </div>
 
         <p className="text-[11.5px] leading-4 text-slate-500">
-          Indicative limit is {Math.round(WC_TURNOVER_NORM * 10000) / 100}% of your projected annual turnover.
+          We assess both methods — {Math.round(WC_TURNOVER_BANK_FINANCE * 100)}% of annual business turnover, and
+          drawing power on stock and receivables — and the lower figure, less any existing OD/CC limit, is your
+          indicative limit.
         </p>
 
         <CoApplicantFields
@@ -128,6 +149,11 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
 
     {product.family === "commercial" && (
       <div className="space-y-5">
+        <OccupationFilter
+          value={form.occupation}
+          options={OCCUPATIONS}
+          onChange={(next) => set("occupation", next)}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-commercial-value"
@@ -151,12 +177,12 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-commercial-income"
-            label="Applicant Monthly Net Income"
+            label={`Applicant ${incomeCopyFor(form.occupation).label}`}
             value={form.monthlyIncome}
             onChange={(next) => set("monthlyIncome", next)}
             error={errors.monthlyIncome}
-            placeholder="e.g. 1,50,000"
-            hint="Caps The Loan At What You Repay"
+            placeholder={incomeIsAnnual(form.occupation) ? "e.g. 18,00,000" : "e.g. 1,50,000"}
+            hint={incomeCopyFor(form.occupation).hint}
             required
           />
           <AmountField
@@ -188,12 +214,12 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
       <div className="space-y-5">
         <AmountField
           id="elig-wct-turnover"
-          label="Projected annual turnover"
+          label="Annual business turnover"
           value={form.turnover}
           onChange={(next) => set("turnover", next)}
           error={errors.turnover}
           placeholder="e.g. 3,00,00,000"
-          hint="Next 12 Months' Turnover"
+          hint="Previous 12 Months' Turnover"
           required
         />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -205,7 +231,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             error={errors.wcCurrentAssets}
             placeholder="e.g. 60,00,000"
             hint="Inventory Plus Receivables"
-            required={form.wcMethod === "workingCapital"}
+            required
           />
           <AmountField
             id="elig-wct-current-liabilities"
@@ -216,44 +242,27 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             hint="Trade Creditors And Dues"
           />
         </div>
-        <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Assessment method</p>
-          <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
-            {([
-              ["turnover", "Turnover method"],
-              ["workingCapital", "Working capital"],
-            ] as const).map(([value, label]) => {
-              const active = form.wcMethod === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => set("wcMethod", value)}
-                  aria-pressed={active}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
-                    }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-2 text-[11.5px] leading-4 text-slate-500">
-            {form.wcMethod === "turnover"
-              ? `${Math.round(WC_TURNOVER_NORM * 10000) / 100}% of projected turnover sets the limit.`
-              : "Current assets less current liabilities, financed after your margin."
-            }
-          </p>
-        </div>
 
-        <AmountField
-          id="elig-wct-existing-limit"
-          label="Existing working capital loans (optional)"
-          value={form.wcExistingLimit}
-          onChange={(next) => set("wcExistingLimit", next)}
-          placeholder="e.g. 10,00,000"
-          hint="Deducted From The Limit"
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <AmountField
+            id="elig-wct-emi"
+            label="Total existing monthly EMI"
+            value={form.existingEmi}
+            onChange={(next) => set("existingEmi", next)}
+            error={errors.existingEmi}
+            placeholder="e.g. 30,000"
+            hint="For Repayment Capacity"
+            required
+          />
+          <AmountField
+            id="elig-wct-existing-limit"
+            label="Existing working capital loans (optional)"
+            value={form.wcExistingLimit}
+            onChange={(next) => set("wcExistingLimit", next)}
+            placeholder="e.g. 5,00,000"
+            hint="Outstanding Or Sanctioned — Deducted Once"
+          />
+        </div>
 
         <CoApplicantFields
           form={form}
