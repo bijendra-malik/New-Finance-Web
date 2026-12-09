@@ -2,6 +2,7 @@ import { EMAIL_REGEX, MOBILE_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import CodeBoxes from "../ui/CodeBoxes";
 import { DateOfBirthPicker } from "../form/FormControls";
+import CaptchaField from "../ui/CaptchaField";
 import { advanceOnEnter } from "../../utils/enterToNext";
 import { Field, Select } from "./applicationModalFields";
 import type { ApplicationModalForm } from "./useApplicationModalForm";
@@ -10,7 +11,6 @@ import type { ApplicationModalForm } from "./useApplicationModalForm";
 const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
   const {
     isLoginMode,
-    productName,
     fullName,
     setFullName,
     mobile,
@@ -55,6 +55,8 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
     detailsBusy,
     handleDetailsSubmit,
     handleClose,
+    captcha,
+    confirmSecurityCheck,
   } = form;
 
   return (
@@ -246,6 +248,15 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
         )}
       </div>
 
+      {/* Security check — the tick sits in the form; the question opens in a popup. */}
+      <div className="mt-6">
+        <CaptchaField
+          captcha={captcha}
+          idPrefix="apply-captcha"
+          onVerified={isLoginMode ? undefined : () => void confirmSecurityCheck()}
+        />
+      </div>
+
       {/* Buttons */}
       <div className="flex gap-3 pt-2">
         <Button variant="outline" className="flex-1 rounded-lg font-semibold"
@@ -253,7 +264,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
           Cancel
         </Button>
         <Button type="submit" className="flex-1 rounded-lg font-semibold" loading={detailsBusy}>
-          {detailsBusy ? "Sending OTP…" : "Continue →"}
+          {detailsBusy ? "Sending OTP…" : isLoginMode ? "Log In →" : "Continue →"}
         </Button>
       </div>
     </form>

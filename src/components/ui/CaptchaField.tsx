@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { CaptchaState } from "../../hooks/useCaptcha";
 import CaptchaQuestion from "./CaptchaQuestion";
@@ -8,6 +8,7 @@ interface CaptchaFieldProps {
   captcha: CaptchaState;
   idPrefix?: string;
   className?: string;
+  onVerified?: () => void;
 }
 
 const ShieldMark = () => (
@@ -61,13 +62,20 @@ const Spinner = ({ light = false }: { light?: boolean }) => (
   </svg>
 );
 
-const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: CaptchaFieldProps) => {
+const ADVANCE_DELAY_MS = 1500;
+
+const CaptchaField = ({ captcha, idPrefix = "captcha", className = "", onVerified }: CaptchaFieldProps) => {
   const { challenge, answer, setAnswer, error, verified, loading, verifying, refresh, clearError } =
     captcha;
   const [open, setOpen] = useState(false);
+  const advanceTimer = useRef<number | null>(null);
   const inputId = `${idPrefix}-answer`;
   const helpId = `${idPrefix}-help`;
   const titleId = `${idPrefix}-question-title`;
+
+  useEffect(() => () => {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+  }, []);
 
   const close = () => {
     setOpen(false);
@@ -80,13 +88,14 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: Captcha
     setOpen(true);
   };
 
-  const freshQuestion = () => refresh();
-
   const submitAnswer = async () => {
     if (verifying) return;
     const problem = await captcha.verify();
     if (problem) return;
     setOpen(false);
+    if (onVerified) {
+      advanceTimer.current = window.setTimeout(onVerified, ADVANCE_DELAY_MS);
+    }
   };
 
   useEffect(() => {
@@ -104,12 +113,14 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: Captcha
 
   return (
     <div className={cx("w-full max-w-[320px]", className)}>
-      {/* The tick box itself */}
+      {/* The tick box itself, inline in the form */}
       <div className="flex items-center justify-between gap-3 rounded-[3px] border border-[#d3d3d3] bg-[#f9f9f9] py-3 pl-3.5 pr-3 shadow-[0_0_4px_rgba(0,0,0,0.08)]">
         <button
           type="button"
           role="checkbox"
           aria-checked={verified}
+          aria-haspopup="dialog"
+          aria-expanded={open}
           onClick={tick}
           className="flex min-w-0 cursor-pointer items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
         >
@@ -152,13 +163,13 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: Captcha
         </div>
       </div>
 
-      {error && (
+      {error && !open && (
         <p role="alert" className="mt-1.5 text-[11px] font-semibold text-[#d93025]">
           {error}
         </p>
       )}
 
-      {/* The question, in its own dialog once the box is ticked */}
+      {/* "Are you a robot?" — the question opens in a small popup */}
       {open &&
         createPortal(
           <>
@@ -200,7 +211,7 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: Captcha
                     ) : (
                       <button
                         type="button"
-                        onClick={freshQuestion}
+                        onClick={refresh}
                         className="cursor-pointer text-[11.5px] font-semibold text-red-600 underline underline-offset-2"
                       >
                         Reload question
@@ -238,16 +249,13 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "" }: Captcha
                     <p
                       id={helpId}
                       role={error ? "alert" : undefined}
-                      className={cx(
-                        "text-[11px]",
-                        error ? "font-semibold text-[#d93025]" : "text-slate-400",
-                      )}
+                      className={cx("text-[11px]", error ? "font-semibold text-[#d93025]" : "text-slate-400")}
                     >
                       {error || (verifying ? "Checking…" : "Type the answer shown above.")}
                     </p>
                     <button
                       type="button"
-                      onClick={freshQuestion}
+                      onClick={refresh}
                       disabled={verifying || loading}
                       aria-label="Try again with a new question"
                       className="inline-flex shrink-0 cursor-pointer items-center gap-1 text-[11px] font-semibold text-slate-400 transition hover:text-(--brand-navy) disabled:cursor-not-allowed disabled:opacity-50"

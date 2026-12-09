@@ -18,6 +18,8 @@ import type { FranchisePlan } from "./franchiseData";
 import { PlanSummary } from "./PlanSelector";
 import { Field } from "../ui/FieldRenderer";
 import { EnquiryReadyPanel, OtpStagePanel, SubmittedPanel } from "./FranchiseFormPanels";
+import CaptchaField from "../ui/CaptchaField";
+import { useCaptcha } from "../../hooks/useCaptcha";
 import { FranchiseFields } from "./franchiseFormFields";
 
 import {
@@ -42,6 +44,7 @@ const FranchiseForm = ({
   presentation = "stacked",
 }: FranchiseFormProps) => {
   const isFranchisee = variant === "franchisee";
+  const captcha = useCaptcha();
   const { masters, loadCities } = useMasters();
   const franchisorLoginEnabled = true;
 
@@ -277,7 +280,7 @@ const FranchiseForm = ({
       setSubmitting(false);
     }
   };
-  const handleSubmit = (ev: React.SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
+  const handleSubmit = async (ev: React.SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     ev.preventDefault();
 
     if (!agreed) {
@@ -309,6 +312,11 @@ const FranchiseForm = ({
 
     if (!isFranchisee) {
       submitEnquiry(current);
+      return;
+    }
+    const captchaProblem = await captcha.verify();
+    if (captchaProblem) {
+      setPopup({ tone: "error", message: captchaProblem });
       return;
     }
     void submitApplication(current);
@@ -640,6 +648,11 @@ const FranchiseForm = ({
             </p>
           )}
         </div>
+      )}
+
+      {/* Security check — the tick sits in the form; the question opens in a popup. */}
+      {isFranchisee && (!isStepped || step === lastStep) && (
+        <CaptchaField captcha={captcha} idPrefix="franchise-apply-captcha" />
       )}
 
       {/* Footer — stepped pages with Continue, everyone else submits from here. */}
