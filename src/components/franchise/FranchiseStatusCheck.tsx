@@ -5,7 +5,6 @@ import {
   verifyFranchiseStatusOtp,
   type FranchiseStatusLookupResponse,
 } from "../../api/statusTracking";
-import { getApiErrorMessage } from "../../utils/apiError";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
 import { formatTimestamp, formatPAN } from "../../utils/formatters";
 import { advanceOnEnter } from "../../utils/enterToNext";
@@ -14,120 +13,64 @@ import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "../status/OtpEntryPanel";
 import { statusTone } from "../status/statusFormat";
+import { maskMobile, useStatusOtpFlow } from "../status/useStatusOtpFlow";
 import FranchiseIcon from "./FranchiseIcon";
 import { FRANCHISE_EMAIL } from "./franchiseData";
 
-type Stage = "details" | "otp" | "result";
-
-const maskMobile = (mobile: string) =>
-  mobile.length === 10 ? `${mobile.slice(0, 2)}******${mobile.slice(-2)}` : mobile;
-
 const FranchiseStatusCheck = () => {
-  const [stage, setStage] = useState<Stage>("details");
-  // Details verified for this flow earlier on this device, so they do not have
-  // to be retyped. The OTP is still required every time.
   const [stored] = useState(() => readCredentials("franchise-status"));
   const [mobile, setMobile] = useState(() => stored?.mobile ?? "");
   const [panNumber, setPanNumber] = useState(() => stored?.pan ?? "");
-  const [otp, setOtp] = useState("");
-  const [maskedMobile, setMaskedMobile] = useState("");
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [apiError, setApiError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [resending, setResending] = useState(false);
-  const [result, setResult] = useState<FranchiseStatusLookupResponse | null>(null);
 
-  const clearError = (key: string) => setErrors((previous) => ({ ...previous, [key]: "" }));
-
-  const validateDetails = () => {
-    const next: Record<string, string> = {};
-    if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter a valid 10-digit mobile number";
-    if (!PAN_REGEX.test(panNumber.trim().toUpperCase())) next.panNumber = "Enter a valid PAN number (e.g. ABCDE1234F)";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const requestOtp = async (isResend = false) => {
-    const setPending = isResend ? setResending : setBusy;
-    setPending(true);
-    setApiError("");
-    setNotice("");
-    try {
+  const {
+    stage,
+    otp,
+    setOtp,
+    maskedMobile,
+    errors,
+    clearError,
+    apiError,
+    notice,
+    busy,
+    resending,
+    result,
+    requestOtp,
+    handleDetailsSubmit,
+    handleVerify,
+    changeDetails,
+    startOver: resetFlow,
+  } = useStatusOtpFlow<FranchiseStatusLookupResponse>({
+    send: async () => {
       const response = await requestFranchiseStatusOtp({
         mobile,
         panNumber: panNumber.trim().toUpperCase(),
       });
-      if (!response.success) {
-        setApiError(response.message || "We could not send the OTP for those details. Check them and try again.");
-        return;
+      if (response.success) {
+        saveCredentials("franchise-status", { mobile, pan: panNumber.trim().toUpperCase() });
       }
-      saveCredentials("franchise-status", { mobile, pan: panNumber.trim().toUpperCase() });
-      setMaskedMobile(response.mobileMasked?.trim() || maskMobile(mobile));
-      setOtp("");
-      setStage("otp");
-      if (isResend) setNotice(response.message || "A new OTP has been sent.");
-    } catch (error) {
-      setApiError(
-        getApiErrorMessage(
-          error,
-          "We could not send the OTP. Check the mobile number and PAN used in your application, then try again.",
-        ),
-      );
-    } finally {
-      setPending(false);
-    }
-  };
-
-  const handleDetailsSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!validateDetails()) return;
-    void requestOtp(false);
-  };
-
-  const handleVerify = async (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!/^\d{6}$/.test(otp)) {
-      setErrors((previous) => ({ ...previous, otp: "Enter the 6-digit OTP sent to your mobile" }));
-      return;
-    }
-    setBusy(true);
-    setApiError("");
-    setNotice("");
-    try {
-      const response = await verifyFranchiseStatusOtp({ mobile, otp });
-      if (!response.success) {
-        setApiError(response.message || "The OTP was not accepted. Check it and try again.");
-        return;
-      }
-      setResult(response);
-      setStage("result");
-    } catch (error) {
-      setApiError(getApiErrorMessage(error, "We could not verify that OTP. Request a new one and try again."));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const changeDetails = () => {
-    setStage("details");
-    setOtp("");
-    setApiError("");
-    setNotice("");
-    setErrors({});
-  };
+      return response;
+    },
+    verify: async (code) => {
+      const response = await verifyFranchiseStatusOtp({ mobile, otp: code });
+      return { success: response.success, message: response.message, data: response };
+    },
+    validate: () => {
+      const next: Record<string, string> = {};
+      if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter a valid 10-digit mobile number";
+      if (!PAN_REGEX.test(panNumber.trim().toUpperCase())) next.panNumber = "Enter a valid PAN number (e.g. ABCDE1234F)";
+      return next;
+    },
+    maskSource: () => mobile,
+    sendErrorMessage:
+      "We could not send the OTP. Check the mobile number and PAN used in your application, then try again.",
+    verifyErrorMessage: "We could not verify that OTP. Request a new one and try again.",
+  });
 
   const startOver = () => {
     clearCredentials("franchise-status");
     setMobile("");
     setPanNumber("");
-    setOtp("");
-    setMaskedMobile("");
-    setResult(null);
-    setApiError("");
-    setNotice("");
-    setErrors({});
-    setStage("details");
+    resetFlow();
   };
 
   const tone = statusTone(result?.franchiseStatus);

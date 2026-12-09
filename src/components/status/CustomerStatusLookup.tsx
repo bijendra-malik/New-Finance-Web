@@ -5,27 +5,15 @@ import {
   type CustomerStatusApplication,
   type CustomerStatusResponse,
 } from "../../api/statusTracking";
-import { getApiErrorMessage } from "../../utils/apiError";
 import { formatTimestamp, formatPAN } from "../../utils/formatters";
 import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "./OtpEntryPanel";
 import { formatInr, statusTone, titleCase } from "./statusFormat";
+import { maskMobile, useStatusOtpFlow, type StatusOtpErrors } from "./useStatusOtpFlow";
 import { Link } from "react-router-dom";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
-
-type Stage = "details" | "otp" | "result";
-
-type FormErrors = {
-  customerId?: string;
-  panNumber?: string;
-  mobile?: string;
-  otp?: string;
-};
-
-const maskMobile = (mobile: string) =>
-  mobile.length === 10 ? `${mobile.slice(0, 2)}******${mobile.slice(-2)}` : mobile;
 
 const applicationName = (application: CustomerStatusApplication) =>
   application.loanType?.trim() ||
@@ -42,7 +30,6 @@ const submittedAt = (application: CustomerStatusApplication) =>
 // ── Stage: details ──────────────────────────────────────────────────────────
 
 const CustomerStatusLookup = () => {
-  const [stage, setStage] = useState<Stage>("details");
   // Continue where the visitor left off on this device, if anything was cached.
   // The cached values seed the initial state instead of being written during
   // render, so the first paint already shows them.
@@ -50,123 +37,67 @@ const CustomerStatusLookup = () => {
   const [customerId, setCustomerId] = useState(() => storedSearch?.customerId?.trim() ?? "");
   const [panNumber, setPanNumber] = useState(() => storedSearch?.pan?.trim() ?? "");
   const [mobile, setMobile] = useState(() => storedSearch?.mobile?.trim() ?? "");
-  const [otp, setOtp] = useState("");
-  const [maskedMobile, setMaskedMobile] = useState("");
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [apiError, setApiError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [resending, setResending] = useState(false);
-  const [result, setResult] = useState<CustomerStatusResponse | null>(null);
 
-  const clearError = (key: keyof FormErrors) =>
-    setErrors((previous) => ({ ...previous, [key]: undefined }));
-
-  const validateDetails = () => {
-    const next: FormErrors = {};
-    const id = customerId.trim().toUpperCase();
-    if (!id) next.customerId = "Enter your customer ID";
-    if (!PAN_REGEX.test(panNumber.trim().toUpperCase())) next.panNumber = "Enter a valid PAN number";
-    if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter your registered 10-digit mobile number";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const requestOtp = async (isResend = false) => {
-    const setPending = isResend ? setResending : setBusy;
-    setPending(true);
-    setApiError("");
-    setNotice("");
-    try {
-      const response = await requestCustomerStatusOtp({
+  const {
+    stage,
+    otp,
+    setOtp,
+    maskedMobile,
+    errors,
+    setErrors,
+    clearError,
+    apiError,
+    notice,
+    busy,
+    resending,
+    result,
+    requestOtp,
+    handleDetailsSubmit,
+    handleVerify,
+    startOver: resetFlow,
+    changeDetails,
+  } = useStatusOtpFlow<CustomerStatusResponse>({
+    send: () =>
+      requestCustomerStatusOtp({
         customerId: customerId.trim().toUpperCase(),
         panNumber: panNumber.trim().toUpperCase(),
         mobile,
-      });
-      if (!response.success) {
-        setApiError(response.message || "We could not send the OTP for those details. Check them and try again.");
-        return;
-      }
-      setMaskedMobile(response.mobileMasked?.trim() || maskMobile(mobile));
-      setOtp("");
-      setStage("otp");
-      if (isResend) setNotice(response.message || "A new OTP has been sent.");
-    } catch (error) {
-      setApiError(
-        getApiErrorMessage(
-          error,
-          "We could not send the OTP. Check the customer ID, PAN and mobile number, then try again.",
-        ),
-      );
-    } finally {
-      setPending(false);
-    }
-  };
-
-  const handleDetailsSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!validateDetails()) return;
+      }),
+    verify: async (code) => {
+      const response = await verifyCustomerStatusOtp({ mobile, otp: code });
+      return { success: response.success, message: response.message, data: response };
+    },
+    validate: () => {
+      const next: StatusOtpErrors = {};
+      const id = customerId.trim().toUpperCase();
+      if (!id) next.customerId = "Enter your customer ID";
+      if (!PAN_REGEX.test(panNumber.trim().toUpperCase())) next.panNumber = "Enter a valid PAN number";
+      if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter your registered 10-digit mobile number";
+      return next;
+    },
+    maskSource: () => mobile,
+    sendErrorMessage:
+      "We could not send the OTP. Check the customer ID, PAN and mobile number, then try again.",
+    verifyErrorMessage: "We could not verify that OTP. Request a new one and try again.",
     // Persist only after the fields pass validation so stale/partial input is not cached.
-    saveCredentials("customer-status", {
-      customerId: customerId.trim().toUpperCase(),
-      pan: panNumber.trim().toUpperCase(),
-      mobile,
-    });
-    void requestOtp(false);
-  };
-
-  const handleVerify = async (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!/^\d{6}$/.test(otp)) {
-      setErrors((previous) => ({ ...previous, otp: "Enter the 6-digit OTP sent to your mobile" }));
-      return;
-    }
-    setBusy(true);
-    setApiError("");
-    setNotice("");
-    try {
-      const response = await verifyCustomerStatusOtp({ mobile, otp });
-      if (!response.success) {
-        setApiError(response.message || "The OTP was not accepted. Check it and try again.");
-        return;
-      }
-      setResult(response);
-      setStage("result");
-    } catch (error) {
-      setApiError(getApiErrorMessage(error, "We could not verify that OTP. Request a new one and try again."));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const changeDetails = () => {
-    setStage("details");
-    setOtp("");
-    setApiError("");
-    setNotice("");
-    setErrors({});
-    clearCredentials("customer-status");
-  };
+    onDetailsAccepted: () =>
+      saveCredentials("customer-status", {
+        customerId: customerId.trim().toUpperCase(),
+        pan: panNumber.trim().toUpperCase(),
+        mobile,
+      }),
+    onChangeDetails: () => clearCredentials("customer-status"),
+    onStartOver: () => clearCredentials("customer-status"),
+  });
 
   const startOver = () => {
     setCustomerId("");
     setPanNumber("");
     setMobile("");
-    setOtp("");
-    setMaskedMobile("");
-    setResult(null);
-    setApiError("");
-    setNotice("");
-    setErrors({});
-    setStage("details");
-    clearCredentials("customer-status");
+    resetFlow();
   };
 
-  const onResultDismiss = () => {
-    setResult(null);
-    setStage("details");
-    clearCredentials("customer-status");
-  };
+  const onResultDismiss = changeDetails;
 
   if (stage === "result" && result) {
     const applications = result.applications ?? result.loans ?? [];
