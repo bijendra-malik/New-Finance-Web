@@ -65,6 +65,7 @@ export type SalariedEmploymentValues = Pick<
 export const validateSalariedEmployment = (
   draft: SalariedEmploymentValues,
   e: Partial<Record<string, string>>,
+  { foir = true }: { foir?: boolean } = {},
 ): void => {
   if (draft.employmentType === SALARIED) {
     if (!draft.companyName.trim()) e.companyName = "Company name is required";
@@ -73,7 +74,7 @@ export const validateSalariedEmployment = (
     else if (draft.companyType === OTHER_OPTION && !draft.companyTypeOther.trim()) e.companyTypeOther = "Please mention company type";
     if (!draft.monthlyNetSalary) e.monthlyNetSalary = "Monthly net salary is required";
     else if (draft.monthlyNetSalary < 12000) e.monthlyNetSalary = "Monthly net salary must be at least ₹12,000";
-    else if (parseInt(draft.existingEMI) >= draft.monthlyNetSalary * 0.7)
+    else if (foir && parseInt(draft.existingEMI) >= draft.monthlyNetSalary * 0.7)
       e.existingEMI = `Total monthly EMI should not be more than ₹${formatIndianNumber(String(Math.floor(draft.monthlyNetSalary * 0.7)))}`; // 70% FOIR rule
     if (!draft.salaryReceivedAs) e.salaryReceivedAs = "Select how salary is received";
     else if (draft.salaryReceivedAs !== "Cash") {
@@ -86,8 +87,9 @@ export const validateSalariedEmployment = (
 export const validateEmployment = (
   draft: EmploymentFormValues,
   e: Partial<Record<string, string>>,
+  options: { foir?: boolean } = {},
 ): void => {
-  validateSalariedEmployment(draft, e);
+  validateSalariedEmployment(draft, e, options);
 
   if (draft.employmentType === SELF_EMPLOYED_BUSINESS) {
     if (!draft.businessName.trim()) e.businessName = "Company full name is required";
@@ -174,12 +176,12 @@ export const resetEmploymentFields = (
   previousYearNetIncome: 0,
   ...(includeBusinessLocation
     ? {
-        businessState: "",
-        businessCity: "",
-        businessPincode: "",
-        businessPlaceStatus: "",
-        businessPlaceStatusOther: "",
-      }
+      businessState: "",
+      businessCity: "",
+      businessPincode: "",
+      businessPlaceStatus: "",
+      businessPlaceStatusOther: "",
+    }
     : {}),
 });
 
@@ -253,66 +255,66 @@ export const salariedEmploymentPayload = (form: SalariedEmploymentValues): Salar
 
 export const employmentPayload = (form: EmploymentFormValues): EmploymentPayload => ({
   ...salariedEmploymentPayload(form),
-  businessName:form.employmentType===SELF_EMPLOYED_BUSINESS?form.businessName:undefined,
-  businessType:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.businessType===OTHER_OPTION?OTHER_OPTION:form.businessType)
-  :undefined,
-  businessTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.businessType===OTHER_OPTION?(form.businessTypeOther.trim()||undefined):undefined)
-  :undefined,
-  gstNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.gstNumber.trim()?form.gstNumber.toUpperCase():undefined):undefined,
-  companyPanNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?form.companyPanNumber.toUpperCase():undefined,
-  natureOfBusiness:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.natureOfBusiness===OTHER_OPTION?OTHER_OPTION:form.natureOfBusiness)
-  :undefined,
-  natureOfBusinessOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.natureOfBusiness===OTHER_OPTION?(form.natureOfBusinessOther.trim()||undefined):undefined)
-  :undefined,
-  industryType:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.industryType===OTHER_OPTION?OTHER_OPTION:form.industryType)
-  :undefined,
-  industryTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.industryType===OTHER_OPTION?(form.industryTypeOther.trim()||undefined):undefined)
-  :undefined,
-  subIndustry:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.subIndustry.trim()||undefined):undefined,
-  businessEstablishedDate:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.businessEstablishedDate
-  ?new Date(form.businessEstablishedDate).toISOString()
-  :undefined,
-  transactionBankName:form.employmentType===SELF_EMPLOYED_BUSINESS
-  ?(form.transactionBankName===OTHER_OPTION?OTHER_OPTION:form.transactionBankName===MULTIPLE_TRANSACTION_BANKS?(form.transactionBanks.length>0?form.transactionBanks.join(", "):MULTIPLE_TRANSACTION_BANKS):form.transactionBankName||undefined)
-  :undefined,
-  transactionBankOther:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.transactionBankName===OTHER_OPTION
-  ?(form.transactionBankNameOther.trim()||undefined)
-  :undefined,
-  transactionBanks:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.transactionBankName===MULTIPLE_TRANSACTION_BANKS
-  ?form.transactionBanks
-  :undefined,
-  lastYearTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearTurnover:undefined,
-  last2YearsTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsTurnover:undefined,
-  lastYearNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearNetIncome:undefined,
-  last2YearsNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsNetIncome:undefined,
-  profession:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-  ?(form.profession===OTHER_OPTION?OTHER_OPTION:form.profession)
-  :undefined,
-  professionOther:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-  ?(form.profession===OTHER_OPTION?(form.professionOther.trim()||undefined):undefined)
-  :undefined,
-  currentYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearTurnover:undefined,
-  priorYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.priorYearTurnover:undefined,
-  currentYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearNetIncome:undefined,
-  previousYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.previousYearNetIncome:undefined,
-  businessState:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)?form.businessState:undefined,
-  businessCity:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-  ?form.businessCity
-  :undefined,
-  businessPincode:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-  ?(form.businessPincode)
-  :undefined,
-  businessPlaceStatus:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-  ?(form.businessPlaceStatus===OTHER_OPTION?OTHER_OPTION:form.businessPlaceStatus)
-  :undefined,
-  businessPlaceStatusOther:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-  ?(form.businessPlaceStatus===OTHER_OPTION?(form.businessPlaceStatusOther.trim()||undefined):undefined)
-  :undefined,
+  businessName: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.businessName : undefined,
+  businessType: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.businessType === OTHER_OPTION ? OTHER_OPTION : form.businessType)
+    : undefined,
+  businessTypeOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.businessType === OTHER_OPTION ? (form.businessTypeOther.trim() || undefined) : undefined)
+    : undefined,
+  gstNumber: form.employmentType === SELF_EMPLOYED_BUSINESS ? (form.gstNumber.trim() ? form.gstNumber.toUpperCase() : undefined) : undefined,
+  companyPanNumber: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.companyPanNumber.toUpperCase() : undefined,
+  natureOfBusiness: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.natureOfBusiness === OTHER_OPTION ? OTHER_OPTION : form.natureOfBusiness)
+    : undefined,
+  natureOfBusinessOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.natureOfBusiness === OTHER_OPTION ? (form.natureOfBusinessOther.trim() || undefined) : undefined)
+    : undefined,
+  industryType: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.industryType === OTHER_OPTION ? OTHER_OPTION : form.industryType)
+    : undefined,
+  industryTypeOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.industryType === OTHER_OPTION ? (form.industryTypeOther.trim() || undefined) : undefined)
+    : undefined,
+  subIndustry: form.employmentType === SELF_EMPLOYED_BUSINESS ? (form.subIndustry.trim() || undefined) : undefined,
+  businessEstablishedDate: form.employmentType === SELF_EMPLOYED_BUSINESS && form.businessEstablishedDate
+    ? new Date(form.businessEstablishedDate).toISOString()
+    : undefined,
+  transactionBankName: form.employmentType === SELF_EMPLOYED_BUSINESS
+    ? (form.transactionBankName === OTHER_OPTION ? OTHER_OPTION : form.transactionBankName === MULTIPLE_TRANSACTION_BANKS ? (form.transactionBanks.length > 0 ? form.transactionBanks.join(", ") : MULTIPLE_TRANSACTION_BANKS) : form.transactionBankName || undefined)
+    : undefined,
+  transactionBankOther: form.employmentType === SELF_EMPLOYED_BUSINESS && form.transactionBankName === OTHER_OPTION
+    ? (form.transactionBankNameOther.trim() || undefined)
+    : undefined,
+  transactionBanks: form.employmentType === SELF_EMPLOYED_BUSINESS && form.transactionBankName === MULTIPLE_TRANSACTION_BANKS
+    ? form.transactionBanks
+    : undefined,
+  lastYearTurnover: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.lastYearTurnover : undefined,
+  last2YearsTurnover: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.last2YearsTurnover : undefined,
+  lastYearNetIncome: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.lastYearNetIncome : undefined,
+  last2YearsNetIncome: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.last2YearsNetIncome : undefined,
+  profession: form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+    ? (form.profession === OTHER_OPTION ? OTHER_OPTION : form.profession)
+    : undefined,
+  professionOther: form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+    ? (form.profession === OTHER_OPTION ? (form.professionOther.trim() || undefined) : undefined)
+    : undefined,
+  currentYearTurnover: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.currentYearTurnover : undefined,
+  priorYearTurnover: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.priorYearTurnover : undefined,
+  currentYearNetIncome: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.currentYearNetIncome : undefined,
+  previousYearNetIncome: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.previousYearNetIncome : undefined,
+  businessState: (form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL) ? form.businessState : undefined,
+  businessCity: (form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL)
+    ? form.businessCity
+    : undefined,
+  businessPincode: (form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL)
+    ? (form.businessPincode)
+    : undefined,
+  businessPlaceStatus: (form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL)
+    ? (form.businessPlaceStatus === OTHER_OPTION ? OTHER_OPTION : form.businessPlaceStatus)
+    : undefined,
+  businessPlaceStatusOther: (form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL)
+    ? (form.businessPlaceStatus === OTHER_OPTION ? (form.businessPlaceStatusOther.trim() || undefined) : undefined)
+    : undefined,
   employmentType: form.employmentType,
 });
