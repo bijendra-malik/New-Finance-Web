@@ -74,18 +74,15 @@ const EligibilityCalculatorPage = () => {
         : OCCUPATIONS;
   const incomeCopy = INCOME_COPY[occupation] ?? INCOME_COPY.Salaried;
   const hasCoApplicant =
-    product.key === "home" || product.key === "lap" || product.key === "vehicleLoan" || product.family === "commercial" || product.family === "wc" || product.family === "turnover";
+    product.key === "home" || product.key === "lap" || product.key === "vehicleLoan" || product.family === "commercial" || product.family === "turnover";
   const coApplicantIncomeField =
     product.family === "commercial" ? "commercialCoApplicant" : "coApplicantIncome";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
   const annualProfit = incomeIsAnnual(occupation);
   const applicantIncomeMonthly = toMonthlyIncome(num(form.monthlyIncome), occupation);
-  const coApplicantIncomeMonthly = toMonthlyIncome(num(form.coApplicantIncome), form.coApplicantOccupation);
-  const commercialCoApplicantMonthly = toMonthlyIncome(
-    num(form.commercialCoApplicant),
-    form.coApplicantOccupation,
-  );
+  const coApplicantIncomeMonthly = num(form.coApplicantIncome);
+  const commercialCoApplicantMonthly = num(form.commercialCoApplicant);
   const age = ageOn(form.dob);
   const tenure = maxTenureFor(product);
 

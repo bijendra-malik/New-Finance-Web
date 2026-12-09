@@ -1,7 +1,6 @@
 import { UserPlus } from "lucide-react";
-import { OCCUPATIONS, incomeIsAnnual, type FormState } from "../formState";
+import type { FormState } from "../formState";
 import { AmountField } from "../fieldControls";
-import OccupationFilter from "./OccupationFilter";
 
 interface Props {
   form: FormState;
@@ -30,10 +29,6 @@ const CoApplicantFields = ({
   emiHint,
   errors,
 }: Props) => {
-  const annual = incomeIsAnnual(form.coApplicantOccupation);
-  const resolvedIncomeLabel = annual ? incomeLabel.replace(/monthly/gi, "Annual") : incomeLabel;
-  const resolvedIncomeHint = annual ? "Net Profit After Tax Deduction" : incomeHint;
-
   return (
   <fieldset className="rounded-xl border border-(--border-subtle) bg-white p-3.5 shadow-(--shadow-xs) sm:p-4">
     <legend className="sr-only">{title} details</legend>
@@ -58,23 +53,14 @@ const CoApplicantFields = ({
       </div>
     </div>
 
-    <div className="mb-4">
-      <OccupationFilter
-        value={form.coApplicantOccupation}
-        options={OCCUPATIONS}
-        onChange={(next) => set("coApplicantOccupation", next)}
-        label={`${title} Occupation`}
-      />
-    </div>
-
     <div className="grid gap-4 sm:grid-cols-2">
       <AmountField
         id={id}
-        label={resolvedIncomeLabel}
+        label={incomeLabel}
         value={form[incomeField]}
         onChange={(next) => set(incomeField, next)}
-        placeholder={annual ? "e.g. 12,00,000" : "e.g. 60,000"}
-        hint={resolvedIncomeHint}
+        placeholder="e.g. 60,000"
+        hint={incomeHint}
         error={errors?.[incomeField]}
         required
       />

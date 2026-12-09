@@ -1,6 +1,7 @@
 import { EMAIL_REGEX, MOBILE_REGEX } from "../../utils/validation";
 import { formatINRRounded } from "../../utils/formatters";
-import { incomeFloorError, num, toMonthlyIncome, type FormState } from "./formState";
+import { incomeFloorError, num, type FormState } from "./formState";
+import { SALARIED } from "../../constants/masters";
 import {
   LRD_ROI,
   LRD_TENURE_YEARS,
@@ -37,7 +38,7 @@ const coApplicantIncomeError = (input: AssessmentInput): string => {
   const { form, coApplicantIncomeField } = input;
   return incomeFloorError(
     num(form[coApplicantIncomeField]),
-    form.coApplicantOccupation,
+    SALARIED,
     "the co-applicant's",
   );
 };
@@ -65,7 +66,7 @@ export const computeOutcome = (input: AssessmentInput): EligibilityOutcome => {
       hostelCost: num(form.eduHostel),
       otherCost: num(form.eduOther),
       scholarships: num(form.eduScholarship),
-      coApplicantIncome: toMonthlyIncome(num(form.monthlyIncome), form.coApplicantOccupation),
+      coApplicantIncome: num(form.monthlyIncome),
       existingEmi: num(form.existingEmi),
       creditScore: num(form.creditScore),
     });
@@ -134,8 +135,6 @@ export const computeOutcome = (input: AssessmentInput): EligibilityOutcome => {
       existingLimit: num(form.odExistingLimit),
       applicantIncome: num(form.turnover) / 12,
       applicantEmi: num(form.existingEmi),
-      coApplicantIncome: input.coApplicantIncomeMonthly,
-      coApplicantEmi: num(form.coApplicantEmi),
     });
   }
 
@@ -196,7 +195,7 @@ export const validateEligibility = (input: AssessmentInput): Record<string, stri
     if (num(form.eduFees) <= 0) next.eduFees = "Enter the course fees";
     const guardianIncomeError = incomeFloorError(
       num(form.monthlyIncome),
-      form.coApplicantOccupation,
+      SALARIED,
       "the guardian's",
     );
     if (guardianIncomeError) next.monthlyIncome = guardianIncomeError;

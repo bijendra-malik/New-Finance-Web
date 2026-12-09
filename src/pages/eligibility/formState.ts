@@ -74,7 +74,6 @@ export interface FormState {
   commercialRent: string;
   existingEmi: string;
   coApplicantIncome: string;
-  coApplicantOccupation: string;
   coApplicantEmi: string;
   propertyValue: string;
   turnover: string;
@@ -128,7 +127,6 @@ export const INITIAL_FORM: FormState = {
   commercialRent: "",
   existingEmi: "",
   coApplicantIncome: "",
-  coApplicantOccupation: "Salaried",
   coApplicantEmi: "",
   propertyValue: "",
   turnover: "",

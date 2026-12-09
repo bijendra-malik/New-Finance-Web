@@ -89,18 +89,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             hint="Deducted From The Limit"
           />
         </div>
-
-        <CoApplicantFields
-          form={form}
-          set={set}
-          incomeField="coApplicantIncome"
-          id="elig-wc-coapplicant"
-          incomeLabel="Monthly Net Income"
-          incomeHint="Net Income After Tax Deductions"
-          emiLabel="Total Existing Monthly EMI"
-          emiHint="Counted At Credit Assessment"
-          errors={errors}
-        />
       </div>
     )}
 
