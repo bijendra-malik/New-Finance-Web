@@ -19,6 +19,44 @@ export const LegalBullets = ({ items }: { items: readonly string[] }) => (
   </ul>
 );
 
+export const LegalInfoGroups = ({
+  groups,
+}: {
+  groups: readonly { title: string; note?: string; items: readonly string[] }[];
+}) => (
+  <div className="mt-4 grid gap-3 md:grid-cols-2">
+    {groups.map((group) => (
+      <div
+        key={group.title}
+        className="rounded-xl border p-4"
+        style={{ borderColor: "rgba(6,106,156,0.12)", background: "rgba(6,106,156,0.035)" }}
+      >
+        <h4 className="text-[13.5px] font-extrabold text-slate-800">{group.title}</h4>
+        {group.note && <p className="mt-1 text-[11.5px] leading-5 text-slate-500">{group.note}</p>}
+        <ul className="mt-2 list-disc space-y-1 pl-4 text-[12.5px] leading-5 text-gray-600">
+          {group.items.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+);
+
+export const LegalLeadList = ({ points }: { points: readonly { lead: string; text: string }[] }) => (
+  <ul className="space-y-2.5">
+    {points.map((point) => (
+      <li key={point.lead} className="flex items-start gap-2">
+        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--brand-teal)" />
+        <span>
+          <strong className="font-bold text-slate-800">{point.lead}</strong>{" "}
+          {point.text}
+        </span>
+      </li>
+    ))}
+  </ul>
+);
+
 export const LegalContactTable = ({ items }: { items: readonly (readonly [string, string])[] }) => (
   <dl className="mt-2 overflow-hidden rounded-2xl" style={{ border: "1px solid rgba(6,106,156,0.12)" }}>
     {items.map(([label, value]) => (

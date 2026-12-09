@@ -3,6 +3,8 @@ import PageBanner from "../components/common/PageBanner";
 import {
   LegalBullets as Bullets,
   LegalContactTable,
+  LegalInfoGroups,
+  LegalLeadList,
   LegalSection as Section,
   LegalSubHeading as SubHeading,
 } from "../components/common/LegalPageParts";
@@ -283,25 +285,7 @@ const PrivacyPolicyPage = () => {
               created when you use the site. The categories are set out below.
             </p>
 
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {COLLECT_GROUPS.map((group) => (
-                <div
-                  key={group.title}
-                  className="rounded-xl border p-4"
-                  style={{ borderColor: "rgba(6,106,156,0.12)", background: "rgba(6,106,156,0.035)" }}
-                >
-                  <h4 className="text-[13.5px] font-extrabold text-slate-800">{group.title}</h4>
-                  {group.note && (
-                    <p className="mt-1 text-[11.5px] leading-5 text-slate-500">{group.note}</p>
-                  )}
-                  <ul className="mt-2 list-disc space-y-1 pl-4 text-[12.5px] leading-5 text-gray-600">
-                    {group.items.map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <LegalInfoGroups groups={COLLECT_GROUPS} />
 
             <SubHeading>Documents and children's data</SubHeading>
             <p>
@@ -352,17 +336,7 @@ const PrivacyPolicyPage = () => {
 
           <Section title="How we share your information">
             <p>We share personal data only as needed for the purposes above:</p>
-            <ul className="space-y-2.5">
-              {SHARING_POINTS.map((point) => (
-                <li key={point.lead} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--brand-teal)" />
-                  <span>
-                    <strong className="font-bold text-slate-800">{point.lead}</strong>{" "}
-                    {point.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <LegalLeadList points={SHARING_POINTS} />
             <p>
               We will not sell, distribute or lease your personal information to third
               parties unless we have your permission or are required by law to do so. We
