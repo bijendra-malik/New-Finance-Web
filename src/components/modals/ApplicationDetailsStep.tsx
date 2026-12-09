@@ -79,6 +79,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             label="Full Name" type="text" name="fullName"
             value={fullName} onChange={(v) => { setFullName(v); setFieldErrors((p) => ({ ...p, fullName: "" })); }}
             placeholder="As Per Your PAN Card" error={fieldErrors.fullName}
+            containerCls="sm:col-span-2"
           />
         )}
         {!isLoginMode && (
@@ -93,6 +94,17 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
               err={fieldErrors.dob}
             />
           </div>
+        )}
+        {!isLoginMode && (
+          <Field
+            label="PAN Number" type="text" name="pan"
+            value={pan}
+            maxLength={10}
+            onChange={setPan}
+            placeholder="ABCDE1234F"
+            error={fieldErrors.pan}
+            extraCls="uppercase tracking-wider"
+          />
         )}
         {!isLoginMode && (
           <>
@@ -241,16 +253,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
               onChange={(v) => { setCountry(v); setFieldErrors((p) => ({ ...p, country: "" })); }}
               error={fieldErrors.country}
             />
-            <Field
-              label="PAN Number" type="text" name="pan"
-              value={pan}
-              maxLength={10}
-              onChange={setPan}
-              placeholder="ABCDE1234F"
-              error={fieldErrors.pan}
-              extraCls="uppercase tracking-wider"
-              containerCls="sm:col-span-2"
-            />
+
           </>
         )}
       </div>
