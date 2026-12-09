@@ -5,7 +5,6 @@ import {
   DSCR_MIN,
   PROJECT_MIN_CONTRIBUTION,
   RENTAL_HAIRCUT,
-  WC_TURNOVER_BANK_FINANCE,
 } from "../models";
 import { AmountField, InfoTooltip } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
@@ -90,12 +89,6 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             hint="Deducted From The Limit"
           />
         </div>
-
-        <p className="text-[11.5px] leading-4 text-slate-500">
-          We assess both methods — {Math.round(WC_TURNOVER_BANK_FINANCE * 100)}% of annual business turnover, and
-          drawing power on stock and receivables — and the lower figure, less any existing OD/CC limit, is your
-          indicative limit.
-        </p>
 
         <CoApplicantFields
           form={form}
