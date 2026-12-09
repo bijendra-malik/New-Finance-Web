@@ -37,7 +37,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             onChange={(next) => set("turnover", next)}
             error={errors.turnover}
             placeholder="e.g. 2,00,00,000"
-            hint="Previous 12 Months' Turnover"
+            hint="Previous Financial Year Turnover"
             required
           />
           <AmountField
@@ -96,7 +96,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           incomeField="coApplicantIncome"
           id="elig-wc-coapplicant"
           incomeLabel="Monthly Net Income"
-          incomeHint="Declared For The Co-Applicant"
+          incomeHint="Net Income After Tax Deductions"
           emiLabel="Total Existing Monthly EMI"
           emiHint="Counted At Credit Assessment"
           errors={errors}
@@ -212,7 +212,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           onChange={(next) => set("turnover", next)}
           error={errors.turnover}
           placeholder="e.g. 3,00,00,000"
-          hint="Previous 12 Months' Turnover"
+          hint="Previous Financial Year Turnover"
           required
         />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -263,7 +263,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
           incomeField="coApplicantIncome"
           id="elig-wct-coapplicant"
           incomeLabel="Monthly Net Income"
-          incomeHint="Declared For The Co-Applicant"
+          incomeHint="Net Income After Tax Deductions"
           emiLabel="Total Existing Monthly EMI"
           emiHint="Counted At Credit Assessment"
           errors={errors}

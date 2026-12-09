@@ -329,7 +329,7 @@ const EligibilityCalculatorPage = () => {
                           inputMode="numeric"
                           maxLength={3}
                           autoComplete="off"
-                          placeholder="Your Latest Score — 300 To 900"
+                          placeholder="Your Latest Credit Score — 300 To 900"
                           value={form.creditScore}
                           onChange={(event) => set("creditScore", event.target.value.replace(/\D/g, ""))}
                           className={`${fieldClass(errors.creditScore)} placeholder:text-[12px]`}
