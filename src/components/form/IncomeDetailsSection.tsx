@@ -202,11 +202,11 @@ const IncomeDetailsSection = ({
       <div id="lastYearTurnover"><FieldLabel label="Last Year Turnover" required />
         <AmountField value={form.lastYearTurnover === 0 ? "" : String(form.lastYearTurnover)} onChange={v => set("lastYearTurnover", parseInt(v) || 0)} placeholder="Enter Amount In INR" err={errors.lastYearTurnover} />
       </div>
-      <div id="last2YearsTurnover"><FieldLabel label="Last (2 Years old) Turnover" />
-        <AmountField value={form.last2YearsTurnover === 0 ? "" : String(form.last2YearsTurnover)} onChange={v => set("last2YearsTurnover", parseInt(v) || 0)} placeholder="Enter Amount In INR" />
-      </div>
       <div id="lastYearNetIncome"><FieldLabel label="Last Year Net Income" required />
         <AmountField value={form.lastYearNetIncome === 0 ? "" : String(form.lastYearNetIncome)} onChange={v => set("lastYearNetIncome", parseInt(v) || 0)} placeholder="Enter Amount In INR" err={errors.lastYearNetIncome} />
+      </div>
+      <div id="last2YearsTurnover"><FieldLabel label="Last (2 Years old) Turnover" />
+        <AmountField value={form.last2YearsTurnover === 0 ? "" : String(form.last2YearsTurnover)} onChange={v => set("last2YearsTurnover", parseInt(v) || 0)} placeholder="Enter Amount In INR" />
       </div>
       <div id="last2YearsNetIncome"><FieldLabel label="Last (2 Years old) Net Income" />
         <AmountField value={form.last2YearsNetIncome === 0 ? "" : String(form.last2YearsNetIncome)} onChange={v => set("last2YearsNetIncome", parseInt(v) || 0)} placeholder="Enter Amount In INR" />
