@@ -2,21 +2,26 @@ import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../../../../../context/authContext";
 import { applyHomeLoan } from "../../../../../api/loanApplications";
 import type { HomeLoanApplication } from "../../../../../api/loanApplications";
-import { FORM } from "../../../../../constants/formStyles";
-import { HOME_LOAN_MAX_TENURE_YEARS, LOAN_AMOUNT_RANGES, MORE_THAN_TENURE_OPTION, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION, SALARIED, SELF_EMPLOYED_BUSINESS, SELF_EMPLOYED_PROFESSIONAL } from "../../../../../constants/masters";
+import {
+  HOME_LOAN_MAX_TENURE_YEARS,
+  LOAN_AMOUNT_RANGES,
+  MORE_THAN_TENURE_OPTION,
+  MULTIPLE_TRANSACTION_BANKS,
+  OTHER_OPTION,
+  SALARIED,
+  SELF_EMPLOYED_BUSINESS,
+  SELF_EMPLOYED_PROFESSIONAL,
+} from "../../../../../constants/masters";
 import { addCustomBankName } from "../../../../../api/masters";
 import { useMasters } from "../../../../../hooks/useMasters";
-import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
-import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { validateEmployment, resetEmploymentFields } from "../../../../../components/form/employmentForm";
-import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
-import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSection";
-import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
-import { AmountField, FieldLabel, FormCard, PincodeInputField, SelectField, SelectWithOther, TenureYearsField, TextField } from "../../../../../components/form/FormControls";
+import type { EmploymentFormValues } from "../../../../../components/form/employmentForm";
+import { FieldLabel, PincodeInputField, SelectField, SelectWithOther, TextField } from "../../../../../components/form/FormControls";
+import { stripOther } from "../../../../../utils/validation";
 import { buildProductSections } from "./receiptSections";
-import { exposureState, validateExistingExposure } from "../../shared/exposure";
+import ProductFormLayout from "../../shared/ProductFormLayout";
+import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
+import { useProductFormState } from "../../shared/useProductFormState";
 
 // Type lives in the API layer now (aligned with the backend's HomeLoan document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { HomeLoanApplication };
@@ -26,245 +31,214 @@ interface ApplicationFormProps {
   userEmail?: string;
   onSubmit?: (id: string, app: HomeLoanApplication) => void;
 }
-interface FormData {
-  fullName:string; mobile:string; email:string; dob:string; panNumber:string;
-  state:string; city:string; pincode:string; residenceStatus:string; residenceStatusOther:string;
-  buyingPropertyType:string; buyingPropertyTypeOther:string; buyingPropertyAge:string;
-  buyingPropertyState:string; buyingPropertyCity:string; buyingPropertyPincode:string;
-  employmentType:string;
-  companyName:string; companyType:string; companyTypeOther:string; monthlyNetSalary:number; salaryReceivedAs:string; salaryBankName:string; salaryBankNameOther:string;
-  businessName:string; businessType:string; businessTypeOther:string;
-  gstNumber:string; companyPanNumber:string; natureOfBusiness:string; natureOfBusinessOther:string;
-  industryType:string; industryTypeOther:string; subIndustry:string;
-  businessEstablishedDate:string; transactionBankName:string; transactionBankNameOther:string; transactionBanks:string[];
-  lastYearTurnover:number; last2YearsTurnover:number;
-  lastYearNetIncome:number; last2YearsNetIncome:number;
-  profession:string; professionOther:string;
-  currentYearTurnover:number; priorYearTurnover:number;
-  currentYearNetIncome:number; previousYearNetIncome:number;
-  businessState:string; businessCity:string;
-  businessPincode:string; businessPlaceStatus:string; businessPlaceStatusOther:string;
-  loanAmount:number; loanTenureYears:number; loanTenureYearsCustom:number; existingEMI:string; existingLoanAmount:string;
-  existingBanks:string[]; existingLoanTypes:string[]; existingBanksOther:string[]; existingLoanTypesOther:string[];
+
+interface PropertyFields {
+  buyingPropertyType: string;
+  buyingPropertyTypeOther: string;
+  buyingPropertyAge: string;
+  buyingPropertyState: string;
+  buyingPropertyCity: string;
+  buyingPropertyPincode: string;
 }
 
-const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProps) => {
-  const {user} = useAuth();
-  const {masters, loadCities, getEmploymentTypesFor} = useMasters();
-  const [form, setForm] = useState<FormData>({
-    fullName:user?.name||userName, mobile:user?.mobile||"", email:user?.email||userEmail,
-    dob:"", panNumber:"", state:"", city:"", pincode:"", residenceStatus:"", residenceStatusOther:"",
-    buyingPropertyType:"", buyingPropertyTypeOther:"", buyingPropertyAge:"",
-    buyingPropertyState:"", buyingPropertyCity:"", buyingPropertyPincode:"",
-    employmentType:"",
-    companyName:"", companyType:"", companyTypeOther:"", monthlyNetSalary:0, salaryReceivedAs:"", salaryBankName:"", salaryBankNameOther:"",
-    businessName:"", businessType:"", businessTypeOther:"",
-    gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-    industryType:"", industryTypeOther:"", subIndustry:"",
-    businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-    lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-    profession:"", professionOther:"",
-    currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-    businessState:"", businessCity:"",
-    businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
-    loanAmount:0, loanTenureYears:0, loanTenureYearsCustom:0, existingEMI:"", existingLoanAmount:"",
-    existingBanks:[], existingLoanTypes:[], existingBanksOther:[], existingLoanTypesOther:[],
-  });
+type FormData = BaseFormState & EmploymentFormValues & PropertyFields;
 
-  // Banks/loan-type pills unlock only once some existing-loan exposure is entered.
+const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: ApplicationFormProps) => {
+  const { user } = useAuth();
+  const { masters, loadCities, getEmploymentTypesFor } = useMasters();
+  const [form, setForm] = useState<FormData>(() => ({
+    ...initialBaseForm({ name: user?.name, mobile: user?.mobile, email: user?.email }, userName, userEmail),
+    ...initialEmploymentFields(),
+    buyingPropertyType: "",
+    buyingPropertyTypeOther: "",
+    buyingPropertyAge: "",
+    buyingPropertyState: "",
+    buyingPropertyCity: "",
+    buyingPropertyPincode: "",
+  }));
+
   const [employmentTypesState, setEmploymentTypesState] = useState<string[]>([]);
   useEffect(() => {
     let cancelled = false;
     getEmploymentTypesFor("home", "homeEmploymentTypes")
-      .then(types => { if (!cancelled) setEmploymentTypesState(types); })
-      .catch(() => { /* fallback already returned by the helper */ });
-    return () => { cancelled = true; };
-  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
+      .then((types) => {
+        if (!cancelled) setEmploymentTypesState(types);
+      })
+      .catch(() => {
+        /* fallback already returned by the helper */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const employmentTypeOptions = useMemo(
     () => (employmentTypesState.length > 0 ? employmentTypesState : [...masters.homeEmploymentTypes]),
-    [employmentTypesState, masters.homeEmploymentTypes]
+    [employmentTypesState, masters.homeEmploymentTypes],
   );
-
-  const { hasExposure, pillBanksSelected, pillLoanTypesSelected } =
-    exposureState(form.existingEMI, form.existingLoanAmount, [form.existingBanks], [form.existingLoanTypes]);
-
-  const { onPincodeResolved, mismatchErrors } = usePincodeSections({ set: (key, value) => set(key as keyof FormData, value), loadCities, sections: ["residence", "business", "buyingProperty"] });
-
-  const buyingPropertyCityOptions = useMemo(
-    () => loadCities(form.buyingPropertyState),
-    [form.buyingPropertyState, loadCities]
-  );
-
-  const transactionBankOptions = useMemo(() => {
-    const banks = masters.banks.filter(b=>b!==OTHER_OPTION);
-    return [...banks, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION];
-  }, [masters.banks]);
-
-  const employmentBranchFields: (keyof FormData)[] = [
-    "companyName", "companyType", "companyTypeOther", "monthlyNetSalary", "salaryReceivedAs", "salaryBankName", "salaryBankNameOther",
-    "businessName", "businessType", "businessTypeOther",
-    "gstNumber", "companyPanNumber", "natureOfBusiness", "natureOfBusinessOther",
-    "industryType", "industryTypeOther", "subIndustry",
-    "businessEstablishedDate", "transactionBankName", "transactionBankNameOther", "transactionBanks",
-    "lastYearTurnover", "last2YearsTurnover", "lastYearNetIncome", "last2YearsNetIncome",
-    "profession", "professionOther",
-    "currentYearTurnover", "priorYearTurnover", "currentYearNetIncome", "previousYearNetIncome",
-    "businessState", "businessCity", "businessPincode", "businessPlaceStatus", "businessPlaceStatusOther",
-  ];
-
-  const setEmploymentType = (v:string) => {
-    setForm(p=>({
-      ...p, employmentType:v,
-      ...resetEmploymentFields(true),
-    }));
-    touch("employmentType");
-    untouch(employmentBranchFields);
-  };
-
-  const addTransactionBank = (value:string) =>
-    setForm(p=>({...p, transactionBanks:[...p.transactionBanks, value]}));
-  const removeTransactionBank = (idx:number) =>
-    setForm(p=>({...p, transactionBanks:p.transactionBanks.filter((_,i)=>i!==idx)}));
-
-// ── Shared validation constants (used by computeErrors below) ──
-
-  const computeErrors = (draft:FormData = form) => {
-    const e:Partial<Record<keyof FormData,string>> = {};
-    // Pincode ↔ State/City consistency (15) and duplicate-application detection (16) are enforced server-side; the frontend validates the pincode format itself below.
-    validateLoanAmount(draft, e, LOAN_AMOUNT_RANGES.home);
-    validateTenure(draft, e, HOME_LOAN_MAX_TENURE_YEARS);
-
-    if(!draft.buyingPropertyType) e.buyingPropertyType="Buying property type is required";
-    else if(draft.buyingPropertyType===OTHER_OPTION&&!draft.buyingPropertyTypeOther.trim()) e.buyingPropertyTypeOther="Please mention buying property type";
-    if(!draft.buyingPropertyAge.trim()) e.buyingPropertyAge="Buying property age is required (enter 0 if new/under construction)";
-    if(!draft.buyingPropertyState) e.buyingPropertyState="Buying property state is required";
-    if(!draft.buyingPropertyCity) e.buyingPropertyCity="Buying property city is required";
-    if(!draft.buyingPropertyPincode) e.buyingPropertyPincode="Buying property pincode is required";
-    else if(!/^[1-9]\d{5}$/.test(draft.buyingPropertyPincode)) e.buyingPropertyPincode="Enter valid 6-digit pincode";
-
-    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
-
-    if(!draft.employmentType) e.employmentType="Employment type is required";
-
-    validateEmployment(draft, e);
-
-    validatePersonalDetails(draft, e);
-
-  Object.assign(e, mismatchErrors(draft));
-  return e;
-  };
 
   const {
-    set, errors, shellProps, touch, untouch,
-  } = useLoanApplicationForm<HomeLoanApplication, FormData>({
-    form, setForm, computeErrors,
+    set, errors, shellProps, mergeForm, setEmploymentType,
+    addTransactionBank, removeTransactionBank, transactionBankOptions,
+    onPincodeResolved,
+  } = useProductFormState<HomeLoanApplication, FormData>({
+    form,
+    setForm,
+    amountRange: LOAN_AMOUNT_RANGES.home,
+    maxTenureYears: HOME_LOAN_MAX_TENURE_YEARS,
+    sections: ["residence", "business", "buyingProperty"],
+    loadCities,
+    banks: masters.banks,
+    includeBusinessLocation: true,
+    validateProduct: (draft, errors) => {
+      if (!draft.buyingPropertyType) errors.buyingPropertyType = "Buying property type is required";
+      else if (draft.buyingPropertyType === OTHER_OPTION && !draft.buyingPropertyTypeOther.trim())
+        errors.buyingPropertyTypeOther = "Please mention buying property type";
+      if (!draft.buyingPropertyAge.trim())
+        errors.buyingPropertyAge = "Buying property age is required (enter 0 if new/under construction)";
+      if (!draft.buyingPropertyState) errors.buyingPropertyState = "Buying property state is required";
+      if (!draft.buyingPropertyCity) errors.buyingPropertyCity = "Buying property city is required";
+      if (!draft.buyingPropertyPincode) errors.buyingPropertyPincode = "Buying property pincode is required";
+      else if (!/^[1-9]\d{5}$/.test(draft.buyingPropertyPincode))
+        errors.buyingPropertyPincode = "Enter valid 6-digit pincode";
+    },
     submit: async () => {
-            if(form.existingBanksOther.length>0){
-              await Promise.allSettled(form.existingBanksOther.map(b=>addCustomBankName(b)));
-            }
-            const res = await applyHomeLoan({
-            product:"home" as const,
-
-            employmentType:form.employmentType,
-            fullName:form.fullName, mobile:form.mobile, email:form.email,
-            dob:new Date(form.dob).toISOString(), panNumber:form.panNumber.toUpperCase(),
-            state:form.state, city:form.city, pincode:form.pincode,
-            residenceStatus:form.residenceStatus===OTHER_OPTION?OTHER_OPTION:form.residenceStatus,
-            residenceStatusOther:form.residenceStatus===OTHER_OPTION?(form.residenceStatusOther.trim()||undefined):undefined,
-            buyingPropertyType:form.buyingPropertyType===OTHER_OPTION?OTHER_OPTION:form.buyingPropertyType,
-            buyingPropertyTypeOther:form.buyingPropertyType===OTHER_OPTION?(form.buyingPropertyTypeOther.trim()||undefined):undefined,
-            buyingPropertyAge:parseInt(form.buyingPropertyAge)||0,
-            buyingPropertyState:form.buyingPropertyState,
-            buyingPropertyCity:form.buyingPropertyCity,
-            buyingPropertyPincode:form.buyingPropertyPincode,
-            companyName:form.employmentType===SALARIED?form.companyName:undefined,
-            companyType:form.employmentType===SALARIED
-              ?(form.companyType===OTHER_OPTION?OTHER_OPTION:form.companyType)
-              :undefined,
-              companyTypeOther:form.employmentType===SALARIED
-              ?(form.companyType===OTHER_OPTION?(form.companyTypeOther.trim()||undefined):undefined)
-              :undefined,
-            monthlyNetSalary:form.employmentType===SALARIED?form.monthlyNetSalary:undefined,
-            salaryReceivedAs:form.employmentType===SALARIED?form.salaryReceivedAs:undefined,
-            salaryBankName:form.employmentType===SALARIED&&form.salaryReceivedAs!=="Cash"
-              ?(form.salaryBankName===OTHER_OPTION?OTHER_OPTION:form.salaryBankName)
-              :undefined,
-              salaryBankNameOther:form.employmentType===SALARIED&&form.salaryReceivedAs!=="Cash"
-              ?(form.salaryBankName===OTHER_OPTION?(form.salaryBankNameOther.trim()||undefined):undefined)
-              :undefined,
-            businessName:form.employmentType===SELF_EMPLOYED_BUSINESS?form.businessName:undefined,
-            businessType:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.businessType===OTHER_OPTION?OTHER_OPTION:form.businessType)
-              :undefined,
-              businessTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.businessType===OTHER_OPTION?(form.businessTypeOther.trim()||undefined):undefined)
-              :undefined,
-            gstNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.gstNumber.trim()?form.gstNumber.toUpperCase():undefined):undefined,
-            companyPanNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?form.companyPanNumber.toUpperCase():undefined,
-            natureOfBusiness:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.natureOfBusiness===OTHER_OPTION?OTHER_OPTION:form.natureOfBusiness)
-              :undefined,
-              natureOfBusinessOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.natureOfBusiness===OTHER_OPTION?(form.natureOfBusinessOther.trim()||undefined):undefined)
-              :undefined,
-            industryType:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.industryType===OTHER_OPTION?OTHER_OPTION:form.industryType)
-              :undefined,
-              industryTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.industryType===OTHER_OPTION?(form.industryTypeOther.trim()||undefined):undefined)
-              :undefined,
-            subIndustry:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.subIndustry.trim()||undefined):undefined,
-            businessEstablishedDate:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.businessEstablishedDate
-              ?new Date(form.businessEstablishedDate).toISOString()
-              :undefined,
-            transactionBankName:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.transactionBankName===OTHER_OPTION
-                ?OTHER_OPTION
-                :form.transactionBankName===MULTIPLE_TRANSACTION_BANKS
-                  ?{displayName:MULTIPLE_TRANSACTION_BANKS, banks:form.transactionBanks}
-                  :form.transactionBankName||undefined)
-              :undefined,
-            transactionBankOther:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.transactionBankName===OTHER_OPTION
-              ?(form.transactionBankNameOther.trim()||undefined)
-              :undefined,
-            lastYearTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearTurnover:undefined,
-            last2YearsTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsTurnover:undefined,
-            lastYearNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearNetIncome:undefined,
-            last2YearsNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsNetIncome:undefined,
-            profession:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-              ?(form.profession===OTHER_OPTION?OTHER_OPTION:form.profession)
-              :undefined,
-              professionOther:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-              ?(form.profession===OTHER_OPTION?(form.professionOther.trim()||undefined):undefined)
-              :undefined,
-            currentYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearTurnover:undefined,
-            priorYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.priorYearTurnover:undefined,
-            currentYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearNetIncome:undefined,
-            previousYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.previousYearNetIncome:undefined,
-            businessState:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)?form.businessState:undefined,
-            businessCity:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?form.businessCity
-              :undefined,
-            businessPincode:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPincode)
-              :undefined,
-            businessPlaceStatus:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPlaceStatus===OTHER_OPTION?OTHER_OPTION:form.businessPlaceStatus)
-              :undefined,
-              businessPlaceStatusOther:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPlaceStatus===OTHER_OPTION?(form.businessPlaceStatusOther.trim()||undefined):undefined)
-              :undefined,
-            loanAmount:form.loanAmount,
-            loanTenure:form.loanTenureYears===MORE_THAN_TENURE_OPTION?form.loanTenureYearsCustom:form.loanTenureYears,
-            existingEMI:parseInt(form.existingEMI)||0, existingLoanAmount:parseInt(form.existingLoanAmount)||0,
-            existingBanks:stripOther(form.existingBanks), otherBankList:form.existingBanksOther,
-            existingLoanTypes:stripOther(form.existingLoanTypes), otherLoanList:form.existingLoanTypesOther,
-            });
+      if (form.existingBanksOther.length > 0) {
+        await Promise.allSettled(form.existingBanksOther.map((bank) => addCustomBankName(bank)));
+      }
+      const res = await applyHomeLoan({
+        product: "home" as const,
+        employmentType: form.employmentType,
+        fullName: form.fullName,
+        mobile: form.mobile,
+        email: form.email,
+        dob: new Date(form.dob).toISOString(),
+        panNumber: form.panNumber.toUpperCase(),
+        state: form.state,
+        city: form.city,
+        pincode: form.pincode,
+        residenceStatus: form.residenceStatus === OTHER_OPTION ? OTHER_OPTION : form.residenceStatus,
+        residenceStatusOther:
+          form.residenceStatus === OTHER_OPTION ? form.residenceStatusOther.trim() || undefined : undefined,
+        buyingPropertyType: form.buyingPropertyType === OTHER_OPTION ? OTHER_OPTION : form.buyingPropertyType,
+        buyingPropertyTypeOther:
+          form.buyingPropertyType === OTHER_OPTION ? form.buyingPropertyTypeOther.trim() || undefined : undefined,
+        buyingPropertyAge: parseInt(form.buyingPropertyAge) || 0,
+        buyingPropertyState: form.buyingPropertyState,
+        buyingPropertyCity: form.buyingPropertyCity,
+        buyingPropertyPincode: form.buyingPropertyPincode,
+        companyName: form.employmentType === SALARIED ? form.companyName : undefined,
+        companyType: form.employmentType === SALARIED
+          ? (form.companyType === OTHER_OPTION ? OTHER_OPTION : form.companyType)
+          : undefined,
+        companyTypeOther: form.employmentType === SALARIED
+          ? (form.companyType === OTHER_OPTION ? (form.companyTypeOther.trim() || undefined) : undefined)
+          : undefined,
+        monthlyNetSalary: form.employmentType === SALARIED ? form.monthlyNetSalary : undefined,
+        salaryReceivedAs: form.employmentType === SALARIED ? form.salaryReceivedAs : undefined,
+        salaryBankName: form.employmentType === SALARIED && form.salaryReceivedAs !== "Cash"
+          ? (form.salaryBankName === OTHER_OPTION ? OTHER_OPTION : form.salaryBankName)
+          : undefined,
+        salaryBankNameOther: form.employmentType === SALARIED && form.salaryReceivedAs !== "Cash"
+          ? (form.salaryBankName === OTHER_OPTION ? (form.salaryBankNameOther.trim() || undefined) : undefined)
+          : undefined,
+        businessName: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.businessName : undefined,
+        businessType: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.businessType === OTHER_OPTION ? OTHER_OPTION : form.businessType)
+          : undefined,
+        businessTypeOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.businessType === OTHER_OPTION ? (form.businessTypeOther.trim() || undefined) : undefined)
+          : undefined,
+        gstNumber: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.gstNumber.trim() ? form.gstNumber.toUpperCase() : undefined)
+          : undefined,
+        companyPanNumber: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? form.companyPanNumber.toUpperCase()
+          : undefined,
+        natureOfBusiness: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.natureOfBusiness === OTHER_OPTION ? OTHER_OPTION : form.natureOfBusiness)
+          : undefined,
+        natureOfBusinessOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.natureOfBusiness === OTHER_OPTION ? (form.natureOfBusinessOther.trim() || undefined) : undefined)
+          : undefined,
+        industryType: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.industryType === OTHER_OPTION ? OTHER_OPTION : form.industryType)
+          : undefined,
+        industryTypeOther: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.industryType === OTHER_OPTION ? (form.industryTypeOther.trim() || undefined) : undefined)
+          : undefined,
+        subIndustry: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.subIndustry.trim() || undefined)
+          : undefined,
+        businessEstablishedDate:
+          form.employmentType === SELF_EMPLOYED_BUSINESS && form.businessEstablishedDate
+            ? new Date(form.businessEstablishedDate).toISOString()
+            : undefined,
+        transactionBankName: form.employmentType === SELF_EMPLOYED_BUSINESS
+          ? (form.transactionBankName === OTHER_OPTION
+            ? OTHER_OPTION
+            : form.transactionBankName === MULTIPLE_TRANSACTION_BANKS
+              ? { displayName: MULTIPLE_TRANSACTION_BANKS, banks: form.transactionBanks }
+              : form.transactionBankName || undefined)
+          : undefined,
+        transactionBankOther: form.employmentType === SELF_EMPLOYED_BUSINESS && form.transactionBankName === OTHER_OPTION
+          ? (form.transactionBankNameOther.trim() || undefined)
+          : undefined,
+        lastYearTurnover: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.lastYearTurnover : undefined,
+        last2YearsTurnover: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.last2YearsTurnover : undefined,
+        lastYearNetIncome: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.lastYearNetIncome : undefined,
+        last2YearsNetIncome: form.employmentType === SELF_EMPLOYED_BUSINESS ? form.last2YearsNetIncome : undefined,
+        profession: form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+          ? (form.profession === OTHER_OPTION ? OTHER_OPTION : form.profession)
+          : undefined,
+        professionOther: form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+          ? (form.profession === OTHER_OPTION ? (form.professionOther.trim() || undefined) : undefined)
+          : undefined,
+        currentYearTurnover: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.currentYearTurnover : undefined,
+        priorYearTurnover: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.priorYearTurnover : undefined,
+        currentYearNetIncome: form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.currentYearNetIncome : undefined,
+        previousYearNetIncome:
+          form.employmentType === SELF_EMPLOYED_PROFESSIONAL ? form.previousYearNetIncome : undefined,
+        businessState:
+          form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+            ? form.businessState
+            : undefined,
+        businessCity:
+          form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+            ? form.businessCity
+            : undefined,
+        businessPincode:
+          form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+            ? form.businessPincode
+            : undefined,
+        businessPlaceStatus:
+          form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+            ? (form.businessPlaceStatus === OTHER_OPTION ? OTHER_OPTION : form.businessPlaceStatus)
+            : undefined,
+        businessPlaceStatusOther:
+          form.employmentType === SELF_EMPLOYED_BUSINESS || form.employmentType === SELF_EMPLOYED_PROFESSIONAL
+            ? (form.businessPlaceStatus === OTHER_OPTION
+              ? (form.businessPlaceStatusOther.trim() || undefined)
+              : undefined)
+            : undefined,
+        loanAmount: form.loanAmount,
+        loanTenure: form.loanTenureYears === MORE_THAN_TENURE_OPTION ? form.loanTenureYearsCustom : form.loanTenureYears,
+        existingEMI: parseInt(form.existingEMI) || 0,
+        existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
+        existingBanks: stripOther(form.existingBanks),
+        otherBankList: form.existingBanksOther,
+        existingLoanTypes: stripOther(form.existingLoanTypes),
+        otherLoanList: form.existingLoanTypesOther,
+      });
       return res.data;
     },
     onSubmit,
   });
+
+  const buyingPropertyCityOptions = useMemo(
+    () => loadCities(form.buyingPropertyState),
+    [form.buyingPropertyState, loadCities],
+  );
 
   return (
     <LoanApplicationFormShell
@@ -273,77 +247,97 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
       buildSections={buildProductSections}
       {...shellProps}
     >
-
-      {/* LOAN REQUIREMENTS */}
-      <FormCard title="Loan Requirements" subtitle="How much do you need and for how long?">
-        <div className={FORM.grid}>
-          <div id="loanAmount"><FieldLabel label="Required Loan Amount" required/>
-            <AmountField value={form.loanAmount===0?"":String(form.loanAmount)} onChange={v=>set("loanAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.loanAmount}/>
-          </div>
-          <TenureYearsField
-            id="loanTenureYears" label="Required Loan Tenure (in years)" required
-            value={form.loanTenureYears} onChange={v=>set("loanTenureYears",v)}
-            customValue={form.loanTenureYearsCustom} onCustomChange={v=>set("loanTenureYearsCustom",v)}
-            options={masters.homeLoanTenureYears} maxYears={HOME_LOAN_MAX_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
-          />
-          <SelectWithOther
-            id="buyingPropertyType" label="Buying Property Type" required
-            value={form.buyingPropertyType} onChange={v=>{
-              set("buyingPropertyType",v);
-              if(v!==OTHER_OPTION) set("buyingPropertyTypeOther","");
-            }} options={masters.buyingPropertyTypes} err={errors.buyingPropertyType}
-            otherId="buyingPropertyTypeOther" otherLabel="Mention Buying Property Type"
-            otherValue={form.buyingPropertyTypeOther} onOtherChange={v=>set("buyingPropertyTypeOther",v)}
-            otherPlaceholder="Enter property type" otherErr={errors.buyingPropertyTypeOther}
-          />
-          <div id="buyingPropertyAge"><FieldLabel label="Buying Property Age" required/>
-            <TextField type="number" value={form.buyingPropertyAge} onChange={v=>set("buyingPropertyAge",v.replace(/\D/g,""))}
-              placeholder="In Years (0 If Property Is New/Under Construction)" err={errors.buyingPropertyAge}/>
-          </div>
-          <PincodeInputField
-            id="buyingPropertyPincode" label="Buying Property Pincode"
-            value={form.buyingPropertyPincode} onChange={v=>set("buyingPropertyPincode",v)}
- onResolved={r=>onPincodeResolved("buyingProperty",r)} err={errors.buyingPropertyPincode}
-          />
-          <div id="buyingPropertyState"><FieldLabel label="Buying Property State" required/>
-            <SelectField value={form.buyingPropertyState} onChange={v=>{
-              set("buyingPropertyState",v); set("buyingPropertyCity",""); loadCities(v);
-            }} options={masters.states} placeholder="Select" err={errors.buyingPropertyState}/>
-          </div>
-          <div id="buyingPropertyCity"><FieldLabel label="Buying Property City" required/>
-            <SelectField value={form.buyingPropertyCity} onChange={v=>set("buyingPropertyCity",v)}
-              options={buyingPropertyCityOptions} placeholder={form.buyingPropertyState?"Select city":"Select state first"} disabled={!form.buyingPropertyState} err={errors.buyingPropertyCity}/>
-          </div>
-        </div>
-      </FormCard>
-
-      {/* INCOME DETAILS */}
-            <FormCard title="Income Details" subtitle="Tell us about your employment and income">
-        <IncomeDetailsSection
-          form={form}
-          errors={errors}
-          set={set}
-          masters={masters}
-          employmentTypeOptions={employmentTypeOptions}
-          onEmploymentTypeChange={setEmploymentType}
-          onClearTransactionBanks={() => setForm(p => ({ ...p, transactionBanks: [] }))}
-          transactionBankOptions={transactionBankOptions}
-          addTransactionBank={addTransactionBank}
-          removeTransactionBank={removeTransactionBank}
-          datePickerPortalId="home-business-established-datepicker-portal"
-          loadCities={loadCities}
-          onPincodeResolved={r => onPincodeResolved("business", r)}
-        />
-      </FormCard>
-
-      <ExistingLoanExposureSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        mergeForm={patch => setForm(p => ({ ...p, ...patch }))}
-        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} />
-
-      <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        onPincodeResolved={r=>onPincodeResolved("residence",r)}
-        states={masters.states} residenceStatuses={masters.residenceStatuses} loadCities={loadCities} />
-
+      <ProductFormLayout
+        form={form}
+        errors={errors}
+        set={set}
+        masters={masters}
+        loadCities={loadCities}
+        onPincodeResolved={onPincodeResolved}
+        onEmploymentTypeChange={setEmploymentType}
+        onClearTransactionBanks={() => setForm((previous) => ({ ...previous, transactionBanks: [] }))}
+        transactionBankOptions={transactionBankOptions}
+        addTransactionBank={addTransactionBank}
+        removeTransactionBank={removeTransactionBank}
+        mergeForm={mergeForm}
+        tenure={{
+          options: masters.homeLoanTenureYears,
+          maxYears: HOME_LOAN_MAX_TENURE_YEARS,
+          required: true,
+        }}
+        income={{
+          mode: "section",
+          employmentTypeOptions,
+          datePickerPortalId: "home-business-established-datepicker-portal",
+        }}
+        requirements={{
+          after: (
+            <>
+              <SelectWithOther
+                id="buyingPropertyType"
+                label="Buying Property Type"
+                required
+                value={form.buyingPropertyType}
+                onChange={(value) => {
+                  set("buyingPropertyType", value);
+                  if (value !== OTHER_OPTION) set("buyingPropertyTypeOther", "");
+                }}
+                options={masters.buyingPropertyTypes}
+                err={errors.buyingPropertyType}
+                otherId="buyingPropertyTypeOther"
+                otherLabel="Mention Buying Property Type"
+                otherValue={form.buyingPropertyTypeOther}
+                onOtherChange={(value) => set("buyingPropertyTypeOther", value)}
+                otherPlaceholder="Enter property type"
+                otherErr={errors.buyingPropertyTypeOther}
+              />
+              <div id="buyingPropertyAge">
+                <FieldLabel label="Buying Property Age" required />
+                <TextField
+                  type="number"
+                  value={form.buyingPropertyAge}
+                  onChange={(value) => set("buyingPropertyAge", value.replace(/\D/g, ""))}
+                  placeholder="In Years (0 If Property Is New/Under Construction)"
+                  err={errors.buyingPropertyAge}
+                />
+              </div>
+              <PincodeInputField
+                id="buyingPropertyPincode"
+                label="Buying Property Pincode"
+                value={form.buyingPropertyPincode}
+                onChange={(value) => set("buyingPropertyPincode", value)}
+                onResolved={(result) => onPincodeResolved("buyingProperty", result)}
+                err={errors.buyingPropertyPincode}
+              />
+              <div id="buyingPropertyState">
+                <FieldLabel label="Buying Property State" required />
+                <SelectField
+                  value={form.buyingPropertyState}
+                  onChange={(value) => {
+                    set("buyingPropertyState", value);
+                    set("buyingPropertyCity", "");
+                    loadCities(value);
+                  }}
+                  options={masters.states}
+                  placeholder="Select"
+                  err={errors.buyingPropertyState}
+                />
+              </div>
+              <div id="buyingPropertyCity">
+                <FieldLabel label="Buying Property City" required />
+                <SelectField
+                  value={form.buyingPropertyCity}
+                  onChange={(value) => set("buyingPropertyCity", value)}
+                  options={buyingPropertyCityOptions}
+                  placeholder={form.buyingPropertyState ? "Select city" : "Select state first"}
+                  disabled={!form.buyingPropertyState}
+                  err={errors.buyingPropertyCity}
+                />
+              </div>
+            </>
+          ),
+        }}
+      />
     </LoanApplicationFormShell>
   );
 };

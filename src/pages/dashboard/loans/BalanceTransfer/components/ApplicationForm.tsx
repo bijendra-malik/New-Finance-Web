@@ -1,21 +1,25 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../../../../context/authContext";
-import { FORM } from "../../../../../constants/formStyles";
-import { BALANCE_TRANSFER_MAX_TENURE_YEARS, LOAN_AMOUNT_RANGES, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION } from "../../../../../constants/masters";
+import {
+  BALANCE_TRANSFER_MAX_TENURE_YEARS,
+  LOAN_AMOUNT_RANGES,
+  MORE_THAN_TENURE_OPTION,
+  OTHER_OPTION,
+} from "../../../../../constants/masters";
 import { useMasters } from "../../../../../hooks/useMasters";
-import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
-import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { validateEmployment, employmentPayload, resetEmploymentFields } from "../../../../../components/form/employmentForm";
-import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
-import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSection";
-import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
-import { AmountField, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, SelectWithOther, TenureYearsField } from "../../../../../components/form/FormControls";
+import {
+  employmentPayload,
+  type EmploymentFormValues,
+} from "../../../../../components/form/employmentForm";
+import { AmountField, FieldLabel, SelectWithOther } from "../../../../../components/form/FormControls";
+import { stripOther } from "../../../../../utils/validation";
 import { buildProductSections } from "./receiptSections";
 import { applyBalanceTransfer } from "../../../../../api/loanApplications";
 import type { BalanceTransferApplication } from "../../../../../api/loanApplications";
-import { exposureState, validateExistingExposure } from "../../shared/exposure";
+import ProductFormLayout from "../../shared/ProductFormLayout";
+import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
+import { useProductFormState } from "../../shared/useProductFormState";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's BalanceTransfer document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { BalanceTransferApplication } from "../../../../../api/loanApplications";
@@ -25,144 +29,89 @@ interface ApplicationFormProps {
   userEmail?: string;
   onSubmit?: (id: string, app: BalanceTransferApplication) => void;
 }
-interface FormData {
-  fullName:string; mobile:string; email:string; dob:string; panNumber:string;
-  state:string; city:string; pincode:string; residenceStatus:string; residenceStatusOther:string;
-  balanceTransferType:string; balanceTransferTypeOther:string; currentPropertyValue:string;
-  loanAmount:number; loanTenureYears:number; loanTenureYearsCustom:number; topUpAmount:string;
-  employmentType:string;
-  companyName:string; companyType:string; companyTypeOther:string; monthlyNetSalary:number; salaryReceivedAs:string; salaryBankName:string; salaryBankNameOther:string;
-  businessName:string; businessType:string; businessTypeOther:string;
-  gstNumber:string; companyPanNumber:string; natureOfBusiness:string; natureOfBusinessOther:string;
-  industryType:string; industryTypeOther:string; subIndustry:string;
-  businessEstablishedDate:string; transactionBankName:string; transactionBankNameOther:string; transactionBanks:string[];
-  lastYearTurnover:number; last2YearsTurnover:number;
-  lastYearNetIncome:number; last2YearsNetIncome:number;
-  profession:string; professionOther:string;
-  currentYearTurnover:number; priorYearTurnover:number;
-  currentYearNetIncome:number; previousYearNetIncome:number;
-  businessState:string; businessCity:string;
-  businessPincode:string; businessPlaceStatus:string; businessPlaceStatusOther:string;
-  existingEMI:string; existingLoanAmount:string;
-  existingBanks:string[]; existingBanksOther:string[]; existingLoanTypes:string[]; existingLoanTypesOther:string[];
+
+interface TransferFields {
+  balanceTransferType: string;
+  balanceTransferTypeOther: string;
+  currentPropertyValue: string;
+  topUpAmount: string;
 }
 
-const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProps) => {
-  const {user} = useAuth();const { masters, loadCities } = useMasters();
-  const [form, setForm] = useState<FormData>({
-    fullName:user?.name||userName, mobile:user?.mobile||"", email:user?.email||userEmail,
-    dob:"", panNumber:"", state:"", city:"", pincode:"", residenceStatus:"", residenceStatusOther:"",
-    balanceTransferType:"", balanceTransferTypeOther:"", currentPropertyValue:"",
-    loanAmount:0, loanTenureYears:0, loanTenureYearsCustom:0, topUpAmount:"",
-    employmentType:"",
-    companyName:"", companyType:"", companyTypeOther:"", monthlyNetSalary:0, salaryReceivedAs:"", salaryBankName:"", salaryBankNameOther:"",
-    businessName:"", businessType:"", businessTypeOther:"",
-    gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-    industryType:"", industryTypeOther:"", subIndustry:"",
-    businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-    lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-    profession:"", professionOther:"",
-    currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-    businessState:"", businessCity:"",
-    businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
-    existingEMI:"", existingLoanAmount:"",
-    existingBanks:[], existingBanksOther:[], existingLoanTypes:[], existingLoanTypesOther:[],
-  });
+type FormData = BaseFormState & EmploymentFormValues & TransferFields;
 
-  // Banks/loan-type pills unlock only once some existing-loan exposure is entered.
-  const employmentTypeOptions = useMemo(
-    () => [...masters.homeEmploymentTypes],
-    [masters.homeEmploymentTypes]
-  );
-
-  const { hasExposure, pillBanksSelected, pillLoanTypesSelected } =
-    exposureState(form.existingEMI, form.existingLoanAmount, [form.existingBanks], [form.existingLoanTypes]);
-
-  const { onPincodeResolved, mismatchErrors } = usePincodeSections({ set: (key, value) => set(key as keyof FormData, value), loadCities, sections: ["residence", "business"] });
-
-  const transactionBankOptions = useMemo(() => {
-    const banks = masters.banks.filter(b=>b!==OTHER_OPTION);
-    return [...banks, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION];
-  }, [masters.banks]);
-
-  const employmentBranchFields: (keyof FormData)[] = [
-    "companyName", "companyType", "companyTypeOther", "monthlyNetSalary", "salaryReceivedAs", "salaryBankName", "salaryBankNameOther",
-    "businessName", "businessType", "businessTypeOther",
-    "gstNumber", "companyPanNumber", "natureOfBusiness", "natureOfBusinessOther",
-    "industryType", "industryTypeOther", "subIndustry",
-    "businessEstablishedDate", "transactionBankName", "transactionBankNameOther", "transactionBanks",
-    "lastYearTurnover", "last2YearsTurnover", "lastYearNetIncome", "last2YearsNetIncome",
-    "profession", "professionOther",
-    "currentYearTurnover", "priorYearTurnover", "currentYearNetIncome", "previousYearNetIncome",
-    "businessState", "businessCity", "businessPincode", "businessPlaceStatus", "businessPlaceStatusOther",
-  ];
-
-  const setEmploymentType = (v:string) => {
-    setForm(p=>({
-      ...p, employmentType:v,
-      ...resetEmploymentFields(true),
-    }));
-    touch("employmentType");
-    untouch(employmentBranchFields);
-  };
-
-  const addTransactionBank = (value:string) =>
-    setForm(p=>({...p, transactionBanks:[...p.transactionBanks, value]}));
-  const removeTransactionBank = (idx:number) =>
-    setForm(p=>({...p, transactionBanks:p.transactionBanks.filter((_,i)=>i!==idx)}));
-
-  const computeErrors = (draft:FormData = form) => {
-    const e:Partial<Record<keyof FormData,string>> = {};
-    if(!draft.balanceTransferType) e.balanceTransferType="Type of balance transfer is required";
-    else if(draft.balanceTransferType===OTHER_OPTION&&!draft.balanceTransferTypeOther.trim()) e.balanceTransferTypeOther="Please mention type of balance transfer";
-    validateLoanAmount(draft, e, LOAN_AMOUNT_RANGES.balanceTransfer);
-    validateTenure(draft, e, BALANCE_TRANSFER_MAX_TENURE_YEARS);
-    if(draft.currentPropertyValue.trim()){
-      const pv=parseInt(draft.currentPropertyValue);
-      if(pv<100000) e.currentPropertyValue="Minimum property value is ₹1,00,000";
-      else if(pv>1000000000) e.currentPropertyValue="Property value cannot exceed ₹1,00,00,00,000";
-    }
-    if(draft.topUpAmount.trim()){
-      const tu=parseInt(draft.topUpAmount);
-      if(tu<1000) e.topUpAmount="Minimum top-up amount is ₹1,000";
-      else if(tu>1000000000) e.topUpAmount="Top-up amount cannot exceed ₹1,00,00,00,000";
-    }
-    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
-
-    if(!draft.employmentType) e.employmentType="Employment type is required";
-
-    validateEmployment(draft, e);
-
-    validatePersonalDetails(draft, e);
-
-  Object.assign(e, mismatchErrors(draft));
-  return e;
-  };
+const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: ApplicationFormProps) => {
+  const { user } = useAuth();
+  const { masters, loadCities } = useMasters();
+  const [form, setForm] = useState<FormData>(() => ({
+    ...initialBaseForm({ name: user?.name, mobile: user?.mobile, email: user?.email }, userName, userEmail),
+    ...initialEmploymentFields(),
+    balanceTransferType: "",
+    balanceTransferTypeOther: "",
+    currentPropertyValue: "",
+    topUpAmount: "",
+  }));
 
   const {
-    set, errors, shellProps, touch, untouch,
-  } = useLoanApplicationForm<BalanceTransferApplication, FormData>({
-    form, setForm, computeErrors,
+    set, errors, shellProps, mergeForm, setEmploymentType,
+    addTransactionBank, removeTransactionBank, transactionBankOptions,
+    onPincodeResolved,
+  } = useProductFormState<BalanceTransferApplication, FormData>({
+    form,
+    setForm,
+    amountRange: LOAN_AMOUNT_RANGES.balanceTransfer,
+    maxTenureYears: BALANCE_TRANSFER_MAX_TENURE_YEARS,
+    sections: ["residence", "business"],
+    loadCities,
+    banks: masters.banks,
+    includeBusinessLocation: true,
+    validateProduct: (draft, errors) => {
+      if (!draft.balanceTransferType) errors.balanceTransferType = "Type of balance transfer is required";
+      else if (draft.balanceTransferType === OTHER_OPTION && !draft.balanceTransferTypeOther.trim())
+        errors.balanceTransferTypeOther = "Please mention type of balance transfer";
+
+      if (draft.currentPropertyValue.trim()) {
+        const value = parseInt(draft.currentPropertyValue);
+        if (value < 100000) errors.currentPropertyValue = "Minimum property value is ₹1,00,000";
+        else if (value > 1000000000) errors.currentPropertyValue = "Property value cannot exceed ₹1,00,00,00,000";
+      }
+
+      if (draft.topUpAmount.trim()) {
+        const topUp = parseInt(draft.topUpAmount);
+        if (topUp < 1000) errors.topUpAmount = "Minimum top-up amount is ₹1,000";
+        else if (topUp > 1000000000) errors.topUpAmount = "Top-up amount cannot exceed ₹1,00,00,00,000";
+      }
+    },
     submit: async () => {
-      const app = {
-          product:"balanceTransfer" as const,
-          fullName:form.fullName, mobile:form.mobile, email:form.email,
-            dob:new Date(form.dob).toISOString(), panNumber:form.panNumber.toUpperCase(),
-            state:form.state, city:form.city, pincode:form.pincode,
-            residenceStatus:form.residenceStatus===OTHER_OPTION?OTHER_OPTION:form.residenceStatus,
-            residenceStatusOther:form.residenceStatus===OTHER_OPTION?(form.residenceStatusOther.trim()||undefined):undefined,
-            balanceTransferType:form.balanceTransferType===OTHER_OPTION?OTHER_OPTION:form.balanceTransferType,
-            balanceTransferTypeOther:form.balanceTransferType===OTHER_OPTION?(form.balanceTransferTypeOther.trim()||undefined):undefined,
-            currentPropertyValue:form.currentPropertyValue.trim()?parseInt(form.currentPropertyValue):undefined,
-            topUpAmount:form.topUpAmount.trim()?parseInt(form.topUpAmount):undefined,
-            ...employmentPayload(form),
-            loanAmount:form.loanAmount,
-            loanTenure:form.loanTenureYears===MORE_THAN_TENURE_OPTION?form.loanTenureYearsCustom:form.loanTenureYears,
-            existingEMI:parseInt(form.existingEMI)||0, existingLoanAmount:parseInt(form.existingLoanAmount)||0,
-            existingBanks:stripOther(form.existingBanks), otherBankList:form.existingBanksOther,
-            existingLoanTypes:stripOther(form.existingLoanTypes), otherLoanList:form.existingLoanTypesOther,
-          };
-          const res = await applyBalanceTransfer(app);
+      const application = {
+        product: "balanceTransfer" as const,
+        fullName: form.fullName,
+        mobile: form.mobile,
+        email: form.email,
+        dob: new Date(form.dob).toISOString(),
+        panNumber: form.panNumber.toUpperCase(),
+        state: form.state,
+        city: form.city,
+        pincode: form.pincode,
+        residenceStatus: form.residenceStatus,
+        residenceStatusOther: form.residenceStatusOther,
+        balanceTransferType: form.balanceTransferType,
+        balanceTransferTypeOther:
+          form.balanceTransferType === OTHER_OPTION
+            ? form.balanceTransferTypeOther.trim() || undefined
+            : undefined,
+        currentPropertyValue: form.currentPropertyValue.trim() ? parseInt(form.currentPropertyValue) : undefined,
+        topUpAmount: form.topUpAmount.trim() ? parseInt(form.topUpAmount) : undefined,
+        ...employmentPayload(form),
+        loanAmount: form.loanAmount,
+        loanTenure: form.loanTenureYears === MORE_THAN_TENURE_OPTION ? form.loanTenureYearsCustom : form.loanTenureYears,
+        existingEMI: parseInt(form.existingEMI) || 0,
+        existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
+        existingBanks: stripOther(form.existingBanks),
+        otherBankList: form.existingBanksOther,
+        existingLoanTypes: stripOther(form.existingLoanTypes),
+        otherLoanList: form.existingLoanTypesOther,
+      };
+      const res = await applyBalanceTransfer(application);
       return res.data;
     },
     onSubmit,
@@ -175,65 +124,76 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
       buildSections={buildProductSections}
       {...shellProps}
     >
-
-      {/* TRANSFER REQUIREMENTS */}
-      <FormCard title="Transfer Requirements" subtitle="Tell us about the loan you want to transfer">
-        <div className={FORM.grid}>
-          <SelectWithOther
-            id="balanceTransferType" label="Type of Balance Transfer" required
-            value={form.balanceTransferType} onChange={v=>{
-              set("balanceTransferType",v);
-              if(v!==OTHER_OPTION) set("balanceTransferTypeOther","");
-            }} options={masters.existingLoanTypes} err={errors.balanceTransferType}
-            otherId="balanceTransferTypeOther" otherLabel="Mention Type of Balance Transfer"
-            otherValue={form.balanceTransferTypeOther} onOtherChange={v=>set("balanceTransferTypeOther",v)}
-            otherPlaceholder="Enter loan type" otherErr={errors.balanceTransferTypeOther}
-          />
-          <div id="currentPropertyValue"><FieldLabel label="Current Value of Property (approx) - if secured"/>
-            <AmountField value={form.currentPropertyValue} onChange={v=>set("currentPropertyValue",v.replace(/\D/g,""))} placeholder="Enter Amount In INR" err={errors.currentPropertyValue}/>
-          </div>
-          <div id="loanAmount"><FieldLabel label="Balance Transfer Amount" required/>
-            <AmountField value={form.loanAmount===0?"":String(form.loanAmount)} onChange={v=>set("loanAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.loanAmount}/>
-          </div>
-          <TenureYearsField
-            id="loanTenureYears" label="Balance Transfer Tenure (in years)"
-            value={form.loanTenureYears} onChange={v=>set("loanTenureYears",v)}
-            customValue={form.loanTenureYearsCustom} onCustomChange={v=>set("loanTenureYearsCustom",v)}
-            options={masters.balanceTransferTenureYears} maxYears={BALANCE_TRANSFER_MAX_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
-          />
-          <div id="topUpAmount"><FieldLabel label="Top-up Amount (if any)"/>
-            <AmountField value={form.topUpAmount} onChange={v=>set("topUpAmount",v.replace(/\D/g,""))} placeholder="Enter Amount In INR" err={errors.topUpAmount}/>
-          </div>
-        </div>
-      </FormCard>
-
-      {/* INCOME DETAILS */}
-            <FormCard title="Income Details" subtitle="Tell us about your employment and income">
-        <IncomeDetailsSection
-          form={form}
-          errors={errors}
-          set={set}
-          masters={masters}
-          employmentTypeOptions={employmentTypeOptions}
-          onEmploymentTypeChange={setEmploymentType}
-          onClearTransactionBanks={() => setForm(p => ({ ...p, transactionBanks: [] }))}
-          transactionBankOptions={transactionBankOptions}
-          addTransactionBank={addTransactionBank}
-          removeTransactionBank={removeTransactionBank}
-          datePickerPortalId="balance-transfer-business-established-datepicker-portal"
-          loadCities={loadCities}
-          onPincodeResolved={r => onPincodeResolved("business", r)}
-        />
-      </FormCard>
-
-      <ExistingLoanExposureSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        mergeForm={patch => setForm(p => ({ ...p, ...patch }))}
-        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} />
-
-      <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        onPincodeResolved={r=>onPincodeResolved("residence",r)}
-        states={masters.states} residenceStatuses={masters.residenceStatuses} loadCities={loadCities} />
-
+      <ProductFormLayout
+        form={form}
+        errors={errors}
+        set={set}
+        masters={masters}
+        loadCities={loadCities}
+        onPincodeResolved={onPincodeResolved}
+        onEmploymentTypeChange={setEmploymentType}
+        onClearTransactionBanks={() => setForm((previous) => ({ ...previous, transactionBanks: [] }))}
+        transactionBankOptions={transactionBankOptions}
+        addTransactionBank={addTransactionBank}
+        removeTransactionBank={removeTransactionBank}
+        mergeForm={mergeForm}
+        tenure={{
+          label: "Balance Transfer Tenure (in years)",
+          options: masters.balanceTransferTenureYears,
+          maxYears: BALANCE_TRANSFER_MAX_TENURE_YEARS,
+        }}
+        requirements={{
+          title: "Transfer Requirements",
+          subtitle: "Tell us about the loan you want to transfer",
+          before: (
+            <>
+              <SelectWithOther
+                id="balanceTransferType"
+                label="Type of Balance Transfer"
+                required
+                value={form.balanceTransferType}
+                onChange={(value) => {
+                  set("balanceTransferType", value);
+                  if (value !== OTHER_OPTION) set("balanceTransferTypeOther", "");
+                }}
+                options={masters.existingLoanTypes}
+                err={errors.balanceTransferType}
+                otherId="balanceTransferTypeOther"
+                otherLabel="Mention Type of Balance Transfer"
+                otherValue={form.balanceTransferTypeOther}
+                onOtherChange={(value) => set("balanceTransferTypeOther", value)}
+                otherPlaceholder="Enter loan type"
+                otherErr={errors.balanceTransferTypeOther}
+              />
+              <div id="currentPropertyValue">
+                <FieldLabel label="Current Value of Property (approx) - if secured" />
+                <AmountField
+                  value={form.currentPropertyValue}
+                  onChange={(value) => set("currentPropertyValue", value.replace(/\D/g, ""))}
+                  placeholder="Enter Amount In INR"
+                  err={errors.currentPropertyValue}
+                />
+              </div>
+            </>
+          ),
+          after: (
+            <div id="topUpAmount">
+              <FieldLabel label="Top-up Amount (if any)" />
+              <AmountField
+                value={form.topUpAmount}
+                onChange={(value) => set("topUpAmount", value.replace(/\D/g, ""))}
+                placeholder="Enter Amount In INR"
+                err={errors.topUpAmount}
+              />
+            </div>
+          ),
+        }}
+        income={{
+          mode: "section",
+          employmentTypeOptions: masters.homeEmploymentTypes,
+          datePickerPortalId: "balance-transfer-business-established-datepicker-portal",
+        }}
+      />
     </LoanApplicationFormShell>
   );
 };

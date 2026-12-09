@@ -1,23 +1,31 @@
 import { useMemo, useState } from "react";
 import { useAuth } from "../../../../../context/authContext";
-import { THEME as C } from "../../../../../constants/theme";
-import { FORM } from "../../../../../constants/formStyles";
-import { FDI_MAX_TENURE_YEARS, FDI_MIN_TENURE_YEARS, LOAN_AMOUNT_RANGES, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION, SELF_EMPLOYED_BUSINESS, SELF_EMPLOYED_PROFESSIONAL } from "../../../../../constants/masters";
+import {
+  FDI_MAX_TENURE_YEARS,
+  FDI_MIN_TENURE_YEARS,
+  LOAN_AMOUNT_RANGES,
+  MORE_THAN_TENURE_OPTION,
+  OTHER_OPTION,
+} from "../../../../../constants/masters";
 import { useMasters } from "../../../../../hooks/useMasters";
-import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
-import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
-import { BusinessPlaceSection } from "../../../../../components/form/BusinessPlaceSection";
-import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { formatGSTIN, formatPAN } from "../../../../../utils/formatters";
-import { PAN_REGEX, COMPANY_NAME_REGEX, GSTIN_REGEX, stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
-import { AmountField, FieldError, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, OtherOptionList, PincodeInputField, SelectField, SelectWithOther, TenureYearsField, TextField } from "../../../../../components/form/FormControls";
-import { DateField } from "../../../../../components/form/DateField";
+import { employmentPayload, type EmploymentFormValues } from "../../../../../components/form/employmentForm";
+import {
+  AmountField,
+  FieldLabel,
+  PincodeInputField,
+  SelectField,
+  SelectWithOther,
+  TextField,
+} from "../../../../../components/form/FormControls";
+import { stripOther } from "../../../../../utils/validation";
 import { buildProductSections } from "./receiptSections";
 import { applyFDI } from "../../../../../api/loanApplications";
 import type { FDIApplication } from "../../../../../api/loanApplications";
-import { exposureState, validateExistingExposure } from "../../shared/exposure";
+import ProductFormLayout from "../../shared/ProductFormLayout";
+import BusinessIncomeSection from "../../shared/BusinessIncomeSection";
+import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
+import { useProductFormState } from "../../shared/useProductFormState";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Field set mirrors LoanAgainstProperty's ApplicationForm.
 export type { FDIApplication } from "../../../../../api/loanApplications";
@@ -29,272 +37,138 @@ interface ApplicationFormProps {
   userEmail?: string;
   onSubmit?: (id: string, app: FDIApplication) => void;
 }
-interface FormData {
-  fullName:string; mobile:string; email:string; dob:string; panNumber:string;
-  state:string; city:string; pincode:string; residenceStatus:string; residenceStatusOther:string;
-  collateralPropertyType:string; collateralPropertyTypeOther:string;
-  collateralPropertyMarketValue:number; collateralPropertyAge:string;
-  collateralPropertyState:string; collateralPropertyCity:string; collateralPropertyPincode:string;
-  companyEvaluationValue:number; interestedInEquityPartner:string; equityShareOffered:number;
-  employmentType:string;
-  businessName:string; businessType:string; businessTypeOther:string;
-  gstNumber:string; companyPanNumber:string; natureOfBusiness:string; natureOfBusinessOther:string;
-  industryType:string; industryTypeOther:string; subIndustry:string;
-  businessEstablishedDate:string; transactionBankName:string; transactionBankNameOther:string; transactionBanks:string[];
-  lastYearTurnover:number; last2YearsTurnover:number;
-  lastYearNetIncome:number; last2YearsNetIncome:number;
-  profession:string; professionOther:string;
-  currentYearTurnover:number; priorYearTurnover:number;
-  currentYearNetIncome:number; previousYearNetIncome:number;
-  businessState:string; businessCity:string;
-  businessPincode:string; businessPlaceStatus:string; businessPlaceStatusOther:string;
-  loanAmount:number; loanTenureYears:number; loanTenureYearsCustom:number; existingEMI:string; existingLoanAmount:string;
-  existingBanks:string[]; existingLoanTypes:string[]; existingBanksOther:string[]; existingLoanTypesOther:string[];
+
+interface FdiFields {
+  collateralPropertyType: string;
+  collateralPropertyTypeOther: string;
+  collateralPropertyMarketValue: number;
+  collateralPropertyAge: string;
+  collateralPropertyState: string;
+  collateralPropertyCity: string;
+  collateralPropertyPincode: string;
+  companyEvaluationValue: number;
+  interestedInEquityPartner: string;
+  equityShareOffered: number;
 }
 
-const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProps) => {
-  const {user} = useAuth();const { masters, loadCities } = useMasters();
-  const [form, setForm] = useState<FormData>({
-    fullName:user?.name||userName, mobile:user?.mobile||"", email:user?.email||userEmail,
-    dob:"", panNumber:"", state:"", city:"", pincode:"", residenceStatus:"", residenceStatusOther:"",
-    collateralPropertyType:"", collateralPropertyTypeOther:"",
-    collateralPropertyMarketValue:0, collateralPropertyAge:"",
-    collateralPropertyState:"", collateralPropertyCity:"", collateralPropertyPincode:"",
-    companyEvaluationValue:0, interestedInEquityPartner:"", equityShareOffered:0,
-    employmentType:"",
-    businessName:"", businessType:"", businessTypeOther:"",
-    gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-    industryType:"", industryTypeOther:"", subIndustry:"",
-    businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-    lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-    profession:"", professionOther:"",
-    currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-    businessState:"", businessCity:"",
-    businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
-    loanAmount:0, loanTenureYears:0, loanTenureYearsCustom:0, existingEMI:"", existingLoanAmount:"",
-    existingBanks:[], existingLoanTypes:[], existingBanksOther:[], existingLoanTypesOther:[],
-  });
+type FormData = BaseFormState & EmploymentFormValues & FdiFields;
 
-  // Banks/loan-type pills unlock only once some existing-loan exposure is entered.
-  const employmentTypeOptions = useMemo(
-    () => [...masters.fdiEmploymentTypes],
-    [masters.fdiEmploymentTypes]
-  );
+const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: ApplicationFormProps) => {
+  const { user } = useAuth();
+  const { masters, loadCities } = useMasters();
+  const [form, setForm] = useState<FormData>(() => ({
+    ...initialBaseForm({ name: user?.name, mobile: user?.mobile, email: user?.email }, userName, userEmail),
+    ...initialEmploymentFields(),
+    collateralPropertyType: "",
+    collateralPropertyTypeOther: "",
+    collateralPropertyMarketValue: 0,
+    collateralPropertyAge: "",
+    collateralPropertyState: "",
+    collateralPropertyCity: "",
+    collateralPropertyPincode: "",
+    companyEvaluationValue: 0,
+    interestedInEquityPartner: "",
+    equityShareOffered: 0,
+  }));
 
-  const { hasExposure, pillBanksSelected, pillLoanTypesSelected } =
-    exposureState(form.existingEMI, form.existingLoanAmount, [form.existingBanks], [form.existingLoanTypes]);
-
-  const { onPincodeResolved, mismatchErrors } = usePincodeSections({ set: (key, value) => set(key as keyof FormData, value), loadCities, sections: ["residence", "business", "collateralProperty"] });
-
-  const collateralRequired=form.interestedInEquityPartner!=="Yes";
+  const collateralRequired = form.interestedInEquityPartner !== "Yes";
   const collateralPropertyCityOptions = useMemo(
     () => loadCities(form.collateralPropertyState),
-    [form.collateralPropertyState, loadCities]
+    [form.collateralPropertyState, loadCities],
   );
 
-  const transactionBankOptions = useMemo(() => {
-    const banks = masters.banks.filter(b=>b!==OTHER_OPTION);
-    return [...banks, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION];
-  }, [masters.banks]);
-
-  const setEmploymentType = (v:string) => {
-    setForm(p=>({
-      ...p, employmentType:v,
-      businessName:"", businessType:"", businessTypeOther:"",
-      gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-      industryType:"", industryTypeOther:"", subIndustry:"",
-      businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-      lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-      profession:"", professionOther:"",
-      currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-      businessState:"", businessCity:"",
-      businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
-    }));
-    touch("employmentType");
-  };
-
-  const addTransactionBank = (value:string) =>
-    setForm(p=>({...p, transactionBanks:[...p.transactionBanks, value]}));
-  const removeTransactionBank = (idx:number) =>
-    setForm(p=>({...p, transactionBanks:p.transactionBanks.filter((_,i)=>i!==idx)}));
-
-// ── Shared validation constants (used by computeErrors below) ──
-
-  const computeErrors = (draft:FormData = form) => {
-    const e:Partial<Record<keyof FormData,string>> = {};
-    // Pincode ↔ State/City consistency (15) and duplicate-application detection (16) are enforced server-side; the frontend validates the pincode format itself below.
-    validateLoanAmount(draft, e, LOAN_AMOUNT_RANGES.fdi);
-    validateTenure(draft, e, FDI_MAX_TENURE_YEARS, FDI_MIN_TENURE_YEARS);
-
-    if(!draft.collateralPropertyType) e.collateralPropertyType="Please select what you wish to take the fund against";
-    else if(draft.collateralPropertyType===OTHER_OPTION&&!draft.collateralPropertyTypeOther.trim()) e.collateralPropertyTypeOther="Please mention fund against type";
-
-    if(draft.collateralPropertyType===COMPANY_EVALUATION){
-      if(!draft.companyEvaluationValue) e.companyEvaluationValue="Current valuation of the company is required";
-      if(!draft.interestedInEquityPartner) e.interestedInEquityPartner="Please select Yes or No";
-      else if(draft.interestedInEquityPartner==="Yes"){
-        if(!draft.equityShareOffered) e.equityShareOffered="Equity share is required";
-        else if(draft.equityShareOffered>100) e.equityShareOffered="Equity share cannot exceed 100%";
-      }
-    }
-    const collateralRequired=draft.interestedInEquityPartner!=="Yes";
-    if(collateralRequired&&!draft.collateralPropertyMarketValue) e.collateralPropertyMarketValue="Collateral property market value is required";
-    else if(collateralRequired&&draft.collateralPropertyMarketValue>1000000000) e.collateralPropertyMarketValue="Market value cannot exceed ₹1,00,00,00,000";
-    if(collateralRequired&&!draft.collateralPropertyAge.trim()) e.collateralPropertyAge="Collateral property age is required";
-    else if(collateralRequired&&parseInt(draft.collateralPropertyAge)>150) e.collateralPropertyAge="Property age cannot exceed 150 years";
-    if(collateralRequired&&!draft.collateralPropertyState) e.collateralPropertyState="Collateral property state is required";
-    if(collateralRequired&&!draft.collateralPropertyCity) e.collateralPropertyCity="Collateral property city is required";
-    if(!draft.collateralPropertyPincode){ if(collateralRequired) e.collateralPropertyPincode="Collateral property pincode is required"; }
-    else if(!/^[1-9]\d{5}$/.test(draft.collateralPropertyPincode)) e.collateralPropertyPincode="Enter valid 6-digit pincode";
-
-    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
-
-    if(!draft.employmentType) e.employmentType="Employment type is required";
-
-    if(draft.employmentType===SELF_EMPLOYED_BUSINESS){
-      if(!draft.businessName.trim()) e.businessName="Company full name is required";
-      else if(!COMPANY_NAME_REGEX.test(draft.businessName.trim())) e.businessName="Enter a valid business name";
-      if(!draft.businessType) e.businessType="Company type is required";
-      else if(draft.businessType===OTHER_OPTION&&!draft.businessTypeOther.trim()) e.businessTypeOther="Please mention company type";
-
-      if(draft.gstNumber.trim()&&!GSTIN_REGEX.test(draft.gstNumber.toUpperCase())) e.gstNumber="Enter a valid GST number (15-character GSTIN)";
-      const lastYearGstBase = Math.max(draft.lastYearTurnover, draft.currentYearTurnover, draft.priorYearTurnover);
-      if(lastYearGstBase>=4000000&&!draft.gstNumber.trim()) e.gstNumber="GST number is required for annual turnover of ₹40 lakh or more";
-      if(!draft.companyPanNumber.trim()) e.companyPanNumber="Company PAN Number is required";
-      else if(!PAN_REGEX.test(draft.companyPanNumber.toUpperCase())) e.companyPanNumber="Invalid PAN format";
-      if(!draft.natureOfBusiness) e.natureOfBusiness="Nature of business is required";
-      else if(draft.natureOfBusiness===OTHER_OPTION&&!draft.natureOfBusinessOther.trim()) e.natureOfBusinessOther="Please mention nature of business";
-      if(!draft.industryType) e.industryType="Industry type is required";
-      else if(draft.industryType===OTHER_OPTION&&!draft.industryTypeOther.trim()) e.industryTypeOther="Please mention industry type";
-      if(!draft.businessEstablishedDate) e.businessEstablishedDate="Date of business establishment is required";
-      else if(new Date(draft.businessEstablishedDate+"T00:00:00")>new Date()) e.businessEstablishedDate="Business establishment date cannot be in the future";
-      if(draft.transactionBankName===OTHER_OPTION&&!draft.transactionBankNameOther.trim()) e.transactionBankNameOther="Please mention bank name";
-      else if(draft.transactionBankName===MULTIPLE_TRANSACTION_BANKS&&draft.transactionBanks.length===0) e.transactionBanks="Please add at least one bank";
-      if(!draft.lastYearTurnover) e.lastYearTurnover="Last year turnover is required";
-      else if(draft.lastYearTurnover>10000000000) e.lastYearTurnover="Last year turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.lastYearTurnover&&draft.lastYearNetIncome>draft.lastYearTurnover) e.lastYearNetIncome="Last year net income cannot be greater than last year turnover";
-      if(draft.last2YearsTurnover>10000000000) e.last2YearsTurnover="Turnover cannot exceed ₹1,00,00,00,000";
-      if(!draft.lastYearNetIncome) e.lastYearNetIncome="Annual income cannot be zero";
-    }
-
-    if(draft.employmentType===SELF_EMPLOYED_PROFESSIONAL){
-      if(!draft.profession) e.profession="Profession is required";
-      else if(draft.profession===OTHER_OPTION&&!draft.professionOther.trim()) e.professionOther="Please mention profession";
-      if(!draft.currentYearTurnover) e.currentYearTurnover="Current year turnover is required";
-      else if(draft.currentYearTurnover>10000000000) e.currentYearTurnover="Current year turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.currentYearTurnover&&draft.currentYearNetIncome>draft.currentYearTurnover) e.currentYearNetIncome="Current year net income cannot be greater than current year turnover";
-      if(!draft.priorYearTurnover) e.priorYearTurnover="Last (2 years old) turnover is required";
-      else if(draft.priorYearTurnover>10000000000) e.priorYearTurnover="Last (2 years old) turnover cannot exceed ₹1,00,00,00,000";
-      if(draft.priorYearTurnover&&draft.previousYearNetIncome>draft.priorYearTurnover) e.previousYearNetIncome="Previous year net income cannot be greater than prior year turnover";
-      if(!draft.currentYearNetIncome) e.currentYearNetIncome="Current year net income is required";
-      if(!draft.previousYearNetIncome) e.previousYearNetIncome="Previous year net income is required";
-    }
-
-    if(draft.employmentType===SELF_EMPLOYED_BUSINESS||draft.employmentType===SELF_EMPLOYED_PROFESSIONAL){
-      if(!draft.businessState) e.businessState="Business state is required";
-      if(!draft.businessCity) e.businessCity="Business city is required";
-      if(!draft.businessPincode) e.businessPincode="Business pincode is required";
-      else if(!/^[1-9]\d{5}$/.test(draft.businessPincode)) e.businessPincode="Enter valid 6-digit pincode";
-      if(!draft.businessPlaceStatus) e.businessPlaceStatus="Status of business place is required";
-      else if(draft.businessPlaceStatus===OTHER_OPTION&&!draft.businessPlaceStatusOther.trim()) e.businessPlaceStatusOther="Please mention status of business place";
-    }
-
-    validatePersonalDetails(draft, e);
-
-  Object.assign(e, mismatchErrors(draft));
-  return e;
-  };
-
   const {
-    set, errors, shellProps, touch,
-  } = useLoanApplicationForm<FDIApplication, FormData>({
-    form, setForm, computeErrors,
-    submit: async () => {      const app = {
-      product:"fdiLoan" as const,
-      fullName:form.fullName, mobile:form.mobile, email:form.email,
-            dob:new Date(form.dob).toISOString(), panNumber:form.panNumber.toUpperCase(),
-            state:form.state, city:form.city, pincode:form.pincode,
-            residenceStatus:form.residenceStatus===OTHER_OPTION?OTHER_OPTION:form.residenceStatus,
-            residenceStatusOther:form.residenceStatus===OTHER_OPTION?(form.residenceStatusOther.trim()||undefined):undefined,
-            collateralPropertyType:form.collateralPropertyType===OTHER_OPTION?OTHER_OPTION:form.collateralPropertyType,
-            collateralPropertyTypeOther:form.collateralPropertyType===OTHER_OPTION?(form.collateralPropertyTypeOther.trim()||undefined):undefined,
-            collateralPropertyMarketValue:form.collateralPropertyMarketValue,
-            collateralPropertyAge:parseInt(form.collateralPropertyAge)||0,
-            collateralPropertyState:form.collateralPropertyState,
-            collateralPropertyCity:form.collateralPropertyCity,
-            collateralPropertyPincode:form.collateralPropertyPincode,
-            companyEvaluationValue:form.collateralPropertyType===COMPANY_EVALUATION?form.companyEvaluationValue:undefined,
-            interestedInEquityPartner:form.collateralPropertyType===COMPANY_EVALUATION?form.interestedInEquityPartner:undefined,
-            equityShareOffered:form.collateralPropertyType===COMPANY_EVALUATION&&form.interestedInEquityPartner==="Yes"?form.equityShareOffered:undefined,
-            employmentType:form.employmentType,
-            businessName:form.employmentType===SELF_EMPLOYED_BUSINESS?form.businessName:undefined,
-            businessType:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.businessType===OTHER_OPTION?OTHER_OPTION:form.businessType)
-              :undefined,
-              businessTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.businessType===OTHER_OPTION?(form.businessTypeOther.trim()||undefined):undefined)
-              :undefined,
-            gstNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.gstNumber.trim()?form.gstNumber.toUpperCase():undefined):undefined,
-            companyPanNumber:form.employmentType===SELF_EMPLOYED_BUSINESS?form.companyPanNumber.toUpperCase():undefined,
-            natureOfBusiness:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.natureOfBusiness===OTHER_OPTION?OTHER_OPTION:form.natureOfBusiness)
-              :undefined,
-              natureOfBusinessOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.natureOfBusiness===OTHER_OPTION?(form.natureOfBusinessOther.trim()||undefined):undefined)
-              :undefined,
-            industryType:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.industryType===OTHER_OPTION?OTHER_OPTION:form.industryType)
-              :undefined,
-              industryTypeOther:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.industryType===OTHER_OPTION?(form.industryTypeOther.trim()||undefined):undefined)
-              :undefined,
-            subIndustry:form.employmentType===SELF_EMPLOYED_BUSINESS?(form.subIndustry.trim()||undefined):undefined,
-            businessEstablishedDate:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.businessEstablishedDate
-              ?new Date(form.businessEstablishedDate).toISOString()
-              :undefined,
-            transactionBankName:form.employmentType===SELF_EMPLOYED_BUSINESS
-              ?(form.transactionBankName===OTHER_OPTION?OTHER_OPTION:form.transactionBankName===MULTIPLE_TRANSACTION_BANKS?(form.transactionBanks.length>0?form.transactionBanks.join(", "):MULTIPLE_TRANSACTION_BANKS):form.transactionBankName||undefined)
-              :undefined,
-              transactionBankOther:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.transactionBankName===OTHER_OPTION
-              ?(form.transactionBankNameOther.trim()||undefined)
-              :undefined,
-            transactionBanks:form.employmentType===SELF_EMPLOYED_BUSINESS&&form.transactionBankName===MULTIPLE_TRANSACTION_BANKS
-              ?form.transactionBanks
-              :undefined,
-            lastYearTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearTurnover:undefined,
-            last2YearsTurnover:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsTurnover:undefined,
-            lastYearNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.lastYearNetIncome:undefined,
-            last2YearsNetIncome:form.employmentType===SELF_EMPLOYED_BUSINESS?form.last2YearsNetIncome:undefined,
-            profession:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-              ?(form.profession===OTHER_OPTION?OTHER_OPTION:form.profession)
-              :undefined,
-              professionOther:form.employmentType===SELF_EMPLOYED_PROFESSIONAL
-              ?(form.profession===OTHER_OPTION?(form.professionOther.trim()||undefined):undefined)
-              :undefined,
-            currentYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearTurnover:undefined,
-            priorYearTurnover:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.priorYearTurnover:undefined,
-            currentYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.currentYearNetIncome:undefined,
-            previousYearNetIncome:form.employmentType===SELF_EMPLOYED_PROFESSIONAL?form.previousYearNetIncome:undefined,
-            businessState:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)?form.businessState:undefined,
-            businessCity:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?form.businessCity
-              :undefined,
-            businessPincode:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPincode)
-              :undefined,
-            businessPlaceStatus:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPlaceStatus===OTHER_OPTION?OTHER_OPTION:form.businessPlaceStatus)
-              :undefined,
-              businessPlaceStatusOther:(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)
-              ?(form.businessPlaceStatus===OTHER_OPTION?(form.businessPlaceStatusOther.trim()||undefined):undefined)
-              :undefined,
-            loanAmount:form.loanAmount,
-            loanTenure:form.loanTenureYears===MORE_THAN_TENURE_OPTION?form.loanTenureYearsCustom:form.loanTenureYears,
-            existingEMI:parseInt(form.existingEMI)||0, existingLoanAmount:parseInt(form.existingLoanAmount)||0,
-            existingBanks:stripOther(form.existingBanks), otherBankList:form.existingBanksOther,
-            existingLoanTypes:stripOther(form.existingLoanTypes), otherLoanList:form.existingLoanTypesOther,
-          };
-          const res = await applyFDI(app);
+    set, errors, shellProps, mergeForm, setEmploymentType,
+    addTransactionBank, removeTransactionBank, transactionBankOptions,
+    onPincodeResolved,
+  } = useProductFormState<FDIApplication, FormData>({
+    form,
+    setForm,
+    amountRange: LOAN_AMOUNT_RANGES.fdi,
+    maxTenureYears: FDI_MAX_TENURE_YEARS,
+    minTenureYears: FDI_MIN_TENURE_YEARS,
+    sections: ["residence", "business", "collateralProperty"],
+    loadCities,
+    banks: masters.banks,
+    includeBusinessLocation: true,
+    untouchEmploymentFields: false,
+    validateProduct: (draft, errors) => {
+      if (!draft.collateralPropertyType)
+        errors.collateralPropertyType = "Please select what you wish to take the fund against";
+      else if (draft.collateralPropertyType === OTHER_OPTION && !draft.collateralPropertyTypeOther.trim())
+        errors.collateralPropertyTypeOther = "Please mention fund against type";
+
+      if (draft.collateralPropertyType === COMPANY_EVALUATION) {
+        if (!draft.companyEvaluationValue)
+          errors.companyEvaluationValue = "Current valuation of the company is required";
+        if (!draft.interestedInEquityPartner) errors.interestedInEquityPartner = "Please select Yes or No";
+        else if (draft.interestedInEquityPartner === "Yes") {
+          if (!draft.equityShareOffered) errors.equityShareOffered = "Equity share is required";
+          else if (draft.equityShareOffered > 100) errors.equityShareOffered = "Equity share cannot exceed 100%";
+        }
+      }
+      const required = draft.interestedInEquityPartner !== "Yes";
+      if (required && !draft.collateralPropertyMarketValue)
+        errors.collateralPropertyMarketValue = "Collateral property market value is required";
+      else if (required && draft.collateralPropertyMarketValue > 1000000000)
+        errors.collateralPropertyMarketValue = "Market value cannot exceed ₹1,00,00,00,000";
+      if (required && !draft.collateralPropertyAge.trim())
+        errors.collateralPropertyAge = "Collateral property age is required";
+      else if (required && parseInt(draft.collateralPropertyAge) > 150)
+        errors.collateralPropertyAge = "Property age cannot exceed 150 years";
+      if (required && !draft.collateralPropertyState)
+        errors.collateralPropertyState = "Collateral property state is required";
+      if (required && !draft.collateralPropertyCity)
+        errors.collateralPropertyCity = "Collateral property city is required";
+      if (!draft.collateralPropertyPincode) {
+        if (required) errors.collateralPropertyPincode = "Collateral property pincode is required";
+      } else if (!/^[1-9]\d{5}$/.test(draft.collateralPropertyPincode))
+        errors.collateralPropertyPincode = "Enter valid 6-digit pincode";
+    },
+    submit: async () => {
+      const app = {
+        product: "fdiLoan" as const,
+        fullName: form.fullName,
+        mobile: form.mobile,
+        email: form.email,
+        dob: new Date(form.dob).toISOString(),
+        panNumber: form.panNumber.toUpperCase(),
+        state: form.state,
+        city: form.city,
+        pincode: form.pincode,
+        residenceStatus: form.residenceStatus === OTHER_OPTION ? OTHER_OPTION : form.residenceStatus,
+        residenceStatusOther:
+          form.residenceStatus === OTHER_OPTION ? form.residenceStatusOther.trim() || undefined : undefined,
+        collateralPropertyType:
+          form.collateralPropertyType === OTHER_OPTION ? OTHER_OPTION : form.collateralPropertyType,
+        collateralPropertyTypeOther:
+          form.collateralPropertyType === OTHER_OPTION
+            ? form.collateralPropertyTypeOther.trim() || undefined
+            : undefined,
+        collateralPropertyMarketValue: form.collateralPropertyMarketValue,
+        collateralPropertyAge: parseInt(form.collateralPropertyAge) || 0,
+        collateralPropertyState: form.collateralPropertyState,
+        collateralPropertyCity: form.collateralPropertyCity,
+        collateralPropertyPincode: form.collateralPropertyPincode,
+        companyEvaluationValue:
+          form.collateralPropertyType === COMPANY_EVALUATION ? form.companyEvaluationValue : undefined,
+        interestedInEquityPartner:
+          form.collateralPropertyType === COMPANY_EVALUATION ? form.interestedInEquityPartner : undefined,
+        equityShareOffered:
+          form.collateralPropertyType === COMPANY_EVALUATION && form.interestedInEquityPartner === "Yes"
+            ? form.equityShareOffered
+            : undefined,
+        ...employmentPayload(form),
+        loanAmount: form.loanAmount,
+        loanTenure: form.loanTenureYears === MORE_THAN_TENURE_OPTION ? form.loanTenureYearsCustom : form.loanTenureYears,
+        existingEMI: parseInt(form.existingEMI) || 0,
+        existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
+        existingBanks: stripOther(form.existingBanks),
+        otherBankList: form.existingBanksOther,
+        existingLoanTypes: stripOther(form.existingLoanTypes),
+        otherLoanList: form.existingLoanTypesOther,
+      };
+      const res = await applyFDI(app);
       return res.data;
     },
     onSubmit,
@@ -307,214 +181,171 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
       buildSections={buildProductSections}
       {...shellProps}
     >
-
-      {/* FUNDS REQUIREMENTS */}
-      <FormCard title="Funds Requirements" subtitle="How much do you need and for how long?">
-        <div className={FORM.grid}>
-          <div id="loanAmount"><FieldLabel label="Required Fund Amount" required/>
-            <AmountField value={form.loanAmount===0?"":String(form.loanAmount)} onChange={v=>set("loanAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.loanAmount}/>
-          </div>
-          <TenureYearsField
-            id="loanTenureYears" label="Required Fund Tenure"
-            value={form.loanTenureYears} onChange={v=>set("loanTenureYears",v)}
-            customValue={form.loanTenureYearsCustom} onCustomChange={v=>set("loanTenureYearsCustom",v)}
-            options={masters.fdiTenureYears} maxYears={FDI_MAX_TENURE_YEARS} minYears={FDI_MIN_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
-          />
-          <SelectWithOther
-            id="collateralPropertyType" label="Wish To Take Fund Against" required
-            value={form.collateralPropertyType} onChange={v=>{
-              set("collateralPropertyType",v);
-              if(v!==OTHER_OPTION) set("collateralPropertyTypeOther","");
-            }} options={masters.fdiFundAgainstTypes} err={errors.collateralPropertyType}
-            otherId="collateralPropertyTypeOther" otherLabel="Mention Fund Against Type"
-            otherValue={form.collateralPropertyTypeOther} onOtherChange={v=>set("collateralPropertyTypeOther",v)}
-            otherPlaceholder="Enter fund against type" otherErr={errors.collateralPropertyTypeOther}
-          />
-
-          {form.collateralPropertyType===COMPANY_EVALUATION&&(<>
-            <div id="companyEvaluationValue"><FieldLabel label="Current Valuation of the Company" required/>
-              <AmountField value={form.companyEvaluationValue===0?"":String(form.companyEvaluationValue)} onChange={v=>set("companyEvaluationValue",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.companyEvaluationValue}/>
-            </div>
-            <div id="interestedInEquityPartner"><FieldLabel label="Interested to Take Investor as Equity Partner" required/>
-              <SelectField value={form.interestedInEquityPartner} onChange={v=>{
-                set("interestedInEquityPartner",v);
-                if(v!=="Yes") set("equityShareOffered",0);
-              }} options={masters.yesNo} placeholder="Select" err={errors.interestedInEquityPartner}/>
-            </div>
-            {form.interestedInEquityPartner==="Yes"&&(
-              <div id="equityShareOffered"><FieldLabel label="What Equity Share Would You Like to Offer the Investor?" required/>
-                <TextField type="number" value={form.equityShareOffered===0?"":String(form.equityShareOffered)}
-                  onChange={v=>set("equityShareOffered",Math.min(100,Math.max(0,parseInt(v)||0)))} placeholder="e.g. 10 (Max 100%)" err={errors.equityShareOffered}/>
-              </div>
-            )}
-          </>)}
-
-          <div id="collateralPropertyMarketValue"><FieldLabel label="Collateral Property Market Value (Approx)" required={collateralRequired}/>
-            <AmountField value={form.collateralPropertyMarketValue===0?"":String(form.collateralPropertyMarketValue)} onChange={v=>set("collateralPropertyMarketValue",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.collateralPropertyMarketValue}/>
-          </div>
-          <div id="collateralPropertyAge"><FieldLabel label="Collateral Property Age (in years)" required={collateralRequired}/>
-            <TextField type="number" value={form.collateralPropertyAge} onChange={v=>set("collateralPropertyAge",v.replace(/\D/g,""))}
-              placeholder="In Years" err={errors.collateralPropertyAge}/>
-          </div>
-          <PincodeInputField
-            id="collateralPropertyPincode" label="Collateral Property Pincode" required={collateralRequired}
-            value={form.collateralPropertyPincode} onChange={v=>set("collateralPropertyPincode",v)}
- onResolved={r=>onPincodeResolved("collateralProperty",r)} err={errors.collateralPropertyPincode}
-          />
-          <div id="collateralPropertyState"><FieldLabel label="Collateral Property State" required={collateralRequired}/>
-            <SelectField value={form.collateralPropertyState} onChange={v=>{
-              set("collateralPropertyState",v); set("collateralPropertyCity",""); loadCities(v);
-            }} options={masters.states} placeholder="Select" err={errors.collateralPropertyState}/>
-          </div>
-          <div id="collateralPropertyCity"><FieldLabel label="Collateral Property City" required={collateralRequired}/>
-            <SelectField value={form.collateralPropertyCity} onChange={v=>set("collateralPropertyCity",v)}
-              options={collateralPropertyCityOptions} placeholder={form.collateralPropertyState?"Select city":"Select state first"} disabled={!form.collateralPropertyState} err={errors.collateralPropertyCity}/>
-          </div>
-        </div>
-      </FormCard>
-
-      {/* INCOME DETAILS */}
-      <FormCard title="Income Details" subtitle="Tell us about your employment and income">
-        <div className={FORM.grid}>
-          {form.employmentType===SELF_EMPLOYED_BUSINESS&&(
-            <div>
-              <h3 className="text-sm font-bold mt-2" style={{color:C.dark}}>Business Details</h3>
-            </div>
-          )}
-          <div id="employmentType"><FieldLabel label="Employment Type" required/>
-            <SelectField value={form.employmentType} onChange={setEmploymentType} options={employmentTypeOptions} placeholder="Select" err={errors.employmentType}/>
-          </div>
-
-          {form.employmentType===SELF_EMPLOYED_PROFESSIONAL&&(<>
-            <SelectWithOther
-              id="profession" label="Profession" required
-              value={form.profession} onChange={v=>{
-                set("profession",v);
-                if(v!==OTHER_OPTION) set("professionOther","");
-              }} options={masters.professions} err={errors.profession}
-              otherId="professionOther" otherLabel="Mention Profession"
-              otherValue={form.professionOther} onOtherChange={v=>set("professionOther",v)}
-              otherPlaceholder="Enter profession" otherErr={errors.professionOther}
-            />
-            <div id="currentYearTurnover"><FieldLabel label="Current Year Turn Over" required/>
-              <AmountField value={form.currentYearTurnover===0?"":String(form.currentYearTurnover)} onChange={v=>set("currentYearTurnover",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.currentYearTurnover}/>
-            </div>
-            <div id="priorYearTurnover"><FieldLabel label="Last (2 Years old) Turnover" required/>
-              <AmountField value={form.priorYearTurnover===0?"":String(form.priorYearTurnover)} onChange={v=>set("priorYearTurnover",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.priorYearTurnover}/>
-            </div>
-            <div id="currentYearNetIncome"><FieldLabel label="Current Year Net Income" required/>
-              <AmountField value={form.currentYearNetIncome===0?"":String(form.currentYearNetIncome)} onChange={v=>set("currentYearNetIncome",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.currentYearNetIncome}/>
-            </div>
-            <div id="previousYearNetIncome"><FieldLabel label="Previous Year Net Income" required/>
-              <AmountField value={form.previousYearNetIncome===0?"":String(form.previousYearNetIncome)} onChange={v=>set("previousYearNetIncome",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.previousYearNetIncome}/>
-            </div>
-          </>)}
-
-          {form.employmentType===SELF_EMPLOYED_BUSINESS&&(<>
-            <SelectWithOther
-              id="businessType" label="Company Type" required
-              value={form.businessType} onChange={v=>{
-                set("businessType",v);
-                if(v!==OTHER_OPTION) set("businessTypeOther","");
-              }} options={masters.businessTypes} err={errors.businessType}
-              otherId="businessTypeOther" otherLabel="Mention Company Type"
-              otherValue={form.businessTypeOther} onOtherChange={v=>set("businessTypeOther",v)}
-              otherPlaceholder="Enter company type" otherErr={errors.businessTypeOther}
-            />
-            <div id="businessName"><FieldLabel label="Company Full Name" required/>
-              <TextField value={form.businessName} onChange={v=>set("businessName",v.slice(0,100))} maxLength={100} placeholder="Registered Business / Firm Name" err={errors.businessName}/>
-            </div>
-
-            <div id="gstNumber"><FieldLabel label="GST No (if available)"/>
-                <TextField value={form.gstNumber} onChange={v=>set("gstNumber",formatGSTIN(v))} placeholder="Company GST No. – 15-Character GSTIN" maxLength={15} err={errors.gstNumber} extraCls="uppercase tracking-wide"/>
-              </div>
-              <div id="companyPanNumber"><FieldLabel label="Company PAN Number" required/>
-                <TextField value={form.companyPanNumber} onChange={v=>set("companyPanNumber",formatPAN(v))} placeholder="ABCDE1234F" maxLength={10} err={errors.companyPanNumber} extraCls="uppercase tracking-widest"/>
-              </div>
+      <ProductFormLayout
+        form={form}
+        errors={errors}
+        set={set}
+        masters={masters}
+        loadCities={loadCities}
+        onPincodeResolved={onPincodeResolved}
+        onEmploymentTypeChange={setEmploymentType}
+        onClearTransactionBanks={() => setForm((previous) => ({ ...previous, transactionBanks: [] }))}
+        transactionBankOptions={transactionBankOptions}
+        addTransactionBank={addTransactionBank}
+        removeTransactionBank={removeTransactionBank}
+        mergeForm={mergeForm}
+        amountLabel="Required Fund Amount"
+        tenure={{
+          label: "Required Fund Tenure",
+          options: masters.fdiTenureYears,
+          maxYears: FDI_MAX_TENURE_YEARS,
+          minYears: FDI_MIN_TENURE_YEARS,
+        }}
+        requirements={{
+          title: "Funds Requirements",
+          after: (
+            <>
               <SelectWithOther
-                id="natureOfBusiness" label="Nature Of Business" required
-                value={form.natureOfBusiness} onChange={v=>{
-                  set("natureOfBusiness",v);
-                  if(v!==OTHER_OPTION) set("natureOfBusinessOther","");
-                }} options={masters.natureOfBusiness} err={errors.natureOfBusiness}
-                otherId="natureOfBusinessOther" otherLabel="Mention Nature Of Business"
-                otherValue={form.natureOfBusinessOther} onOtherChange={v=>set("natureOfBusinessOther",v)}
-                otherPlaceholder="Enter nature of business" otherErr={errors.natureOfBusinessOther}
+                id="collateralPropertyType"
+                label="Wish To Take Fund Against"
+                required
+                value={form.collateralPropertyType}
+                onChange={(value) => {
+                  set("collateralPropertyType", value);
+                  if (value !== OTHER_OPTION) set("collateralPropertyTypeOther", "");
+                }}
+                options={masters.fdiFundAgainstTypes}
+                err={errors.collateralPropertyType}
+                otherId="collateralPropertyTypeOther"
+                otherLabel="Mention Fund Against Type"
+                otherValue={form.collateralPropertyTypeOther}
+                onOtherChange={(value) => set("collateralPropertyTypeOther", value)}
+                otherPlaceholder="Enter fund against type"
+                otherErr={errors.collateralPropertyTypeOther}
               />
 
-              <SelectWithOther
-                id="industryType" label="Industry Type" required
-                value={form.industryType} onChange={v=>{
-                  set("industryType",v);
-                  if(v!==OTHER_OPTION) set("industryTypeOther","");
-                  else set("subIndustry","");
-                }} options={masters.industryTypes} err={errors.industryType}
-                otherId="industryTypeOther" otherLabel="Mention Industry Type"
-                otherValue={form.industryTypeOther} onOtherChange={v=>set("industryTypeOther",v)}
-                otherPlaceholder="Enter industry type" otherErr={errors.industryTypeOther}
+              {form.collateralPropertyType === COMPANY_EVALUATION && (
+                <>
+                  <div id="companyEvaluationValue">
+                    <FieldLabel label="Current Valuation of the Company" required />
+                    <AmountField
+                      value={form.companyEvaluationValue === 0 ? "" : String(form.companyEvaluationValue)}
+                      onChange={(value) => set("companyEvaluationValue", parseInt(value) || 0)}
+                      placeholder="Enter Amount In INR"
+                      err={errors.companyEvaluationValue}
+                    />
+                  </div>
+                  <div id="interestedInEquityPartner">
+                    <FieldLabel label="Interested to Take Investor as Equity Partner" required />
+                    <SelectField
+                      value={form.interestedInEquityPartner}
+                      onChange={(value) => {
+                        set("interestedInEquityPartner", value);
+                        if (value !== "Yes") set("equityShareOffered", 0);
+                      }}
+                      options={masters.yesNo}
+                      placeholder="Select"
+                      err={errors.interestedInEquityPartner}
+                    />
+                  </div>
+                  {form.interestedInEquityPartner === "Yes" && (
+                    <div id="equityShareOffered">
+                      <FieldLabel label="What Equity Share Would You Like to Offer the Investor?" required />
+                      <TextField
+                        type="number"
+                        value={form.equityShareOffered === 0 ? "" : String(form.equityShareOffered)}
+                        onChange={(value) =>
+                          set("equityShareOffered", Math.min(100, Math.max(0, parseInt(value) || 0)))
+                        }
+                        placeholder="e.g. 10 (Max 100%)"
+                        err={errors.equityShareOffered}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div id="collateralPropertyMarketValue">
+                <FieldLabel label="Collateral Property Market Value (Approx)" required={collateralRequired} />
+                <AmountField
+                  value={form.collateralPropertyMarketValue === 0 ? "" : String(form.collateralPropertyMarketValue)}
+                  onChange={(value) => set("collateralPropertyMarketValue", parseInt(value) || 0)}
+                  placeholder="Enter Amount In INR"
+                  err={errors.collateralPropertyMarketValue}
+                />
+              </div>
+              <div id="collateralPropertyAge">
+                <FieldLabel label="Collateral Property Age (in years)" required={collateralRequired} />
+                <TextField
+                  type="number"
+                  value={form.collateralPropertyAge}
+                  onChange={(value) => set("collateralPropertyAge", value.replace(/\D/g, ""))}
+                  placeholder="In Years"
+                  err={errors.collateralPropertyAge}
+                />
+              </div>
+              <PincodeInputField
+                id="collateralPropertyPincode"
+                label="Collateral Property Pincode"
+                required={collateralRequired}
+                value={form.collateralPropertyPincode}
+                onChange={(value) => set("collateralPropertyPincode", value)}
+                onResolved={(result) => onPincodeResolved("collateralProperty", result)}
+                err={errors.collateralPropertyPincode}
               />
-              {form.industryType!==OTHER_OPTION&&(
-                <div id="subIndustry"><FieldLabel label="Sub Industry"/>
-                  <TextField value={form.subIndustry} onChange={v=>set("subIndustry",v)} placeholder="Optional"/>
-                </div>
-              )}
-
-              <div id="businessEstablishedDate"><FieldLabel label="Date Of Business Establishment" required/>
-                <DateField value={form.businessEstablishedDate} onChange={v=>set("businessEstablishedDate",v)}
-                  err={errors.businessEstablishedDate} maxDate={new Date()} minDate={new Date(new Date().getFullYear()-100,0,1)}
-                  portalId="fdi-business-established-datepicker-portal"/>
+              <div id="collateralPropertyState">
+                <FieldLabel label="Collateral Property State" required={collateralRequired} />
+                <SelectField
+                  value={form.collateralPropertyState}
+                  onChange={(value) => {
+                    set("collateralPropertyState", value);
+                    set("collateralPropertyCity", "");
+                    loadCities(value);
+                  }}
+                  options={masters.states}
+                  placeholder="Select"
+                  err={errors.collateralPropertyState}
+                />
               </div>
-
-              <div id="transactionBankName"><FieldLabel label="Transaction Bank Name"/>
-                <SelectField value={form.transactionBankName} onChange={v=>{
-                  set("transactionBankName",v);
-                  if(v!==OTHER_OPTION) set("transactionBankNameOther","");
-                  if(v!==MULTIPLE_TRANSACTION_BANKS) setForm(p=>({...p, transactionBanks:[]}));
-                }} options={transactionBankOptions} placeholder="Select" err={errors.transactionBankName}/>
+              <div id="collateralPropertyCity">
+                <FieldLabel label="Collateral Property City" required={collateralRequired} />
+                <SelectField
+                  value={form.collateralPropertyCity}
+                  onChange={(value) => set("collateralPropertyCity", value)}
+                  options={collateralPropertyCityOptions}
+                  placeholder={form.collateralPropertyState ? "Select city" : "Select state first"}
+                  disabled={!form.collateralPropertyState}
+                  err={errors.collateralPropertyCity}
+                />
               </div>
-              {form.transactionBankName===OTHER_OPTION&&(
-                <div id="transactionBankNameOther"><FieldLabel label="Mention Bank Name" required/>
-                  <TextField value={form.transactionBankNameOther} onChange={v=>set("transactionBankNameOther",v)} placeholder="Enter Bank Name" err={errors.transactionBankNameOther}/>
-                </div>
-              )}
-              {form.transactionBankName===MULTIPLE_TRANSACTION_BANKS&&(
-                <div className="md:col-span-2 mt-4" id="transactionBanks">
-                  <OtherOptionList label="Transaction Banks" placeholder="Enter Bank Name"
-                    items={form.transactionBanks} onAdd={addTransactionBank} onRemove={removeTransactionBank} color={C.teal}/>
-                  <FieldError msg={errors.transactionBanks}/>
-                </div>
-              )}
-
-              <div id="lastYearTurnover"><FieldLabel label="Last Year Turnover" required/>
-                <AmountField value={form.lastYearTurnover===0?"":String(form.lastYearTurnover)} onChange={v=>set("lastYearTurnover",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.lastYearTurnover}/>
-              </div>
-              <div id="last2YearsTurnover"><FieldLabel label="Last (2 Years old) Turnover"/>
-                <AmountField value={form.last2YearsTurnover===0?"":String(form.last2YearsTurnover)} onChange={v=>set("last2YearsTurnover",parseInt(v)||0)} placeholder="Enter Amount In INR"/>
-              </div>
-              <div id="lastYearNetIncome"><FieldLabel label="Last Year Net Income" required/>
-                <AmountField value={form.lastYearNetIncome===0?"":String(form.lastYearNetIncome)} onChange={v=>set("lastYearNetIncome",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.lastYearNetIncome}/>
-              </div>
-              <div id="last2YearsNetIncome"><FieldLabel label="Last (2 Years old) Net Income"/>
-                <AmountField value={form.last2YearsNetIncome===0?"":String(form.last2YearsNetIncome)} onChange={v=>set("last2YearsNetIncome",parseInt(v)||0)} placeholder="Enter Amount In INR"/>
-              </div>
-          </>)}
-
-          {(form.employmentType===SELF_EMPLOYED_BUSINESS||form.employmentType===SELF_EMPLOYED_PROFESSIONAL)&&(
-            <BusinessPlaceSection form={form} set={(key, value) => set(key, value)} errors={errors}
-              onPincodeResolved={r=>onPincodeResolved("business",r)}
-              states={masters.states} businessPlaceStatuses={masters.businessPlaceStatuses} loadCities={loadCities} />
-          )}
-        </div>
-      </FormCard>
-
-      <ExistingLoanExposureSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        mergeForm={patch => setForm(p => ({ ...p, ...patch }))}
-        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} />
-
-      <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        onPincodeResolved={r=>onPincodeResolved("residence",r)}
-        states={masters.states} residenceStatuses={masters.residenceStatuses} loadCities={loadCities} />
-
+            </>
+          ),
+        }}
+        income={{
+          mode: "custom",
+          node: (
+            <BusinessIncomeSection
+              form={form}
+              errors={errors}
+              set={set}
+              masters={masters}
+              loadCities={loadCities}
+              onPincodeResolved={onPincodeResolved}
+              employmentTypeOptions={masters.fdiEmploymentTypes}
+              onEmploymentTypeChange={setEmploymentType}
+              transactionBankOptions={transactionBankOptions}
+              addTransactionBank={addTransactionBank}
+              removeTransactionBank={removeTransactionBank}
+              businessNameLabel="Company Full Name"
+              businessNamePlaceholder="Registered Business / Firm Name"
+              panPlaceholder="ABCDE1234F"
+              establishmentLabel="Date Of Business Establishment"
+              priorTurnoverLabel="Last (2 Years old) Turnover"
+              datePickerPortalId="fdi-business-established-datepicker-portal"
+            />
+          ),
+        }}
+      />
     </LoanApplicationFormShell>
   );
 };

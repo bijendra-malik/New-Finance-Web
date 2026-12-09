@@ -1,24 +1,17 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../../../../context/authContext";
 import { applyPersonalLoan } from "../../../../../api/loanApplications";
 import { addCustomBankName } from "../../../../../api/masters";
 import type { PersonalLoanApplication } from "../../../../../api/loanApplications";
-import { FORM } from "../../../../../constants/formStyles";
-import { LOAN_AMOUNT_RANGES, OTHER_OPTION, PERSONAL_LOAN_MAX_TENURE_YEARS, SALARIED } from "../../../../../constants/masters";
+import { LOAN_AMOUNT_RANGES, PERSONAL_LOAN_MAX_TENURE_YEARS } from "../../../../../constants/masters";
 import { useMasters } from "../../../../../hooks/useMasters";
-import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
-import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { salariedEmploymentPayload, validateSalariedEmployment } from "../../../../../components/form/employmentForm";
-import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
-import { ExistingLoanExposureSection } from "../../../../../components/form/ExistingLoanExposureSection";
-import { stripOther, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
-import {
-  AmountField, FieldLabel, FormCard, SelectField,
-SelectWithOther, TenureYearsField, TextField,
-} from "../../../../../components/form/FormControls";
+import { salariedEmploymentPayload, type EmploymentFormValues } from "../../../../../components/form/employmentForm";
+import { stripOther } from "../../../../../utils/validation";
 import { buildProductSections } from "./receiptSections";
-import { exposureState, validateExistingExposure } from "../../shared/exposure";
+import ProductFormLayout from "../../shared/ProductFormLayout";
+import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
+import { useProductFormState } from "../../shared/useProductFormState";
 
 interface ApplicationFormProps {
   userName?: string;
@@ -26,82 +19,59 @@ interface ApplicationFormProps {
   onSubmit?: (id: string, app: PersonalLoanApplication) => void;
 }
 
-interface FormData {
-  fullName: string; mobile: string; email: string; dob: string; panNumber: string;
-  state: string; city: string; pincode: string; residenceStatus: string; residenceStatusOther: string;
-  employmentType: string; companyName: string; companyType: string; companyTypeOther: string; monthlyNetSalary: number; salaryReceivedAs: string; salaryBankName: string; salaryBankNameOther: string;
-  loanAmount: number; loanTenureYears: number; loanTenureYearsCustom: number; existingEMI: string; existingLoanAmount: string;
-  existingBanks: string[]; existingLoanTypes: string[]; existingBanksOther: string[]; existingLoanTypesOther: string[];
-}
+type FormData = BaseFormState & EmploymentFormValues;
 
 const HEADLINE = "Unlock the best Personal Loan offers suitable for your needs from 43+ lenders";
 
 const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: ApplicationFormProps) => {
   const { user } = useAuth();
   const { masters, loadCities } = useMasters();
-  const [form, setForm] = useState<FormData>({
-    fullName: user?.name || userName, mobile: user?.mobile || "", email: user?.email || userEmail,
-    dob: "", panNumber: "", state: "", city: "", pincode: "", residenceStatus: "", residenceStatusOther: "",
-    employmentType: "", companyName: "", companyType: "", companyTypeOther: "", monthlyNetSalary: 0,
-    salaryReceivedAs: "", salaryBankName: "", salaryBankNameOther: "",
-    loanAmount: 0, loanTenureYears: 0, loanTenureYearsCustom: 0, existingEMI: "", existingLoanAmount: "",
-    existingBanks: [], existingLoanTypes: [], existingBanksOther: [], existingLoanTypesOther: [],
-  });
+  const [form, setForm] = useState<FormData>(() => ({
+    ...initialBaseForm({ name: user?.name, mobile: user?.mobile, email: user?.email }, userName, userEmail),
+    ...initialEmploymentFields(),
+  }));
 
-  // Employment types stay static for this product — /employment-types is Home Loan only.
-  const employmentTypeOptions = useMemo(
-    () => [...masters.personalEmploymentTypes],
-    [masters.personalEmploymentTypes]
-  );
-
-  const { hasExposure, pillBanksSelected, pillLoanTypesSelected } =
-    exposureState(form.existingEMI, form.existingLoanAmount, [form.existingBanks], [form.existingLoanTypes]);
-
-  const { onPincodeResolved, mismatchErrors } = usePincodeSections({
-    set: (key, value) => set(key as keyof FormData, value),
-    loadCities,
+  const {
+    set, errors, shellProps, mergeForm, setEmploymentType,
+    addTransactionBank, removeTransactionBank, transactionBankOptions,
+    onPincodeResolved,
+  } = useProductFormState<PersonalLoanApplication, FormData>({
+    form,
+    setForm,
+    amountRange: LOAN_AMOUNT_RANGES.personal,
+    maxTenureYears: PERSONAL_LOAN_MAX_TENURE_YEARS,
     sections: ["residence"],
-  });
-
-  const computeErrors = (draft: FormData = form) => {
-    const e: Partial<Record<keyof FormData, string>> = {};
-
-    validateLoanAmount(draft, e, LOAN_AMOUNT_RANGES.personal);
-
-    validateTenure(draft, e, PERSONAL_LOAN_MAX_TENURE_YEARS);
-
-    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
-
-    if (!draft.employmentType) e.employmentType = "Employment type is required";
-    validateSalariedEmployment(draft, e);
-
-    validatePersonalDetails(draft, e, { maxAge: 65 });
-    Object.assign(e, mismatchErrors(draft));
-    return e;
-  };
-
-  const { set, errors, shellProps } = useLoanApplicationForm<PersonalLoanApplication, FormData>({
-    form, setForm, computeErrors,
+    loadCities,
+    banks: masters.banks,
+    employmentValidation: "salaried",
     submit: async () => {
       if (form.existingBanksOther.length > 0) {
-        await Promise.allSettled(form.existingBanksOther.map(b => addCustomBankName(b)));
+        await Promise.allSettled(form.existingBanksOther.map((bank) => addCustomBankName(bank)));
       }
       const { monthlyNetSalary, ...employment } = salariedEmploymentPayload(form);
       const res = await applyPersonalLoan({
         product: "personal",
-        fullName: form.fullName, mobile: form.mobile, email: form.email,
-        dob: new Date(form.dob).toISOString(), panNumber: form.panNumber.toUpperCase(),
-        state: form.state, city: form.city, pincode: form.pincode,
-        residenceStatus: form.residenceStatus === OTHER_OPTION ? OTHER_OPTION : form.residenceStatus,
-        residenceStatusOther: form.residenceStatus === OTHER_OPTION ? (form.residenceStatusOther.trim() || undefined) : undefined,
+        fullName: form.fullName,
+        mobile: form.mobile,
+        email: form.email,
+        dob: new Date(form.dob).toISOString(),
+        panNumber: form.panNumber.toUpperCase(),
+        state: form.state,
+        city: form.city,
+        pincode: form.pincode,
+        residenceStatus: form.residenceStatus,
+        residenceStatusOther: form.residenceStatusOther,
         employmentType: form.employmentType,
         ...employment,
         monthlySalary: monthlyNetSalary,
         loanAmount: form.loanAmount,
         loanTenure: form.loanTenureYears,
-        existingEMI: parseInt(form.existingEMI) || 0, existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
-        existingBanks: stripOther(form.existingBanks), otherBankList: form.existingBanksOther,
-        existingLoanTypes: stripOther(form.existingLoanTypes), otherLoanList: form.existingLoanTypesOther,
+        existingEMI: parseInt(form.existingEMI) || 0,
+        existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
+        existingBanks: stripOther(form.existingBanks),
+        otherBankList: form.existingBanksOther,
+        existingLoanTypes: stripOther(form.existingLoanTypes),
+        otherLoanList: form.existingLoanTypesOther,
       });
       return res.data;
     },
@@ -115,72 +85,26 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       buildSections={buildProductSections}
       {...shellProps}
     >
-      <FormCard title="Loan Requirements" subtitle="How much do you need and for how long?">
-        <div className={FORM.grid}>
-          <div id="loanAmount"><FieldLabel label="Required Loan Amount" required />
-            <AmountField value={form.loanAmount === 0 ? "" : String(form.loanAmount)} onChange={v => set("loanAmount", parseInt(v) || 0)} placeholder="Enter Amount In INR" err={errors.loanAmount} />
-          </div>
-          <TenureYearsField
-            id="loanTenureYears" label="Required Loan Tenure (in years)"
-            value={form.loanTenureYears} onChange={v => set("loanTenureYears", v)}
-            customValue={form.loanTenureYearsCustom} onCustomChange={v => set("loanTenureYearsCustom", v)}
-            options={masters.personalLoanTenureYears} maxYears={PERSONAL_LOAN_MAX_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
-            allowOther={false} />
-        </div>
-      </FormCard>
-
-      <FormCard title="Income Details" subtitle="Tell us about your employment and income">
-        <div className={FORM.grid}>
-          <div id="employmentType"><FieldLabel label="Employment Type" required />
-            <SelectField value={form.employmentType} onChange={v => set("employmentType", v)} options={employmentTypeOptions} placeholder="Select" err={errors.employmentType} />
-          </div>
-          {form.employmentType === SALARIED && (<>
-            <div id="companyName"><FieldLabel label="Company Name" required />
-              <TextField value={form.companyName} onChange={v => set("companyName", v.slice(0, 100))} maxLength={100} placeholder="Company Full Name" err={errors.companyName} />
-            </div>
-            <SelectWithOther
-              id="companyType" label="Company Type" required
-              value={form.companyType} onChange={v => {
-                set("companyType", v);
-                if (v !== OTHER_OPTION) set("companyTypeOther", "");
-              }} options={masters.companyTypes} err={errors.companyType}
-              otherId="companyTypeOther" otherLabel="Mention Company Type"
-              otherValue={form.companyTypeOther} onOtherChange={v => set("companyTypeOther", v)}
-              otherPlaceholder="Enter company type" otherErr={errors.companyTypeOther}
-            />
-            <div id="monthlyNetSalary"><FieldLabel label="Monthly Net Salary" required />
-              <AmountField value={form.monthlyNetSalary === 0 ? "" : String(form.monthlyNetSalary)} onChange={v => set("monthlyNetSalary", parseInt(v) || 0)} placeholder="Enter Amount In INR"
-                err={errors.monthlyNetSalary} />
-            </div>
-            <div id="salaryReceivedAs"><FieldLabel label="Salary Received As" required />
-              <SelectField value={form.salaryReceivedAs} onChange={v => {
-                set("salaryReceivedAs", v);
-                if (v === "Cash") { set("salaryBankName", ""); set("salaryBankNameOther", ""); }
-              }} options={masters.salaryModes} placeholder="Select" err={errors.salaryReceivedAs} />
-            </div>
-            {form.salaryReceivedAs && form.salaryReceivedAs !== "Cash" && (
-              <SelectWithOther
-                id="salaryBankName" label="Salary Bank Name" required
-                value={form.salaryBankName} onChange={v => {
-                  set("salaryBankName", v);
-                  if (v !== OTHER_OPTION) set("salaryBankNameOther", "");
-                }} options={masters.banks} err={errors.salaryBankName}
-                otherId="salaryBankNameOther" otherLabel="Mention Salary Bank Name"
-                otherValue={form.salaryBankNameOther} onOtherChange={v => set("salaryBankNameOther", v)}
-                otherPlaceholder="Enter bank name" otherErr={errors.salaryBankNameOther}
-              />
-            )}
-          </>)}
-        </div>
-      </FormCard>
-
-      <ExistingLoanExposureSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        mergeForm={patch => setForm(p => ({ ...p, ...patch }))}
-        banks={masters.banks} existingLoanTypes={masters.existingLoanTypes} />
-
-      <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        onPincodeResolved={r => onPincodeResolved("residence", r)}
-        states={masters.states} residenceStatuses={masters.residenceStatuses} loadCities={loadCities} />
+      <ProductFormLayout
+        form={form}
+        errors={errors}
+        set={set}
+        masters={masters}
+        loadCities={loadCities}
+        onPincodeResolved={onPincodeResolved}
+        onEmploymentTypeChange={setEmploymentType}
+        onClearTransactionBanks={() => setForm((previous) => ({ ...previous, transactionBanks: [] }))}
+        transactionBankOptions={transactionBankOptions}
+        addTransactionBank={addTransactionBank}
+        removeTransactionBank={removeTransactionBank}
+        mergeForm={mergeForm}
+        tenure={{
+          options: masters.personalLoanTenureYears,
+          maxYears: PERSONAL_LOAN_MAX_TENURE_YEARS,
+          allowOther: false,
+        }}
+        income={{ mode: "inline-salaried", employmentTypeOptions: masters.personalEmploymentTypes }}
+      />
     </LoanApplicationFormShell>
   );
 };

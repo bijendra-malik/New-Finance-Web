@@ -1,21 +1,33 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../../../../context/authContext";
 import { THEME as C } from "../../../../../constants/theme";
 import { FORM } from "../../../../../constants/formStyles";
-import { LOAN_AMOUNT_RANGES, MULTIPLE_TRANSACTION_BANKS, NPA_MAX_TENURE_YEARS, OTHER_OPTION } from "../../../../../constants/masters";
+import { LOAN_AMOUNT_RANGES, NPA_MAX_TENURE_YEARS, OTHER_OPTION } from "../../../../../constants/masters";
 import { useMasters } from "../../../../../hooks/useMasters";
-import { usePincodeSections } from "../../../../../hooks/usePincodeSections";
 import LoanApplicationFormShell from "../../../../../components/form/LoanApplicationFormShell";
-import { useLoanApplicationForm } from "../../../../../components/form/useLoanApplicationForm";
-import { validateEmployment, employmentPayload, resetEmploymentFields } from "../../../../../components/form/employmentForm";
-import { PersonalDetailsSection } from "../../../../../components/form/PersonalDetailsSection";
-import IncomeDetailsSection from "../../../../../components/form/IncomeDetailsSection";
-import { validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../../utils/validation";
-import { AmountField, FieldLabel, FormCard, MORE_THAN_TENURE_OPTION, OtherOptionList, PillMultiSelect, PincodeInputField, SelectField, SelectWithOther, TenureYearsField, TextField } from "../../../../../components/form/FormControls";
+import { employmentPayload, type EmploymentFormValues } from "../../../../../components/form/employmentForm";
+import {
+  AmountField,
+  FieldLabel,
+  FormCard,
+  MORE_THAN_TENURE_OPTION,
+  OtherOptionList,
+  PillMultiSelect,
+  SelectWithOther,
+} from "../../../../../components/form/FormControls";
 import { buildProductSections } from "./receiptSections";
 import { applyNPA } from "../../../../../api/loanApplications";
 import type { NPAApplication } from "../../../../../api/loanApplications";
-import { exposureState, validateExistingExposure } from "../../shared/exposure";
+import ProductFormLayout from "../../shared/ProductFormLayout";
+import { CollateralPropertySection } from "../../shared/CollateralPropertySection";
+import {
+  collateralPropertyPayload,
+  initialCollateralPropertyFields,
+  validateCollateralProperty,
+  type CollateralPropertyFields,
+} from "../../shared/collateralProperty";
+import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
+import { useProductFormState } from "../../shared/useProductFormState";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Field set mirrors LoanAgainstProperty's ApplicationForm — NPA resolution is typically negotiated against the same kind of property collateral.
 export type { NPAApplication } from "../../../../../api/loanApplications";
@@ -32,188 +44,153 @@ interface ApplicationFormProps {
   userEmail?: string;
   onSubmit?: (id: string, app: NPAApplication) => void;
 }
-interface FormData {
-  fullName:string; mobile:string; email:string; dob:string; panNumber:string;
-  state:string; city:string; pincode:string; residenceStatus:string; residenceStatusOther:string;
-  collateralPropertyType:string; collateralPropertyTypeOther:string;
-  collateralPropertyMarketValue:number; collateralPropertyAge:string;
-  collateralPropertyState:string; collateralPropertyCity:string; collateralPropertyPincode:string;
-  npaStatus:string; npaStatusOther:string; otsOfferAmount:number;
-  npaPrincipalLoanAmount:number; npaCurrentOutstandingAmount:number;
-  employmentType:string;
-  companyName:string; companyType:string; companyTypeOther:string; monthlyNetSalary:number; salaryReceivedAs:string; salaryBankName:string; salaryBankNameOther:string;
-  businessName:string; businessType:string; businessTypeOther:string;
-  gstNumber:string; companyPanNumber:string; natureOfBusiness:string; natureOfBusinessOther:string;
-  industryType:string; industryTypeOther:string; subIndustry:string;
-  businessEstablishedDate:string; transactionBankName:string; transactionBankNameOther:string; transactionBanks:string[];
-  lastYearTurnover:number; last2YearsTurnover:number;
-  lastYearNetIncome:number; last2YearsNetIncome:number;
-  profession:string; professionOther:string;
-  currentYearTurnover:number; priorYearTurnover:number;
-  currentYearNetIncome:number; previousYearNetIncome:number;
-  businessState:string; businessCity:string;
-  businessPincode:string; businessPlaceStatus:string; businessPlaceStatusOther:string;
-  loanAmount:number; loanTenureYears:number; loanTenureYearsCustom:number; existingEMI:string; existingLoanAmount:string;
-  existingBanksNpa:string[]; existingBanksNpaOther:string[];
-  existingBanksNonNpa:string[]; existingBanksNonNpaOther:string[];
-  existingLoanTypesNpa:string[]; existingLoanTypesNpaOther:string[];
-  existingLoanTypesNonNpa:string[]; existingLoanTypesNonNpaOther:string[];
+
+interface NpaFields {
+  npaStatus: string;
+  npaStatusOther: string;
+  otsOfferAmount: number;
+  npaPrincipalLoanAmount: number;
+  npaCurrentOutstandingAmount: number;
+  existingBanksNpa: string[];
+  existingBanksNpaOther: string[];
+  existingBanksNonNpa: string[];
+  existingBanksNonNpaOther: string[];
+  existingLoanTypesNpa: string[];
+  existingLoanTypesNpaOther: string[];
+  existingLoanTypesNonNpa: string[];
+  existingLoanTypesNonNpaOther: string[];
 }
 
-const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProps) => {
-  const {user} = useAuth();const { masters, loadCities } = useMasters();
-  const [form, setForm] = useState<FormData>({
-    fullName:user?.name||userName, mobile:user?.mobile||"", email:user?.email||userEmail,
-    dob:"", panNumber:"", state:"", city:"", pincode:"", residenceStatus:"", residenceStatusOther:"",
-    collateralPropertyType:"", collateralPropertyTypeOther:"",
-    collateralPropertyMarketValue:0, collateralPropertyAge:"",
-    collateralPropertyState:"", collateralPropertyCity:"", collateralPropertyPincode:"",
-    npaStatus:"", npaStatusOther:"", otsOfferAmount:0,
-    npaPrincipalLoanAmount:0, npaCurrentOutstandingAmount:0,
-    employmentType:"",
-    companyName:"", companyType:"", companyTypeOther:"", monthlyNetSalary:0, salaryReceivedAs:"", salaryBankName:"", salaryBankNameOther:"",
-    businessName:"", businessType:"", businessTypeOther:"",
-    gstNumber:"", companyPanNumber:"", natureOfBusiness:"", natureOfBusinessOther:"",
-    industryType:"", industryTypeOther:"", subIndustry:"",
-    businessEstablishedDate:"", transactionBankName:"", transactionBankNameOther:"", transactionBanks:[],
-    lastYearTurnover:0, last2YearsTurnover:0, lastYearNetIncome:0, last2YearsNetIncome:0,
-    profession:"", professionOther:"",
-    currentYearTurnover:0, priorYearTurnover:0, currentYearNetIncome:0, previousYearNetIncome:0,
-    businessState:"", businessCity:"",
-    businessPincode:"", businessPlaceStatus:"", businessPlaceStatusOther:"",
-    loanAmount:0, loanTenureYears:0, loanTenureYearsCustom:0, existingEMI:"", existingLoanAmount:"",
-    existingBanksNpa:[], existingBanksNpaOther:[], existingBanksNonNpa:[], existingBanksNonNpaOther:[],
-    existingLoanTypesNpa:[], existingLoanTypesNpaOther:[], existingLoanTypesNonNpa:[], existingLoanTypesNonNpaOther:[],
-  });
+type FormData = BaseFormState & EmploymentFormValues & CollateralPropertyFields & NpaFields;
 
-  // Banks/loan-type pills unlock only once some existing-loan exposure is entered.
-  const employmentTypeOptions = useMemo(
-    () => [...masters.npaEmploymentTypes],
-    [masters.npaEmploymentTypes]
-  );
-
-  const { hasExposure, pillBanksSelected, pillLoanTypesSelected } =
-    exposureState(form.existingEMI, form.existingLoanAmount, [form.existingBanksNpa, form.existingBanksNonNpa], [form.existingLoanTypesNpa, form.existingLoanTypesNonNpa]);
-
-  const { onPincodeResolved, mismatchErrors } = usePincodeSections({ set: (key, value) => set(key as keyof FormData, value), loadCities, sections: ["residence", "business", "collateralProperty"] });
-
-  const collateralPropertyCityOptions = useMemo(
-    () => loadCities(form.collateralPropertyState),
-    [form.collateralPropertyState, loadCities]
-  );
-
-  const transactionBankOptions = useMemo(() => {
-    const banks = masters.banks.filter(b=>b!==OTHER_OPTION);
-    return [...banks, MULTIPLE_TRANSACTION_BANKS, OTHER_OPTION];
-  }, [masters.banks]);
-
-  const addOtherBankNpa = (value:string) =>
-    setForm(p=>({...p, existingBanksNpaOther:[...p.existingBanksNpaOther, value]}));
-  const removeOtherBankNpa = (idx:number) =>
-    setForm(p=>({...p, existingBanksNpaOther:p.existingBanksNpaOther.filter((_,i)=>i!==idx)}));
-
-  const addOtherBankNonNpa = (value:string) =>
-    setForm(p=>({...p, existingBanksNonNpaOther:[...p.existingBanksNonNpaOther, value]}));
-  const removeOtherBankNonNpa = (idx:number) =>
-    setForm(p=>({...p, existingBanksNonNpaOther:p.existingBanksNonNpaOther.filter((_,i)=>i!==idx)}));
-
-  const addOtherLoanTypeNpa = (value:string) =>
-    setForm(p=>({...p, existingLoanTypesNpaOther:[...p.existingLoanTypesNpaOther, value]}));
-  const removeOtherLoanTypeNpa = (idx:number) =>
-    setForm(p=>({...p, existingLoanTypesNpaOther:p.existingLoanTypesNpaOther.filter((_,i)=>i!==idx)}));
-
-  const addOtherLoanTypeNonNpa = (value:string) =>
-    setForm(p=>({...p, existingLoanTypesNonNpaOther:[...p.existingLoanTypesNonNpaOther, value]}));
-  const removeOtherLoanTypeNonNpa = (idx:number) =>
-    setForm(p=>({...p, existingLoanTypesNonNpaOther:p.existingLoanTypesNonNpaOther.filter((_,i)=>i!==idx)}));
-
-  const setEmploymentType = (v:string) => {
-    setForm(p=>({
-      ...p, employmentType:v,
-      ...resetEmploymentFields(true),
-    }));
-    touch("employmentType");
-  };
-
-  const addTransactionBank = (value:string) =>
-    setForm(p=>({...p, transactionBanks:[...p.transactionBanks, value]}));
-  const removeTransactionBank = (idx:number) =>
-    setForm(p=>({...p, transactionBanks:p.transactionBanks.filter((_,i)=>i!==idx)}));
-
-// ── Shared validation constants (used by computeErrors below) ──
-
-  const computeErrors = (draft:FormData = form) => {
-    const e:Partial<Record<keyof FormData,string>> = {};
-    // Pincode ↔ State/City consistency (15) and duplicate-application detection (16) are enforced server-side; the frontend validates the pincode format itself below.
-    validateLoanAmount(draft, e, LOAN_AMOUNT_RANGES.npa);
-    validateTenure(draft, e, NPA_MAX_TENURE_YEARS);
-
-    if(!draft.collateralPropertyType) e.collateralPropertyType="Please select the collateral property backing this account";
-    else if(draft.collateralPropertyType===OTHER_OPTION&&!draft.collateralPropertyTypeOther.trim()) e.collateralPropertyTypeOther="Please mention collateral property type";
-    if(!draft.collateralPropertyMarketValue) e.collateralPropertyMarketValue="Collateral property market value is required";
-    else if(draft.collateralPropertyMarketValue>1000000000) e.collateralPropertyMarketValue="Market value cannot exceed ₹1,00,00,00,000";
-    if(!draft.collateralPropertyAge.trim()) e.collateralPropertyAge="Collateral property age is required";
-    else if(parseInt(draft.collateralPropertyAge)>150) e.collateralPropertyAge="Property age cannot exceed 150 years";
-    if(!draft.collateralPropertyState) e.collateralPropertyState="Collateral property state is required";
-    if(!draft.collateralPropertyCity) e.collateralPropertyCity="Collateral property city is required";
-    if(!draft.collateralPropertyPincode) e.collateralPropertyPincode="Collateral property pincode is required";
-    else if(!/^[1-9]\d{5}$/.test(draft.collateralPropertyPincode)) e.collateralPropertyPincode="Enter valid 6-digit pincode";
-
-    if(!draft.npaStatus) e.npaStatus="NPA status is required";
-    else if(draft.npaStatus===OTS_OFFER_OPTION&&!draft.otsOfferAmount) e.otsOfferAmount="OTS offer amount is required";
-    else if(draft.npaStatus===OTHER_OPTION&&!draft.npaStatusOther.trim()) e.npaStatusOther="Please mention NPA status";
-    if(!draft.npaPrincipalLoanAmount) e.npaPrincipalLoanAmount="NPA principal loan amount is required";
-    if(!draft.npaCurrentOutstandingAmount) e.npaCurrentOutstandingAmount="NPA current outstanding amount is required";
-
-    validateExistingExposure(draft, e, { pillBanksSelected, pillLoanTypesSelected, hasExposure });
-
-    if(!draft.employmentType) e.employmentType="Employment type is required";
-
-    validateEmployment(draft, e);
-
-    validatePersonalDetails(draft, e);
-
-  Object.assign(e, mismatchErrors(draft));
-  return e;
-  };
+const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: ApplicationFormProps) => {
+  const { user } = useAuth();
+  const { masters, loadCities } = useMasters();
+  const [form, setForm] = useState<FormData>(() => ({
+    ...initialBaseForm({ name: user?.name, mobile: user?.mobile, email: user?.email }, userName, userEmail),
+    ...initialEmploymentFields(),
+    ...initialCollateralPropertyFields(),
+    npaStatus: "",
+    npaStatusOther: "",
+    otsOfferAmount: 0,
+    npaPrincipalLoanAmount: 0,
+    npaCurrentOutstandingAmount: 0,
+    existingBanksNpa: [],
+    existingBanksNpaOther: [],
+    existingBanksNonNpa: [],
+    existingBanksNonNpaOther: [],
+    existingLoanTypesNpa: [],
+    existingLoanTypesNpaOther: [],
+    existingLoanTypesNonNpa: [],
+    existingLoanTypesNonNpaOther: [],
+  }));
 
   const {
-    set, errors, shellProps, touch,
-  } = useLoanApplicationForm<NPAApplication, FormData>({
-    form, setForm, computeErrors,
-    submit: async () => {      const app = {
-      product:"npaLoan" as const,
-      fullName:form.fullName, mobile:form.mobile, email:form.email,
-            dob:new Date(form.dob).toISOString(), panNumber:form.panNumber.toUpperCase(),
-            state:form.state, city:form.city, pincode:form.pincode,
-            residenceStatus:form.residenceStatus===OTHER_OPTION?OTHER_OPTION:form.residenceStatus,
-            residenceStatusOther:form.residenceStatus===OTHER_OPTION?(form.residenceStatusOther.trim()||undefined):undefined,
-            collateralPropertyType:form.collateralPropertyType===OTHER_OPTION?OTHER_OPTION:form.collateralPropertyType,
-            collateralPropertyTypeOther:form.collateralPropertyType===OTHER_OPTION?(form.collateralPropertyTypeOther.trim()||undefined):undefined,
-            collateralPropertyMarketValue:form.collateralPropertyMarketValue,
-            collateralPropertyAge:parseInt(form.collateralPropertyAge)||0,
-            collateralPropertyState:form.collateralPropertyState,
-            collateralPropertyCity:form.collateralPropertyCity,
-            collateralPropertyPincode:form.collateralPropertyPincode,
-            npaStatus:form.npaStatus===OTHER_OPTION?OTHER_OPTION:form.npaStatus,
-            npaStatusOther:form.npaStatus===OTHER_OPTION?(form.npaStatusOther.trim()||undefined):undefined,
-            otsOfferAmount:form.npaStatus===OTS_OFFER_OPTION?form.otsOfferAmount:undefined,
-            npaPrincipalLoanAmount:form.npaPrincipalLoanAmount,
-            npaCurrentOutstandingAmount:form.npaCurrentOutstandingAmount,
-            ...employmentPayload(form),
-            loanAmount:form.loanAmount,
-            loanTenure:form.loanTenureYears===MORE_THAN_TENURE_OPTION?form.loanTenureYearsCustom:form.loanTenureYears,
-            existingEMI:parseInt(form.existingEMI)||0, existingLoanAmount:parseInt(form.existingLoanAmount)||0,
-            existingBanksNpa:form.existingBanksNpa, existingBanksNpaOther:form.existingBanksNpaOther,
-            existingBanksNonNpa:form.existingBanksNonNpa, existingBanksNonNpaOther:form.existingBanksNonNpaOther,
-            existingLoanTypesNpa:form.existingLoanTypesNpa, existingLoanTypesNpaOther:form.existingLoanTypesNpaOther,
-            existingLoanTypesNonNpa:form.existingLoanTypesNonNpa, existingLoanTypesNonNpaOther:form.existingLoanTypesNonNpaOther,
-          };
-          const res = await applyNPA(app);
+    set, errors, shellProps, mergeForm, setEmploymentType,
+    addTransactionBank, removeTransactionBank, transactionBankOptions,
+    onPincodeResolved, hasExposure,
+  } = useProductFormState<NPAApplication, FormData>({
+    form,
+    setForm,
+    amountRange: LOAN_AMOUNT_RANGES.npa,
+    maxTenureYears: NPA_MAX_TENURE_YEARS,
+    sections: ["residence", "business", "collateralProperty"],
+    loadCities,
+    banks: masters.banks,
+    includeBusinessLocation: true,
+    untouchEmploymentFields: false,
+    exposureSelection: {
+      banks: [form.existingBanksNpa, form.existingBanksNonNpa],
+      loanTypes: [form.existingLoanTypesNpa, form.existingLoanTypesNonNpa],
+    },
+    validateProduct: (draft, errors) => {
+      validateCollateralProperty(draft, errors, {
+        typeMessage: "Please select the collateral property backing this account",
+      });
+
+      if (!draft.npaStatus) errors.npaStatus = "NPA status is required";
+      else if (draft.npaStatus === OTS_OFFER_OPTION && !draft.otsOfferAmount)
+        errors.otsOfferAmount = "OTS offer amount is required";
+      else if (draft.npaStatus === OTHER_OPTION && !draft.npaStatusOther.trim())
+        errors.npaStatusOther = "Please mention NPA status";
+      if (!draft.npaPrincipalLoanAmount) errors.npaPrincipalLoanAmount = "NPA principal loan amount is required";
+      if (!draft.npaCurrentOutstandingAmount)
+        errors.npaCurrentOutstandingAmount = "NPA current outstanding amount is required";
+    },
+    submit: async () => {
+      const app = {
+        product: "npaLoan" as const,
+        fullName: form.fullName,
+        mobile: form.mobile,
+        email: form.email,
+        dob: new Date(form.dob).toISOString(),
+        panNumber: form.panNumber.toUpperCase(),
+        state: form.state,
+        city: form.city,
+        pincode: form.pincode,
+        residenceStatus: form.residenceStatus === OTHER_OPTION ? OTHER_OPTION : form.residenceStatus,
+        residenceStatusOther:
+          form.residenceStatus === OTHER_OPTION ? form.residenceStatusOther.trim() || undefined : undefined,
+        ...collateralPropertyPayload(form),
+        npaStatus: form.npaStatus === OTHER_OPTION ? OTHER_OPTION : form.npaStatus,
+        npaStatusOther: form.npaStatus === OTHER_OPTION ? form.npaStatusOther.trim() || undefined : undefined,
+        otsOfferAmount: form.npaStatus === OTS_OFFER_OPTION ? form.otsOfferAmount : undefined,
+        npaPrincipalLoanAmount: form.npaPrincipalLoanAmount,
+        npaCurrentOutstandingAmount: form.npaCurrentOutstandingAmount,
+        ...employmentPayload(form),
+        loanAmount: form.loanAmount,
+        loanTenure: form.loanTenureYears === MORE_THAN_TENURE_OPTION ? form.loanTenureYearsCustom : form.loanTenureYears,
+        existingEMI: parseInt(form.existingEMI) || 0,
+        existingLoanAmount: parseInt(form.existingLoanAmount) || 0,
+        existingBanksNpa: form.existingBanksNpa,
+        existingBanksNpaOther: form.existingBanksNpaOther,
+        existingBanksNonNpa: form.existingBanksNonNpa,
+        existingBanksNonNpaOther: form.existingBanksNonNpaOther,
+        existingLoanTypesNpa: form.existingLoanTypesNpa,
+        existingLoanTypesNpaOther: form.existingLoanTypesNpaOther,
+        existingLoanTypesNonNpa: form.existingLoanTypesNonNpa,
+        existingLoanTypesNonNpaOther: form.existingLoanTypesNonNpaOther,
+      };
+      const res = await applyNPA(app);
       return res.data;
     },
     onSubmit,
   });
+
+  const addOtherBankNpa = (value: string) =>
+    setForm((previous) => ({ ...previous, existingBanksNpaOther: [...previous.existingBanksNpaOther, value] }));
+  const removeOtherBankNpa = (index: number) =>
+    setForm((previous) => ({
+      ...previous,
+      existingBanksNpaOther: previous.existingBanksNpaOther.filter((_, i) => i !== index),
+    }));
+
+  const addOtherBankNonNpa = (value: string) =>
+    setForm((previous) => ({ ...previous, existingBanksNonNpaOther: [...previous.existingBanksNonNpaOther, value] }));
+  const removeOtherBankNonNpa = (index: number) =>
+    setForm((previous) => ({
+      ...previous,
+      existingBanksNonNpaOther: previous.existingBanksNonNpaOther.filter((_, i) => i !== index),
+    }));
+
+  const addOtherLoanTypeNpa = (value: string) =>
+    setForm((previous) => ({ ...previous, existingLoanTypesNpaOther: [...previous.existingLoanTypesNpaOther, value] }));
+  const removeOtherLoanTypeNpa = (index: number) =>
+    setForm((previous) => ({
+      ...previous,
+      existingLoanTypesNpaOther: previous.existingLoanTypesNpaOther.filter((_, i) => i !== index),
+    }));
+
+  const addOtherLoanTypeNonNpa = (value: string) =>
+    setForm((previous) => ({
+      ...previous,
+      existingLoanTypesNonNpaOther: [...previous.existingLoanTypesNonNpaOther, value],
+    }));
+  const removeOtherLoanTypeNonNpa = (index: number) =>
+    setForm((previous) => ({
+      ...previous,
+      existingLoanTypesNonNpaOther: previous.existingLoanTypesNonNpaOther.filter((_, i) => i !== index),
+    }));
 
   return (
     <LoanApplicationFormShell
@@ -222,168 +199,263 @@ const ApplicationForm = ({userName="",userEmail="",onSubmit}:ApplicationFormProp
       buildSections={buildProductSections}
       {...shellProps}
     >
-
-      {/* NPA DETAILS */}
-      <FormCard title="NPA Details" subtitle="Tell us about the current status of this NPA account">
-        <div className={FORM.grid}>
-          <SelectWithOther
-            id="npaStatus" label="NPA Status (For how long account in NPA)" required
-            value={form.npaStatus} onChange={v=>{
-              set("npaStatus",v);
-              if(v!==OTS_OFFER_OPTION) set("otsOfferAmount",0);
-              if(v!==OTHER_OPTION) set("npaStatusOther","");
-            }} options={NPA_STATUS_OPTIONS} err={errors.npaStatus}
-            otherId="npaStatusOther" otherLabel="Mention NPA Status"
-            otherValue={form.npaStatusOther} onOtherChange={v=>set("npaStatusOther",v)}
-            otherPlaceholder="Enter NPA status" otherErr={errors.npaStatusOther}
-          />
-          {form.npaStatus===OTS_OFFER_OPTION&&(
-            <div id="otsOfferAmount"><FieldLabel label="OTS Offer By Bank" required/>
-              <AmountField value={form.otsOfferAmount===0?"":String(form.otsOfferAmount)} onChange={v=>set("otsOfferAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.otsOfferAmount}/>
+      <ProductFormLayout
+        form={form}
+        errors={errors}
+        set={set}
+        masters={masters}
+        loadCities={loadCities}
+        onPincodeResolved={onPincodeResolved}
+        onEmploymentTypeChange={setEmploymentType}
+        onClearTransactionBanks={() => setForm((previous) => ({ ...previous, transactionBanks: [] }))}
+        transactionBankOptions={transactionBankOptions}
+        addTransactionBank={addTransactionBank}
+        removeTransactionBank={removeTransactionBank}
+        mergeForm={mergeForm}
+        exposure={false}
+        tenure={{
+          label: "Required Tenure (in years)",
+          options: masters.npaTenureYears,
+          maxYears: NPA_MAX_TENURE_YEARS,
+        }}
+        requirements={{
+          title: "New Loan Requirements",
+          subtitle: "How much do you need and for how long?",
+          after: (
+            <>
+              <CollateralPropertySection
+                form={form}
+                errors={errors}
+                set={set}
+                masters={masters}
+                loadCities={loadCities}
+                onPincodeResolved={onPincodeResolved}
+                label="Collateral Property Type"
+              />
+            </>
+          ),
+        }}
+        top={
+          <FormCard title="NPA Details" subtitle="Tell us about the current status of this NPA account">
+            <div className={FORM.grid}>
+              <SelectWithOther
+                id="npaStatus"
+                label="NPA Status (For how long account in NPA)"
+                required
+                value={form.npaStatus}
+                onChange={(value) => {
+                  set("npaStatus", value);
+                  if (value !== OTS_OFFER_OPTION) set("otsOfferAmount", 0);
+                  if (value !== OTHER_OPTION) set("npaStatusOther", "");
+                }}
+                options={NPA_STATUS_OPTIONS}
+                err={errors.npaStatus}
+                otherId="npaStatusOther"
+                otherLabel="Mention NPA Status"
+                otherValue={form.npaStatusOther}
+                onOtherChange={(value) => set("npaStatusOther", value)}
+                otherPlaceholder="Enter NPA status"
+                otherErr={errors.npaStatusOther}
+              />
+              {form.npaStatus === OTS_OFFER_OPTION && (
+                <div id="otsOfferAmount">
+                  <FieldLabel label="OTS Offer By Bank" required />
+                  <AmountField
+                    value={form.otsOfferAmount === 0 ? "" : String(form.otsOfferAmount)}
+                    onChange={(value) => set("otsOfferAmount", parseInt(value) || 0)}
+                    placeholder="Enter Amount In INR"
+                    err={errors.otsOfferAmount}
+                  />
+                </div>
+              )}
+              <div id="npaPrincipalLoanAmount">
+                <FieldLabel label="NPA Principal Loan Amount" required />
+                <AmountField
+                  value={form.npaPrincipalLoanAmount === 0 ? "" : String(form.npaPrincipalLoanAmount)}
+                  onChange={(value) => set("npaPrincipalLoanAmount", parseInt(value) || 0)}
+                  placeholder="Enter Amount In INR"
+                  err={errors.npaPrincipalLoanAmount}
+                />
+              </div>
+              <div id="npaCurrentOutstandingAmount">
+                <FieldLabel label="NPA Current Outstanding Amount" required />
+                <AmountField
+                  value={form.npaCurrentOutstandingAmount === 0 ? "" : String(form.npaCurrentOutstandingAmount)}
+                  onChange={(value) => set("npaCurrentOutstandingAmount", parseInt(value) || 0)}
+                  placeholder="Enter Amount In INR"
+                  err={errors.npaCurrentOutstandingAmount}
+                />
+              </div>
             </div>
-          )}
-          <div id="npaPrincipalLoanAmount"><FieldLabel label="NPA Principal Loan Amount" required/>
-            <AmountField value={form.npaPrincipalLoanAmount===0?"":String(form.npaPrincipalLoanAmount)} onChange={v=>set("npaPrincipalLoanAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.npaPrincipalLoanAmount}/>
+          </FormCard>
+        }
+        income={{
+          mode: "section",
+          employmentTypeOptions: masters.npaEmploymentTypes,
+          datePickerPortalId: "npa-business-established-datepicker-portal",
+        }}
+      >
+        <FormCard title="Existing Loan Exposure" subtitle="Fill 0 if you have no other existing loans">
+          <div className={`${FORM.grid} mb-6`}>
+            <div id="existingEMI">
+              <FieldLabel label="Existing Loan EMI (Total)" required />
+              <AmountField
+                value={form.existingEMI}
+                onChange={(value) => set("existingEMI", value.replace(/\D/g, ""))}
+                placeholder="Enter Amount In INR"
+                err={errors.existingEMI}
+              />
+            </div>
+            <div id="existingLoanAmount">
+              <FieldLabel label="Existing Loan Amount (Total)" required />
+              <AmountField
+                value={form.existingLoanAmount}
+                onChange={(value) => set("existingLoanAmount", value.replace(/\D/g, ""))}
+                placeholder="Enter Amount In INR"
+                err={errors.existingLoanAmount}
+              />
+            </div>
           </div>
-          <div id="npaCurrentOutstandingAmount"><FieldLabel label="NPA Current Outstanding Amount" required/>
-            <AmountField value={form.npaCurrentOutstandingAmount===0?"":String(form.npaCurrentOutstandingAmount)} onChange={v=>set("npaCurrentOutstandingAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.npaCurrentOutstandingAmount}/>
+
+          <div className="mb-5">
+            <FieldLabel label="Existing Loan Bank's Name (NPA)" />
+            {!hasExposure && (
+              <p className="text-xs mb-2" style={{ color: C.gray }}>
+                Enter Existing Total EMI or Existing Loan Amount above to enable selection
+              </p>
+            )}
+            <PillMultiSelect
+              options={masters.banks}
+              selected={form.existingBanksNpa}
+              disabled={!hasExposure}
+              onChange={(values) =>
+                setForm((previous) => ({
+                  ...previous,
+                  existingBanksNpa: values,
+                  existingBanksNpaOther: values.includes(OTHER_OPTION) ? previous.existingBanksNpaOther : [],
+                }))
+              }
+              color={C.teal}
+            />
+
+            {hasExposure && form.existingBanksNpa.includes(OTHER_OPTION) && (
+              <OtherOptionList
+                label="Other Existing Loan Bank Name (NPA)"
+                placeholder="Enter Other Bank Name"
+                items={form.existingBanksNpaOther}
+                onAdd={addOtherBankNpa}
+                onRemove={removeOtherBankNpa}
+                color={C.teal}
+                existingOptions={masters.banks}
+              />
+            )}
           </div>
-        </div>
-      </FormCard>
 
-      {/* EXISTING LOAN EXPOSURE */}
-      <FormCard title="Existing Loan Exposure" subtitle="Fill 0 if you have no other existing loans">
-        <div className={`${FORM.grid} mb-6`}>
-          <div id="existingEMI"><FieldLabel label="Existing Loan EMI (Total)" required/>
-            <AmountField value={form.existingEMI} onChange={v=>set("existingEMI",v.replace(/\D/g,""))} placeholder="Enter Amount In INR" err={errors.existingEMI}/>
+          <div className="mb-5">
+            <FieldLabel label="Existing Loan Types (NPA)" />
+            {!hasExposure && (
+              <p className="text-xs mb-2" style={{ color: C.gray }}>
+                Enter Existing Total EMI or Existing Loan Amount above to enable selection
+              </p>
+            )}
+            <PillMultiSelect
+              options={masters.existingLoanTypes}
+              selected={form.existingLoanTypesNpa}
+              disabled={!hasExposure}
+              onChange={(values) =>
+                setForm((previous) => ({
+                  ...previous,
+                  existingLoanTypesNpa: values,
+                  existingLoanTypesNpaOther: values.includes(OTHER_OPTION) ? previous.existingLoanTypesNpaOther : [],
+                }))
+              }
+              color={C.navy}
+            />
+
+            {hasExposure && form.existingLoanTypesNpa.includes(OTHER_OPTION) && (
+              <OtherOptionList
+                label="Other Existing Loan Types (NPA)"
+                placeholder="Enter Other Loan Type"
+                items={form.existingLoanTypesNpaOther}
+                onAdd={addOtherLoanTypeNpa}
+                onRemove={removeOtherLoanTypeNpa}
+                color={C.navy}
+                existingOptions={masters.existingLoanTypes}
+              />
+            )}
           </div>
-          <div id="existingLoanAmount"><FieldLabel label="Existing Loan Amount (Total)" required/>
-            <AmountField value={form.existingLoanAmount} onChange={v=>set("existingLoanAmount",v.replace(/\D/g,""))} placeholder="Enter Amount In INR" err={errors.existingLoanAmount}/>
+
+          <div className="mb-5">
+            <FieldLabel label="Existing Loan Bank's Name (Non NPA)" />
+            {!hasExposure && (
+              <p className="text-xs mb-2" style={{ color: C.gray }}>
+                Enter Existing Total EMI or Existing Loan Amount above to enable selection
+              </p>
+            )}
+            <PillMultiSelect
+              options={masters.banks}
+              selected={form.existingBanksNonNpa}
+              disabled={!hasExposure}
+              onChange={(values) =>
+                setForm((previous) => ({
+                  ...previous,
+                  existingBanksNonNpa: values,
+                  existingBanksNonNpaOther: values.includes(OTHER_OPTION) ? previous.existingBanksNonNpaOther : [],
+                }))
+              }
+              color={C.teal}
+            />
+
+            {hasExposure && form.existingBanksNonNpa.includes(OTHER_OPTION) && (
+              <OtherOptionList
+                label="Other Existing Loan Bank Name (Non NPA)"
+                placeholder="Enter Other Bank Name"
+                items={form.existingBanksNonNpaOther}
+                onAdd={addOtherBankNonNpa}
+                onRemove={removeOtherBankNonNpa}
+                color={C.teal}
+                existingOptions={masters.banks}
+              />
+            )}
           </div>
-        </div>
 
-        <div className="mb-5">
-          <FieldLabel label="Existing Loan Bank's Name (NPA)"/>
-          {!hasExposure&&<p className="text-xs mb-2" style={{color:C.gray}}>Enter Existing Total EMI or Existing Loan Amount above to enable selection</p>}
-          <PillMultiSelect options={masters.banks} selected={form.existingBanksNpa} disabled={!hasExposure}
-            onChange={vals=>setForm(p=>({...p,existingBanksNpa:vals, existingBanksNpaOther:vals.includes(OTHER_OPTION)?p.existingBanksNpaOther:[]}))}
-            color={C.teal}/>
+          <div>
+            <FieldLabel label="Existing Loan Types (Non NPA)" />
+            {!hasExposure && (
+              <p className="text-xs mb-2" style={{ color: C.gray }}>
+                Enter Existing Total EMI or Existing Loan Amount above to enable selection
+              </p>
+            )}
+            <PillMultiSelect
+              options={masters.existingLoanTypes}
+              selected={form.existingLoanTypesNonNpa}
+              disabled={!hasExposure}
+              onChange={(values) =>
+                setForm((previous) => ({
+                  ...previous,
+                  existingLoanTypesNonNpa: values,
+                  existingLoanTypesNonNpaOther: values.includes(OTHER_OPTION)
+                    ? previous.existingLoanTypesNonNpaOther
+                    : [],
+                }))
+              }
+              color={C.navy}
+            />
 
-          {hasExposure&&form.existingBanksNpa.includes(OTHER_OPTION)&&(
-            <OtherOptionList label="Other Existing Loan Bank Name (NPA)" placeholder="Enter Other Bank Name"
-              items={form.existingBanksNpaOther} onAdd={addOtherBankNpa} onRemove={removeOtherBankNpa} color={C.teal} existingOptions={masters.banks}/>
-          )}
-        </div>
-
-        <div className="mb-5">
-          <FieldLabel label="Existing Loan Types (NPA)"/>
-          {!hasExposure&&<p className="text-xs mb-2" style={{color:C.gray}}>Enter Existing Total EMI or Existing Loan Amount above to enable selection</p>}
-          <PillMultiSelect options={masters.existingLoanTypes} selected={form.existingLoanTypesNpa} disabled={!hasExposure}
-            onChange={vals=>setForm(p=>({...p,existingLoanTypesNpa:vals, existingLoanTypesNpaOther:vals.includes(OTHER_OPTION)?p.existingLoanTypesNpaOther:[]}))}
-            color={C.navy}/>
-
-          {hasExposure&&form.existingLoanTypesNpa.includes(OTHER_OPTION)&&(
-            <OtherOptionList label="Other Existing Loan Types (NPA)" placeholder="Enter Other Loan Type"
-              items={form.existingLoanTypesNpaOther} onAdd={addOtherLoanTypeNpa} onRemove={removeOtherLoanTypeNpa} color={C.navy} existingOptions={masters.existingLoanTypes}/>
-          )}
-        </div>
-
-        <div className="mb-5">
-          <FieldLabel label="Existing Loan Bank's Name (Non NPA)"/>
-          {!hasExposure&&<p className="text-xs mb-2" style={{color:C.gray}}>Enter Existing Total EMI or Existing Loan Amount above to enable selection</p>}
-          <PillMultiSelect options={masters.banks} selected={form.existingBanksNonNpa} disabled={!hasExposure}
-            onChange={vals=>setForm(p=>({...p,existingBanksNonNpa:vals, existingBanksNonNpaOther:vals.includes(OTHER_OPTION)?p.existingBanksNonNpaOther:[]}))}
-            color={C.teal}/>
-
-          {hasExposure&&form.existingBanksNonNpa.includes(OTHER_OPTION)&&(
-            <OtherOptionList label="Other Existing Loan Bank Name (Non NPA)" placeholder="Enter Other Bank Name"
-              items={form.existingBanksNonNpaOther} onAdd={addOtherBankNonNpa} onRemove={removeOtherBankNonNpa} color={C.teal} existingOptions={masters.banks}/>
-          )}
-        </div>
-
-        <div>
-          <FieldLabel label="Existing Loan Types (Non NPA)"/>
-          {!hasExposure&&<p className="text-xs mb-2" style={{color:C.gray}}>Enter Existing Total EMI or Existing Loan Amount above to enable selection</p>}
-          <PillMultiSelect options={masters.existingLoanTypes} selected={form.existingLoanTypesNonNpa} disabled={!hasExposure}
-            onChange={vals=>setForm(p=>({...p,existingLoanTypesNonNpa:vals, existingLoanTypesNonNpaOther:vals.includes(OTHER_OPTION)?p.existingLoanTypesNonNpaOther:[]}))}
-            color={C.navy}/>
-
-          {hasExposure&&form.existingLoanTypesNonNpa.includes(OTHER_OPTION)&&(
-            <OtherOptionList label="Other Existing Loan Types (Non NPA)" placeholder="Enter Other Loan Type"
-              items={form.existingLoanTypesNonNpaOther} onAdd={addOtherLoanTypeNonNpa} onRemove={removeOtherLoanTypeNonNpa} color={C.navy} existingOptions={masters.existingLoanTypes}/>
-          )}
-        </div>
-      </FormCard>
-
-      {/* SETTLEMENT REQUIREMENTS */}
-      <FormCard title="New Loan Requirements" subtitle="How much do you need and for how long?">
-        <div className={FORM.grid}>
-          <div id="loanAmount"><FieldLabel label="Required Loan Amount" required/>
-            <AmountField value={form.loanAmount===0?"":String(form.loanAmount)} onChange={v=>set("loanAmount",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.loanAmount}/>
+            {hasExposure && form.existingLoanTypesNonNpa.includes(OTHER_OPTION) && (
+              <OtherOptionList
+                label="Other Existing Loan Types (Non NPA)"
+                placeholder="Enter Other Loan Type"
+                items={form.existingLoanTypesNonNpaOther}
+                onAdd={addOtherLoanTypeNonNpa}
+                onRemove={removeOtherLoanTypeNonNpa}
+                color={C.navy}
+                existingOptions={masters.existingLoanTypes}
+              />
+            )}
           </div>
-          <TenureYearsField
-            id="loanTenureYears" label="Required Tenure (in years)"
-            value={form.loanTenureYears} onChange={v=>set("loanTenureYears",v)}
-            customValue={form.loanTenureYearsCustom} onCustomChange={v=>set("loanTenureYearsCustom",v)}
-            options={masters.npaTenureYears} maxYears={NPA_MAX_TENURE_YEARS} err={errors.loanTenureYears} customErr={errors.loanTenureYearsCustom}
-          />
-          <SelectWithOther
-            id="collateralPropertyType" label="Collateral Property Type" required
-            value={form.collateralPropertyType} onChange={v=>{
-              set("collateralPropertyType",v);
-              if(v!==OTHER_OPTION) set("collateralPropertyTypeOther","");
-            }} options={masters.collateralPropertyTypes} err={errors.collateralPropertyType}
-            otherId="collateralPropertyTypeOther" otherLabel="Mention Collateral Property Type"
-            otherValue={form.collateralPropertyTypeOther} onOtherChange={v=>set("collateralPropertyTypeOther",v)}
-            otherPlaceholder="Enter property type" otherErr={errors.collateralPropertyTypeOther}
-          />
-          <div id="collateralPropertyMarketValue"><FieldLabel label="Collateral Property Market Value (Approx)" required/>
-            <AmountField value={form.collateralPropertyMarketValue===0?"":String(form.collateralPropertyMarketValue)} onChange={v=>set("collateralPropertyMarketValue",parseInt(v)||0)} placeholder="Enter Amount In INR" err={errors.collateralPropertyMarketValue}/>
-          </div>
-          <div id="collateralPropertyAge"><FieldLabel label="Collateral Property Age (in years)" required/>
-            <TextField type="number" value={form.collateralPropertyAge} onChange={v=>set("collateralPropertyAge",v.replace(/\D/g,""))}
-              placeholder="In Years" err={errors.collateralPropertyAge}/>
-          </div>
-          <PincodeInputField
-            id="collateralPropertyPincode" label="Collateral Property Pincode"
-            value={form.collateralPropertyPincode} onChange={v=>set("collateralPropertyPincode",v)}
- onResolved={r=>onPincodeResolved("collateralProperty",r)} err={errors.collateralPropertyPincode}
-          />
-          <div id="collateralPropertyState"><FieldLabel label="Collateral Property State" required/>
-            <SelectField value={form.collateralPropertyState} onChange={v=>{
-              set("collateralPropertyState",v); set("collateralPropertyCity",""); loadCities(v);
-            }} options={masters.states} placeholder="Select" err={errors.collateralPropertyState}/>
-          </div>
-          <div id="collateralPropertyCity"><FieldLabel label="Collateral Property City" required/>
-            <SelectField value={form.collateralPropertyCity} onChange={v=>set("collateralPropertyCity",v)}
-              options={collateralPropertyCityOptions} placeholder={form.collateralPropertyState?"Select city":"Select state first"} disabled={!form.collateralPropertyState} err={errors.collateralPropertyCity}/>
-          </div>
-        </div>
-      </FormCard>
-
-      {/* INCOME DETAILS */}
-            <FormCard title="Income Details" subtitle="Tell us about your employment and income">
-        <IncomeDetailsSection
-          form={form}
-          errors={errors}
-          set={set}
-          masters={masters}
-          employmentTypeOptions={employmentTypeOptions}
-          onEmploymentTypeChange={setEmploymentType}
-          onClearTransactionBanks={() => setForm(p => ({ ...p, transactionBanks: [] }))}
-          transactionBankOptions={transactionBankOptions}
-          addTransactionBank={addTransactionBank}
-          removeTransactionBank={removeTransactionBank}
-          datePickerPortalId="npa-business-established-datepicker-portal"
-          loadCities={loadCities}
-          onPincodeResolved={r => onPincodeResolved("business", r)}
-        />
-      </FormCard>
-
-      <PersonalDetailsSection form={form} set={(key, value) => set(key, value)} errors={errors}
-        onPincodeResolved={r=>onPincodeResolved("residence",r)}
-        states={masters.states} residenceStatuses={masters.residenceStatuses} loadCities={loadCities} />
-
+        </FormCard>
+      </ProductFormLayout>
     </LoanApplicationFormShell>
   );
 };
