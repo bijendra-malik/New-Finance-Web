@@ -33,6 +33,11 @@ const WorkingCapitalResult = ({ data }: { data: WcLoanOutcome }) => {
                   : undefined
               }
               empty={method.available ? undefined : unavailableCopy(method.key)}
+              inputs={
+                method.key === "gap"
+                  ? ["Eligible Current Assets Value", "Current liabilities", "Existing working capital loans (optional)"]
+                  : ["Annual business turnover", "Existing working capital loans (optional)"]
+              }
             />
           );
         })}

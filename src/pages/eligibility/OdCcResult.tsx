@@ -26,6 +26,7 @@ const OdCcResult = ({ data }: { data: WcLimitBreakdown }) => {
                 ? { label: "Higher" }
                 : undefined
           }
+          inputs={["Annual business turnover"]}
         />
         <MethodCard
           icon={Warehouse}
@@ -40,6 +41,7 @@ const OdCcResult = ({ data }: { data: WcLimitBreakdown }) => {
               : undefined
           }
           empty={hasBalanceSheet ? undefined : "Add stock and receivables to assess drawing power."}
+          inputs={["Stock / inventory", "Payments due from customers", "Other short-term liabilities"]}
         />
       </div>
 

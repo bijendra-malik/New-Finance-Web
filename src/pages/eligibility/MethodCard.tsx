@@ -14,6 +14,7 @@ const MethodCard = ({
   badge,
   empty,
   highlight = false,
+  inputs,
 }: {
   icon?: ComponentType<{ className?: string; strokeWidth?: number }>;
   title: string;
@@ -21,6 +22,7 @@ const MethodCard = ({
   badge?: MethodBadge;
   empty?: string;
   highlight?: boolean;
+  inputs?: readonly string[];
 }) => (
   <article
     className={`flex flex-col rounded-xl border bg-white p-4 ${
@@ -58,6 +60,12 @@ const MethodCard = ({
           </span>
         )}
       </div>
+    )}
+
+    {inputs && inputs.length > 0 && (
+      <p className="mt-auto pt-2.5 text-[11px] leading-4 text-slate-400">
+        <span className="font-semibold text-slate-500">Uses:</span> {inputs.join(" · ")}
+      </p>
     )}
   </article>
 );
