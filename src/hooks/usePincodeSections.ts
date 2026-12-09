@@ -16,7 +16,7 @@ const PINCODE_SECTIONS = {
   parent:             { pincodeKey: "parentPincode",             stateKey: "parentState",             cityKey: "parentCity" },
 } as const;
 
-type PincodeSectionName = keyof typeof PINCODE_SECTIONS;
+export type PincodeSectionName = keyof typeof PINCODE_SECTIONS;
 
 interface UsePincodeSectionsArgs {
   set: (key: string, value: string) => void;
