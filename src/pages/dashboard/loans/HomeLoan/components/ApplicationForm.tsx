@@ -116,6 +116,8 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         email: form.email,
         dob: new Date(form.dob).toISOString(),
         panNumber: form.panNumber.toUpperCase(),
+        coApplicantIncome: parseInt(form.coApplicantIncome) || 0,
+        coApplicantEmi: parseInt(form.coApplicantEmi) || 0,
         state: form.state,
         city: form.city,
         pincode: form.pincode,
