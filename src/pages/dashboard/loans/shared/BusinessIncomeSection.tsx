@@ -254,14 +254,6 @@ const BusinessIncomeSection = <TForm extends BaseFormState & EmploymentFormValue
             err={errors.lastYearTurnover}
           />
         </div>
-        <div id="last2YearsTurnover">
-          <FieldLabel label="Last (2 Years old) Turnover" />
-          <AmountField
-            value={form.last2YearsTurnover === 0 ? "" : String(form.last2YearsTurnover)}
-            onChange={(value) => set("last2YearsTurnover", parseInt(value) || 0)}
-            placeholder="Enter Amount In INR"
-          />
-        </div>
         <div id="lastYearNetIncome">
           <FieldLabel label="Last Year Net Income" required />
           <AmountField
@@ -269,6 +261,14 @@ const BusinessIncomeSection = <TForm extends BaseFormState & EmploymentFormValue
             onChange={(value) => set("lastYearNetIncome", parseInt(value) || 0)}
             placeholder="Enter Amount In INR"
             err={errors.lastYearNetIncome}
+          />
+        </div>
+        <div id="last2YearsTurnover">
+          <FieldLabel label="Last (2 Years old) Turnover" />
+          <AmountField
+            value={form.last2YearsTurnover === 0 ? "" : String(form.last2YearsTurnover)}
+            onChange={(value) => set("last2YearsTurnover", parseInt(value) || 0)}
+            placeholder="Enter Amount In INR"
           />
         </div>
         <div id="last2YearsNetIncome">
