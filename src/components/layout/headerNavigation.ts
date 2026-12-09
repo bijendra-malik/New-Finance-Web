@@ -34,7 +34,7 @@ export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Loan Product", dropdown: "loans", href: "", match: "/showdetails" },
   { label: "EMI Calculator", href: "/emi-calculator" },
-  { label: "Loan Eligibility", dropdown: "eligibility", href: DEFAULT_ELIGIBILITY_PATH, match: "/eligibility-calculator" },
+  { label: "Check Loan Eligibility", dropdown: "eligibility", href: DEFAULT_ELIGIBILITY_PATH, match: "/eligibility-calculator" },
   { label: "Contact Us", href: "/contact" },
   { label: "Be a Franchisee", href: "/franchise" },
 ];
