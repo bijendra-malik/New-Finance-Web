@@ -1,6 +1,11 @@
-import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
+import {
+  LegalBullets as Bullets,
+  LegalContactTable,
+  LegalSection as Section,
+  LegalSubHeading as SubHeading,
+} from "../components/common/LegalPageParts";
 import {
   COMPANY_LEGAL_NAME,
   EMAIL_CONTACT,
@@ -10,14 +15,6 @@ import {
   PHONE_MOBILE,
 } from "../constants/contact";
 import useSEO from "../hooks/useSEO";
-
-/**
- * Privacy Policy — based on the policy published at
- * indexiafinance.com/privacy-policy, updated to describe the information the
- * loan, eligibility and franchise flows on this site actually collect, the
- * browser storage the site uses, and the rights available under the Digital
- * Personal Data Protection Act, 2023.
- */
 
 const LAST_UPDATED = "3 November 2026";
 
@@ -177,25 +174,6 @@ const RIGHTS_POINTS = [
   "Raise a grievance about how we have handled your data and receive a response.",
   "Nominate another person to exercise your rights in the event of your death or incapacity.",
 ];
-
-const Section = ({ id, title, children }: { id?: string; title: string; children: ReactNode }) => (
-  <section id={id} className="mt-10 scroll-mt-28 border-t border-slate-200 pt-6">
-    <h3 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900">{title}</h3>
-    <div className="space-y-3 text-sm leading-7 text-gray-600 md:text-[15px]">{children}</div>
-  </section>
-);
-
-const SubHeading = ({ children }: { children: ReactNode }) => (
-  <h4 className="pt-2 text-base font-bold text-slate-800">{children}</h4>
-);
-
-const Bullets = ({ items }: { items: readonly string[] }) => (
-  <ul className="list-disc space-y-1.5 pl-5">
-    {items.map((item, index) => (
-      <li key={index}>{item}</li>
-    ))}
-  </ul>
-);
 
 const PrivacyPolicyPage = () => {
   useSEO({
@@ -531,22 +509,7 @@ const PrivacyPolicyPage = () => {
               information we hold about you, you may contact us using the information
               below:
             </p>
-            <dl
-              className="mt-2 overflow-hidden rounded-2xl"
-              style={{ border: "1px solid rgba(6,106,156,0.12)" }}
-            >
-              {CONTACT_INFO.map(([label, value]) => (
-                <div
-                  key={label}
-                  className="grid grid-cols-1 gap-0.5 border-b border-slate-100 px-5 py-3 last:border-b-0 sm:grid-cols-[200px_1fr] sm:gap-4"
-                >
-                  <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-(--brand-navy)">
-                    {label}
-                  </dt>
-                  <dd className="text-sm text-gray-600">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <LegalContactTable items={CONTACT_INFO} />
           </Section>
         </div>
       </div>
