@@ -12,10 +12,7 @@ import { employmentPayload, type EmploymentFormValues } from "../../../../../com
 import {
   AmountField,
   FieldLabel,
-  PincodeInputField,
-  SelectField,
   SelectWithOther,
-  TextField,
 } from "../../../../../components/form/FormControls";
 import { stripOther } from "../../../../../utils/validation";
 import { buildProductSections } from "./receiptSections";
@@ -24,6 +21,7 @@ import type { CommercialPurchaseApplication } from "../../../../../api/loanAppli
 import ProductFormLayout from "../../shared/ProductFormLayout";
 import { initialBaseForm, initialEmploymentFields, type BaseFormState } from "../../shared/baseFormState";
 import { useProductFormState } from "../../shared/useProductFormState";
+import BuyingPropertyLocationFields from "../../shared/BuyingPropertyLocationFields";
 
 // Local type — no backend yet, this is purely the shape used to render the UI success state Type lives in the API layer (aligned with the backend's CommercialPurchase document); re-exported so the dashboard and LoanStatus imports keep working unchanged.
 export type { CommercialPurchaseApplication } from "../../../../../api/loanApplications";
@@ -187,49 +185,28 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
                   err={errors.buyingPropertyMarketValue}
                 />
               </div>
-              <div id="buyingPropertyAge">
-                <FieldLabel label="Buying Property Age" required />
-                <TextField
-                  type="number"
-                  value={form.buyingPropertyAge}
-                  onChange={(value) => set("buyingPropertyAge", value.replace(/\D/g, ""))}
-                  placeholder="In Years"
-                  err={errors.buyingPropertyAge}
-                />
-              </div>
-              <PincodeInputField
-                id="buyingPropertyPincode"
-                label="Buying Property Pincode"
-                value={form.buyingPropertyPincode}
-                onChange={(value) => set("buyingPropertyPincode", value)}
-                onResolved={(result) => onPincodeResolved("buyingProperty", result)}
-                err={errors.buyingPropertyPincode}
+                            <BuyingPropertyLocationFields
+                age={form.buyingPropertyAge}
+                onAgeChange={(value) => set("buyingPropertyAge", value)}
+                ageError={errors.buyingPropertyAge}
+                agePlaceholder="In Years"
+                pincode={form.buyingPropertyPincode}
+                onPincodeChange={(value) => set("buyingPropertyPincode", value)}
+                onPincodeResolved={(result) => onPincodeResolved("buyingProperty", result)}
+                pincodeError={errors.buyingPropertyPincode}
+                state={form.buyingPropertyState}
+                onStateChange={(value) => {
+                  set("buyingPropertyState", value);
+                  set("buyingPropertyCity", "");
+                  loadCities(value);
+                }}
+                stateError={errors.buyingPropertyState}
+                stateOptions={masters.states}
+                city={form.buyingPropertyCity}
+                onCityChange={(value) => set("buyingPropertyCity", value)}
+                cityOptions={buyingPropertyCityOptions}
+                cityError={errors.buyingPropertyCity}
               />
-              <div id="buyingPropertyState">
-                <FieldLabel label="Buying Property State" required />
-                <SelectField
-                  value={form.buyingPropertyState}
-                  onChange={(value) => {
-                    set("buyingPropertyState", value);
-                    set("buyingPropertyCity", "");
-                    loadCities(value);
-                  }}
-                  options={masters.states}
-                  placeholder="Select"
-                  err={errors.buyingPropertyState}
-                />
-              </div>
-              <div id="buyingPropertyCity">
-                <FieldLabel label="Buying Property City" required />
-                <SelectField
-                  value={form.buyingPropertyCity}
-                  onChange={(value) => set("buyingPropertyCity", value)}
-                  options={buyingPropertyCityOptions}
-                  placeholder={form.buyingPropertyState ? "Select city" : "Select state first"}
-                  disabled={!form.buyingPropertyState}
-                  err={errors.buyingPropertyCity}
-                />
-              </div>
             </>
           ),
         }}
