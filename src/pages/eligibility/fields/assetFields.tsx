@@ -3,6 +3,7 @@ import { type ProductSpec } from "../models";
 import { AmountField, FieldLabel, FieldError } from "../fieldControls";
 import { CARATS, OCCUPATIONS, fieldClass, incomeCopyFor, incomeIsAnnual } from "../formState";
 import OccupationFilter from "./OccupationFilter";
+import CoApplicantFields from "./coApplicantFields";
 
 interface Props {
   product: ProductSpec;
@@ -15,11 +16,6 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
   <>
     {product.family === "gold" && (
       <div className="space-y-5">
-        <OccupationFilter
-          value={form.occupation}
-          options={OCCUPATIONS}
-          onChange={(next) => set("occupation", next)}
-        />
         <div>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Gold purity</p>
           <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
@@ -69,6 +65,13 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <OccupationFilter
+              value={form.occupation}
+              options={OCCUPATIONS}
+              onChange={(next) => set("occupation", next)}
+            />
+          </div>
           <AmountField
             id="elig-gold-income"
             label={incomeCopyFor(form.occupation).label}
@@ -90,16 +93,23 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
+
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="coApplicantIncome"
+          id="elig-gold-coapplicant"
+          incomeLabel="Monthly Net Income"
+          incomeHint="Net Income After Tax Deductions"
+          emiLabel="Total Existing Monthly EMI"
+          emiHint="Counted At Credit Assessment"
+          errors={errors}
+        />
       </div>
     )}
 
     {product.family === "share" && (
       <div className="space-y-5">
-        <OccupationFilter
-          value={form.occupation}
-          options={OCCUPATIONS}
-          onChange={(next) => set("occupation", next)}
-        />
         <div className="grid gap-4 sm:grid-cols-2">
           <AmountField
             id="elig-share-value"
@@ -121,6 +131,13 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <OccupationFilter
+              value={form.occupation}
+              options={OCCUPATIONS}
+              onChange={(next) => set("occupation", next)}
+            />
+          </div>
           <AmountField
             id="elig-share-income"
             label={incomeCopyFor(form.occupation).label}
@@ -142,6 +159,18 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             required
           />
         </div>
+
+        <CoApplicantFields
+          form={form}
+          set={set}
+          incomeField="coApplicantIncome"
+          id="elig-share-coapplicant"
+          incomeLabel="Monthly Net Income"
+          incomeHint="Net Income After Tax Deductions"
+          emiLabel="Total Existing Monthly EMI"
+          emiHint="Counted At Credit Assessment"
+          errors={errors}
+        />
       </div>
     )}
 

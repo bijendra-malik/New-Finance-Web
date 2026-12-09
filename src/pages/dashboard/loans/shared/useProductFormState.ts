@@ -9,7 +9,7 @@ import {
 } from "../../../../components/form/employmentForm";
 import type { SubmittedApplication } from "../../../../components/form/LoanApplicationFormShell";
 import { usePincodeSections, type PincodeSectionName } from "../../../../hooks/usePincodeSections";
-import { validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../utils/validation";
+import { validateCoApplicant, validateLoanAmount, validatePersonalDetails, validateTenure } from "../../../../utils/validation";
 import {
   MULTIPLE_TRANSACTION_BANKS,
   OTHER_OPTION,
@@ -25,9 +25,7 @@ import {
 interface UseProductFormStateArgs<TApplication extends SubmittedApplication, TForm extends BaseFormState & EmploymentFormValues> {
   form: TForm;
   setForm: Dispatch<SetStateAction<TForm>>;
-  /** Omit for products without a loan amount (for example a credit card). */
   amountRange?: LoanAmountRange;
-  /** Omit for products without a tenure field. */
   maxTenureYears?: number;
   minTenureYears?: number;
   sections: readonly PincodeSectionName[];
@@ -35,22 +33,16 @@ interface UseProductFormStateArgs<TApplication extends SubmittedApplication, TFo
   banks: readonly string[];
   submit: () => Promise<TApplication>;
   onSubmit?: (id: string, app: TApplication) => void;
-  /** "full" also validates the self-employed branches; "salaried" only the salaried ones; "none" skips. */
   employmentValidation?: "full" | "salaried" | "none";
-  /** Clear the business-place fields too when the employment type changes. */
   includeBusinessLocation?: boolean;
-  /** Clear hidden branch-field errors when the employment type changes (default true). */
   untouchEmploymentFields?: boolean;
-  /** Passed through to the shared personal-details validation, or false to skip it. */
   personalValidation?: { minAge?: number; maxAge?: number; panExample?: boolean } | false;
-  /** Skip the 70% FOIR rule in the salaried validation (default true). */
   foirCheck?: boolean;
-  /** Exposure pill state comes from these lists instead of the standard ones. */
+  coApplicant?: boolean;
   exposureSelection?: {
     banks: (readonly string[] | undefined)[];
     loanTypes: (readonly string[] | undefined)[];
   };
-  /** Product-specific rules, merged after the shared ones. */
   validateProduct?: (draft: TForm, errors: Partial<Record<keyof TForm, string>>) => void;
 }
 
@@ -73,6 +65,7 @@ export const useProductFormState = <
   untouchEmploymentFields = true,
   personalValidation,
   foirCheck = true,
+  coApplicant = false,
   exposureSelection,
   validateProduct,
 }: UseProductFormStateArgs<TApplication, TForm>) => {
@@ -103,6 +96,7 @@ export const useProductFormState = <
     }
 
     if (personalValidation !== false) validatePersonalDetails(draft, errors, personalValidation);
+    if (coApplicant) validateCoApplicant(draft, errors);
     Object.assign(errors, mismatchErrors(draft));
     validateProduct?.(draft, errors);
     return errors;
@@ -118,7 +112,6 @@ export const useProductFormState = <
 
   const clearFields = includeBusinessLocation ? EMPLOYMENT_BRANCH_FIELDS_WITH_PLACE : EMPLOYMENT_BRANCH_FIELDS;
 
-  // Loose setter for shared sections, which address fields by string key.
   const setField = (key: string, value: string | number | string[]) => {
     setForm((previous) => ({ ...previous, [key]: value }) as TForm);
     touch(key as Extract<keyof TForm, string>);

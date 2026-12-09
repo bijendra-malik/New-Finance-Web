@@ -90,6 +90,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
     sections: ["residence", "business", "buyingProperty"],
     loadCities,
     banks: masters.banks,
+    coApplicant: true,
     includeBusinessLocation: true,
     validateProduct: (draft, errors) => {
       if (!draft.buyingPropertyType) errors.buyingPropertyType = "Buying property type is required";
@@ -249,6 +250,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       {...shellProps}
     >
       <ProductFormLayout
+        coApplicant
         form={form}
         errors={errors}
         set={set}

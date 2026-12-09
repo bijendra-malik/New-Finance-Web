@@ -55,6 +55,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
     sections: ["residence", "business", "collateralProperty"],
     loadCities,
     banks: masters.banks,
+    coApplicant: true,
     validateProduct: validateCollateralProperty,
     submit: async () => {
       const application = {
@@ -94,6 +95,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       {...shellProps}
     >
       <ProductFormLayout
+        coApplicant
         form={form}
         errors={errors}
         set={set}

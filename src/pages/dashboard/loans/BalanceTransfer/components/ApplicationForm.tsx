@@ -63,6 +63,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
     sections: ["residence", "business"],
     loadCities,
     banks: masters.banks,
+    coApplicant: true,
     includeBusinessLocation: true,
     validateProduct: (draft, errors) => {
       if (!draft.balanceTransferType) errors.balanceTransferType = "Type of balance transfer is required";
@@ -125,6 +126,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       {...shellProps}
     >
       <ProductFormLayout
+        coApplicant
         form={form}
         errors={errors}
         set={set}

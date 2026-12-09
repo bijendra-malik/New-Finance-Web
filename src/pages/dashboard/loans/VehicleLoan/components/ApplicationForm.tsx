@@ -70,6 +70,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
     sections: ["residence", "business"],
     loadCities,
     banks: masters.banks,
+    coApplicant: true,
     validateProduct: (draft, errors) => {
       if (!draft.vehicleType) errors.vehicleType = "Vehicle type is required";
       if (!draft.transmissionType) errors.transmissionType = "Transmission type is required";
@@ -141,6 +142,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
       {...shellProps}
     >
       <ProductFormLayout
+        coApplicant
         form={form}
         errors={errors}
         set={set}

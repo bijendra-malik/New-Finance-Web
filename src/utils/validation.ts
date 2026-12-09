@@ -85,6 +85,45 @@ interface PersonalDetailsOptions {
   panExample?: boolean;
 }
 
+/** Co-applicant identity details. Every field is required. */
+export const validateCoApplicant = (
+  draft: {
+    coApplicantFullName: string;
+    coApplicantMobile: string;
+    coApplicantEmail: string;
+    coApplicantDob: string;
+    coApplicantPan: string;
+    coApplicantIncome: string;
+    coApplicantEmi: string;
+  },
+  e: Partial<Record<string, string>>,
+): void => {
+  if (!draft.coApplicantFullName.trim()) e.coApplicantFullName = "Co-applicant name is required";
+  else if (!NAME_REGEX.test(draft.coApplicantFullName.trim()))
+    e.coApplicantFullName = "Name must be at least 2 characters and contain only letters, spaces, dots or hyphens";
+  if (!draft.coApplicantMobile.trim()) e.coApplicantMobile = "Co-applicant mobile is required";
+  else if (!MOBILE_REGEX.test(draft.coApplicantMobile))
+    e.coApplicantMobile = "Enter a valid 10-digit mobile number";
+  if (!draft.coApplicantEmail.trim()) e.coApplicantEmail = "Co-applicant email is required";
+  else if (!EMAIL_REGEX.test(draft.coApplicantEmail)) e.coApplicantEmail = "Enter valid email";
+  if (!draft.coApplicantDob) e.coApplicantDob = "Co-applicant date of birth is required";
+  else {
+    const dobDate = new Date(draft.coApplicantDob + "T00:00:00");
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (dobDate > today) e.coApplicantDob = "Date of birth cannot be in the future";
+    else if (dobDate > new Date(today.getFullYear() - 18, today.getMonth(), today.getDate()))
+      e.coApplicantDob = "The co-applicant must be at least 18 years old";
+  }
+  if (!draft.coApplicantPan.trim()) e.coApplicantPan = "Co-applicant PAN is required";
+  else if (!PAN_REGEX.test(draft.coApplicantPan.toUpperCase())) e.coApplicantPan = "Invalid PAN format";
+  const coIncome = Number(draft.coApplicantIncome.replace(/\D/g, ""));
+  if (!draft.coApplicantIncome.trim()) e.coApplicantIncome = "Co-applicant income is required";
+  else if (!Number.isFinite(coIncome) || coIncome <= 0)
+    e.coApplicantIncome = "Enter the co-applicant's monthly net income";
+  if (!draft.coApplicantEmi.trim()) e.coApplicantEmi = "Co-applicant EMI is required (enter 0 if none)";
+};
+
 export const validatePersonalDetails = (
   draft: PersonalDetailsDraft,
   e: Partial<Record<string, string>>,

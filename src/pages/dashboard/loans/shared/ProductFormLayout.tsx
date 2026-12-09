@@ -13,6 +13,7 @@ import {
 } from "../../../../components/form/FormControls";
 import { ExistingLoanExposureSection } from "../../../../components/form/ExistingLoanExposureSection";
 import { PersonalDetailsSection } from "../../../../components/form/PersonalDetailsSection";
+import CoApplicantDetailsSection from "../../../../components/form/CoApplicantDetailsSection";
 import IncomeDetailsSection from "../../../../components/form/IncomeDetailsSection";
 import type { EmploymentFormValues } from "../../../../components/form/employmentForm";
 import type { BaseFormState } from "./baseFormState";
@@ -75,6 +76,7 @@ interface ProductFormLayoutProps<TForm extends BaseFormState & EmploymentFormVal
     panLabel?: string;
     panRequired?: boolean;
   };
+  coApplicant?: boolean;
   extra?: ReactNode;
 }
 
@@ -99,6 +101,7 @@ const ProductFormLayout = <TForm extends BaseFormState & EmploymentFormValues>({
   income,
   exposure = {},
   personal = {},
+  coApplicant = false,
   extra,
 }: ProductFormLayoutProps<TForm>) => (
   <>
@@ -282,6 +285,10 @@ const ProductFormLayout = <TForm extends BaseFormState & EmploymentFormValues>({
       panLabel={personal.panLabel}
       panRequired={personal.panRequired}
     />
+
+    {coApplicant && (
+      <CoApplicantDetailsSection form={form} set={set} errors={errors} />
+    )}
 
     {extra}
   </>

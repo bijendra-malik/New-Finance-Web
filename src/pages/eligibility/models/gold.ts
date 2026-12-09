@@ -12,13 +12,15 @@ interface GoldInput {
   months: number;
   monthlyIncome: number;
   existingEmi: number;
+  coApplicantIncome?: number;
+  coApplicantEmi?: number;
   creditScore?: number;
 }
 
 export const goldEligibility = (input: GoldInput): EligibilityOutcome => {
   const { product, grams, ratePerGram } = input;
-  const income = Math.max(0, input.monthlyIncome);
-  const existing = Math.max(0, input.existingEmi);
+  const income = Math.max(0, input.monthlyIncome) + Math.max(0, input.coApplicantIncome ?? 0);
+  const existing = Math.max(0, input.existingEmi) + Math.max(0, input.coApplicantEmi ?? 0);
   const refusal = creditRefusal(input.creditScore, "Indicative gold loan");
   if (refusal) return refusal;
   const roi = input.roi && input.roi > 0 ? input.roi : product.roi;

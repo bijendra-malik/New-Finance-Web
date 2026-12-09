@@ -120,6 +120,8 @@ export const computeOutcome = (input: AssessmentInput): EligibilityOutcome => {
       months: tenureMonths,
       monthlyIncome: applicantIncomeMonthly,
       existingEmi: num(form.existingEmi),
+      coApplicantIncome: input.coApplicantIncomeMonthly,
+      coApplicantEmi: num(form.coApplicantEmi),
       creditScore: num(form.creditScore),
     });
   }
@@ -144,6 +146,8 @@ export const computeOutcome = (input: AssessmentInput): EligibilityOutcome => {
       marketValue: num(form.shareValue),
       monthlyIncome: applicantIncomeMonthly,
       existingEmi: num(form.existingEmi),
+      coApplicantIncome: input.coApplicantIncomeMonthly,
+      coApplicantEmi: num(form.coApplicantEmi),
       months: tenureMonths,
       creditScore: num(form.creditScore),
       existingExposure: num(form.shareExposure),

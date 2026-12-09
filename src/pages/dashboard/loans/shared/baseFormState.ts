@@ -31,7 +31,21 @@ export interface ExposureFields {
   existingLoanTypesOther: string[];
 }
 
-export type BaseFormState = IdentityFields & ResidenceFields & LoanRequirementFields & ExposureFields;
+export interface CoApplicantFields {
+  coApplicantFullName: string;
+  coApplicantMobile: string;
+  coApplicantEmail: string;
+  coApplicantDob: string;
+  coApplicantPan: string;
+  coApplicantIncome: string;
+  coApplicantEmi: string;
+}
+
+export type BaseFormState = IdentityFields &
+  ResidenceFields &
+  LoanRequirementFields &
+  ExposureFields &
+  CoApplicantFields;
 
 /** Employment inputs that must be cleared when the employment type changes. */
 export const EMPLOYMENT_BRANCH_FIELDS = [
@@ -116,4 +130,11 @@ export const initialBaseForm = (
   existingBanksOther: [],
   existingLoanTypes: [],
   existingLoanTypesOther: [],
+  coApplicantFullName: "",
+  coApplicantMobile: "",
+  coApplicantEmail: "",
+  coApplicantDob: "",
+  coApplicantPan: "",
+  coApplicantIncome: "",
+  coApplicantEmi: "",
 });
