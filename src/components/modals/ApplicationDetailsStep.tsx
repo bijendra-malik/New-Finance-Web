@@ -59,18 +59,6 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
 
   return (
     <form onSubmit={handleDetailsSubmit} onKeyDown={advanceOnEnter} className="space-y-3" noValidate>
-      {/* Product selected on the home page — a sign-in has none. */}
-      {!isLoginMode && (
-        <div className="rounded-xl border border-(--brand-teal)/30 bg-(--brand-teal-14) px-4 py-2.5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Product</p>
-          <p className="mt-0.5 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <svg className="h-4 w-4 shrink-0 text-(--brand-teal)" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            {productName}
-          </p>
-        </div>
-      )}
 
       {/* Applicant details — email and mobile each verify on the spot */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">

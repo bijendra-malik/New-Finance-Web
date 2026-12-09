@@ -266,13 +266,6 @@ const CustomerStatusLookup = () => {
       </div>
 
       <div className="mt-6 space-y-4">
-        {/* Search mode — always present so the row switcher keeps its shape */}
-        <div className="flex items-center justify-center gap-1 text-[11.5px] text-slate-500">
-          <span className="text-(--brand-navy) font-semibold">Search by</span>
-          <span aria-hidden="true">·</span>
-          <span>customer ID, PAN and mobile</span>
-        </div>
-
         {stage === "details" ? (
           <form onSubmit={handleDetailsSubmit} noValidate className="mt-5 space-y-4">
             <Field id="customer-id" label="Customer ID" required error={errors.customerId}>
@@ -345,26 +338,6 @@ const CustomerStatusLookup = () => {
             onChangeDetails={changeDetails}
           />
         )}
-
-        {/* Footer actions */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
-          <button
-            type="button"
-            onClick={startOver}
-            disabled={busy}
-            className="cursor-pointer rounded font-semibold text-(--brand-navy) hover:underline disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-(--brand-navy-44)"
-          >
-            Clear details
-          </button>
-          <div className="flex gap-3 text-slate-500">
-            <a
-              href="/franchise-application-status"
-              className="font-semibold text-(--brand-navy) hover:underline"
-            >
-              Franchisee application status
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

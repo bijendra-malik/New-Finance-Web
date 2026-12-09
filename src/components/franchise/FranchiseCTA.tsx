@@ -1,20 +1,10 @@
-import { Link } from "react-router-dom";
 import FranchiseIcon from "./FranchiseIcon";
-import useFranchisorLoginAccess from "../../hooks/useFranchisorLoginAccess";
 
 interface FranchiseCTAProps {
-  /** Opens the Franchisee application popup. */
   onApply: () => void;
 }
 
-/**
- * Closing band — the way to start: apply. It carries no figures and no
- * disclaimer of its own, since the plans and payout sections above already
- * state them.
- */
 const FranchiseCTA = ({ onApply }: FranchiseCTAProps) => {
-  // Franchisee login is disabled (greyed out) for signed-out visitors.
-  const franchiseeLoginEnabled = useFranchisorLoginAccess();
   return (
   <section
     id="become-a-franchisor"
@@ -51,27 +41,6 @@ const FranchiseCTA = ({ onApply }: FranchiseCTAProps) => {
           Apply for a Franchisee
         </button>
       </div>
-
-      {/* The return path for partners who already hold an agreement. */}
-      <p className="mx-auto mt-8 text-[12.5px] text-white/60">
-        Already a Franchisee?{" "}
-        {franchiseeLoginEnabled ? (
-          <Link
-            to="/franchise-login"
-            className="font-bold text-(--brand-yellow) underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-white/40"
-          >
-            Franchisee Login →
-          </Link>
-        ) : (
-          <span
-            aria-disabled="true"
-            title="Sign in to access the Franchisee portal"
-            className="cursor-not-allowed font-bold text-white/45"
-          >
-            Franchisee Login — sign in first
-          </span>
-        )}
-      </p>
     </div>
   </section>
   );

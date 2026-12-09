@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Button from "../ui/Button";
-import useFranchisorLoginAccess from "../../hooks/useFranchisorLoginAccess";
 import FranchiseIcon from "./FranchiseIcon";
 
 interface FranchiseHeroProps {
@@ -9,7 +8,6 @@ interface FranchiseHeroProps {
 }
 
 const FranchiseHero = ({ onApply }: FranchiseHeroProps) => {
-  const franchiseeLoginEnabled = useFranchisorLoginAccess();
   return (
     <section
       className="franchise-hero relative mt-(--header-h) flex w-full items-center overflow-hidden px-6 py-9 md:px-8 md:py-11"
@@ -63,42 +61,6 @@ const FranchiseHero = ({ onApply }: FranchiseHeroProps) => {
               Talk to Our Team
             </Link>
 
-            <div className="mt-1 space-y-1.5 border-t border-white/15 pt-3 text-[12px] text-white/55">
-              <p className="flex items-start gap-1.5">
-                <FranchiseIcon name="lock" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/45" />
-                <span>
-                  Already a Franchisee?{" "}
-                  {franchiseeLoginEnabled ? (
-                    <Link
-                      to="/franchise-login"
-                      className="font-bold text-(--brand-yellow) underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-white/40"
-                    >
-                      Sign in
-                    </Link>
-                  ) : (
-                    <span
-                      aria-disabled="true"
-                      title="Sign in to access the Franchisee portal"
-                      className="cursor-not-allowed font-bold text-white/45"
-                    >
-                      Sign in first to reach your dashboard
-                    </span>
-                  )}
-                </span>
-              </p>
-              <p className="flex items-start gap-1.5">
-                <FranchiseIcon name="search" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/45" />
-                <span>
-                  Waiting for approval?{" "}
-                  <Link
-                    to="/franchise-application-status"
-                    className="font-bold text-(--brand-yellow) underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-white/40"
-                  >
-                    Check status
-                  </Link>
-                </span>
-              </p>
-            </div>
           </div>
         </div>
       </div>

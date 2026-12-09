@@ -1,6 +1,5 @@
 import { createPortal } from "react-dom";
 import Button from "../ui/Button";
-import CaptchaField from "../ui/CaptchaField";
 import ApplicationDetailsStep from "./ApplicationDetailsStep";
 import ApplicationOtpStep from "./ApplicationOtpStep";
 import { useApplicationModalForm } from "./useApplicationModalForm";
@@ -21,12 +20,6 @@ const ApplicationModal = (props: ApplicationModalProps) => {
     blockedNotice,
     setBlockedNotice,
     alreadyRegistered,
-    mobile,
-    captcha,
-    captchaOpen,
-    setCaptchaOpen,
-    captchaBusy,
-    confirmSecurityCheck,
     handleClose,
     switchMode,
   } = form;
@@ -66,9 +59,8 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                         role="tab"
                         aria-selected={mode === m}
                         onClick={() => switchMode(m)}
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/70 ${
-                          mode === m ? "bg-(--brand-teal) text-white" : "text-white/70 hover:text-white"
-                        }`}
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/70 ${mode === m ? "bg-(--brand-teal) text-white" : "text-white/70 hover:text-white"
+                          }`}
                       >
                         {label}
                       </button>
@@ -143,30 +135,26 @@ const ApplicationModal = (props: ApplicationModalProps) => {
               {blockedNotice && (
                 <div
                   role="status"
-                  className={`mb-4 rounded-xl border px-4 py-3 ${
-                    blockedNotice.kind === "rejected"
-                      ? "border-amber-200 bg-amber-50"
-                      : "border-slate-200 bg-slate-50"
-                  }`}
+                  className={`mb-4 rounded-xl border px-4 py-3 ${blockedNotice.kind === "rejected"
+                    ? "border-amber-200 bg-amber-50"
+                    : "border-slate-200 bg-slate-50"
+                    }`}
                 >
                   <p
-                    className={`text-xs font-bold uppercase tracking-wider ${
-                      blockedNotice.kind === "rejected" ? "text-amber-700" : "text-slate-500"
-                    }`}
+                    className={`text-xs font-bold uppercase tracking-wider ${blockedNotice.kind === "rejected" ? "text-amber-700" : "text-slate-500"
+                      }`}
                   >                      {blockedNotice.title}
-                    </p>
+                  </p>
                   <p
-                    className={`mt-1 text-sm leading-6 ${
-                      blockedNotice.kind === "rejected" ? "text-amber-900" : "text-slate-700"
-                    }`}
+                    className={`mt-1 text-sm leading-6 ${blockedNotice.kind === "rejected" ? "text-amber-900" : "text-slate-700"
+                      }`}
                   >
                     {blockedNotice.body}
                   </p>
                   {blockedNotice.detail && (
                     <p
-                      className={`mt-1.5 text-xs leading-5 ${
-                        blockedNotice.kind === "rejected" ? "text-amber-800" : "text-slate-500"
-                      }`}
+                      className={`mt-1.5 text-xs leading-5 ${blockedNotice.kind === "rejected" ? "text-amber-800" : "text-slate-500"
+                        }`}
                     >
                       {blockedNotice.detail}
                     </p>
@@ -238,61 +226,6 @@ const ApplicationModal = (props: ApplicationModalProps) => {
         </div>
       </div>
 
-      {/* Security check — asked after the details, before the OTP is sent. */}
-      {captchaOpen && (
-        <>
-          <div
-            className="fixed inset-0 bg-black/55 backdrop-blur-sm"
-            style={{ zIndex: 115 }}
-            onClick={() => { setCaptchaOpen(false); captcha.clearError(); captcha.clearVerification(); }}
-          />
-          <div className="fixed inset-0 flex items-center justify-center p-4" style={{ zIndex: 120 }}>
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="apply-security-check-title"
-              className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
-            >
-              <div className="px-5 pt-5">
-                <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-(--brand-navy)">
-                  Before you continue
-                </p>
-                <h3 id="apply-security-check-title" className="mt-1 text-lg font-extrabold text-slate-900">
-                  Security Check
-                </h3>
-                <p className="mt-1 text-[12.5px] leading-5 text-slate-600">
-                  Your details are filled in. Answer the question below and we will send the OTP to
-                  +91 {mobile.replace(/\D/g, "").slice(-10)}.
-                </p>
-              </div>
-
-              <div className="mt-4 px-5">
-                <CaptchaField captcha={captcha} idPrefix="apply-captcha" />
-              </div>
-
-              <div className="mt-5 flex flex-col-reverse gap-2 border-t border-slate-100 px-5 py-4 sm:flex-row sm:justify-end">
-                <button
-                  type="button"
-                  onClick={() => { setCaptchaOpen(false); captcha.clearError(); captcha.clearVerification(); }}
-                  disabled={captchaBusy}
-                  className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void confirmSecurityCheck()}
-                  disabled={captchaBusy || captcha.loading}
-                  className="cursor-pointer rounded-lg px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) disabled:cursor-not-allowed disabled:opacity-60"
-                  style={{ background: "linear-gradient(135deg, var(--brand-teal), var(--brand-navy))" }}
-                >
-                  {captchaBusy ? "Checking…" : "Continue"}
-                </button>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
     </>,
     document.body
   );

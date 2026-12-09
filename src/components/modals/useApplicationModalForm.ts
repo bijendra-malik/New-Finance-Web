@@ -148,7 +148,6 @@ export const useApplicationModalForm = ({
   const [sessionWasSignedIn, setSessionWasSignedIn] = useState(true);
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [blockedNotice, setBlockedNotice] = useState<BlockedNotice | null>(null);
-  const [captchaOpen, setCaptchaOpen] = useState(false);
   const [captchaBusy, setCaptchaBusy] = useState(false);
 
   const resetAll = () => {
@@ -178,7 +177,6 @@ export const useApplicationModalForm = ({
     setMobileOtp("");
     setMobileOtpError("");
     setMobileOtpNotice("");
-    setCaptchaOpen(false);
     setCaptchaBusy(false);
     captcha.reset();
   };
@@ -205,12 +203,6 @@ export const useApplicationModalForm = ({
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (captchaOpen) {
-        setCaptchaOpen(false);
-        captcha.clearError();
-        captcha.clearVerification();
-        return;
-      }
       handleClose();
     };
     document.addEventListener("keydown", onKeyDown);
@@ -222,7 +214,6 @@ export const useApplicationModalForm = ({
   const productKey = activeProduct?.id ?? productName;
   const loanKey = loanKeyFor(productKey);
   const isLoginMode = mode === "signin";
-  const securityVerified = captcha.verified;
 
   const formatAvailableAt = (value?: string): string => {
     if (!value) return "";
@@ -429,10 +420,6 @@ export const useApplicationModalForm = ({
       setStep("otp");
       return;
     }
-    if (!securityVerified) {
-      setCaptchaOpen(true);
-      return;
-    }
     await sendOtpCode(false);
   };
 
@@ -442,7 +429,6 @@ export const useApplicationModalForm = ({
     const problem = await captcha.verify();
     setCaptchaBusy(false);
     if (problem) return;
-    setCaptchaOpen(false);
     await sendOtpCode(false);
   };
 
@@ -451,7 +437,7 @@ export const useApplicationModalForm = ({
     setMobileOtpError("");
     setMobileOtpNotice("");
     const newNumberNotice =
-      "This number is not registered yet. Add your details and press Continue — we will verify the number then.";
+      "This number is not registered yet.";
     try {
       if (isLoginMode) {
         await sendOtpCode(true, false);
@@ -669,8 +655,6 @@ export const useApplicationModalForm = ({
     handleOtpVerify,
     handleOtpResend,
     captcha,
-    captchaOpen,
-    setCaptchaOpen,
     captchaBusy,
     confirmSecurityCheck,
     handleClose,

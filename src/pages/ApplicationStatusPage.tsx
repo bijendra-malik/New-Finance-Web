@@ -100,7 +100,7 @@ const ApplicationStatusPage = () => {
                 aria-selected={activePanel === "customer"}
                 aria-controls="customer-status-panel"
                 onClick={() => selectPanel("customer")}
-                className={`rounded-lg px-3 py-3 text-left text-[12px] font-extrabold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) ${
+                className={`rounded-lg px-3 py-3 text-[12px] font-extrabold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) ${
                   activePanel === "customer"
                     ? "bg-(--brand-navy) text-white shadow-sm"
                     : "text-slate-500 hover:bg-slate-50 hover:text-(--brand-navy)"
@@ -115,7 +115,7 @@ const ApplicationStatusPage = () => {
                 aria-selected={activePanel === "franchise"}
                 aria-controls="franchise-application-status"
                 onClick={() => selectPanel("franchise")}
-                className={`rounded-lg px-3 py-3 text-left text-[12px] font-extrabold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) ${
+                className={`rounded-lg px-3 py-3 text-[12px] font-extrabold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) ${
                   activePanel === "franchise"
                     ? "bg-(--brand-navy) text-white shadow-sm"
                     : "text-slate-500 hover:bg-slate-50 hover:text-(--brand-navy)"
