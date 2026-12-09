@@ -1,9 +1,9 @@
 import { postLoanApplication } from "./shared";
-import type { ApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation } from "./shared";
+import type { ApplicantDetails, CoApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation } from "./shared";
 
 // ── Types (aligned with the backend's WorkingCapital document) ──────────────────────────────
 
-export interface WorkingCapitalApplication extends ApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation {
+export interface WorkingCapitalApplication extends ApplicantDetails, CoApplicantDetails, ExistingLoanAmounts, ExistingLoanPortfolio, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation {
   _id: string;
   collateralPropertyType: string;
   collateralPropertyTypeOther?: string;

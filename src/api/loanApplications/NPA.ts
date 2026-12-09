@@ -1,9 +1,9 @@
 import { postLoanApplication } from "./shared";
-import type { ApplicantDetails, ExistingLoanAmounts, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation } from "./shared";
+import type { ApplicantDetails, CoApplicantDetails, ExistingLoanAmounts, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation } from "./shared";
 
 // ── Types (aligned with the backend's NPA document) ──────────────────────────────
 
-export interface NPAApplication extends ApplicantDetails, ExistingLoanAmounts, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation {
+export interface NPAApplication extends ApplicantDetails, CoApplicantDetails, ExistingLoanAmounts, SalariedEmploymentDetails, BusinessIdentity, BusinessFinancials, BusinessLocation {
   _id: string;
   collateralPropertyType: string;
   collateralPropertyTypeOther?: string;

@@ -1,6 +1,7 @@
 import { postLoanApplication } from "./shared";
 import type {
   ApplicantDetails,
+  CoApplicantDetails,
   BusinessFinancials,
   BusinessIdentity,
   BusinessLocation,
@@ -13,7 +14,7 @@ import type {
 // Home Loan Aligned with the backend's HomeLoan document (POST /home-loan/apply, GET /home-loan/applications). transactionBankName is a plain string for a single bank, or an object for "Multiple Transaction Banks".
 
 interface HomeLoanPayload
-  extends ApplicantDetails,
+  extends ApplicantDetails, CoApplicantDetails,
     ExistingLoanAmounts,
     ExistingLoanPortfolio,
     SalariedEmploymentDetails,

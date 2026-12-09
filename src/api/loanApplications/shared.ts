@@ -33,6 +33,16 @@ export interface ApplicantDetails {
   residenceStatus: string;
 }
 
+export interface CoApplicantDetails {
+  coApplicantFullName?: string;
+  coApplicantMobile?: string;
+  coApplicantEmail?: string;
+  coApplicantDob?: string;
+  coApplicantPan?: string;
+  coApplicantIncome?: number;
+  coApplicantEmi?: number;
+}
+
 /** Existing EMI / loan amount, captured by ExistingLoanExposureSection. */
 export interface ExistingLoanAmounts {
   existingEMI: number;
