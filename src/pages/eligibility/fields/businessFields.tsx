@@ -232,7 +232,7 @@ const BusinessFields = ({ product, form, errors, set }: Props) => (
             value={form.wcCurrentLiabilities}
             onChange={(next) => set("wcCurrentLiabilities", next)}
             placeholder="e.g. 20,00,000"
-            hint="Trade Creditors And Dues"
+            hint="Trade Creditors And Dues (Total Existing Loan Amount)"
           />
         </div>
 

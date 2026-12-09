@@ -255,7 +255,7 @@ const EligibilityCalculatorPage = () => {
                         aria-busy={submitting}
                         className="w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
-                        {submitting ? "Checking..." : "Check My Eligibility"}
+                        {submitting ? "Checking..." : "Check My Loan Eligibility"}
                       </button>
 
                       <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11.5px] text-slate-500">
