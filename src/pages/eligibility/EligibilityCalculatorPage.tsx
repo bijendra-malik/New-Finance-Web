@@ -16,23 +16,20 @@ import {
   productBySlug,
   productPath,
   productSlug,
-  type ProductSpec,
 } from "./models";
 import {
   BUSINESS_OCCUPATIONS,
-  INCOME_COPY,
   INITIAL_FORM,
   OCCUPATIONS,
   fieldClass,
-  maxTenureFor,
+  incomeCopyFor,
   num,
-  toMonthlyIncome,
   type FormState,
 } from "./formState";
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import EligibilityProductFields from "./productFields";
 import EligibilityResultPanel from "./EligibilityResultPanel";
-import { validateEligibility, type AssessmentInput } from "./assessment";
+import { validateEligibility, type EligibilityInput } from "./validation";
 import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
 import { FORM_FIELD_FOR_API_FIELD, buildEligibilityPayload } from "./payload";
 import { buildApiResult } from "./apiResult";
@@ -57,11 +54,11 @@ const EligibilityCalculatorPage = () => {
   const [contact, setContact] = useState<EligibilityContact | null>(() => readEligibilityContact());
   const [form, setForm] = useState<FormState>(() => ({
     ...INITIAL_FORM,
-    mobile: readEligibilityContact()?.mobile ?? "",
-    email: readEligibilityContact()?.email ?? "",
+    mobile: contact?.mobile ?? "",
+    email: contact?.email ?? "",
   }));
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<{ api: EligibilityApiResult; product: ProductSpec } | null>(null);
+  const [result, setResult] = useState<EligibilityApiResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -77,18 +74,14 @@ const EligibilityCalculatorPage = () => {
       : product.key === "business"
         ? BUSINESS_OCCUPATIONS
         : OCCUPATIONS;
-  const incomeCopy = INCOME_COPY[occupation] ?? INCOME_COPY.Salaried;
+  const incomeCopy = incomeCopyFor(occupation);
   const hasCoApplicant =
     product.key === "home" || product.key === "lap" || product.key === "vehicleLoan" || product.family === "commercial" || product.family === "turnover" || product.family === "gold" || product.family === "share";
   const coApplicantIncomeField =
     product.family === "commercial" ? "commercialCoApplicant" : "coApplicantIncome";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
-  const applicantIncomeMonthly = toMonthlyIncome(num(form.monthlyIncome), occupation);
-  const coApplicantIncomeMonthly = num(form.coApplicantIncome);
-  const commercialCoApplicantMonthly = num(form.commercialCoApplicant);
   const age = ageOn(form.dob);
-  const tenure = maxTenureFor(product);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -123,25 +116,20 @@ const EligibilityCalculatorPage = () => {
     form.lapPropertyType === "Other" ? form.lapPropertyOther.trim() || "Other" : form.lapPropertyType;
   const assetLtv = asset ? assetLtvFor(asset, num(form[asset.field]), lapAssetType, form.lapCity) : 0;
 
-  const assessment: AssessmentInput = {
+  const input: EligibilityInput = {
     product,
     form,
     occupation,
     age,
-    tenureMonths: tenure,
-    applicantIncomeMonthly,
-    coApplicantIncomeMonthly,
-    commercialCoApplicantMonthly,
     hasCoApplicant,
     coApplicantIncomeField,
-    lapAssetType,
   };
 
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
 
-    const next = validateEligibility(assessment);
+    const next = validateEligibility(input);
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -152,7 +140,7 @@ const EligibilityCalculatorPage = () => {
         productSlug(product),
         buildEligibilityPayload(product, form),
       );
-      setResult({ api, product });
+      setResult(api);
     } catch (error) {
       const failure = readEligibilityError(error);
       const fieldErrors = failure.fieldErrors ?? {};
@@ -190,7 +178,7 @@ const EligibilityCalculatorPage = () => {
   };
 
   const lowCreditScore = num(form.creditScore) > 0 && num(form.creditScore) < CREDIT_SCORE_FLOOR;
-  const resultView = result ? buildApiResult(result.api, result.product) : null;
+  const resultView = result ? buildApiResult(result, product) : null;
 
   return (
     <div className="min-h-screen bg-(--surface-muted)">
@@ -222,7 +210,7 @@ const EligibilityCalculatorPage = () => {
 
           {/* ── Form — steps 1 and 2, shown after the OTP check ───────────── */}
           {contact && (
-<form id="eligibility-form" onSubmit={handleSubmit} noValidate className="order-1 scroll-mt-28">
+            <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="order-1 scroll-mt-28">
               <div className="grid gap-5">
 
                 {/* Card 1 — the loan-specific numbers */}

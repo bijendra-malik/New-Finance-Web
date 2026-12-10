@@ -1,10 +1,5 @@
 import type { ProductSpec } from "./models";
-import type { FormState } from "./formState";
-
-const toNumber = (value: string): number => {
-  const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
-};
+import { num, type FormState } from "./formState";
 
 const FORM_FIELDS_FOR_PRODUCT: Readonly<Record<string, readonly (keyof FormState)[]>> = {
   personal: ["monthlyIncome", "existingEmi"],
@@ -97,24 +92,24 @@ export const buildEligibilityPayload = (
     mobile: form.mobile,
     email: form.email.trim(),
     dob: form.dob,
-    creditScore: toNumber(form.creditScore),
+    creditScore: num(form.creditScore),
     authorized: form.authorized,
   };
 
   for (const field of FORM_FIELDS_FOR_PRODUCT[product.key] ?? []) {
     const apiName = API_NAME[field] ?? field;
     const value = form[field];
-    payload[apiName] = TEXT_FIELDS.has(field) ? String(value).trim() : toNumber(String(value));
+    payload[apiName] = TEXT_FIELDS.has(field) ? String(value).trim() : num(String(value));
   }
 
   if (product.key === "business") {
-    payload.annualIncome = toNumber(form.monthlyIncome);
+    payload.annualIncome = num(form.monthlyIncome);
     delete payload.monthlyIncome;
   }
 
   if (product.family === "turnover" || product.family === "wc") {
     // Both working capital forms ask for turnover, not a monthly income.
-    payload.monthlyIncome = Math.round(toNumber(form.turnover) / 12);
+    payload.monthlyIncome = Math.round(num(form.turnover) / 12);
   }
 
   return payload;

@@ -7,9 +7,7 @@ import {
 } from "./models";
 import { formatINRRounded } from "../../utils/formatters";
 import { SERIF } from "./formState";
-import type { ResultView } from "./assessment";
-import OdCcResult from "./OdCcResult";
-import WorkingCapitalResult from "./WorkingCapitalResult";
+import type { ResultView } from "./apiResult";
 
 const EligibilityResultPanel = ({
   result,
@@ -75,24 +73,18 @@ const EligibilityResultPanel = ({
         </div>
 
         <div className="p-6 md:p-7">
-          {product.family === "wc" && outcome.workCapital ? (
-            <OdCcResult data={outcome.workCapital} />
-          ) : product.family === "turnover" && outcome.wcLoan ? (
-            <WorkingCapitalResult data={outcome.wcLoan} />
-          ) : (
-            outcome.eligible && (
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {summary.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="min-w-0 rounded-xl border border-(--border-subtle) bg-(--surface-muted) px-3.5 py-3"
-                  >
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">{stat.label}</p>
-                    <p className="mt-1 text-[15px] font-bold tabular-nums text-(--brand-navy)">{stat.value}</p>
-                  </div>
-                ))}
-              </div>
-            )
+          {outcome.eligible && (
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {summary.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="min-w-0 rounded-xl border border-(--border-subtle) bg-(--surface-muted) px-3.5 py-3"
+                >
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">{stat.label}</p>
+                  <p className="mt-1 text-[15px] font-bold tabular-nums text-(--brand-navy)">{stat.value}</p>
+                </div>
+              ))}
+            </div>
           )}
 
           {outcome.eligible && !outcome.message && caps.length > 1 && product.family !== "turnover" && product.family !== "wc" && (
@@ -146,17 +138,6 @@ const EligibilityResultPanel = ({
                 .
               </p>
             </div>
-          )}
-
-          {outcome.suggestions.length > 0 && (
-            <ul className="mt-3 space-y-1.5 rounded-xl bg-amber-50 p-4 text-[13px] leading-5 text-amber-900">
-              {outcome.suggestions.map((suggestion) => (
-                <li key={suggestion} className="flex gap-2">
-                  <span aria-hidden="true">•</span>
-                  <span>{suggestion}</span>
-                </li>
-              ))}
-            </ul>
           )}
 
           <p className="mt-3 text-[12px] text-slate-400">{basedOn}</p>

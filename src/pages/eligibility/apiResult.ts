@@ -1,7 +1,24 @@
 import type { EligibilityApiResult } from "../../api/eligibility";
 import { formatINRRounded } from "../../utils/formatters";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./models";
-import type { ResultStat, ResultView } from "./assessment";
+
+/** One figure in the result panel's summary grid. */
+export interface ResultStat {
+  label: string;
+  value: string;
+}
+
+/** What the result panel shows, built from the service reply. */
+export interface ResultView {
+  shownHeadline: number;
+  shownHeadlineLabel: string;
+  shownEmi: number;
+  caps: Cap[];
+  capacityCap?: Cap;
+  securityCap?: Cap;
+  summary: ResultStat[];
+  basedOn: string;
+}
 
 const CAP_KEYS: readonly Cap["key"][] = [
   "foir",
@@ -68,15 +85,8 @@ export const buildApiResult = (
     roi: api.roi ?? product.roi,
     months,
     caps,
-    binding: api.binding ?? null,
-    foir: null,
     message:
       (typeof api.bindingMessage === "string" && api.bindingMessage) || api.message || "",
-    suggestions: [],
-    credit:
-      typeof api.creditScore === "number" && api.creditScore > 0
-        ? { score: api.creditScore, band: api.creditBand ?? "", foirCap: 0 }
-        : undefined,
   };
 
   const basedOn =
