@@ -36,6 +36,9 @@ import { validateEligibility, type AssessmentInput } from "./assessment";
 import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
 import { FORM_FIELD_FOR_API_FIELD, buildEligibilityPayload } from "./payload";
 import { buildApiResult } from "./apiResult";
+import EligibilityVerificationGate from "./EligibilityVerificationGate";
+import { readEligibilityContact, saveEligibilityContact } from "./verificationSession";
+import type { EligibilityContact } from "../../api/eligibilityVerification";
 
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
@@ -51,7 +54,12 @@ const EligibilityCalculatorPage = () => {
   const { requestApply, gate } = useApplyGate();
   const setApplicantPrefill = useSetApplicantPrefill();
 
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [contact, setContact] = useState<EligibilityContact | null>(() => readEligibilityContact());
+  const [form, setForm] = useState<FormState>(() => ({
+    ...INITIAL_FORM,
+    mobile: readEligibilityContact()?.mobile ?? "",
+    email: readEligibilityContact()?.email ?? "",
+  }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<{ api: EligibilityApiResult; product: ProductSpec } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -99,12 +107,12 @@ const EligibilityCalculatorPage = () => {
   useEffect(() => {
     if (shownProductKey.current === product.key) return;
     shownProductKey.current = product.key;
-    setForm(INITIAL_FORM);
+    setForm({ ...INITIAL_FORM, mobile: contact?.mobile ?? "", email: contact?.email ?? "" });
     setErrors({});
     setResult(null);
     setSubmitError("");
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [product.key]);
+  }, [product.key, contact]);
 
   if (!routeProduct) {
     return <NotFoundPage />;
@@ -161,6 +169,12 @@ const EligibilityCalculatorPage = () => {
     }
   };
 
+  const handleVerified = (next: EligibilityContact) => {
+    saveEligibilityContact(next);
+    setContact(next);
+    setForm((previous) => ({ ...previous, mobile: next.mobile, email: next.email }));
+  };
+
   const startApplication = () => {
     setApplicantPrefill?.({
       identity: {
@@ -194,7 +208,9 @@ const EligibilityCalculatorPage = () => {
       <Container>
         <div className="mx-auto flex max-w-3xl flex-col gap-6 py-8 md:py-10">
 
-          {result && resultView && (
+          {!contact && <EligibilityVerificationGate onVerified={handleVerified} />}
+
+          {contact && result && resultView && (
             /* ── Result — the reply from the eligibility service ── */
             <EligibilityResultPanel
               result={{ outcome: resultView.outcome, product }}
@@ -204,7 +220,8 @@ const EligibilityCalculatorPage = () => {
             />
           )}
 
-          {/* ── Form — steps 1 and 2, always on the page ─────────────────── */}
+          {/* ── Form — steps 1 and 2, shown after the OTP check ───────────── */}
+          {contact && (
 <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="order-1 scroll-mt-28">
               <div className="grid gap-5">
 
@@ -282,27 +299,30 @@ const EligibilityCalculatorPage = () => {
                     />
 
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <PlainField
-                        id="elig-mobile"
-                        label="Mobile number"
-                        value={form.mobile}
-                        onChange={(next) => set("mobile", next.replace(/\D/g, ""))}
-                        inputMode="tel"
-                        maxLength={10}
-                        placeholder="10-Digit Mobile Number"
-                        error={errors.mobile}
-                        required
-                      />
-                      <PlainField
-                        id="elig-email"
-                        label="Email address"
-                        value={form.email}
-                        onChange={(next) => set("email", next)}
-                        inputMode="email"
-                        placeholder="you@example.com"
-                        error={errors.email}
-                        required
-                      />
+                      <div>
+                        <FieldLabel htmlFor="elig-mobile" required>Mobile number</FieldLabel>
+                        <input
+                          id="elig-mobile"
+                          type="text"
+                          readOnly
+                          aria-readonly="true"
+                          value={contact.mobile}
+                          className={`${fieldClass(undefined, "bg-slate-50", "text-slate-600")} cursor-not-allowed`}
+                        />
+                        <p className="mt-1 text-[11px] font-medium leading-4 text-(--brand-navy)">Verified by OTP</p>
+                      </div>
+                      <div>
+                        <FieldLabel htmlFor="elig-email" required>Email address</FieldLabel>
+                        <input
+                          id="elig-email"
+                          type="text"
+                          readOnly
+                          aria-readonly="true"
+                          value={contact.email}
+                          className={`${fieldClass(undefined, "bg-slate-50", "text-slate-600")} cursor-not-allowed`}
+                        />
+                        <p className="mt-1 text-[11px] font-medium leading-4 text-(--brand-navy)">Verified by OTP</p>
+                      </div>
                     </div>
 
                     <div className="grid items-start gap-4 sm:grid-cols-2">
@@ -372,6 +392,7 @@ const EligibilityCalculatorPage = () => {
                 </Card>
               </div>
             </form>
+          )}
         </div>
       </Container>
 
