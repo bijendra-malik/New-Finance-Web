@@ -15,7 +15,7 @@ import {
   productByKey,
   productBySlug,
   productPath,
-  type EligibilityOutcome,
+  productSlug,
   type ProductSpec,
 } from "./models";
 import {
@@ -24,7 +24,6 @@ import {
   INITIAL_FORM,
   OCCUPATIONS,
   fieldClass,
-  incomeIsAnnual,
   maxTenureFor,
   num,
   toMonthlyIncome,
@@ -33,12 +32,10 @@ import {
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import EligibilityProductFields from "./productFields";
 import EligibilityResultPanel from "./EligibilityResultPanel";
-import {
-  buildResultView,
-  computeOutcome,
-  validateEligibility,
-  type AssessmentInput,
-} from "./assessment";
+import { validateEligibility, type AssessmentInput } from "./assessment";
+import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
+import { FORM_FIELD_FOR_API_FIELD, buildEligibilityPayload } from "./payload";
+import { buildApiResult } from "./apiResult";
 
 const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
@@ -56,7 +53,7 @@ const EligibilityCalculatorPage = () => {
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<{ outcome: EligibilityOutcome; product: ProductSpec } | null>(null);
+  const [result, setResult] = useState<{ api: EligibilityApiResult; product: ProductSpec } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -79,7 +76,6 @@ const EligibilityCalculatorPage = () => {
     product.family === "commercial" ? "commercialCoApplicant" : "coApplicantIncome";
   const incomeLabel = hasCoApplicant ? `Applicant ${incomeCopy.label}` : incomeCopy.label;
   const incomeHint = incomeCopy.hint;
-  const annualProfit = incomeIsAnnual(occupation);
   const applicantIncomeMonthly = toMonthlyIncome(num(form.monthlyIncome), occupation);
   const coApplicantIncomeMonthly = num(form.coApplicantIncome);
   const commercialCoApplicantMonthly = num(form.commercialCoApplicant);
@@ -133,7 +129,7 @@ const EligibilityCalculatorPage = () => {
     lapAssetType,
   };
 
-  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
 
@@ -144,13 +140,22 @@ const EligibilityCalculatorPage = () => {
     setSubmitError("");
     setSubmitting(true);
     try {
-      setResult({ outcome: computeOutcome(assessment), product });
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error && error.message
-          ? error.message
-          : "We could not check your eligibility just now. Please try again in a moment.",
+      const api = await checkEligibility(
+        productSlug(product),
+        buildEligibilityPayload(product, form),
       );
+      setResult({ api, product });
+    } catch (error) {
+      const failure = readEligibilityError(error);
+      const fieldErrors = failure.fieldErrors ?? {};
+      const mapped: Record<string, string> = {};
+      for (const [field, message] of Object.entries(fieldErrors)) {
+        mapped[FORM_FIELD_FOR_API_FIELD[field] ?? field] = message;
+      }
+      if (Object.keys(mapped).length > 0) {
+        setErrors((previous) => ({ ...previous, ...mapped }));
+      }
+      setSubmitError(failure.message);
     } finally {
       setSubmitting(false);
     }
@@ -170,9 +175,8 @@ const EligibilityCalculatorPage = () => {
     requestApply(product.key);
   };
 
-  const incomeNoun = annualProfit ? "net profit a month" : incomeLabel.toLowerCase();
   const lowCreditScore = num(form.creditScore) > 0 && num(form.creditScore) < CREDIT_SCORE_FLOOR;
-  const resultView = result ? buildResultView(result, form, applicantIncomeMonthly, incomeNoun) : null;
+  const resultView = result ? buildApiResult(result.api, result.product) : null;
 
   return (
     <div className="min-h-screen bg-(--surface-muted)">
@@ -191,10 +195,10 @@ const EligibilityCalculatorPage = () => {
         <div className="mx-auto flex max-w-3xl flex-col gap-6 py-8 md:py-10">
 
           {result && resultView && (
-            /* ── Result — appears under Your Details once the form is sent ── */
+            /* ── Result — the reply from the eligibility service ── */
             <EligibilityResultPanel
-              result={result}
-              view={resultView}
+              result={{ outcome: resultView.outcome, product }}
+              view={resultView.view}
               lowCreditScore={lowCreditScore}
               onApply={startApplication}
             />

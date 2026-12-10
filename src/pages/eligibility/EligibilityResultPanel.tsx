@@ -95,7 +95,7 @@ const EligibilityResultPanel = ({
             )
           )}
 
-          {outcome.eligible && caps.length > 1 && product.family !== "turnover" && product.family !== "wc" && (
+          {outcome.eligible && !outcome.message && caps.length > 1 && product.family !== "turnover" && product.family !== "wc" && (
             <p className="mt-2.5 text-[12.5px] leading-5 text-slate-600">
               {capacityCap && securityCap ? (
                 capacityCap.value > securityCap.value ? (
