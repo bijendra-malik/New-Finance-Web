@@ -107,47 +107,49 @@ const EligibilityCalculatorPage = () => {
     }
   }, [result]);
 
-  const prevSession = useRef(sessionKey);
-  const shownProductKey = useRef(product.key);
-
-  useEffect(() => {
-    if (sessionKey !== prevSession.current) {
-      try {
-        window.sessionStorage.removeItem(
-          `indexia.eligibility.verification-${sessionKey}`,
-        );
-        window.sessionStorage.removeItem(
-          `indexia.eligibility.verification-token-${sessionKey}`,
-        );
-      } catch {
-        /* ignore */
-      }
-      prevSession.current = sessionKey;
-    }
+  const [contactSession, setContactSession] = useState(sessionKey);
+  if (contactSession !== sessionKey) {
+    setContactSession(sessionKey);
     setContact(readEligibilityContact(sessionKey));
-    if (shownProductKey.current !== product.key) {
-      shownProductKey.current = product.key;
-      setForm({
-        ...INITIAL_FORM,
-        mobile: contact?.mobile ?? "",
-        email: contact?.email ?? "",
-        fullName: contact?.fullName ?? "",
-        dob: contact?.dob ?? "",
-      });
-      setErrors({});
-      setResult(null);
-      setSubmitError("");
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    }
-  }, [product.key, sessionKey]);
+  }
 
+  const [shownProductKey, setShownProductKey] = useState(product.key);
+  if (shownProductKey !== product.key) {
+    setShownProductKey(product.key);
+    setForm({
+      ...INITIAL_FORM,
+      mobile: contact?.mobile ?? "",
+      email: contact?.email ?? "",
+      fullName: contact?.fullName ?? "",
+      dob: contact?.dob ?? "",
+    });
+    setErrors({});
+    setResult(null);
+    setSubmitError("");
+  }
+
+  const prevSession = useRef(sessionKey);
   useEffect(() => {
-    if (result) {
-      requestAnimationFrame(() => {
-        document.getElementById("eligibility-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+    if (prevSession.current === sessionKey) return;
+    prevSession.current = sessionKey;
+    try {
+      window.sessionStorage.removeItem(
+        `indexia.eligibility.verification-${sessionKey}`,
+      );
+      window.sessionStorage.removeItem(
+        `indexia.eligibility.verification-token-${sessionKey}`,
+      );
+    } catch {
+      /* ignore */
     }
-  }, [result]);
+  }, [sessionKey]);
+
+  const prevProductKey = useRef(product.key);
+  useEffect(() => {
+    if (prevProductKey.current === product.key) return;
+    prevProductKey.current = product.key;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [product.key]);
 
   if (!routeProduct) {
     return <NotFoundPage />;
