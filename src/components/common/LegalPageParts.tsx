@@ -57,6 +57,31 @@ export const LegalLeadList = ({ points }: { points: readonly { lead: string; tex
   </ul>
 );
 
+export const LegalGlanceCards = ({
+  cards,
+}: {
+  cards: readonly { label: string; text: string; href: string; cta?: string }[];
+}) => (
+  <div className="mt-8 grid gap-3 sm:grid-cols-3">
+    {cards.map((card) => (
+      <a
+        key={card.label}
+        href={card.href}
+        className="group rounded-2xl border p-4 transition hover:border-(--brand-teal) hover:bg-(--brand-teal-14)"
+        style={{ borderColor: "rgba(6,106,156,0.14)" }}
+      >
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-(--brand-navy)">
+          {card.label}
+        </p>
+        <p className="mt-2 text-[13px] leading-6 text-gray-600">{card.text}</p>
+        <span className="mt-3 inline-block text-[11.5px] font-bold text-(--brand-teal) group-hover:underline">
+          {card.cta ?? "Read more"} →
+        </span>
+      </a>
+    ))}
+  </div>
+);
+
 export const LegalContactTable = ({ items }: { items: readonly (readonly [string, string])[] }) => (
   <dl className="mt-2 overflow-hidden rounded-2xl" style={{ border: "1px solid rgba(6,106,156,0.12)" }}>
     {items.map(([label, value]) => (
