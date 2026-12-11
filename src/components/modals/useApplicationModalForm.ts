@@ -1,14 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  EMAIL_REGEX,
-  MOBILE_REGEX,
-  NAME_REGEX,
-  PAN_REGEX,
-  isAtLeastAge,
-  isAtMostAge,
-} from "../../utils/validation";
+import { MOBILE_REGEX } from "../../utils/validation";
 import { useSetApplicantPrefill } from "../../context/applicantPrefillContext";
 import { useAuth } from "../../context/authContext";
 import {
@@ -34,8 +27,11 @@ import {
 } from "../../utils/applicationFlowState";
 import {
   alreadyAppliedError,
-  formatDay,
   isAlreadyRegisteredResponse,
+  isValidOtpCode,
+  noticeForBlockedApplication,
+  structurePan,
+  validateDetailsForm,
   type ApplicationModalProps,
   type BlockedNotice,
 } from "./applicationModalHelpers";
@@ -93,15 +89,7 @@ export const useApplicationModalForm = ({
   const mobileOtpSent = !mobileVerified && sentMobile !== "" && sentMobile === mobile;
 
   const setPan = function (v: string) {
-    const clean = v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
-    let structured = "";
-    for (const c of clean) {
-      const pos = structured.length;
-      if (pos < 5 && /[A-Z]/.test(c)) structured += c;
-      else if (pos >= 5 && pos < 9 && /[0-9]/.test(c)) structured += c;
-      else if (pos === 9 && /[A-Z]/.test(c)) structured += c;
-    }
-    __setPan(structured);
+    __setPan(structurePan(v));
     setFieldErrors((p) => ({ ...p, pan: "" }));
   };
 
@@ -215,71 +203,23 @@ export const useApplicationModalForm = ({
   const loanKey = loanKeyFor(productKey);
   const isLoginMode = mode === "signin";
 
-  const formatAvailableAt = (value?: string): string => {
-    if (!value) return "";
-    const ms = Date.parse(value);
-    return Number.isNaN(ms) ? "" : formatDay(new Date(ms));
-  };
-
-  const noticeForBlockedApplication = (
-    rejected: boolean,
-    availableAt?: string,
-    message?: string,
-  ): BlockedNotice => {
-    const from = formatAvailableAt(availableAt);
-    if (rejected) {
-      return {
-        kind: "rejected",
-        title: "Your earlier application was not eligible",
-        body: `Our review of your earlier ${productName} application found it was not eligible for a loan.${
-          from ? ` A new application can be filed from ${from}.` : " A new application is not open yet."
-        }`,
-        detail:
-          "A stronger credit score, or clearing existing dues, can change the outcome. Another product may still suit your profile today.",
-      };
-    }
-    return {
-      kind: "cooldown",
-      title: "You have already applied",
-      body: `${message?.trim() || `You have already applied for ${productName}.`}${
-        from ? ` A new application can be filed from ${from}.` : ""
-      }`,
-      detail: "You can follow the application you have already submitted from My Applications.",
-    };
-  };
-
   // ── Validate eligibility fields ───────────────────────────────────────────
 
   const validateDetails = () => {
-    const e: Record<string, string> = {};
-    if (!MOBILE_REGEX.test(mobile)) e.mobile = "Enter a valid 10-digit mobile number";
-    if (isLoginMode) {
-      setFieldErrors(e);
-      return Object.keys(e).length === 0;
-    }
-    if (!fullName.trim()) e.fullName = "Full name is required";
-    else if (!NAME_REGEX.test(fullName.trim())) e.fullName = "Enter a valid full name";
-    if (!EMAIL_REGEX.test(email)) e.email = "Enter a valid email address";
-    else if (!emailVerified && !emailOtpUnavailable) e.email = "Verify your email with the OTP sent to it";
-    if (!dob) e.dob = "Date of birth is required";
-    else if (!isAtLeastAge(dob, 18)) e.dob = "You must be at least 18 years old to apply for a loan";
-    else if (!isAtMostAge(dob, 65)) e.dob = "Applicants must be 65 years old or younger";
-    validatePan("pan", pan, e);
-    if (!continent) e.continent = "Select a continent";
-    if (!country) e.country = "Select a country";
+    const e = validateDetailsForm({
+      mobile,
+      isLoginMode,
+      fullName,
+      email,
+      emailVerified,
+      emailOtpUnavailable,
+      dob,
+      pan,
+      continent,
+      country,
+    });
     setFieldErrors(e);
     return Object.keys(e).length === 0;
-  };
-
-  const validatePan = (name: "pan", value: string, e: Record<string, string>) => {
-    if (!value.trim()) {
-      e[name] = "PAN is required";
-      return;
-    }
-    if (!PAN_REGEX.test(value)) {
-      e[name] = "Enter a valid PAN, e.g. ABCDE1234F";
-      return;
-    }
   };
 
   const openApplicationForm = (dashboardPath: string) => {
@@ -396,6 +336,7 @@ export const useApplicationModalForm = ({
         else setApiError("");
         setBlockedNotice(
           noticeForBlockedApplication(
+            productName,
             record?.outcome === "rejected",
             blocked.availableAt,
             blocked.message,
@@ -524,6 +465,7 @@ export const useApplicationModalForm = ({
         setError("");
         setBlockedNotice(
           noticeForBlockedApplication(
+            productName,
             record?.outcome === "rejected",
             blocked.availableAt,
             blocked.message,
@@ -543,7 +485,7 @@ export const useApplicationModalForm = ({
       setOtpError("Please enter the OTP");
       return;
     }
-    if (!/^\d{4,8}$/.test(code)) {
+    if (!isValidOtpCode(code)) {
       setOtpError("Enter a valid OTP");
       return;
     }
@@ -556,7 +498,7 @@ export const useApplicationModalForm = ({
   /** Verifies the code typed beside the mobile number. */
   const handleVerifyMobileOtp = async () => {
     const code = mobileOtp.replace(/\D/g, "");
-    if (!/^\d{4,8}$/.test(code)) {
+    if (!isValidOtpCode(code)) {
       setMobileOtpError("Enter the OTP sent to your mobile");
       return;
     }

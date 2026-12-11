@@ -1,5 +1,4 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import ApplicantPrefillProvider from "../../../context/ApplicantPrefillProvider";
 import type { ApplicantPrefill } from "../../../context/applicantPrefillContext";
@@ -7,7 +6,6 @@ import { useAuth } from "../../../context/authContext";
 import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
 import CreditScoreGate from "../../../components/loan-eligibility/CreditScoreGate";
 import { agreementTone } from "../../../components/franchise/dashboard/agreementTone";
-import { fullNameInitials } from "../../../components/franchise/dashboard/franchiseFormat";
 import { beginFranchiseFiling, endFranchiseFiling } from "../../../api/franchiseFiling";
 import { fetchFranchiseProfile } from "../../../api/franchise";
 import {
@@ -24,75 +22,22 @@ import {
   onPendingCreditScoreDraftChange,
   readPendingCreditScoreDraft,
   remainingCreditScoreWindow,
-  type PendingCreditScoreDraft,
 } from "../../../utils/applicationFlowState";
-import Modal from "../../../components/ui/Modal";
-import type { LockableField } from "../../../utils/accountProfile";
 import useSEO from "../../../hooks/useSEO";
 import ClientPickerPanel from "./ClientPickerPanel";
 import { PRODUCT_FORMS } from "./productForms";
 import { productFor } from "./loanCatalogue";
+import {
+  asText,
+  customerIdentity,
+  pendingDraftFor,
+  type StepKey,
+  type StepMeta,
+} from "./filingDashboardParts";
+import { FilingStepsAside, FilingStepsBar } from "./FilingStepsAside";
+import { FilingRightPanel } from "./FilingRightPanel";
+import { DiscardDraftModal } from "./DiscardDraftModal";
 
-type StepKey = "client" | "form" | "credit-score";
-
-const asText = (value: unknown): string => {
-  if (typeof value === "string") return value.trim();
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  return "";
-};
-
-/** The identity fields the customer record fills into the form. */
-const customerIdentity = (customer: FranchiseCustomer): Partial<Record<LockableField, string>> => {
-  const candidates: [LockableField, string][] = [
-    ["fullName", asText(customer.fullName)],
-    ["mobile", asText(customer.mobile).replace(/\D/g, "").slice(-10)],
-    ["email", asText(customer.email).toLowerCase()],
-    ["dob", asText(customer.dob).slice(0, 10)],
-    ["panNumber", asText(customer.panNumber).toUpperCase()],
-    ["state", asText(customer.state)],
-    ["city", asText(customer.city)],
-    ["pincode", asText(customer.pincode)],
-  ];
-  return candidates.reduce<Partial<Record<LockableField, string>>>((acc, [key, value]) => {
-    if (value) acc[key] = value;
-    return acc;
-  }, {});
-};
-
-/**
- * The draft an owner has awaiting a credit score. `revision` is the subscription
- * tick — it re-runs the read when the draft changes, so it must stay a
- * dependency of the memo that calls this.
- */
-const pendingDraftFor = (
-  owner: string | null,
-  revision: number,
-): PendingCreditScoreDraft | null => {
-  void revision;
-  return owner ? readPendingCreditScoreDraft(owner) : null;
-};
-
-interface StepMeta {
-  key: StepKey;
-  label: string;
-  short: string;
-  icon: ReactNode;
-  desc: string;
-}
-
-const LockBadge = ({ hint }: { hint: string }) => (
-  <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400" role="note">
-    <FranchiseIcon name="lock" className="h-3 w-3" />
-    {hint}
-  </span>
-);
-
-/**
- * Filing a loan on a client's behalf, as a dashboard: the client is chosen from
- * the registry, the product form is filled against that client's locked
- * identity, and the credit score closes the application. The steps lock in
- * order — once the form is proceeded, the details are final.
- */
 const FranchiseFilingDashboard = () => {
   const { productKey = "" } = useParams<{ productKey: string }>();
   const [searchParams] = useSearchParams();
@@ -142,8 +87,6 @@ const FranchiseFilingDashboard = () => {
   useEffect(() => {
     let active = true;
     void (async () => {
-      // Hopped off the effect body so the loading state is set in a microtask,
-      // not synchronously while React is committing.
       await Promise.resolve();
       if (active) await loadCustomers();
     })();
@@ -167,11 +110,8 @@ const FranchiseFilingDashboard = () => {
     };
   }, []);
 
-  // Re-read the draft whenever this client's pending credit-score state changes.
   useEffect(() => onPendingCreditScoreDraftChange(() => setDraftTick((tick) => tick + 1)), []);
 
-  // The client being filed for: the one picked here, or the one named in the URL
-  // (the customer registry opens the grid that way).
   const customer = useMemo(() => {
     if (pickedCustomer) return pickedCustomer;
     if (!requestedCustomerId) return null;
@@ -188,14 +128,11 @@ const FranchiseFilingDashboard = () => {
   );
 
   const customerId = customer?._id ?? "";
-  /** The draft this client has saved with the backend, shown as the form's starting point. */
   const draft = draftView && draftView.customerId === customerId ? draftView.draft : null;
   const draftError = draftView && draftView.customerId === customerId ? draftView.error : "";
-  /** Once passed, the client and the form are closed: the details are final. */
   const proceeded = proceededHere || draftIsPending;
   const step: StepKey = view ?? (!customer ? "client" : proceeded ? "credit-score" : "form");
 
-  // The saved draft this client may already have with the backend.
   useEffect(() => {
     if (!customerId) return;
     let alive = true;
@@ -208,9 +145,6 @@ const FranchiseFilingDashboard = () => {
     };
   }, [customerId, pendingDraftId]);
 
-  // The filing context the product form, its apply call and the credit-score gate
-  // read. It is set on a module during render (not only in an effect) because the
-  // credit-score gate reads it as soon as it mounts.
   const filing = useMemo(() => {
     if (!customer || !product) return null;
     const next = {
@@ -270,7 +204,6 @@ const FranchiseFilingDashboard = () => {
     setDraftView({ customerId: customer._id, draft: null, error: "" });
   };
 
-  /** The review panel was confirmed: the details are final from here on. */
   const handleProceed = () => {
     setProceededHere(true);
     setView(null);
@@ -337,227 +270,24 @@ const FranchiseFilingDashboard = () => {
 
   const ProductForm = PRODUCT_FORMS[product.key] ?? null;
 
-  const clientPanel = (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">Customer</p>
-      {customer ? (
-        <>
-          <div className="mt-3 flex items-center gap-3">
-            <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[13px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-navy))" }}
-              aria-hidden="true"
-            >
-              {fullNameInitials(customer.fullName)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-[14px] font-extrabold text-slate-800">{customer.fullName}</p>
-              <p className="truncate text-[11.5px] text-slate-500">{customer.mobile}</p>
-            </div>
-          </div>
-          <dl className="mt-3.5 space-y-2">
-            {[
-              ["PAN", customer.panNumber],
-              ["Date of birth", customer.dob ? String(customer.dob).slice(0, 10) : ""],
-              ["City", [customer.city, customer.state].filter(Boolean).join(", ")],
-              ["Pincode", customer.pincode],
-            ]
-              .filter(([, value]) => Boolean(value))
-              .map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-3">
-                  <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</dt>
-                  <dd className="min-w-0 truncate text-[12px] font-semibold text-slate-700">{value}</dd>
-                </div>
-              ))}
-          </dl>
-          <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-4 text-slate-500">
-            <FranchiseIcon name="lock" className="mt-0.5 h-3 w-3 shrink-0" />
-            Taken from the customer record.
-          </p>
-          {!proceeded && (
-            <button
-              type="button"
-              onClick={() => setView("client")}
-              className="mt-2 text-[11.5px] font-bold text-(--brand-teal) hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
-            >
-              Change customer
-            </button>
-          )}
-        </>
-      ) : (
-        <p className="mt-2 text-[12px] leading-5 text-slate-500">
-          No customer selected yet. Choose one from the registry to file this {product.name}.
-        </p>
-      )}
-    </div>
-  );
-
-  const filingPanel = (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">This filing</p>
-      <div className="mt-3 flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-lg" style={{ background: "var(--brand-navy-14)" }} aria-hidden="true">
-          {product.icon}
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-[13.5px] font-extrabold text-slate-800">{product.name}</p>
-          <p className="text-[11px] text-slate-500">{product.category}</p>
-        </div>
-      </div>
-      <dl className="mt-3.5 space-y-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Franchise ID</dt>
-          <dd className="text-[12px] font-semibold text-slate-700">{session.franchiseId}</dd>
-        </div>
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Amount</dt>
-          <dd className="text-right text-[12px] font-semibold text-slate-700">{product.amount}</dd>
-        </div>
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tenure</dt>
-          <dd className="text-right text-[12px] font-semibold text-slate-700">{product.tenure}</dd>
-        </div>
-      </dl>
-      <div className="mt-3.5 rounded-xl px-3 py-2.5" style={{ background: "var(--brand-navy-14)" }}>
-        <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Application state</p>
-        <p className="mt-0.5 text-[12px] font-semibold text-slate-700">
-          {finalized
-            ? "Submitted — the lenders have it"              : draftIsPending
-                ? "Draft saved — awaiting its credit score"
-                : proceeded
-                  ? "Details final — enter the credit score"
-                  : draft
-                    ? "Unfinished draft saved"
-                    : "Not started yet"}
-        </p>
-      </div>
-    </div>
-  );
-
   return (
     <div
       className="flex overflow-hidden"
       style={{ background: "var(--form-page-bg)", marginTop: "var(--header-h)", height: "calc(100vh - var(--header-h))" }}
     >
-      {/* LEFT SIDEBAR — franchise identity and the filing steps */}
-      <aside
-        className="hidden md:flex w-64 shrink-0 flex-col overflow-y-auto border-r"
-        style={{ background: "linear-gradient(180deg, var(--brand-navy-deep) 0%, var(--brand-navy) 100%)", borderColor: "rgba(255,255,255,0.08)" }}
-      >
-        <div className="border-b px-5 py-5" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-          <div className="flex items-center gap-3">
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold"
-              style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-yellow))", color: "var(--brand-navy-deep)" }}
-              aria-hidden="true"
-            >
-              {fullNameInitials(franchiseName)}
-            </span>
-            <div className="min-w-0">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.16em]" style={{ color: "var(--brand-yellow)" }}>
-                Franchisee
-              </p>
-              <p className="truncate text-[13.5px] font-bold leading-tight text-white">{franchiseName}</p>
-              <p className="mt-0.5 truncate text-[11px] text-white/50">ID {session.franchiseId}</p>
-            </div>
-          </div>
-          <span
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold"
-            style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.text }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.text }} aria-hidden="true" />
-            {status.label}
-          </span>
-        </div>
-
-        <nav aria-label="Filing steps" className="flex-1 px-3 py-4">
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
-            Filing steps
-          </p>
-          <ol className="space-y-1">
-            {steps.map((meta, index) => {
-              const hint = locked(meta.key);
-              const isLocked = Boolean(hint);
-              const active = step === meta.key;
-              return (
-                <li key={meta.key}>
-                  {index > 0 && (
-                    <div className="flex items-center gap-2 px-3 py-1.5" aria-hidden="true">
-                      <span className="h-px flex-1" style={{ background: "rgba(255,255,255,0.12)" }} />
-                      <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
-                        {isLocked ? "Locked" : "Next step"}
-                      </span>
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => { if (!isLocked) setView(meta.key); }}
-                    disabled={isLocked}
-                    aria-current={active ? "step" : undefined}
-                    aria-disabled={isLocked}
-                    title={isLocked ? hint : undefined}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-all disabled:cursor-not-allowed"
-                    style={active
-                      ? { background: "rgba(255,255,255,0.15)", borderLeft: "3px solid var(--brand-teal)" }
-                      : { background: "transparent", borderLeft: "3px solid transparent", opacity: isLocked ? 0.5 : 1 }}
-                  >
-                    <span className="shrink-0 text-white/80">{meta.icon}</span>
-                    <span className="min-w-0">
-                      <span className={`block text-[13px] font-semibold leading-tight ${active ? "text-white" : "text-white/70"}`}>
-                        {meta.label}
-                      </span>
-                      <span className="block text-[10px] leading-tight" style={{ color: "rgba(255,255,255,0.45)" }}>
-                        {isLocked ? hint : meta.desc}
-                      </span>
-                    </span>
-                    <span className="ml-auto shrink-0 text-white/60" aria-hidden="true">
-                      {isLocked ? <FranchiseIcon name="lock" className="h-3 w-3" /> : "✓"}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-
-        <div className="px-4 pb-5">
-          <Link
-            to="/franchisor-dashboard?section=apply"
-            className="block rounded-xl px-3 py-2.5 text-center text-[11.5px] font-bold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-            style={{ background: "rgba(255,255,255,0.07)" }}
-          >
-            ← Back to dashboard
-          </Link>
-        </div>
-      </aside>
+      <FilingStepsAside
+        steps={steps}
+        step={step}
+        locked={locked}
+        onSelect={setView}
+        franchiseName={franchiseName}
+        franchiseId={session.franchiseId}
+        status={status}
+      />
 
       {/* CENTER — the active step */}
       <main id="filing-dashboard-main" className="h-full flex-1 overflow-y-auto">
-        <div
-          className="md:hidden sticky top-0 z-20 flex border-b"
-          style={{ background: "linear-gradient(90deg,var(--brand-navy-deep),var(--brand-navy))", borderColor: "rgba(255,255,255,0.1)" }}
-        >
-          {steps.map((meta) => {
-            const isLocked = Boolean(locked(meta.key));
-            const active = step === meta.key;
-            return (
-              <button
-                key={meta.key}
-                type="button"
-                onClick={() => { if (!isLocked) setView(meta.key); }}
-                disabled={isLocked}
-                aria-current={active ? "step" : undefined}
-                className="flex flex-1 flex-col items-center gap-0.5 py-2.5 transition-all disabled:cursor-not-allowed"
-                style={active
-                  ? { borderBottom: "2px solid var(--brand-teal)", color: "#fff" }
-                  : { borderBottom: "2px solid transparent", color: "rgba(255,255,255,0.5)", opacity: isLocked ? 0.55 : 1 }}
-              >
-                <span>{isLocked ? "🔒" : meta.icon}</span>
-                <span className="text-[9px] font-semibold whitespace-nowrap">{meta.short}</span>
-              </button>
-            );
-          })}
-        </div>
+        <FilingStepsBar steps={steps} step={step} locked={locked} onSelect={setView} />
 
         <div className="px-4 py-6 md:px-8 md:py-9">
           <div className="mb-6">
@@ -695,68 +425,25 @@ const FranchiseFilingDashboard = () => {
         </div>
       </main>
 
-      {/* Confirm before the draft is permanently dropped. */}
-      <Modal
+      <DiscardDraftModal
         open={confirmDiscardOpen}
+        customerName={customer?.fullName}
+        productName={product.name}
+        discarding={discarding}
         onClose={() => setConfirmDiscardOpen(false)}
-        labelledBy="discard-draft-confirm-title"
-        maxWidth="max-w-md"
-      >
-        <div className="px-5 pt-5">
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-red-600">
-            Permanent action
-          </p>
-          <h2 id="discard-draft-confirm-title" className="mt-1 text-xl font-extrabold text-slate-900">
-            Discard this draft?
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-600">
-            Once discarded, the saved draft for {customer?.fullName ?? "this customer"} will be
-            permanently deleted and you will need to fill in the {product.name} form again.
-            Nothing has been sent to the lenders yet.
-          </p>
-        </div>
-        <div className="mt-5 flex flex-col-reverse gap-2 border-t border-slate-100 px-5 py-4 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            onClick={() => setConfirmDiscardOpen(false)}
-            disabled={discarding}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            Keep draft
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleDiscardDraft()}
-            disabled={discarding}
-            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-bold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {discarding ? "Discarding…" : "Discard draft"}
-          </button>
-        </div>
-      </Modal>
+        onConfirm={() => void handleDiscardDraft()}
+      />
 
-      {/* RIGHT PANEL — the client and the filing summary */}
-      <aside className="hidden w-72 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-slate-50 p-4 lg:flex" style={{ borderColor: "#e2e8f0" }}>
-        {clientPanel}
-        {filingPanel}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">Progress</p>
-          <p className="mt-2 text-[12px] leading-5 text-slate-600">
-            {!customer
-              ? "Choose the customer this application is filed for."
-              : !proceeded
-                ? "Fill the form, then proceed — the details become final at that point."
-                : finalized
-                  ? "The application is with the lenders; its status updates in All Loans."
-                  : "Details have been saved. Enter the customer's credit score to submit the application."}
-          </p>
-          {customer && (
-            <p className="mt-3">
-              <LockBadge hint="Filed Under Your Franchise ID" />
-            </p>
-          )}
-        </div>
-      </aside>
+      <FilingRightPanel
+        customer={customer}
+        product={product}
+        franchiseId={session.franchiseId}
+        draft={draft}
+        draftIsPending={draftIsPending}
+        proceeded={proceeded}
+        finalized={finalized}
+        onChangeCustomer={() => setView("client")}
+      />
     </div>
   );
 };
