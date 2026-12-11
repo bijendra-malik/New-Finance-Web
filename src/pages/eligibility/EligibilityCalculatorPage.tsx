@@ -45,6 +45,7 @@ const EligibilityCalculatorPage = () => {
   const { productSlug: slug } = useParams<{ productSlug: string }>();
   const routeProduct = productBySlug(slug);
   const product = routeProduct ?? productByKey("personal");
+  const sessionKey = slug;
 
   useSEO({
     title: `${product.label} Eligibility Calculator — Check in 2 Minutes`,
@@ -55,7 +56,7 @@ const EligibilityCalculatorPage = () => {
   const { requestApply, gate } = useApplyGate();
   const setApplicantPrefill = useSetApplicantPrefill();
 
-  const [contact, setContact] = useState<EligibilityContact | null>(() => readEligibilityContact());
+  const [contact, setContact] = useState<EligibilityContact | null>(() => readEligibilityContact(sessionKey));
   const [form, setForm] = useState<FormState>(() => ({
     ...INITIAL_FORM,
     mobile: contact?.mobile ?? "",
@@ -102,22 +103,47 @@ const EligibilityCalculatorPage = () => {
     }
   }, [result]);
 
+  const prevSession = useRef(sessionKey);
   const shownProductKey = useRef(product.key);
+
   useEffect(() => {
-    if (shownProductKey.current === product.key) return;
-    shownProductKey.current = product.key;
-    setForm({
-      ...INITIAL_FORM,
-      mobile: contact?.mobile ?? "",
-      email: contact?.email ?? "",
-      fullName: contact?.fullName ?? "",
-      dob: contact?.dob ?? "",
-    });
-    setErrors({});
-    setResult(null);
-    setSubmitError("");
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [product.key, contact]);
+    if (sessionKey !== prevSession.current) {
+      try {
+        window.sessionStorage.removeItem(
+          `indexia.eligibility.verification-${sessionKey}`,
+        );
+        window.sessionStorage.removeItem(
+          `indexia.eligibility.verification-token-${sessionKey}`,
+        );
+      } catch {
+        /* ignore */
+      }
+      prevSession.current = sessionKey;
+    }
+    setContact(readEligibilityContact(sessionKey));
+    if (shownProductKey.current !== product.key) {
+      shownProductKey.current = product.key;
+      setForm({
+        ...INITIAL_FORM,
+        mobile: contact?.mobile ?? "",
+        email: contact?.email ?? "",
+        fullName: contact?.fullName ?? "",
+        dob: contact?.dob ?? "",
+      });
+      setErrors({});
+      setResult(null);
+      setSubmitError("");
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [product.key, sessionKey]);
+
+  useEffect(() => {
+    if (result) {
+      requestAnimationFrame(() => {
+        document.getElementById("eligibility-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }, [result]);
 
   if (!routeProduct) {
     return <NotFoundPage />;
@@ -151,7 +177,7 @@ const EligibilityCalculatorPage = () => {
       const api = await checkEligibility(
         productSlug(product),
         buildEligibilityPayload(product, form),
-        readEligibilityToken(),
+        readEligibilityToken(sessionKey),
       );
       setResult(api);
     } catch (error) {
@@ -171,7 +197,7 @@ const EligibilityCalculatorPage = () => {
   };
 
   const handleVerified = (next: EligibilityContact, token: string) => {
-    saveEligibilityContact(next, token);
+    saveEligibilityContact(next, token, sessionKey);
     setContact(next);
     setForm((previous) => ({
       ...previous,

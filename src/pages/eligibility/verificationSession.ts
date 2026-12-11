@@ -1,11 +1,18 @@
 import type { EligibilityContact } from "../../api/eligibilityVerification";
 
 const STORAGE_KEY = "indexia.eligibility.verification";
+const TOKEN_STORAGE_KEY = "indexia.eligibility.verification-token";
+
+function scopedKey(base: string, suffix: string): string {
+  return `${base}-${suffix}`;
+}
 
 /** The contact a visitor verified in this browser session, if any. */
-export const readEligibilityContact = (): EligibilityContact | null => {
+export const readEligibilityContact = (sessionKey?: string): EligibilityContact | null => {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(
+      sessionKey ? scopedKey(STORAGE_KEY, sessionKey) : STORAGE_KEY,
+    );
     if (!raw) return null;
     const parsed = JSON.parse(raw) as {
       mobile?: unknown;
@@ -27,7 +34,11 @@ export const readEligibilityContact = (): EligibilityContact | null => {
   }
 };
 
-export const saveEligibilityContact = (contact: EligibilityContact, token?: string): void => {
+export const saveEligibilityContact = (
+  contact: EligibilityContact,
+  token?: string,
+  sessionKey?: string,
+): void => {
   try {
     const value: Record<string, unknown> = {
       mobile: contact.mobile,
@@ -36,17 +47,22 @@ export const saveEligibilityContact = (contact: EligibilityContact, token?: stri
       dob: contact.dob ?? null,
     };
     if (token) value.token = token;
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    window.sessionStorage.setItem(
+      sessionKey ? scopedKey(STORAGE_KEY, sessionKey) : STORAGE_KEY,
+      JSON.stringify(value),
+    );
   } catch {
     // Private browsing can block storage; the gate still holds the contact in memory.
   }
 };
 
-const TOKEN_STORAGE_KEY = "indexia.eligibility.verification-token";
-
-export const readEligibilityToken = (): string | undefined => {
+export const readEligibilityToken = (
+  sessionKey?: string,
+): string | undefined => {
   try {
-    const raw = window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(
+      sessionKey ? scopedKey(TOKEN_STORAGE_KEY, sessionKey) : TOKEN_STORAGE_KEY,
+    );
     if (!raw || typeof raw !== "string") return undefined;
     const parsed = JSON.parse(raw) as { token?: unknown };
     return typeof parsed.token === "string" ? parsed.token : undefined;
@@ -55,19 +71,16 @@ export const readEligibilityToken = (): string | undefined => {
   }
 };
 
-export const saveEligibilityToken = (token: string): void => {
+export const saveEligibilityToken = (
+  token: string,
+  sessionKey?: string,
+): void => {
   try {
-    window.sessionStorage.setItem(TOKEN_STORAGE_KEY, JSON.stringify({ token }));
+    window.sessionStorage.setItem(
+      sessionKey ? scopedKey(TOKEN_STORAGE_KEY, sessionKey) : TOKEN_STORAGE_KEY,
+      JSON.stringify({ token }),
+    );
   } catch {
-    /* no-op */
-  }
-};
-
-export const clearEligibilityVerification = (): void => {
-  try {
-    window.sessionStorage.removeItem(STORAGE_KEY);
-    window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-  } catch {
-    /* no-op */
+    // Private browsing can block storage; the gate still holds the contact in memory.
   }
 };
