@@ -5,12 +5,15 @@ import axiosInstance from "./axiosInstance";
 export interface EligibilityContact {
   mobile: string;
   email: string;
+  fullName?: string;
+  dob?: string;
 }
 
 export interface EligibilityVerificationReply {
   success?: boolean;
   message?: string;
-  token?: string;
+  verificationToken?: string;
+  expiresInSeconds?: number;
   [key: string]: unknown;
 }
 
