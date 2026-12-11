@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import siteLoaderEarth from "../../assets/siteLoaderEarth.svg";
 import {
   isSiteLoaderHeld,
   releasePageLoader,
@@ -57,23 +58,13 @@ const SiteLoader = () => {
           "linear-gradient(150deg, var(--brand-navy-deep, #04395e) 0%, var(--brand-navy, #066a9c) 55%, var(--brand-teal-deep, #0f7f7a) 100%)",
       }}
     >
-      <div className="relative flex h-20 w-20 items-center justify-center">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 rounded-full border-4 border-white/15"
-        />
-        <div
-          aria-hidden="true"
-          className="site-loader-ring absolute inset-0 rounded-full border-4 border-transparent"
-          style={{ borderTopColor: "var(--brand-yellow, #f7c948)" }}
-        />
-        <span
-          aria-hidden="true"
-          className="text-2xl font-semibold tracking-tight text-white"
-        >
-          IF
-        </span>
-      </div>
+      <img
+        src={siteLoaderEarth}
+        alt=""
+        aria-hidden="true"
+        className="h-auto w-[min(78vw,58vh,440px)] select-none"
+        draggable={false}
+      />
 
       <p className="text-sm font-medium tracking-[0.2em] text-white/85 uppercase">
         Indexia Finance
