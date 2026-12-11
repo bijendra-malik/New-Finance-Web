@@ -91,6 +91,10 @@ const EligibilityCalculatorPage = () => {
   const age = ageOn(form.dob);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    const isLockedField = contact && (key === "mobile" || key === "email" || key === "fullName" || key === "dob");
+    if (isLockedField) {
+      return;
+    }
     setForm((previous) => ({ ...previous, [key]: value }));
     setErrors((previous) => (previous[key] ? { ...previous, [key]: "" } : previous));
   };
