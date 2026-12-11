@@ -1,6 +1,6 @@
 import axios from "axios";
 import axiosInstance from "./axiosInstance";
-
+import eligibilityHttp from "./eligibilityHttp";
 /** Cap on a product, as the eligibility service returns them. */
 export interface EligibilityApiCap {
   key: string;
@@ -51,7 +51,15 @@ const FALLBACK_MESSAGE =
 export const checkEligibility = async (
   slug: string,
   payload: Record<string, unknown>,
+  token?: string,
 ): Promise<EligibilityApiResult> => {
+  if (token) {
+    const response = await eligibilityHttp.post<EligibilityApiResult>(
+      `/eligibility/calculator/${slug}`,
+      payload,
+    );
+    return response.data;
+  }
   const response = await axiosInstance.post<EligibilityApiResult>(
     `/eligibility/calculator/${slug}`,
     payload,
