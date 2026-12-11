@@ -1,10 +1,10 @@
 import type { DocumentPageContent } from "./types";
 
-import balanceTransferBanner from "../../assets/loan-images/BlanceTransper-banner.webp";
-import commercialBanner from "../../assets/loan-images/commercial-banner.webp";
-import homeBanner from "../../assets/loan-images/Home-banner.webp";
-import leaseRentalBanner from "../../assets/loan-images/LeaseRental-banner.webp";
-import loanAgainstPropertyBanner from "../../assets/loan-images/AgainstProperty-banner.webp";
+import balanceTransferBanner from "../../../assets/loan-images/BlanceTransper-banner.webp";
+import commercialBanner from "../../../assets/loan-images/commercial-banner.webp";
+import homeBanner from "../../../assets/loan-images/Home-banner.webp";
+import leaseRentalBanner from "../../../assets/loan-images/LeaseRental-banner.webp";
+import loanAgainstPropertyBanner from "../../../assets/loan-images/AgainstProperty-banner.webp";
 
 export const HOME_AND_PROPERTY_PAGES: Record<string, DocumentPageContent> = {
   "home-loan": {

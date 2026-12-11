@@ -1,7 +1,7 @@
 import type { DocumentPageContent } from "./types";
 
-import creditCardBanner from "../../assets/loan-images/CreditCards-banner.webp";
-import personalBanner from "../../assets/loan-images/personal-banner.webp";
+import creditCardBanner from "../../../assets/loan-images/CreditCards-banner.webp";
+import personalBanner from "../../../assets/loan-images/personal-banner.webp";
 
 export const PERSONAL_AND_CARD_PAGES: Record<string, DocumentPageContent> = {
   "personal-loan": {

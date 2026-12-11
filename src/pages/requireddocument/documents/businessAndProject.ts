@@ -1,9 +1,9 @@
 import type { DocumentPageContent } from "./types";
 
-import businessBanner from "../../assets/loan-images/business-banner.webp";
-import filmBanner from "../../assets/loan-images/Film-banner.webp";
-import projectBanner from "../../assets/loan-images/project-banner.webp";
-import workingBanner from "../../assets/loan-images/working-banner.webp";
+import businessBanner from "../../../assets/loan-images/business-banner.webp";
+import filmBanner from "../../../assets/loan-images/Film-banner.webp";
+import projectBanner from "../../../assets/loan-images/project-banner.webp";
+import workingBanner from "../../../assets/loan-images/working-banner.webp";
 
 export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
   "business-loan": {
