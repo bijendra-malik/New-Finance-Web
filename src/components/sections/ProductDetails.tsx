@@ -63,7 +63,7 @@ const ProductDetails = () => {
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   const active = products.find((p) => p.id === displayId) ?? products[0];
-  const meta = PRODUCT_META[active.id] ?? { rate: "", tag: "", tagColor: "#22d3ee" };
+  const rate = PRODUCT_META[active.id] ?? "";
 
   return (
     <>
@@ -180,31 +180,30 @@ const ProductDetails = () => {
                 style={{ opacity: visible ? 1 : 0, transition: visible ? "none" : "opacity 0.22s ease" }}
               >
 
-                {/* Heading + tag badge */}
+                {/* Heading */}
                 <div className="flex items-start gap-3 flex-wrap mb-1">
-                  <Link
-                    to={docRouteFor(active.id, active.heading)}
-                    className="group inline-flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)"
-                    title={`Documents required for ${active.heading}`}
+                  <h2
+                    className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"
+                    style={{ color: "var(--brand-yellow)" }}
                   >
-                    <h2
-                      className="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight underline decoration-(--brand-teal) decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-white"
-                      style={{ color: "var(--brand-yellow)" }}
-                    >
-                      {active.heading}
-                    </h2>
-                  </Link>
+                    {active.heading}
+                  </h2>
                 </div>
 
-                {/* Accent + rate pill */}
+                {/* Accent lines + ROI */}
                 <div className="flex items-center gap-3 mb-4 mt-2">
                   <div className="flex gap-1.5">
                     <div className="h-0.75 w-8 rounded-full" style={{ background: "var(--brand-teal)" }} />
                     <div className="h-0.75 w-8 rounded-full" style={{ background: "var(--brand-yellow)" }} />
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full border" style={{ color: "#ffffffff" }}>
-                    {meta.rate}
-                  </span>
+                  {rate && (
+                    <span
+                      className="whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+                      style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.45)", background: "rgba(255,255,255,0.10)" }}
+                    >
+                      {rate}
+                    </span>
+                  )}
                 </div>
 
                 <p className="text-sm sm:text-[0.95rem] leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(255,255,255,0.80)" }}>
@@ -218,23 +217,6 @@ const ProductDetails = () => {
                   ))}
                 </div>
 
-                {/* Buttons */}
-                <div className="relative z-20 flex items-center gap-4 flex-wrap">
-                  <Link
-                    to={detailRouteFor(active.id)}
-                    className="pd-cta relative z-20 inline-flex items-center gap-2 px-7 py-2.5 rounded-lg font-bold text-sm cursor-pointer select-none transition-all duration-200 hover:brightness-125 active:scale-95"
-                    style={{
-                      color: "var(--brand-yellow)",
-                      border: "1px solid rgba(255, 255, 255, 1)",
-                      background: "rgba(242,242,49,0.07)",
-                    }}
-                  >
-                    Know More About Your Loan
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                      <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </Link>
-                </div>
               </div>
             </div>
 
@@ -269,9 +251,10 @@ const ProductDetails = () => {
                       onClick={() => handleSelect(p.id)}
                       onMouseEnter={() => setHoveredId(p.id)}
                       onMouseLeave={() => setHoveredId(null)}
-                      className="pd-product-btn w-full text-left pl-3 pr-8 py-2.5 text-sm cursor-pointer select-none whitespace-nowrap shrink-0 flex items-center gap-2.5"
+                      className="pd-product-btn w-full text-left pl-3 pr-8 py-2.5 text-sm select-none whitespace-nowrap shrink-0 flex items-center gap-2.5"
                       style={{
                         borderRadius: "10px",
+                        cursor: isActive ? "default" : "pointer",
                         // active: teal bg + dark text | hovered: teal tint + lime text | default: subtle
                         background: isActive
                           ? "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))"
@@ -293,17 +276,18 @@ const ProductDetails = () => {
                           : isHovered
                             ? "inset 0 0 0 1px rgba(38,174,144,0.35), inset 0 0 14px rgba(38,174,144,0.18)"
                             : "none",
-                        /* no transform on hover — the redesign keeps every hover
-                           effect inside the button's own box (see CSS above) */
                         fontWeight: isActive ? 700 : 500,
                         opacity: sectionVisible ? 1 : 0,
-                        transitionProperty: "opacity, transform, background, border, box-shadow, color",
-                        transitionDuration: "0.4s, 0.25s, 0.25s, 0.25s, 0.25s, 0.25s",
-                        transitionDelay: sectionVisible ? `${i * 50}ms` : "0ms",
+                        ...(isActive
+                          ? { transition: "none" }
+                          : {
+                              transitionProperty: "opacity, transform, background, border, box-shadow, color",
+                              transitionDuration: "0.4s, 0.25s, 0.25s, 0.25s, 0.25s, 0.25s",
+                              transitionDelay: sectionVisible ? `${i * 50}ms` : "0ms",
+                            }),
                       }}
                     >
                       {/* Product icon */}
-                      {/* <span className="text-base leading-none shrink-0">{PRODUCT_ICON[p.id]}</span> */}
                       <span className="truncate">{p.label}</span>
                     </button>
                   );
@@ -323,6 +307,37 @@ const ProductDetails = () => {
               </button>
 
             </div>
+          </div>
+
+          {/* Both buttons on one row — Know More left, Documents Required centred */}
+          <div className="relative z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+            <Link
+              to={detailRouteFor(active.id)}
+              className="pd-cta relative z-20 inline-flex items-center justify-self-start gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] font-bold cursor-pointer select-none transition-all duration-200 hover:brightness-125 active:scale-95 sm:px-7 sm:py-2.5 sm:text-sm"
+              style={{
+                color: "var(--brand-yellow)",
+                border: "1px solid rgba(255, 255, 255, 1)",
+                background: "rgba(242,242,49,0.07)",
+              }}
+            >
+              Know More
+              <svg className="hidden w-4 h-4 sm:block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+
+            <Link
+              to={docRouteFor(active.id, active.heading)}
+              className="pd-cta relative z-20 inline-flex items-center justify-self-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] font-bold transition-all duration-200 hover:brightness-110 active:scale-95 sm:px-7 sm:py-2.5 sm:text-sm"
+              style={{ background: "var(--brand-yellow)", color: "#0b2b3c" }}
+            >
+              Documents Required
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+
+            <div className="hidden sm:block" aria-hidden="true" />
           </div>
         </div>
       </section>

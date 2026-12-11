@@ -266,23 +266,24 @@ export const products: Product[] = [
 
 export const VISIBLE_COUNT = 6;
 
-export const PRODUCT_META: Record<string, { rate: string; tagColor: string }> = {
-  "personal-loan":    { rate: "From 10.5% p.a.",  tagColor: "#a78bfa" },
-  "business-loan":    { rate: "From 12% p.a.",  tagColor: "#34d399" },
-  "home-loan":        { rate: "From 8.4% p.a.",tagColor: "#22d3ee" },
-  "loanAP-loan":      { rate: "From 9.5% p.a.", tagColor: "#f472b6" },
-  "balance-loan":     { rate: "Save Up To 40%",  tagColor: "#fb923c" },
-  "vehicle-loan":    { rate: "From 8.5% p.a.",  tagColor: "#fbbf24" },
-  "credit-card":      { rate: "0% Interest",   tagColor: "#f59e0b" },
-  "education-loan":   { rate: "From 8.5% p.a.", tagColor: "#22d3ee" },
-  "project-loan":     { rate: "From 13% p.a.",tagColor: "#ec4899" },
-  "commercial-purchase": { rate: "From 11% p.a.",  tagColor: "#8b5cf6" },
-  "lease-rental":     { rate: "From 10% p.a.",  tagColor: "#14b8a6" },
-  "working-capital":  { rate: "From 9.5% p.a.", tagColor: "#06b6d4" },
-  "film-funding":       { rate: "From 14% p.a.", tagColor: "#f97316" },
-  "od-cc-limit":        { rate: "From 9% p.a.", tagColor: "#0ea5e9" },
-  "loan-against-share": { rate: "From 10.5% p.a.", tagColor: "#a3e635" },
-  "gold-loan":          { rate: "From 9.2% p.a.", tagColor: "#f59e0b" },
-  "fdi":                { rate: "Case-By-Case", tagColor: "#eab308" },
-  "npa":                { rate: "From 15% p.a.", tagColor: "#ef4444" },
+/** Shown under each product name. Keyed by the product `id`. */
+export const PRODUCT_META: Record<string, string> = {
+  personal: "From 10.5% p.a.",
+  business: "From 12% p.a.",
+  home: "From 8.4% p.a.",
+  lap: "From 9.5% p.a.",
+  balanceTransfer: "Save Up To 40%",
+  vehicleLoan: "From 8.5% p.a.",
+  creditCard: "0% Interest",
+  educationLoan: "From 8.5% p.a.",
+  projectLoan: "From 13% p.a.",
+  commercialPurchase: "From 11% p.a.",
+  leaseRentalDiscounting: "From 10% p.a.",
+  workingCapital: "From 9.5% p.a.",
+  filmFunding: "From 14% p.a.",
+  odCcLimit: "From 9% p.a.",
+  loanAgainstShare: "From 10.5% p.a.",
+  goldLoan: "From 9.2% p.a.",
+  fdiLoan: "Case-By-Case",
+  npaLoan: "From 15% p.a.",
 };
