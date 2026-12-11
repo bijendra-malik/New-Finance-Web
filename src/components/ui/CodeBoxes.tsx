@@ -40,7 +40,7 @@ const CodeBoxes = ({
     if (!focusOnMount.current) return;
     focusOnMount.current = false;
     if (autoFocus) boxRefs.current[0]?.focus();
-  }, []);
+  }, [autoFocus]);
 
   const chars = Array.from({ length: digits }, (_, i) => value[i] ?? "");
 
