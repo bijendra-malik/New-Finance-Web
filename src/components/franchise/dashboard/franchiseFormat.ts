@@ -171,28 +171,6 @@ export const fullNameInitials = (name?: string): string =>
 
 // ── Status presentation ─────────────────────────────────────────────────────
 
-export interface StatusTone {
-  bg: string;
-  border: string;
-  text: string;
-  dot: string;
-}
-
-export const statusTone = (status?: string): StatusTone => {
-  const normalized = (status ?? "").trim().toLowerCase().replace(/[_-]+/g, " ");
-
-  if (/disburs|sanction|approv|complete|closed|active|success/.test(normalized)) {
-    return { bg: "#e9f7f2", border: "#bde6d8", text: "#0f766e", dot: "#26ae90" };
-  }
-  if (/reject|declin|cancel|fail|expired/.test(normalized)) {
-    return { bg: "#fef2f2", border: "#f5c6c6", text: "#b3261e", dot: "#ef4444" };
-  }
-  if (/pending|submit|review|process|progress|new|hold|await/.test(normalized)) {
-    return { bg: "#fff8e6", border: "#f2e2b6", text: "#8a5a00", dot: "#e0a800" };
-  }
-  return { bg: "var(--brand-navy-14)", border: "var(--brand-navy-22)", text: "var(--brand-navy)", dot: "var(--brand-navy)" };
-};
-
 const IN_PROGRESS = /pending|submit|review|process|progress|new|hold|await/;
 const POSITIVE = /disburs|sanction|approv|complete|closed|active|success/;
 
