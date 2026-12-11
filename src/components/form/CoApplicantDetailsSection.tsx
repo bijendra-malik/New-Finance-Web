@@ -10,7 +10,7 @@ import { FORM } from "../../constants/formStyles";
 import { THEME as C } from "../../constants/theme";
 import { formatPAN } from "../../utils/formatters";
 
-export interface CoApplicantDetails {
+export interface CoApplicantFormValues {
   coApplicantFullName: string;
   coApplicantMobile: string;
   coApplicantEmail: string;
@@ -20,10 +20,10 @@ export interface CoApplicantDetails {
   coApplicantEmi: string;
 }
 
-type CoApplicantKey = keyof CoApplicantDetails;
+type CoApplicantKey = keyof CoApplicantFormValues;
 
 interface CoApplicantDetailsSectionProps {
-  form: CoApplicantDetails;
+  form: CoApplicantFormValues;
   set: (key: CoApplicantKey, value: string) => void;
   errors: Partial<Record<CoApplicantKey, string>>;
 }
