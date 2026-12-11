@@ -1,4 +1,4 @@
-import { statusTone } from "./franchiseFormat";
+import { statusPalette } from "../../status/statusFormat";
 
 /** One consistent status pill for customers, loans and applications. */
 const FranchiseStatusChip = ({
@@ -8,7 +8,7 @@ const FranchiseStatusChip = ({
   status?: string;
   size?: "sm" | "md";
 }) => {
-  const tone = statusTone(status);
+  const tone = statusPalette(status);
   const label = status?.trim() || "Unknown";
 
   return (
