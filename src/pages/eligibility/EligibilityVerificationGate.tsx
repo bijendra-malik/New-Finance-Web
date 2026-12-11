@@ -1,243 +1,360 @@
-import { useState } from "react";
-import { EMAIL_REGEX, MOBILE_REGEX } from "../../utils/validation";
-import { readEligibilityVerificationError, requestEligibilityOtp, verifyEligibilityOtp } from "../../api/eligibilityVerification";
+import { useEffect, useState } from "react";
+import { EMAIL_REGEX, MOBILE_REGEX, NAME_REGEX, ageOn } from "../../utils/validation";
+import {
+  readEligibilityVerificationError,
+  requestEligibilityOtp,
+  verifyEligibilityOtp,
+  type EligibilityContact,
+} from "../../api/eligibilityVerification";
 import { Card, FieldError, FieldLabel } from "./fieldControls";
 import { fieldClass } from "./formState";
+import { DateOfBirthPicker } from "../../components/form/FormControls";
+import { useEmailOtp } from "../../hooks/useEmailOtp";
+import OtpCodeInput from "./OtpCodeInput";
 
 const OTP_LENGTH = 6;
 
-const primaryButtonClass =
-  "w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const sendButtonClass =
+  "h-[42px] shrink-0 cursor-pointer whitespace-nowrap rounded-xl bg-(--brand-navy) px-3 text-[11.5px] font-bold text-white transition-colors hover:bg-(--brand-navy-deep) disabled:cursor-not-allowed disabled:opacity-60";
+const verifyButtonClass =
+  "cursor-pointer rounded-lg bg-(--brand-navy) px-4 py-2 text-[11.5px] font-bold text-white transition-colors hover:bg-(--brand-navy-deep) disabled:cursor-not-allowed disabled:opacity-60";
+const resendButtonClass =
+  "cursor-pointer text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep) disabled:cursor-not-allowed disabled:opacity-60";
 
 const EligibilityVerificationGate = ({
   onVerified,
 }: {
-  onVerified: (contact: { mobile: string; email: string }) => void;
+  onVerified: (contact: EligibilityContact, token: string) => void;
 }) => {
+  const [fullName, setFullName] = useState("");
+  const [dob, setDob] = useState("");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [step, setStep] = useState<"details" | "otp">("details");
+
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [sending, setSending] = useState(false);
-  const [verifying, setVerifying] = useState(false);
 
-  const busy = sending || verifying;
+  // Mobile code, sent by the eligibility service.
+  const [mobileSent, setMobileSent] = useState(false);
+  const [mobileCode, setMobileCode] = useState("");
+  const [mobileNotice, setMobileNotice] = useState("");
+  const [mobileError, setMobileError] = useState("");
+  const [sendingMobile, setSendingMobile] = useState(false);
+  const [verifyingMobile, setVerifyingMobile] = useState(false);
+  const [mobileVerified, setMobileVerified] = useState(false);
+  const [token, setToken] = useState("");
+
+  // Email code, sent by this site's own mail service.
+  const emailOtp = useEmailOtp({ email, fullName });
+  const emailBusy = emailOtp.busy !== "";
+
+  const busy = sendingMobile || verifyingMobile || emailBusy;
   const cleanEmail = email.trim();
 
   const clearError = (key: string) => {
     setErrors((previous) => (previous[key] ? { ...previous, [key]: "" } : previous));
   };
 
-  const sendOtp = async (event?: React.SyntheticEvent<HTMLFormElement>) => {
-    event?.preventDefault();
-    if (busy) return;
-
+  const detailErrors = () => {
     const next: Record<string, string> = {};
+    const name = fullName.trim();
+    if (!name) next.fullName = "Enter your full name";
+    else if (!NAME_REGEX.test(name)) next.fullName = "Enter your name as it appears on your PAN card";
+
+    if (!dob) next.dob = "Select your date of birth";
+    else {
+      const age = ageOn(dob);
+      if (age < 0) next.dob = "Select your date of birth";
+      else if (age < 18) next.dob = "You must be at least 18 years old";
+      else if (age > 65) next.dob = "You must be 65 years or younger";
+    }
+
     if (!mobile) next.mobile = "Enter your mobile number";
     else if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter a valid 10-digit mobile number";
+
     if (!cleanEmail) next.email = "Enter your email address";
     else if (!EMAIL_REGEX.test(cleanEmail)) next.email = "Enter a valid email address";
 
+    return next;
+  };
+
+  const sendMobileOtp = async () => {
+    if (busy || mobileVerified) return;
+
+    const next = detailErrors();
     setErrors(next);
     setFormError("");
     if (Object.keys(next).length > 0) return;
 
-    setSending(true);
+    setSendingMobile(true);
+    setMobileError("");
     try {
       const reply = await requestEligibilityOtp({ mobile, email: cleanEmail });
-      setStep("otp");
-      setOtp("");
-      setNotice(
-        reply?.message ||
-          `We sent a 6-digit OTP to ${mobile} and ${cleanEmail}.`,
-      );
+      setMobileSent(true);
+      setMobileCode("");
+      setMobileNotice(reply?.message || `We sent a 6-digit code to ${mobile}.`);
     } catch (error) {
       const failure = readEligibilityVerificationError(error);
       if (failure.fieldErrors) setErrors((previous) => ({ ...previous, ...failure.fieldErrors }));
-      setFormError(failure.message);
+      setMobileError(failure.message);
     } finally {
-      setSending(false);
+      setSendingMobile(false);
     }
   };
 
-  const verify = async (event?: React.SyntheticEvent<HTMLFormElement>) => {
-    event?.preventDefault();
-    if (busy) return;
+  const verifyMobileCode = async (code = mobileCode) => {
+    if (busy || mobileVerified) return;
 
-    if (!new RegExp(`^\\d{${OTP_LENGTH}}$`).test(otp)) {
-      setErrors({ otp: `Enter the ${OTP_LENGTH}-digit OTP` });
+    if (!new RegExp(`^\\d{${OTP_LENGTH}}$`).test(code)) {
+      setMobileError(`Enter the ${OTP_LENGTH}-digit code`);
       return;
     }
 
-    setErrors({});
-    setFormError("");
-    setVerifying(true);
+    setVerifyingMobile(true);
+    setMobileError("");
     try {
-      await verifyEligibilityOtp({ mobile, email: cleanEmail, otp });
-      onVerified({ mobile, email: cleanEmail });
+      const reply = await verifyEligibilityOtp({ mobile, email: cleanEmail, otp: code });
+      setToken(typeof reply.verificationToken === "string" ? reply.verificationToken : "");
+      setMobileVerified(true);
+      setMobileNotice("Mobile number verified.");
     } catch (error) {
       const failure = readEligibilityVerificationError(error);
-      if (failure.fieldErrors) setErrors((previous) => ({ ...previous, ...failure.fieldErrors }));
-      setFormError(failure.message);
+      setMobileError(failure.message);
     } finally {
-      setVerifying(false);
+      setVerifyingMobile(false);
     }
   };
 
-  const changeDetails = () => {
-    setStep("details");
-    setOtp("");
-    setErrors({});
+  const sendEmailOtp = async () => {
+    if (busy || emailOtp.verified) return;
+
+    const next = detailErrors();
+    setErrors(next);
     setFormError("");
-    setNotice("");
+    if (Object.keys(next).length > 0) return;
+
+    await emailOtp.send();
   };
 
-  const messageBlock = formError ? (
-    <p
-      role="alert"
-      className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700"
-    >
-      {formError}
-    </p>
-  ) : null;
-
-  if (step === "otp") {
-    return (
-      <Card
-        title="Enter the OTP"
-        note="We sent a one-time password to your mobile number and email address."
-        footer={
-          <>
-            {messageBlock}
-            <button
-              type="submit"
-              form="eligibility-verify-otp"
-              disabled={busy}
-              aria-busy={verifying}
-              className={primaryButtonClass}
-            >
-              {verifying ? "Verifying..." : "Verify and continue"}
-            </button>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12px] font-semibold">
-              <button
-                type="button"
-                onClick={() => void sendOtp()}
-                disabled={busy}
-                className="cursor-pointer text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep) disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                Resend OTP
-              </button>
-              <button
-                type="button"
-                onClick={changeDetails}
-                disabled={busy}
-                className="cursor-pointer text-slate-500 underline underline-offset-2 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                Change mobile or email
-              </button>
-            </div>
-          </>
-        }
-      >
-        <form id="eligibility-verify-otp" onSubmit={verify} noValidate>
-          {notice && (
-            <p className="mb-4 rounded-xl border border-(--brand-navy-22) bg-(--brand-navy-14) px-4 py-3 text-[12.5px] leading-5 text-(--brand-dark)">
-              {notice}
-            </p>
-          )}
-          <FieldLabel htmlFor="elig-otp" required>
-            One-time password
-          </FieldLabel>
-          <input
-            id="elig-otp"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={OTP_LENGTH}
-            placeholder="6-digit OTP"
-            value={otp}
-            onChange={(event) => {
-              setOtp(event.target.value.replace(/\D/g, "").slice(0, OTP_LENGTH));
-              clearError("otp");
-            }}
-            className={`${fieldClass(errors.otp)} tracking-[0.4em] placeholder:tracking-normal placeholder:text-[12px]`}
-          />
-          <FieldError>{errors.otp}</FieldError>
-        </form>
-      </Card>
+  useEffect(() => {
+    if (!mobileVerified || !emailOtp.verified || !token) return;
+    onVerified(
+      { mobile, email: cleanEmail, fullName: fullName.trim(), dob },
+      token,
     );
-  }
+  }, [mobileVerified, emailOtp.verified, token, mobile, cleanEmail, fullName, dob, onVerified]);
 
   return (
     <Card
       title="Verify Your Details"
-      note="Enter your mobile number and email address. We send a one-time password (OTP) before you can use the calculator."
+      note="Enter your details below. We send a one-time password (OTP) to your mobile number and to your email address."
       footer={
-        <>
-          {messageBlock}
-          <button
-            type="submit"
-            form="eligibility-request-otp"
-            disabled={busy}
-            aria-busy={sending}
-            className={primaryButtonClass}
-          >
-            {sending ? "Sending OTP..." : "Send OTP"}
-          </button>
-          <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11.5px] text-slate-500">
-            {["No documents needed", "One-time password by phone and email"].map((item) => (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[11.5px] font-semibold text-slate-500">
+            {mobileVerified && emailOtp.verified
+              ? "Both checks are done. Continuing..."
+              : "Verify your mobile number and your email address to continue."}
+          </p>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
+            {["No documents needed", "Codes expire in 10 minutes"].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-(--brand-teal)" />
                 {item}
               </li>
             ))}
           </ul>
-        </>
+        </div>
       }
     >
-      <form id="eligibility-request-otp" onSubmit={sendOtp} noValidate className="grid gap-5">
-        <div>
-          <FieldLabel htmlFor="elig-verified-mobile" required>
-            Mobile Number
-          </FieldLabel>
-          <input
-            id="elig-verified-mobile"
-            type="text"
-            inputMode="tel"
-            autoComplete="tel-national"
-            maxLength={10}
-            placeholder="10-Digit Mobile Number"
-            value={mobile}
-            onChange={(event) => {
-              setMobile(event.target.value.replace(/\D/g, "").slice(0, 10));
-              clearError("mobile");
-            }}
-            className={`${fieldClass(errors.mobile)} placeholder:text-[12px]`}
-          />
-          <FieldError>{errors.mobile}</FieldError>
+      <form id="eligibility-verify-details" noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
+        {formError && (
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700">
+            {formError}
+          </p>
+        )}
+
+        {/* Name and date of birth, one row */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <FieldLabel htmlFor="elig-full-name" required>
+              Full Name
+            </FieldLabel>
+            <input
+              id="elig-full-name"
+              type="text"
+              autoComplete="name"
+              placeholder="As Per Your PAN Card"
+              value={fullName}
+              onChange={(event) => {
+                setFullName(event.target.value);
+                clearError("fullName");
+              }}
+              className={`${fieldClass(errors.fullName)} placeholder:text-[12px]`}
+            />
+            <FieldError>{errors.fullName}</FieldError>
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="elig-dob" required>
+              Date of Birth
+            </FieldLabel>
+            <DateOfBirthPicker
+              id="elig-dob"
+              value={dob}
+              onChange={(next) => {
+                setDob(next);
+                clearError("dob");
+              }}
+              err={errors.dob}
+              minAge={18}
+              maxAge={65}
+              variant="page"
+            />
+          </div>
         </div>
 
-        <div>
-          <FieldLabel htmlFor="elig-verified-email" required>
-            Email Address
-          </FieldLabel>
-          <input
-            id="elig-verified-email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value);
-              clearError("email");
-            }}
-            className={`${fieldClass(errors.email)} placeholder:text-[12px]`}
-          />
-          <FieldError>{errors.email}</FieldError>
+        {/* Mobile and email, each with its own send button */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <FieldLabel htmlFor="elig-verified-mobile" required>
+              Mobile Number
+            </FieldLabel>
+            <div className="flex items-start gap-2">
+              <input
+                id="elig-verified-mobile"
+                type="text"
+                inputMode="tel"
+                autoComplete="tel-national"
+                maxLength={10}
+                placeholder="10-Digit Mobile Number"
+                value={mobile}
+                disabled={mobileVerified}
+                onChange={(event) => {
+                  setMobile(event.target.value.replace(/\D/g, "").slice(0, 10));
+                  clearError("mobile");
+                }}
+                className={`${fieldClass(errors.mobile)} min-w-0 flex-1 placeholder:text-[12px] disabled:cursor-not-allowed disabled:text-slate-500`}
+              />
+              {mobileVerified ? (
+                <span className="flex h-10.5 shrink-0 items-center text-[11.5px] font-bold text-emerald-600">✓ Verified</span>
+              ) : (
+                <button type="button" onClick={() => void sendMobileOtp()} disabled={busy} className={sendButtonClass}>
+                  {sendingMobile ? "Sending..." : mobileSent ? "Resend" : "Send OTP"}
+                </button>
+              )}
+            </div>
+            <FieldError>{errors.mobile}</FieldError>
+
+            {mobileSent && (
+              <div className="mt-3">
+                {mobileVerified ? (
+                  <p className="text-[11.5px] font-semibold text-emerald-600">✓ Mobile number verified</p>
+                ) : (
+                  <>
+                    <p className="mb-2 text-[11.5px] leading-4 text-(--text-muted)">
+                      {mobileNotice || `Enter the ${OTP_LENGTH}-digit code sent to ${mobile}.`}
+                    </p>
+                    <OtpCodeInput
+                      id="elig-mobile-otp"
+                      label="Mobile OTP"
+                      value={mobileCode}
+                      onChange={(next) => {
+                        setMobileCode(next);
+                        setMobileError("");
+                      }}
+                      onComplete={(code) => void verifyMobileCode(code)}
+                      error={mobileError}
+                      disabled={verifyingMobile}
+                    />
+                    <div className="mt-2 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => void verifyMobileCode()}
+                        disabled={verifyingMobile}
+                        className={verifyButtonClass}
+                      >
+                        {verifyingMobile ? "Verifying..." : "Verify"}
+                      </button>
+                      <button type="button" onClick={() => void sendMobileOtp()} disabled={busy} className={resendButtonClass}>
+                        Send again
+                      </button>
+                    </div>
+                    {mobileError && <p className="mt-1 text-[11.5px] font-semibold text-red-500">{mobileError}</p>}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="elig-verified-email" required>
+              Email Address
+            </FieldLabel>
+            <div className="flex items-start gap-2">
+              <input
+                id="elig-verified-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                disabled={emailOtp.verified}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  clearError("email");
+                }}
+                className={`${fieldClass(errors.email)} min-w-0 flex-1 placeholder:text-[12px] disabled:cursor-not-allowed disabled:text-slate-500`}
+              />
+              {emailOtp.verified ? (
+                <span className="flex h-10.5 shrink-0 items-center text-[11.5px] font-bold text-emerald-600">✓ Verified</span>
+              ) : (
+                <button type="button" onClick={() => void sendEmailOtp()} disabled={busy} className={sendButtonClass}>
+                  {emailOtp.busy === "send" ? "Sending..." : emailOtp.sent ? "Resend" : "Send OTP"}
+                </button>
+              )}
+            </div>
+            <FieldError>{errors.email}</FieldError>
+
+            {emailOtp.sent && (
+              <div className="mt-3">
+                {emailOtp.verified ? (
+                  <p className="text-[11.5px] font-semibold text-emerald-600">✓ Email address verified</p>
+                ) : (
+                  <>
+                    <p className="mb-2 text-[11.5px] leading-4 text-(--text-muted)">
+                      {emailOtp.notice || `Enter the ${OTP_LENGTH}-digit code sent to ${cleanEmail}.`}
+                    </p>
+                    <OtpCodeInput
+                      id="elig-email-otp"
+                      label="Email OTP"
+                      value={emailOtp.code}
+                      onChange={(next) => {
+                        emailOtp.setCode(next);
+                        emailOtp.setError("");
+                      }}
+                      onComplete={() => void emailOtp.verify()}
+                      error={emailOtp.error}
+                      disabled={emailOtp.busy === "verify"}
+                    />
+                    <div className="mt-2 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => void emailOtp.verify()}
+                        disabled={emailBusy}
+                        className={verifyButtonClass}
+                      >
+                        {emailOtp.busy === "verify" ? "Verifying..." : "Verify"}
+                      </button>
+                      <button type="button" onClick={() => void sendEmailOtp()} disabled={busy} className={resendButtonClass}>
+                        Send again
+                      </button>
+                    </div>
+                    {emailOtp.error && <p className="mt-1 text-[11.5px] font-semibold text-red-500">{emailOtp.error}</p>}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </form>
     </Card>
