@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import ApplicationModal from "../../components/modals/ApplicationModal";
 import SectionHeading from "../../components/ui/SectionHeading";
 import useSEO from "../../hooks/useSEO";
-import { loanKeyFor } from "../../constants/loanSlugs";
-import { eligibilityPathForLoanKey } from "../eligibility/routes";
 import { DETAIL_ACCENT as ACCENT } from "../../constants/theme";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -39,7 +37,6 @@ const ShowDetailLayout = ({
 }: ShowDetailLayoutProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const eligibilityHref = eligibilityPathForLoanKey(loanKeyFor(loanName));
 
   useSEO({
     title: `${loanName} — Rates, Eligibility & Documents`,
@@ -97,20 +94,7 @@ const ShowDetailLayout = ({
                 {bannerTagline}
               </p>
 
-              {/* Action buttons — three distinct treatments:
-                  white (check) / glass outline (reference) / yellow (primary) */}
               <div className="flex flex-wrap items-center gap-3">
-                {eligibilityHref && (
-                  <Link to={eligibilityHref} className="banner-btn banner-btn-eligibility">
-                    <span className="banner-btn-icon">
-                      <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                        <path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" strokeLinecap="round" strokeLinejoin="round" />
-                        <path d="M8.5 12l2.5 2.5 4.5-4.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    Check Eligibility
-                  </Link>
-                )}
                 {docsHref && (
                   <Link to={docsHref} className="banner-btn banner-btn-docs">
                     <span className="banner-btn-icon">
