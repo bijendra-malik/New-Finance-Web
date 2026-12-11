@@ -2,6 +2,7 @@ import { Suspense, lazy, useState, useEffect, useRef } from "react";
 import bannerVideo from "../assets/2.mp4";
 import useSEO from "../hooks/useSEO";
 import LoanProducts from "../components/sections/LoanProducts";
+import { holdSiteLoader, releaseSiteLoader } from "../components/common/siteLoader";
 
 const CreditScore = lazy(() => import("../components/sections/CreditScore"));
 const ProductDetails = lazy(() => import("../components/sections/ProductDetails"));
@@ -26,8 +27,25 @@ const Home = () => {
   const videoRef  = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
 
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    const release = () => releaseSiteLoader("hero-video");
+
+    if (v.readyState < 2) holdSiteLoader("hero-video");
+    if (v.readyState >= 2) release();
+
+    v.addEventListener("loadeddata", release, { once: true });
+    v.addEventListener("error", release, { once: true });
+
+    return () => {
+      v.removeEventListener("loadeddata", release);
+      v.removeEventListener("error", release);
+      releaseSiteLoader("hero-video");
+    };
+  }, []);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -44,7 +62,6 @@ const Home = () => {
     v.addEventListener("play", syncState);
     v.addEventListener("pause", syncState);
 
-    // Start playback only if the visitor has not paused the video.
     if (!isPaused && v.paused) {
       v.play().catch(() => {});
     }
@@ -52,13 +69,7 @@ const Home = () => {
       v.pause();
     }
 
-    // Show loader until the first frame is ready to render.
-    const onReady = () => setVideoReady(true);
-    if (v.readyState >= 2) setVideoReady(true);
-    else v.addEventListener("loadeddata", onReady, { once: true });
-
     return () => {
-      v.removeEventListener("loadeddata", onReady);
       v.removeEventListener("play", syncState);
       v.removeEventListener("pause", syncState);
     };
@@ -104,20 +115,6 @@ const Home = () => {
           .hero-viewport { height: calc(100dvh - var(--header-h)); }
         }
       `}</style>
-      {/* Video loading spinner (hidden once first frame is ready) */}
-      {!videoReady && (
-        <div
-          className="absolute inset-0 flex items-center justify-center bg-slate-950"
-          style={{ zIndex: 1 }}
-          aria-hidden="true"
-        >
-          <div
-            className="w-12 h-12 rounded-full border-4 border-white/15 border-t-(--brand-teal) animate-spin"
-            role="status"
-          />
-        </div>
-      )}
-
       {/* Video background */}
       <video
         ref={videoRef}
@@ -125,7 +122,7 @@ const Home = () => {
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center sm:object-fill sm:object-top"
         style={{ zIndex: 0 }}
