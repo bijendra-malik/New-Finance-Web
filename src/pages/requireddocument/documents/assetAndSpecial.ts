@@ -1,11 +1,11 @@
 import type { DocumentPageContent } from "./types";
 
-import commercialBanner from "../../assets/loan-images/commercial-banner.webp";
-import constructionBanner from "../../assets/loan-images/construction-banner.webp";
-import educationBanner from "../../assets/loan-images/Education-banner.webp";
-import loanAgainstPropertyBanner from "../../assets/loan-images/AgainstProperty-banner.webp";
-import personalBanner from "../../assets/loan-images/personal-banner.webp";
-import vehicleBanner from "../../assets/loan-images/vehicle-banner.webp";
+import commercialBanner from "../../../assets/loan-images/commercial-banner.webp";
+import constructionBanner from "../../../assets/loan-images/construction-banner.webp";
+import educationBanner from "../../../assets/loan-images/Education-banner.webp";
+import loanAgainstPropertyBanner from "../../../assets/loan-images/AgainstProperty-banner.webp";
+import personalBanner from "../../../assets/loan-images/personal-banner.webp";
+import vehicleBanner from "../../../assets/loan-images/vehicle-banner.webp";
 
 export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "vehicle-loan": {
