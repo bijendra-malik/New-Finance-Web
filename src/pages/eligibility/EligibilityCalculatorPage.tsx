@@ -34,7 +34,11 @@ import { checkEligibility, readEligibilityError, type EligibilityApiResult } fro
 import { FORM_FIELD_FOR_API_FIELD, buildEligibilityPayload } from "./payload";
 import { buildApiResult } from "./apiResult";
 import EligibilityVerificationGate from "./EligibilityVerificationGate";
-import { readEligibilityContact, saveEligibilityContact } from "./verificationSession";
+import {
+  readEligibilityContact,
+  readEligibilityToken,
+  saveEligibilityContact,
+} from "./verificationSession";
 import type { EligibilityContact } from "../../api/eligibilityVerification";
 
 const EligibilityCalculatorPage = () => {
@@ -56,6 +60,8 @@ const EligibilityCalculatorPage = () => {
     ...INITIAL_FORM,
     mobile: contact?.mobile ?? "",
     email: contact?.email ?? "",
+    fullName: contact?.fullName ?? "",
+    dob: contact?.dob ?? "",
   }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<EligibilityApiResult | null>(null);
@@ -100,7 +106,13 @@ const EligibilityCalculatorPage = () => {
   useEffect(() => {
     if (shownProductKey.current === product.key) return;
     shownProductKey.current = product.key;
-    setForm({ ...INITIAL_FORM, mobile: contact?.mobile ?? "", email: contact?.email ?? "" });
+    setForm({
+      ...INITIAL_FORM,
+      mobile: contact?.mobile ?? "",
+      email: contact?.email ?? "",
+      fullName: contact?.fullName ?? "",
+      dob: contact?.dob ?? "",
+    });
     setErrors({});
     setResult(null);
     setSubmitError("");
@@ -139,6 +151,7 @@ const EligibilityCalculatorPage = () => {
       const api = await checkEligibility(
         productSlug(product),
         buildEligibilityPayload(product, form),
+        readEligibilityToken(),
       );
       setResult(api);
     } catch (error) {
@@ -157,10 +170,16 @@ const EligibilityCalculatorPage = () => {
     }
   };
 
-  const handleVerified = (next: EligibilityContact) => {
-    saveEligibilityContact(next);
+  const handleVerified = (next: EligibilityContact, token: string) => {
+    saveEligibilityContact(next, token);
     setContact(next);
-    setForm((previous) => ({ ...previous, mobile: next.mobile, email: next.email }));
+    setForm((previous) => ({
+      ...previous,
+      mobile: next.mobile,
+      email: next.email,
+      fullName: next.fullName ?? previous.fullName,
+      dob: next.dob ?? previous.dob,
+    }));
   };
 
   const startApplication = () => {
