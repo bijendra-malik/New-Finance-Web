@@ -1,7 +1,8 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
 import { AmountField, FieldLabel, FieldError } from "../fieldControls";
-import { CARATS, OCCUPATIONS, fieldClass, incomeCopyFor, incomeIsAnnual } from "../formState";
+import { CARATS, OCCUPATIONS, incomeCopyFor, incomeIsAnnual } from "../formState";
+import { fieldClass } from "../../../utils/formatters";
 import OccupationFilter from "./OccupationFilter";
 import CoApplicantFields from "./coApplicantFields";
 

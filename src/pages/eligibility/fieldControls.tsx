@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { amountInWords, digitsOnly, formatIndianNumber } from "../../utils/formatters";
-import { fieldClass, placeholderWith } from "./formState";
+import { amountInWords, digitsOnly, fieldClass, formatIndianNumber, placeholderWith } from "../../utils/formatters";
 
 const TOOLTIP_EDGE = 12;
 

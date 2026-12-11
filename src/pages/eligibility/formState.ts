@@ -144,14 +144,4 @@ export const INITIAL_FORM: FormState = {
   authorized: false,
 };
 
-export const placeholderWith = (hint?: string, placeholder?: string): string | undefined =>
-  hint ?? placeholder;
-
 export const SERIF = { fontFamily: "var(--font-serif)" } as const;
-
-export const fieldClass = (hasError?: string, background = "bg-(--surface-muted)", textColor = "text-slate-900") =>
-  `w-full rounded-xl border ${background} px-3 py-2.5 text-sm font-semibold ${textColor} outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:ring-2 ${
-    hasError
-      ? "border-red-300 focus:border-red-400 focus:ring-red-100"
-      : "border-slate-200 hover:border-slate-300 focus:border-(--brand-teal) focus:ring-(--brand-teal-33)"
-  }`;

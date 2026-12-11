@@ -21,11 +21,11 @@ import {
   BUSINESS_OCCUPATIONS,
   INITIAL_FORM,
   OCCUPATIONS,
-  fieldClass,
   incomeCopyFor,
   num,
   type FormState,
 } from "./formState";
+import { fieldClass } from "../../utils/formatters";
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import EligibilityProductFields from "./productFields";
 import EligibilityResultPanel from "./EligibilityResultPanel";

@@ -7,10 +7,10 @@ import {
   type EligibilityContact,
 } from "../../api/eligibilityVerification";
 import { Card, FieldError, FieldLabel } from "./fieldControls";
-import { fieldClass } from "./formState";
+import { fieldClass } from "../../utils/formatters";
 import { DateOfBirthPicker } from "../../components/form/FormControls";
 import { useEmailOtp } from "../../hooks/useEmailOtp";
-import OtpCodeInput from "./OtpCodeInput";
+import CodeBoxes from "../../components/ui/CodeBoxes";
 
 const OTP_LENGTH = 6;
 
@@ -189,7 +189,7 @@ const EligibilityVerificationGate = ({
                 setFullName(event.target.value);
                 clearError("fullName");
               }}
-              className={`${fieldClass(errors.fullName)} placeholder:text-[12px]`}
+              className={fieldClass(errors.fullName)}
             />
             <FieldError>{errors.fullName}</FieldError>
           </div>
@@ -233,7 +233,7 @@ const EligibilityVerificationGate = ({
                   setMobile(event.target.value.replace(/\D/g, "").slice(0, 10));
                   clearError("mobile");
                 }}
-                className={`${fieldClass(errors.mobile)} min-w-0 flex-1 placeholder:text-[12px] disabled:cursor-not-allowed disabled:text-slate-500`}
+                className={`${fieldClass(errors.mobile)} min-w-0 flex-1 disabled:cursor-not-allowed disabled:text-slate-500`}
               />
               {mobileVerified ? (
                 <span className="flex h-10.5 shrink-0 items-center text-[11.5px] font-bold text-emerald-600">✓ Verified</span>
@@ -254,8 +254,8 @@ const EligibilityVerificationGate = ({
                     <p className="mb-2 text-[11.5px] leading-4 text-(--text-muted)">
                       {mobileNotice || `Enter the ${OTP_LENGTH}-digit code sent to ${mobile}.`}
                     </p>
-                    <OtpCodeInput
-                      id="elig-mobile-otp"
+                    <CodeBoxes
+                      idPrefix="elig-mobile-otp"
                       label="Mobile OTP"
                       value={mobileCode}
                       onChange={(next) => {
@@ -303,7 +303,7 @@ const EligibilityVerificationGate = ({
                   setEmail(event.target.value);
                   clearError("email");
                 }}
-                className={`${fieldClass(errors.email)} min-w-0 flex-1 placeholder:text-[12px] disabled:cursor-not-allowed disabled:text-slate-500`}
+                className={`${fieldClass(errors.email)} min-w-0 flex-1 disabled:cursor-not-allowed disabled:text-slate-500`}
               />
               {emailOtp.verified ? (
                 <span className="flex h-10.5 shrink-0 items-center text-[11.5px] font-bold text-emerald-600">✓ Verified</span>
@@ -324,8 +324,8 @@ const EligibilityVerificationGate = ({
                     <p className="mb-2 text-[11.5px] leading-4 text-(--text-muted)">
                       {emailOtp.notice || `Enter the ${OTP_LENGTH}-digit code sent to ${cleanEmail}.`}
                     </p>
-                    <OtpCodeInput
-                      id="elig-email-otp"
+                    <CodeBoxes
+                      idPrefix="elig-email-otp"
                       label="Email OTP"
                       value={emailOtp.code}
                       onChange={(next) => {
