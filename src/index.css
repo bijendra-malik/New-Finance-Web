@@ -297,24 +297,7 @@ footer a:focus-visible,
   transform: scale(0.97);
 }
 
-/* 1. Check Eligibility — solid white, navy label, teal icon */
-.banner-btn-eligibility {
-  background: #ffffff;
-  color: var(--brand-navy);
-  border-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(6, 20, 40, 0.28);
-}
-
-.banner-btn-eligibility .banner-btn-icon {
-  color: var(--brand-teal);
-}
-
-.banner-btn-eligibility:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(6, 20, 40, 0.35);
-}
-
-/* 2. Required Documents — glass outline, white label */
+/* 1. Required Documents — glass outline, white label */
 .banner-btn-docs {
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
@@ -328,7 +311,7 @@ footer a:focus-visible,
   transform: translateY(-2px);
 }
 
-/* 3. Apply Now — yellow primary with rotating highlight ring */
+/* 2. Apply Now — yellow primary with rotating highlight ring */
 .apply-now-wrap {
   position: relative;
   display: inline-block;
@@ -381,7 +364,6 @@ footer a:focus-visible,
     justify-content: center;
   }
 
-  .banner-btn-eligibility,
   .banner-btn-docs,
   .apply-now-wrap {
     width: 100%;
