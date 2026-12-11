@@ -1,6 +1,6 @@
 type Listener = () => void;
 
-const MIN_SHOW_MS = 12000;
+const MIN_SHOW_MS = 2000;
 const startedAt = Date.now();
 
 const held = new Set<string>();
