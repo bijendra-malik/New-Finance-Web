@@ -264,7 +264,7 @@ export const products: Product[] = [
 ];
 
 
-export const VISIBLE_COUNT = 6;
+export const VISIBLE_COUNT = 4;
 
 /** Shown under each product name. Keyed by the product `id`. */
 export const PRODUCT_META: Record<string, string> = {
