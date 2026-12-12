@@ -1,11 +1,11 @@
 // How We Work + FAQ
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Minus, FileText, BadgeCheck, CreditCard, Files, BarChart3, Wallet, FilePenLine } from "lucide-react";
-import { Check } from "lucide-react";
+import { Plus, Minus, FileText, BadgeCheck, CreditCard, Files, BarChart3, Wallet, FilePenLine, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { THEME } from "../../constants/theme";
 import { DEFAULT_ELIGIBILITY_PATH } from "../../pages/eligibility/routes";
+import eligibilityImage from "../../assets/LoanEligibility.webp";
 
 // Legacy aliases kept so call sites stay readable
 const C = {
@@ -21,95 +21,109 @@ const DARK_HEX = "#286090";
 
 // Lucide equivalents of the previous emoji markers (visual only — copy unchanged)
 const STEP_ICONS: Record<string, LucideIcon> = { "📝": FilePenLine, "✅": BadgeCheck, "💳": CreditCard };
-const FAQ_ICONS:  Record<string, LucideIcon> = { "📝": FileText, "📄": Files, "📊": BarChart3, "💰": Wallet };
+const FAQ_ICONS: Record<string, LucideIcon> = { "📝": FileText, "📄": Files, "📊": BarChart3, "💰": Wallet };
 
 const STEPS = [
-  { id: 1, title: "Apply Online",   desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.",        color: NAVY_HEX,  icon: "📝", tag: "Step 1" },
-  { id: 2, title: "Get Verified",   desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.",       color: TEAL_HEX,  icon: "✅", tag: "Step 2" },
-  { id: 3, title: "Funds Disbursement",  desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.",          color: DARK_HEX,  icon: "💳", tag: "Step 3" },
+  { id: 1, title: "Apply Online", desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.", color: NAVY_HEX, icon: "📝", tag: "Step 1" },
+  { id: 2, title: "Get Verified", desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.", color: TEAL_HEX, icon: "✅", tag: "Step 2" },
+  { id: 3, title: "Funds Disbursement", desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.", color: DARK_HEX, icon: "💳", tag: "Step 3" },
 ];
 
 const FAQS = [
-  { id: 1, q: "How Do I Apply For A Loan?",    a: "Fill The Quick Form, Verify OTP, Complete Eligibility Check & Submit Docs. Approval In 48 Hours!", icon: "📝" },
-  { id: 2, q: "Which Documents Are Required?", a: "Aadhar/PAN, Address Proof, Income Proof, 6 Months Bank Statements & Employment Letter.",             icon: "📄" },
-  { id: 3, q: "What Is CIBIL Score?",           a: "A 3-Digit Number (300–900) Showing Creditworthiness. Higher Score = Better Rates & Faster Approval.", icon: "📊" },
-  { id: 4, q: "What Is The Processing Fee?",    a: "0.5% To 1.5% Of Loan Amount — Deducted From Approved Amount. Fully Transparent, No Hidden Charges.", icon: "💰" },
+  { id: 1, q: "How Do I Apply For A Loan?", a: "Fill The Quick Form, Verify OTP, Complete Eligibility Check & Submit Docs. Approval In 48 Hours!", icon: "📝" },
+  { id: 2, q: "Which Documents Are Required?", a: "Aadhar/PAN, Address Proof, Income Proof, 6 Months Bank Statements & Employment Letter.", icon: "📄" },
+  { id: 3, q: "What Is CIBIL Score?", a: "A 3-Digit Number (300–900) Showing Creditworthiness. Higher Score = Better Rates & Faster Approval.", icon: "📊" },
+  { id: 4, q: "What Is The Processing Fee?", a: "0.5% To 1.5% Of Loan Amount — Deducted From Approved Amount. Fully Transparent, No Hidden Charges.", icon: "💰" },
 ];
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 const FAQ = () => {
   const [expandedStep, setExpandedStep] = useState<number | null>(1);
-  const [expandedFAQ,  setExpandedFAQ]  = useState<number | null>(1);
-  const [hoverStep,    setHoverStep]    = useState<number | null>(null);
-  const [hoverFAQ,     setHoverFAQ]     = useState<number | null>(null);
+  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(1);
+  const [hoverStep, setHoverStep] = useState<number | null>(null);
+  const [hoverFAQ, setHoverFAQ] = useState<number | null>(null);
 
   return (
     <>
       {/* Bottom CTA Section — Check Loan Eligibility */}
       <div
-        className="w-full relative overflow-hidden"
-        style={{
-          background: "linear-gradient(115deg, var(--brand-navy) 0%, var(--brand-teal) 115%)",
-        }}
+        className="w-full relative overflow-hidden bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${eligibilityImage})` }}
       >
-        {/* Soft light sweep for depth */}
+        {/* Gradient overlay — same treatment as the required-document banners */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(55% 120% at 88% -20%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 62%), radial-gradient(45% 90% at 5% 115%, rgba(240,180,10,0.10) 0%, rgba(240,180,10,0) 55%)",
+              "linear-gradient(120deg, rgba(14,30,60,0.92) 0%, rgba(27,108,168,0.80) 55%, rgba(30,144,255,0.55) 100%)",
           }}
         />
-        <div
-          className="relative z-10 flex flex-col items-center text-center px-6 py-14 md:py-16 max-w-4xl mx-auto"
-        >
-          {/* Heading */}
-          <h3
-            className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight"
-            style={{ color: C.lime }}
-          >
-            Check Your Loan Eligibility
-          </h3>
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-9 px-6 py-14 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+          {/* Left — heading and description */}
+          <div className="text-center lg:text-left">
+            <h3 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-white">
+              Check Your{" "}
+              <span style={{ color: C.lime }}>Loan Eligibility</span>
+            </h3>
 
-          {/* Description */}
-          <p className="text-sm md:text-[15px] leading-relaxed text-white/85 mt-4 max-w-xl">
-            Join thousands of satisfied customers who've unlocked their financial dreams.
-            Fast approvals, transparent pricing, and exceptional support.
-          </p>
+            <span aria-hidden="true" className="mx-auto lg:mx-0 mt-5 flex w-fit items-center gap-1.5">
+              <span className="block h-1 w-14 rounded-full" style={{ background: C.lime }} />
+              <span className="block h-1 w-10 rounded-full bg-white" />
+            </span>
 
-          {/* Checklist — glass chips with check discs */}
-          <ul className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 text-left w-full max-w-3xl mt-8">
-            {[
-              ["Instant Eligibility Check",  "Know If You Qualify In Seconds"],
-              ["Quick Approval In 48 Hours", "Get Funds Directly To Your Account"],
-              ["Transparent Process",        "Clear Steps At Every Stage"],
-            ].map(([title, desc]) => (
-              <li
-                key={title}
-                className="flex items-center gap-2.5 flex-1 px-4 py-3 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/17 transition-colors duration-300"
-              >
-                <span
-                  className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center"
-                  style={{ background: C.lime }}
-                >
-                  <Check size={14} strokeWidth={3.5} style={{ color: C.navy }} />
-                </span>
-                <div>
-                  <span className="font-bold text-sm text-white block">{title}</span>
-                  <span className="text-xs text-white/70">{desc}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+            <p className="text-sm md:text-[15px] leading-relaxed text-white/85 mt-5 max-w-xl mx-auto lg:mx-0">
+              Join thousands of satisfied customers who've unlocked their financial dreams.
+              Fast approvals, transparent pricing, and exceptional support.
+            </p>
+          </div>
 
-          {/* Button */}
-          <Link
-            to={DEFAULT_ELIGIBILITY_PATH}
-            className="mt-9 inline-flex items-center justify-center whitespace-nowrap rounded-full bg-(--brand-yellow) px-9 py-4 text-lg font-bold text-(--brand-navy) shadow-[0_10px_26px_rgba(242,242,49,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[.99]"
-          >
-            Check Here
-          </Link>
+                    {/* Right — white call-to-action card */}
+          <div className="relative overflow-hidden rounded-[28px] bg-white p-5 shadow-[0_34px_80px_-34px_rgba(6,23,48,0.75)] sm:p-6">
+            {/* Top accent line */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1.5"
+              style={{ background: `linear-gradient(90deg, ${C.lime} 0%, #1e90ff 100%)` }}
+            />
+
+            {/* Checklist — numbered rows with hairline dividers */}
+            <ul className="divide-y divide-slate-200/80 text-left">
+              {[
+                ["Instant Eligibility Check",  "Know If You Qualify In Seconds"],
+                ["Quick Approval In 48 Hours", "Get Funds Directly To Your Account"],
+                ["Transparent Process",        "Clear Steps At Every Stage"],
+              ].map(([title, desc], i) => (
+                <li key={title} className="flex items-start gap-3.5 py-3.5 first:pt-1.5">
+                  <span
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12px] font-extrabold tabular-nums"
+                    style={{ background: "rgba(242,242,49,0.28)", color: C.navy }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-sm font-bold leading-snug" style={{ color: C.navy }}>
+                      {title}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{desc}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            {/* Button */}
+            <Link
+              to={DEFAULT_ELIGIBILITY_PATH}
+              className="group mt-4 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-(--brand-navy) px-8 py-3.5 text-base font-bold text-white shadow-[0_14px_30px_-14px_rgba(6,78,140,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[.99] sm:text-[17px]"
+            >
+              Check Here
+              <ArrowRight
+                size={18}
+                strokeWidth={2.75}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -152,7 +166,7 @@ const FAQ = () => {
 
               <div className="px-1 pb-2">
                 {STEPS.map((step, i) => {
-                  const active  = expandedStep === step.id;
+                  const active = expandedStep === step.id;
                   const hovered = hoverStep === step.id;
                   const StepIcon = STEP_ICONS[step.icon];
                   return (
@@ -250,7 +264,7 @@ const FAQ = () => {
 
               <div className="px-1">
                 {FAQS.map((item) => {
-                  const active  = expandedFAQ === item.id;
+                  const active = expandedFAQ === item.id;
                   const hovered = hoverFAQ === item.id;
                   const FaqIcon = FAQ_ICONS[item.icon];
                   return (
