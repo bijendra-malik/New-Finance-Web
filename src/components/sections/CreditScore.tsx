@@ -184,7 +184,7 @@ const CreditScore = () => {
         Get Your <span style={{ color: "var(--brand-navy)" }}>Credit Score</span> and Report
       </h2>
       <p className="mt-2 text-center text-sm text-slate-500">
-        Powered By TransUnion · Updated Instantly · No Impact On Score
+        Powered By TransUnion/Experian · Updated Instantly · No Impact On Score
       </p>
 
       {/* Main card */}
