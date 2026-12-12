@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import bgImage from "../../assets/copyright-free.webp";
+import bgImage from "../../assets/listOfDoc.webp";
 import ApplicationModal from "../modals/LazyApplicationModal";
 
 import { products, PRODUCT_META, VISIBLE_COUNT } from "./productDetailsData";
@@ -142,16 +142,22 @@ const ProductDetails = () => {
 
       <section
         ref={sectionRef}
-        className="relative w-full min-h-112.5 flex items-stretch overflow-hidden"
+        className="relative w-full flex items-stretch overflow-hidden"
         style={{ backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
       >
         {/* Dark overlay — brand gradient */}
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgb(3 37 60 / 88%) 0%, rgb(6 106 156 / 78%) 55%, rgb(38 174 144 / 0%) 100%)" }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(3,37,60,0.90) 0%, rgba(5,80,120,0.80) 55%, rgba(2,28,46,0.90) 100%)",
+          }}
+        />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-10 md:px-8 lg:px-10 pt-6 pb-8 md:py-10 flex flex-col gap-6">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-10 md:px-8 lg:px-10 pt-5 pb-6 md:py-7 flex flex-col gap-4">
 
-          <div className="flex flex-col items-center gap-2 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 backdrop-blur-sm">
+          <div className="flex flex-col items-center gap-1.5 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--brand-teal)" }} aria-hidden="true" />
               <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-white/85">
                 Product-Wise Checklist
@@ -160,20 +166,15 @@ const ProductDetails = () => {
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
               List of <span style={{ color: "var(--brand-yellow)" }}>Documents</span>
             </h3>
-            <div className="flex items-center gap-2" aria-hidden="true">
-              <span className="h-0.5 w-10 rounded-full" style={{ background: "linear-gradient(90deg, transparent, var(--brand-teal))" }} />
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--brand-yellow)" }} />
-              <span className="h-0.5 w-10 rounded-full" style={{ background: "linear-gradient(90deg, var(--brand-teal), transparent)" }} />
-            </div>
             <p className="max-w-xl text-xs sm:text-sm text-white/70">
               Pick A Product To See Exactly What To Keep Ready Before You Apply.
             </p>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-10 w-full min-w-0">
+          <div className="flex flex-col lg:flex-row gap-5 lg:gap-7 w-full min-w-0">
 
             {/* LEFT content */}
-            <div className="flex-1 flex flex-col overflow-hidden min-w-0">
+            <div className="flex-1 flex flex-col overflow-hidden min-w-0 p-4 sm:p-5">
               <div
                 key={displayId}
                 className={visible ? "pd-enter" : ""}
@@ -191,10 +192,10 @@ const ProductDetails = () => {
                 </div>
 
                 {/* Accent lines + ROI */}
-                <div className="flex items-center gap-3 mb-4 mt-2">
+                <div className="flex items-center gap-3 mb-2 mt-1.5">
                   <div className="flex gap-1.5">
-                    <div className="h-0.75 w-8 rounded-full" style={{ background: "var(--brand-teal)" }} />
-                    <div className="h-0.75 w-8 rounded-full" style={{ background: "var(--brand-yellow)" }} />
+                    <div className="h-0.75 w-14 rounded-full" style={{ background: "var(--brand-teal)" }} />
+                    <div className="h-0.75 w-10 rounded-full" style={{ background: "var(--brand-yellow)" }} />
                   </div>
                   {rate && (
                     <span
@@ -206,12 +207,12 @@ const ProductDetails = () => {
                   )}
                 </div>
 
-                <p className="text-sm sm:text-[0.95rem] leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(255,255,255,0.80)" }}>
+                <p className="text-sm sm:text-[0.95rem] leading-relaxed max-w-2xl mb-5" style={{ color: "rgba(255,255,255,0.80)" }}>
                   {active.subtitle}
                 </p>
 
-                {/* Features — with hover effect */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 mb-10">
+                {/* Features — glass cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 mb-5">
                   {active.features.map((feat, i) => (
                     <FeatureItem key={feat.title} feat={feat} delay={i * 60} visible={visible} />
                   ))}
@@ -220,8 +221,14 @@ const ProductDetails = () => {
               </div>
             </div>
 
-            {/* RIGHT: scrollable button list */}
-            <div className="lg:w-56 flex flex-col gap-0 shrink-0">
+            {/* RIGHT: scrollable product rail */}
+            <div
+              className="lg:w-60 lg:self-start flex flex-col gap-1 shrink-0 rounded-2xl border border-white/12 bg-white/[0.07] p-2.5"
+              style={{
+                boxShadow:
+                  "0 22px 46px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(94,234,212,0.20), 0 0 30px -6px rgba(94,234,212,0.30)",
+              }}
+            >
 
               {/* Up chevron */}
               <button
@@ -257,37 +264,40 @@ const ProductDetails = () => {
                         cursor: isActive ? "default" : "pointer",
                         // active: teal bg + dark text | hovered: teal tint + lime text | default: subtle
                         background: isActive
-                          ? "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))"
+                          ? "linear-gradient(135deg, var(--brand-teal), var(--brand-navy))"
                           : isHovered
-                            ? "rgba(38,174,144,0.15)"
-                            : "rgba(255,255,255,0.04)",
+                            ? "rgba(255,255,255,0.10)"
+                            : "rgba(255,255,255,0.06)",
                         color: isActive
-                          ? "var(--brand-yellow)"           // lime text on active
+                          ? "#ffffff"
                           : isHovered
-                            ? "var(--brand-yellow)"           // teal text on hover
-                            : "rgba(255, 255, 255, 1)", // muted white default
+                            ? "var(--brand-yellow)"
+                            : "rgba(255,255,255,0.78)",
                         border: isActive
-                          ? "1.5px solid rgba(38,174,144,0.80)"
-                          : isHovered
-                            ? "1.5px solid rgba(38,174,144,0.50)"
-                            : "1.5px solid rgb(242 242 49)",
+                          ? "1px solid rgba(255,255,255,0.30)"
+                          : "1px solid rgba(255,255,255,0.14)",
                         boxShadow: isActive
-                          ? "0 4px 16px rgba(6,106,156,0.45)"
-                          : isHovered
-                            ? "inset 0 0 0 1px rgba(38,174,144,0.35), inset 0 0 14px rgba(38,174,144,0.18)"
-                            : "none",
+                          ? "0 6px 18px -8px rgba(0,0,0,0.65)"
+                          : "none",
                         fontWeight: isActive ? 700 : 500,
                         opacity: sectionVisible ? 1 : 0,
                         ...(isActive
                           ? { transition: "none" }
                           : {
-                              transitionProperty: "opacity, transform, background, border, box-shadow, color",
-                              transitionDuration: "0.4s, 0.25s, 0.25s, 0.25s, 0.25s, 0.25s",
-                              transitionDelay: sectionVisible ? `${i * 50}ms` : "0ms",
-                            }),
+                            transitionProperty: "opacity, transform, background, border, box-shadow, color",
+                            transitionDuration: "0.4s, 0.25s, 0.25s, 0.25s, 0.25s, 0.25s",
+                            transitionDelay: sectionVisible ? `${i * 50}ms` : "0ms",
+                          }),
                       }}
                     >
-                      {/* Product icon */}
+                      {/* Active marker */}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="h-4 w-0.75 shrink-0 rounded-full"
+                          style={{ background: "var(--brand-yellow)" }}
+                        />
+                      )}
                       <span className="truncate">{p.label}</span>
                     </button>
                   );
@@ -309,26 +319,21 @@ const ProductDetails = () => {
             </div>
           </div>
 
-          {/* Both buttons on one row — Know More left, Documents Required centred */}
-          <div className="relative z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+          {/* CTA bar — matches the panels above */}
+          <div className="relative z-20 mx-auto flex w-full flex-col gap-2.5 pb-3 sm:w-fit sm:flex-row sm:items-center sm:justify-center sm:gap-3">
             <Link
               to={detailRouteFor(active.id)}
-              className="pd-cta relative z-20 inline-flex items-center justify-self-start gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] font-bold cursor-pointer select-none transition-all duration-200 hover:brightness-125 active:scale-95 sm:px-7 sm:py-2.5 sm:text-sm"
-              style={{
-                color: "white",
-                border: "1px solid rgba(255, 255, 255, 1)",
-                background: "rgba(255, 255, 255, 0.07)",
-              }}
+              className="pd-cta inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/40 px-6 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:border-white/70 hover:bg-white/10 active:scale-95 sm:flex-none sm:min-w-44"
             >
               Know More
-              <svg className="hidden w-4 h-4 sm:block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
 
             <Link
               to={docRouteFor(active.id, active.heading)}
-              className="pd-cta relative z-20 inline-flex items-center justify-self-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] font-bold transition-all duration-200 hover:brightness-110 active:scale-95 sm:px-7 sm:py-2.5 sm:text-sm"
+              className="pd-cta inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-2.5 text-sm font-bold shadow-[0_10px_26px_-14px_rgba(242,242,49,0.85)] transition-all duration-200 hover:brightness-105 active:scale-95 sm:flex-none sm:min-w-52"
               style={{ background: "var(--brand-yellow)", color: "#0b2b3c" }}
             >
               Documents Required
@@ -336,8 +341,6 @@ const ProductDetails = () => {
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
-
-            <div className="hidden sm:block" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -366,32 +369,40 @@ const FeatureItem = ({
   const [hovered, setHovered] = useState(false);
   return (
     <div
-      className="flex flex-col gap-2 cursor-default"
+      className="flex cursor-default items-start gap-3 rounded-xl border p-3 sm:block sm:p-3.5"
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(12px)",
-        transition: `opacity 0.4s ease ${delay}ms, transform 0.4s ease ${delay}ms`,
+        transform: visible ? "translateY(0)" : "translateY(14px)",
+        transition: `opacity 0.45s ease ${delay}ms, transform 0.45s ease ${delay}ms, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease`,
+        background: hovered ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.08)",
+        borderColor: hovered ? "rgba(38,174,144,0.70)" : "rgba(255,255,255,0.18)",
+        boxShadow: hovered ? "0 12px 28px -14px rgba(0,0,0,0.65)" : "none",
+        backdropFilter: "blur(6px)",
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <div
-        className="w-10 h-10 rounded-full flex items-center justify-center mb-1 shrink-0 transition-all duration-300"
+        className="mb-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 sm:mb-3 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:stroke-[2.25]"
         style={{
-          background: hovered ? "rgba(38,174,144,0.25)" : "rgba(38,174,144,0.12)",
-          border: hovered ? "1px solid rgba(38,174,144,0.70)" : "1px solid rgba(38,174,144,0.30)",
-          boxShadow: hovered ? "0 0 14px rgba(38,174,144,0.35)" : "none",
+          background: hovered ? "rgba(94,234,212,0.28)" : "rgba(94,234,212,0.18)",
+          border: "1px solid rgba(94,234,212,0.60)",
+          color: "#5eead4",
         }}
       >
-        <span style={{ color: "var(--brand-teal)" }}>{feat.icon}</span>
+        {feat.icon}
       </div>
-      <p
-        className="font-bold text-sm leading-snug transition-colors duration-200"
-        style={{ color: hovered ? "var(--brand-yellow)" : "#fff" }}
-      >
-        {feat.title}
-      </p>
-      <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.62)" }}>{feat.desc}</p>
+      <div className="min-w-0 flex-1 sm:flex-none">
+        <p
+          className="text-[13px] font-bold leading-snug transition-colors duration-200"
+          style={{ color: hovered ? "var(--brand-yellow)" : "#fff" }}
+        >
+          {feat.title}
+        </p>
+        <p className="mt-0.5 text-[11.5px] leading-snug" style={{ color: "rgba(255,255,255,0.62)" }}>
+          {feat.desc}
+        </p>
+      </div>
     </div>
   );
 };
