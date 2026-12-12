@@ -62,11 +62,11 @@ const SiteLoader = () => {
         src={siteLoaderEarth}
         alt=""
         aria-hidden="true"
-        className="h-auto w-[min(78vw,58vh,440px)] select-none"
+        className="h-auto w-[min(48vw,28vh,200px)] select-none"
         draggable={false}
       />
 
-      <p className="text-sm font-medium tracking-[0.2em] text-white/85 uppercase">
+      <p className="text-sm font-medium tracking-[0.2em] text-(--brand-yellow) uppercase">
         Indexia Finance
       </p>
       <span className="sr-only">Loading, please wait</span>
