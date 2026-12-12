@@ -67,12 +67,12 @@ const labelIcons = {
 
 // ── Label config (plain English text + tooltip) ────────────────────────
 const labelDefs: { text: string; tip: string; side: "left" | "right"; iconKey: keyof typeof labelIcons }[] = [
-  { text: "Payment History",         tip: "Your Track Record Of On-Time Bill & EMI Payments",                          side: "left",  iconKey: "paymentHistory"  },
-  { text: "Age & Type Of Credit",    tip: "Length Of Your Credit History And Variety Of Credit Types",                side: "left",  iconKey: "ageType"         },
-  { text: "% Of Credit Utilization", tip: "How Much Of Your Available Credit Limit You Are Currently Using",          side: "left",  iconKey: "utilization"     },
-  { text: "Total Balances/Debt",     tip: "Total Outstanding Amount Across All Your Loans And Credit Cards",          side: "right", iconKey: "totalBalances"   },
-  { text: "Recent Credit Behavior",  tip: "New Credit Applications And Recent Account Openings",                      side: "right", iconKey: "recentBehavior"  },
-  { text: "Available Credit",        tip: "Total Credit Limit Minus Current Outstanding Balance",                     side: "right", iconKey: "availableCredit" },
+  { text: "Payment History", tip: "Your Track Record Of On-Time Bill & EMI Payments", side: "left", iconKey: "paymentHistory" },
+  { text: "Age & Type Of Credit", tip: "Length Of Your Credit History And Variety Of Credit Types", side: "left", iconKey: "ageType" },
+  { text: "% Of Credit Utilization", tip: "How Much Of Your Available Credit Limit You Are Currently Using", side: "left", iconKey: "utilization" },
+  { text: "Total Balances/Debt", tip: "Total Outstanding Amount Across All Your Loans And Credit Cards", side: "right", iconKey: "totalBalances" },
+  { text: "Recent Credit Behavior", tip: "New Credit Applications And Recent Account Openings", side: "right", iconKey: "recentBehavior" },
+  { text: "Available Credit", tip: "Total Credit Limit Minus Current Outstanding Balance", side: "right", iconKey: "availableCredit" },
 ];
 
 // ── LabelItem with tooltip ────────────────────────────────────────────────────
@@ -122,17 +122,15 @@ const LabelItem = ({
       {/* Tooltip */}
       {show && (
         <div
-          className={`absolute z-20 bg-slate-800 text-white text-[11px] leading-tight rounded-lg px-3 py-2 w-44 shadow-xl pointer-events-none ${
-            align === "left" ? "right-full mr-3 top-1/2 -translate-y-1/2" : "left-full ml-3 top-1/2 -translate-y-1/2"
-          }`}
+          className={`absolute z-20 bg-slate-800 text-white text-[11px] leading-tight rounded-lg px-3 py-2 w-44 shadow-xl pointer-events-none ${align === "left" ? "right-full mr-3 top-1/2 -translate-y-1/2" : "left-full ml-3 top-1/2 -translate-y-1/2"
+            }`}
         >
           {tip}
           <div
-            className={`absolute top-1/2 -translate-y-1/2 border-4 border-transparent ${
-              align === "left"
-                ? "-right-2 border-l-slate-800"
-                : "-left-2 border-r-slate-800"
-            }`}
+            className={`absolute top-1/2 -translate-y-1/2 border-4 border-transparent ${align === "left"
+              ? "-right-2 border-l-slate-800"
+              : "-left-2 border-r-slate-800"
+              }`}
           />
         </div>
       )}
@@ -169,7 +167,7 @@ const CreditScore = () => {
   const { label: ratingLabel, tip: ratingTip } = ratingForScore(score);
   const comparison = COMPARISON_BY_BAND[bandForScore(score)];
 
-  const leftLabels  = labelDefs.filter((l) => l.side === "left");
+  const leftLabels = labelDefs.filter((l) => l.side === "left");
   const rightLabels = labelDefs.filter((l) => l.side === "right");
 
   return (
