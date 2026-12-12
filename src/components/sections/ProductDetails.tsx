@@ -315,9 +315,9 @@ const ProductDetails = () => {
               to={detailRouteFor(active.id)}
               className="pd-cta relative z-20 inline-flex items-center justify-self-start gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-[11px] font-bold cursor-pointer select-none transition-all duration-200 hover:brightness-125 active:scale-95 sm:px-7 sm:py-2.5 sm:text-sm"
               style={{
-                color: "var(--brand-yellow)",
+                color: "white",
                 border: "1px solid rgba(255, 255, 255, 1)",
-                background: "rgba(242,242,49,0.07)",
+                background: "rgba(255, 255, 255, 0.07)",
               }}
             >
               Know More
