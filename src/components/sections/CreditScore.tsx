@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import ScoreDial from "../loan-eligibility/ScoreDial";
@@ -18,6 +18,9 @@ const COMPARISON_BY_BAND: Record<CreditBand, number> = {
 };
 
 const TARGET_SCORE = 750;
+const AUTO_MIN = 740;
+const AUTO_MAX = 760;
+const AUTO_POINTS_PER_SECOND = 9;
 const progressForScore = (score: number) =>
   (score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN);
 
@@ -74,7 +77,7 @@ const labelDefs: { text: string; tip: string; side: "left" | "right"; iconKey: k
 ];
 
 // ── Pill card with tooltip ────────────────────────────────────────────────────
-const LabelCard = ({
+const LabelCard = memo(({
   text,
   tip,
   iconKey,
@@ -175,12 +178,17 @@ const LabelCard = ({
       )}
     </div>
   );
-};
+});
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const CreditScore = () => {
   const [started, setStarted] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [score, setScore] = useState(TARGET_SCORE);
+  const [hovering, setHovering] = useState(false);
+  const [autoSweep, setAutoSweep] = useState(true);
+  const scoreRef = useRef(TARGET_SCORE);
+  const directionRef = useRef(1);
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = sectionRef.current;
@@ -188,9 +196,8 @@ const CreditScore = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setStarted(true);
-        observer.disconnect();
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setStarted(true);
       },
       { threshold: 0.3 }
     );
@@ -198,9 +205,43 @@ const CreditScore = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!started || !visible || !autoSweep || hovering) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    if (scoreRef.current < AUTO_MIN || scoreRef.current > AUTO_MAX) {
+      scoreRef.current = Math.min(AUTO_MAX, Math.max(AUTO_MIN, scoreRef.current));
+      directionRef.current = 1;
+    }
+
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const delta = Math.min(now - last, 80) / 1000;
+      last = now;
+
+      let next = scoreRef.current + directionRef.current * AUTO_POINTS_PER_SECOND * delta;
+      if (next >= AUTO_MAX) {
+        next = AUTO_MAX;
+        directionRef.current = -1;
+      } else if (next <= AUTO_MIN) {
+        next = AUTO_MIN;
+        directionRef.current = 1;
+      }
+      scoreRef.current = next;
+      setScore(Math.round(next));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [started, visible, autoSweep, hovering]);
+
   const handleProgressChange = useCallback((progress: number) => {
+    const next = Math.round(SCORE_MIN + progress * (SCORE_MAX - SCORE_MIN));
     setStarted(true);
-    setScore(Math.round(SCORE_MIN + progress * (SCORE_MAX - SCORE_MIN)));
+    setAutoSweep(false);
+    scoreRef.current = next;
+    setScore(next);
   }, []);
 
   const { label: ratingLabel, tip: ratingTip } = ratingForScore(score);
@@ -265,7 +306,15 @@ const CreditScore = () => {
           </div>
 
           {/* Score dial */}
-          <div className="flex w-full max-w-[320px] justify-center justify-self-center sm:w-[320px]">
+          <div
+            className="flex w-full max-w-[320px] justify-center justify-self-center sm:w-[320px]"
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setHovering(true);
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") setHovering(false);
+            }}
+          >
             <ScoreDial
               progress={started ? progressForScore(score) : 0}
               label={ratingLabel}
