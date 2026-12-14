@@ -163,16 +163,14 @@ const LabelCard = memo(({
 
       {show && (
         <div
-          className={`pointer-events-none absolute left-1/2 z-40 w-56 -translate-x-1/2 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${
-            placement === "above" ? "bottom-full mb-2" : "top-full mt-2"
-          }`}
+          className={`pointer-events-none absolute left-1/2 z-40 w-56 -translate-x-1/2 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${placement === "above" ? "bottom-full mb-2" : "top-full mt-2"
+            }`}
         >
           {tip}
           <span
             aria-hidden="true"
-            className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-800 ${
-              placement === "above" ? "top-full -translate-y-1" : "bottom-full translate-y-1"
-            }`}
+            className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-800 ${placement === "above" ? "top-full -translate-y-1" : "bottom-full translate-y-1"
+              }`}
           />
         </div>
       )}
@@ -257,10 +255,6 @@ const CreditScore = () => {
     >
       {/* Soft background shapes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(38,174,144,0.18),transparent_70%)] blur-xl" />
-        <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(6,106,156,0.12),transparent_70%)] blur-xl" />
-        <div className="absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(38,174,144,0.2),transparent_70%)] blur-xl" />
-        <div className="absolute right-8 top-8 hidden h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(6,106,156,0.1),transparent_70%)] blur-md sm:block" />
         {/* Dot grids */}
         <div
           className="absolute left-8 top-48 hidden h-24 w-24 opacity-60 sm:block"
