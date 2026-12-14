@@ -251,7 +251,7 @@ const CreditScore = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden border-t border-slate-200/70 bg-[linear-gradient(155deg,#e6f6fb_0%,#f4fbfa_42%,#e9f7f4_100%)] px-4 py-8 sm:px-6 sm:py-12"
+      className="relative w-full overflow-hidden border-t border-slate-200/70 bg-(--section-bg) px-4 py-8 sm:px-6 sm:py-12"
     >
       {/* Soft background shapes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

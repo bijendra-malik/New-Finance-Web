@@ -29,7 +29,7 @@ const HowWeWork = () => {
   const [hoverFAQ, setHoverFAQ] = useState<number | null>(null);
 
   return (
-    <section className="section-shell relative w-full overflow-hidden border-y border-slate-200/60 bg-(--surface-muted)">
+    <section className="section-shell relative w-full overflow-hidden border-y border-slate-200/60 bg-(--section-bg)">
       <div className="section-inner">
 
         {/* Heading */}

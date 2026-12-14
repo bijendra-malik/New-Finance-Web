@@ -109,7 +109,7 @@ const Partners = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section ref={sectionRef} className="section-shell w-full overflow-hidden bg-(--surface-muted)">
+    <section ref={sectionRef} className="section-shell w-full overflow-hidden bg-(--section-bg)">
 
       {/* Heading — two lines only */}
       <div className="mx-auto mb-8 max-w-3xl px-4 text-center">
@@ -128,9 +128,9 @@ const Partners = () => {
       {/* Row 1 — scrolls LEFT */}
       <div className="relative mb-8">
         <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none sm:w-24"
-          style={{ background: "linear-gradient(to right, var(--surface-muted), transparent)" }} />
+          style={{ background: "linear-gradient(to right, var(--section-bg), transparent)" }} />
         <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none sm:w-24"
-          style={{ background: "linear-gradient(to left, var(--surface-muted), transparent)" }} />
+          style={{ background: "linear-gradient(to left, var(--section-bg), transparent)" }} />
         <div className="flex" style={{ animation: "scrollLeft 40s linear infinite", width: "max-content" }}>
           {[...ROW1, ...ROW1].map((logo, i) => <LogoCard key={`r1-${i}`} logo={logo} />)}
         </div>
@@ -139,9 +139,9 @@ const Partners = () => {
       {/* Row 2 — scrolls RIGHT */}
       <div className="relative mb-6">
         <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none sm:w-24"
-          style={{ background: "linear-gradient(to right, var(--surface-muted), transparent)" }} />
+          style={{ background: "linear-gradient(to right, var(--section-bg), transparent)" }} />
         <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none sm:w-24"
-          style={{ background: "linear-gradient(to left, var(--surface-muted), transparent)" }} />
+          style={{ background: "linear-gradient(to left, var(--section-bg), transparent)" }} />
         <div className="flex" style={{ animation: "scrollRight 35s linear infinite", width: "max-content" }}>
           {[...ROW2, ...ROW2].map((logo, i) => <LogoCard key={`r2-${i}`} logo={logo} />)}
         </div>
