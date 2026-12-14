@@ -176,27 +176,40 @@ export const SelectField = ({
 export const Card = ({
   title, note, badge, step, footer, children,
 }: {
-  title: string; note: string; badge?: string; step?: number; footer?: ReactNode; children: ReactNode;
+  title: ReactNode; note: string; badge?: string; step?: number; footer?: ReactNode; children: ReactNode;
 }) => (
   <section className="flex h-full flex-col rounded-2xl border border-(--border-subtle) bg-white shadow-(--shadow-xs)">
-    <header className="flex items-start gap-3.5 rounded-t-2xl border-b border-(--border-subtle) bg-(--surface-tint) px-5 py-4 md:px-6">
-      {step !== undefined && (
-        <span
-          aria-hidden="true"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--brand-teal-deep) text-[11px] font-black text-white shadow-(--shadow-xs)"
-        >
-          {step}
-        </span>
-      )}
-      <div className="min-w-0 flex-1">
-        <h2 className="text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong)">{title}</h2>
-        <p className="mt-1 text-[12.5px] leading-5 text-(--text-muted)">{note}</p>
-      </div>
+    <header className="rounded-t-2xl border-b border-(--border-subtle) bg-(--surface-tint) px-5 py-4 md:px-6">
+      {/* Phone — a soft chip above the title keeps the header tidy */}
       {badge && (
-        <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-(--brand-navy) text-white sm:inline-flex">
+        <span className="mb-2 inline-flex max-w-full items-center rounded-full border border-(--brand-navy-22) bg-white px-2.5 py-1 text-[9px] font-bold uppercase leading-tight tracking-[
+        0.1em] text-(--brand-navy) sm:hidden">
           {badge}
         </span>
       )}
+      {/* Title row — from the sm breakpoint the badge sits at the right end */}
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-3.5">
+        {step !== undefined && (
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--brand-teal-deep) text-[11px] font-black text-white shadow-(--shadow-xs)"
+          >
+            {step}
+          </span>
+        )}
+        <h2 className="min-w-0 grow basis-[60%] text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong) sm:basis-0">
+          {title}
+        </h2>
+        {badge && (
+          <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-(--brand-navy) text-white sm:inline-flex">
+            {badge}
+          </span>
+        )}
+      </div>
+      {/* Note keeps the full card width, so it stays easy to read on a phone */}
+      <p className={`mt-1 text-[12.5px] leading-5 text-(--text-muted) ${step !== undefined ? "pl-11.5" : ""}`}>
+        {note}
+      </p>
     </header>
 
     <div className="flex-1 px-5 py-5 md:px-6 md:py-6">{children}</div>

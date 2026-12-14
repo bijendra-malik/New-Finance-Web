@@ -22,8 +22,12 @@ const resendButtonClass =
   "cursor-pointer text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep) disabled:cursor-not-allowed disabled:opacity-60";
 
 const EligibilityVerificationGate = ({
+  product,
+  productLabel,
   onVerified,
 }: {
+  product: string;
+  productLabel: string;
   onVerified: (contact: EligibilityContact, token: string) => void;
 }) => {
   const [fullName, setFullName] = useState("");
@@ -89,7 +93,7 @@ const EligibilityVerificationGate = ({
     setSendingMobile(true);
     setMobileError("");
     try {
-      const reply = await requestEligibilityOtp({ mobile, email: cleanEmail });
+      const reply = await requestEligibilityOtp(product, { mobile, email: cleanEmail });
       setMobileSent(true);
       setMobileCode("");
       setMobileNotice(reply?.message || `We sent a 6-digit code to ${mobile}.`);
@@ -113,7 +117,7 @@ const EligibilityVerificationGate = ({
     setVerifyingMobile(true);
     setMobileError("");
     try {
-      const reply = await verifyEligibilityOtp({ mobile, email: cleanEmail, otp: code });
+      const reply = await verifyEligibilityOtp(product, { mobile, email: cleanEmail, otp: code });
       setToken(typeof reply.verificationToken === "string" ? reply.verificationToken : "");
       setMobileVerified(true);
       setMobileNotice("Mobile number verified.");
@@ -147,6 +151,7 @@ const EligibilityVerificationGate = ({
   return (
     <Card
       title="Verify Your Details"
+      badge={productLabel}
       note="Enter your details below. We send a one-time password (OTP) to your mobile number and to your email address."
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -247,7 +247,13 @@ const EligibilityCalculatorPage = () => {
       <Container>
         <div className="mx-auto flex max-w-3xl flex-col gap-6 py-8 md:py-10">
 
-          {!contact && <EligibilityVerificationGate onVerified={handleVerified} />}
+          {!contact && (
+            <EligibilityVerificationGate
+              product={productSlug(product)}
+              productLabel={product.label}
+              onVerified={handleVerified}
+            />
+          )}
 
           {contact && result && resultView && (
             /* ── Result — the reply from the eligibility service ── */
