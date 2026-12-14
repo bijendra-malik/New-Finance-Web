@@ -180,14 +180,13 @@ export const Card = ({
 }) => (
   <section className="flex h-full flex-col rounded-2xl border border-(--border-subtle) bg-white shadow-(--shadow-xs)">
     <header className="rounded-t-2xl border-b border-(--border-subtle) bg-(--surface-tint) px-5 py-4 md:px-6">
-      {/* Phone — a soft chip above the title keeps the header tidy */}
+      {/* Product name — navy badge above the title on phones, at the right end on desktop */}
       {badge && (
-        <span className="mb-2 inline-flex max-w-full items-center rounded-full border border-(--brand-navy-22) bg-white px-2.5 py-1 text-[9px] font-bold uppercase leading-tight tracking-[
-        0.1em] text-(--brand-navy) sm:hidden">
+        <span className="mb-2 inline-flex max-w-full items-center rounded-full bg-(--brand-navy) px-2.5 py-1 text-[10px] font-bold uppercase leading-tight tracking-widest text-white sm:hidden">
           {badge}
         </span>
       )}
-      {/* Title row — from the sm breakpoint the badge sits at the right end */}
+      {/* Title row */}
       <div className="flex items-start gap-3">
         {step !== undefined && (
           <span
@@ -200,6 +199,11 @@ export const Card = ({
         <h2 className="min-w-0 grow text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong)">
           {title}
         </h2>
+        {badge && (
+          <span className="hidden max-w-[60%] items-center rounded-full bg-(--brand-navy) px-2.5 py-1 text-[10px] font-bold uppercase leading-tight tracking-widest text-white sm:ml-auto sm:inline-flex sm:shrink-0">
+            {badge}
+          </span>
+        )}
       </div>
       {/* Note keeps the full card width, so it stays easy to read on a phone */}
       <p className={`mt-1 text-[12.5px] leading-5 text-(--text-muted) ${step !== undefined ? "pl-11.5" : ""}`}>
