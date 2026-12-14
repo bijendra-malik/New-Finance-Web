@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import ScoreDial from "../loan-eligibility/ScoreDial";
 import {
   SCORE_MAX,
@@ -23,44 +24,41 @@ const progressForScore = (score: number) =>
 // ── Label icon definitions (static, icons don't need translation) ─────────────
 const labelIcons = {
   paymentHistory: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="var(--brand-navy)" strokeWidth="2">
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="9" />
-      <path d="M8 12l3 3 5-5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 7v5l3 2" />
     </svg>
   ),
   ageType: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="var(--brand-navy)" strokeWidth="2">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M16 2v4M8 2v4M3 10h18" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="M3 10h18M8 15h4" />
     </svg>
   ),
   utilization: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
-      <path d="M12 2 A10 10 0 0 1 22 12 L12 12 Z" fill="var(--brand-navy)" opacity="0.85" />
-      <path d="M12 2 A10 10 0 1 0 22 12 L12 12 Z" fill="var(--brand-teal-20)" />
-      <circle cx="12" cy="12" r="10" stroke="var(--brand-navy)" fill="none" strokeWidth="1.5" />
-      <line x1="12" y1="12" x2="12" y2="2" stroke="var(--brand-navy)" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="12" y1="12" x2="22" y2="12" stroke="var(--brand-navy)" strokeWidth="1.5" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3a9 9 0 1 1-6.4 15.4" />
+      <path d="M12 3v9h9" opacity="0.55" />
+      <circle cx="12" cy="12" r="2.2" />
     </svg>
   ),
   totalBalances: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="var(--brand-navy)" strokeWidth="2">
-      <path d="M12 3l7 7H5l7-7z" strokeLinejoin="round" />
-      <rect x="5" y="10" width="14" height="11" rx="1" />
-      <path d="M9 21v-6h6v6" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9.5 12 4l9 5.5" />
+      <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" />
     </svg>
   ),
   recentBehavior: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="var(--brand-navy)" strokeWidth="2">
-      <polyline points="2,17 7,12 11,15 16,9 22,13" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="2" y1="20" x2="22" y2="20" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 15a9 9 0 0 1 17 0" />
+      <path d="M12 12.5 15.5 9" />
+      <circle cx="12" cy="13.5" r="1.6" />
     </svg>
   ),
   availableCredit: (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="var(--brand-navy)" strokeWidth="2">
-      <rect x="2" y="6" width="20" height="13" rx="2" />
-      <path d="M2 10h20" strokeLinecap="round" />
-      <circle cx="7" cy="15" r="1.5" fill="var(--brand-navy)" />
+    <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2.5" y="6" width="19" height="13" rx="2.5" />
+      <path d="M2.5 10.5h19M6.5 15h3" />
     </svg>
   ),
 };
@@ -75,62 +73,103 @@ const labelDefs: { text: string; tip: string; side: "left" | "right"; iconKey: k
   { text: "Available Credit", tip: "Total Credit Limit Minus Current Outstanding Balance", side: "right", iconKey: "availableCredit" },
 ];
 
-// ── LabelItem with tooltip ────────────────────────────────────────────────────
-const LabelItem = ({
+// ── Pill card with tooltip ────────────────────────────────────────────────────
+const LabelCard = ({
   text,
   tip,
   iconKey,
-  align,
 }: {
   text: string;
   tip: string;
   iconKey: keyof typeof labelIcons;
-  align: "left" | "right";
 }) => {
   const [show, setShow] = useState(false);
+  const [placement, setPlacement] = useState<"above" | "below">("above");
+  const cardRef = useRef<HTMLDivElement>(null);
+  const openedByHover = useRef(false);
+
+  const openTip = () => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    setPlacement(rect && rect.top < 170 ? "below" : "above");
+    setShow(true);
+  };
+
+  useEffect(() => {
+    if (!show) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (cardRef.current && !cardRef.current.contains(event.target as Node)) {
+        setShow(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShow(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [show]);
 
   return (
     <div
-      className={`relative flex items-center gap-2 cursor-pointer group ${align === "left" ? "justify-end" : "justify-start"}`}
-      onMouseEnter={() => setShow(true)}
-      onMouseLeave={() => setShow(false)}
+      ref={cardRef}
+      className="group relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-full bg-white py-2.5 pl-2.5 pr-4 shadow-[0_14px_34px_-22px_rgba(6,106,156,0.55)] ring-1 ring-white/70 transition-all duration-200 hover:z-30 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-20px_rgba(6,106,156,0.5)] focus-within:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44)"
+      tabIndex={0}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        openedByHover.current = true;
+        openTip();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        openedByHover.current = false;
+        setShow(false);
+      }}
+      onClick={() => {
+        if (openedByHover.current) {
+          openedByHover.current = false;
+          return;
+        }
+        if (show) setShow(false);
+        else openTip();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (show) setShow(false);
+          else openTip();
+        }
+      }}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible")) openTip();
+      }}
+      onBlur={() => setShow(false)}
     >
-      {align === "left" && (
-        <span className="text-xs text-slate-600 font-medium text-right leading-tight transition-colors duration-200 group-hover:text-(--brand-navy)">
-          {text}
-        </span>
-      )}
-
-      <div
-        className="shrink-0 w-9 h-9 rounded-full bg-white flex items-center justify-center transition-all duration-300 cursor-pointer"
-        style={{
-          boxShadow: show
-            ? "0 0 0 3px rgba(74,144,217,0.35), 0 2px 8px rgba(0,0,0,0.12)"
-            : "0 1px 4px rgba(0,0,0,0.1)",
-          transform: show ? "translateY(-6px)" : "translateY(0px)",
-        }}
-      >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e6f5f1] text-(--brand-teal-deep)">
         {labelIcons[iconKey]}
-      </div>
+      </span>
+      <span className="flex-1 text-[13.5px] font-bold leading-tight text-[#1e293b] sm:text-sm">
+        {text}
+      </span>
+      <ChevronRight
+        className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
+        aria-hidden="true"
+      />
 
-      {align === "right" && (
-        <span className="text-xs text-slate-600 font-medium leading-tight transition-colors duration-200 group-hover:text-(--brand-navy)">
-          {text}
-        </span>
-      )}
-
-      {/* Tooltip */}
       {show && (
         <div
-          className={`absolute z-20 bg-slate-800 text-white text-[11px] leading-tight rounded-lg px-3 py-2 w-44 shadow-xl pointer-events-none ${align === "left" ? "right-full mr-3 top-1/2 -translate-y-1/2" : "left-full ml-3 top-1/2 -translate-y-1/2"
-            }`}
+          className={`pointer-events-none absolute left-1/2 z-40 w-56 -translate-x-1/2 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${
+            placement === "above" ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
         >
           {tip}
-          <div
-            className={`absolute top-1/2 -translate-y-1/2 border-4 border-transparent ${align === "left"
-              ? "-right-2 border-l-slate-800"
-              : "-left-2 border-r-slate-800"
-              }`}
+          <span
+            aria-hidden="true"
+            className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-800 ${
+              placement === "above" ? "top-full -translate-y-1" : "bottom-full translate-y-1"
+            }`}
           />
         </div>
       )}
@@ -173,80 +212,115 @@ const CreditScore = () => {
   return (
     <section
       ref={sectionRef}
-      className="section-shell w-full overflow-visible border-t border-slate-200/70 bg-(--surface-tint) px-4 sm:px-6"
+      className="relative w-full overflow-hidden border-t border-slate-200/70 bg-[linear-gradient(155deg,#e6f6fb_0%,#f4fbfa_42%,#e9f7f4_100%)] px-4 py-8 sm:px-6 sm:py-12"
     >
+      {/* Soft background shapes */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(38,174,144,0.18),transparent_70%)] blur-xl" />
+        <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(6,106,156,0.12),transparent_70%)] blur-xl" />
+        <div className="absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(38,174,144,0.2),transparent_70%)] blur-xl" />
+        <div className="absolute right-8 top-8 hidden h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(6,106,156,0.1),transparent_70%)] blur-md sm:block" />
+        {/* Dot grids */}
+        <div
+          className="absolute left-8 top-48 hidden h-24 w-24 opacity-60 sm:block"
+          style={{
+            backgroundImage: "radial-gradient(rgba(38,174,144,0.4) 1.4px, transparent 1.4px)",
+            backgroundSize: "14px 14px",
+          }}
+        />
+        <div
+          className="absolute right-10 top-10 hidden h-24 w-32 opacity-60 sm:block"
+          style={{
+            backgroundImage: "radial-gradient(rgba(38,174,144,0.4) 1.4px, transparent 1.4px)",
+            backgroundSize: "14px 14px",
+          }}
+        />
+      </div>
 
-      {/* Heading */}
-      <p className="section-eyebrow mb-2 text-center">Credit Health</p>
-      <h2 className="mx-auto max-w-2xl text-center text-2xl font-extrabold tracking-tight text-slate-800 sm:text-3xl md:text-4xl">
-        Get Your <span style={{ color: "var(--brand-navy)" }}>Credit Score</span> and Report
-      </h2>
-      <p className="mt-2 text-center text-sm text-slate-500">
-        Powered By TransUnion/Experian · Updated Instantly · No Impact On Score
-      </p>
+      <div className="relative mx-auto w-full max-w-6xl">
 
-      {/* Main card */}
-      <div className="max-w-3xl mx-auto flex flex-col items-center">
+        {/* Heading */}
+        <div className="mb-3 flex items-center justify-center gap-3">
+          <span aria-hidden="true" className="h-px w-12 bg-[linear-gradient(90deg,transparent,var(--brand-navy-44))] sm:w-24" />
+          <p className="rounded-full bg-white/70 px-4 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-(--brand-navy) ring-1 ring-(--brand-teal-33)">
+            Credit Health
+          </p>
+          <span aria-hidden="true" className="h-px w-12 bg-[linear-gradient(90deg,var(--brand-navy-44),transparent)] sm:w-24" />
+        </div>
+        <h2 className="mx-auto max-w-2xl text-center text-[26px] font-extrabold leading-tight tracking-tight text-[#0f2a4a] sm:text-3xl md:text-[34px]">
+          Get Your <span style={{ color: "var(--brand-teal)" }}>Credit Score</span> and Report
+        </h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-[12.5px] text-slate-500 sm:text-sm">
+          Powered By TransUnion/Experian · Updated Instantly · No Impact On Score
+        </p>
 
-        {/* Gauge row */}
-        <div className="relative w-full flex items-center justify-center">
+        {/* Gauge row with pill cards on both sides */}
+        <div className="mt-4 grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6 sm:mt-7 lg:gap-10">
 
           {/* LEFT labels */}
-          <div className="hidden sm:flex flex-col gap-5 items-end mr-4 w-44 shrink-0">
+          <div className="hidden flex-col gap-4 md:flex md:max-w-75 md:justify-self-end">
             {leftLabels.map((l) => (
-              <LabelItem key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} align="left" />
+              <LabelCard key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} />
             ))}
           </div>
 
           {/* Score dial */}
-          <ScoreDial
-            progress={started ? progressForScore(score) : 0}
-            label={ratingLabel}
-            tip={ratingTip}
-            caption={`Better Than ${comparison}% Of Users`}
-            interactive
-            onProgressChange={handleProgressChange}
-          />
+          <div className="flex w-full max-w-[320px] justify-center justify-self-center sm:w-[320px]">
+            <ScoreDial
+              progress={started ? progressForScore(score) : 0}
+              label={ratingLabel}
+              tip={ratingTip}
+              caption={`Better Than ${comparison}% Of Users`}
+              interactive
+              onProgressChange={handleProgressChange}
+            />
+          </div>
 
           {/* RIGHT labels */}
-          <div className="hidden sm:flex flex-col gap-5 items-start ml-4 w-44 shrink-0">
+          <div className="hidden flex-col gap-4 md:flex md:max-w-75 md:justify-self-start">
             {rightLabels.map((l) => (
-              <LabelItem key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} align="right" />
+              <LabelCard key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} />
+            ))}
+          </div>
+
+          {/* Mobile labels */}
+          <div className="flex flex-col gap-3 md:hidden">
+            {labelDefs.map((l) => (
+              <LabelCard key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} />
             ))}
           </div>
         </div>
 
-        {/* Mobile labels */}
-        <div className="mt-6 grid w-full grid-cols-2 gap-3 px-4 sm:hidden">
-          {labelDefs.map((l) => (
-            <div key={l.text} className="flex items-center gap-2">
-              <div className="shrink-0 w-7 h-7 rounded-full bg-white shadow flex items-center justify-center">
-                {labelIcons[l.iconKey]}
-              </div>
-              <span className="text-xs text-slate-600 font-medium leading-tight">{l.text}</span>
-            </div>
-          ))}
-        </div>
-
         {/* CTA button */}
-        <Link
-          to="/know-your-score"
-          className="mt-9 flex w-full max-w-xs items-center justify-center rounded-xl bg-(--brand-navy) px-6 py-3 text-center text-sm font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:scale-[.99] md:text-base"
-        >
-          Know Your Score
-        </Link>
+        <div className="flex flex-col items-center">
+          <Link
+            to="/know-your-score"
+            className="group mt-6 flex w-full max-w-sm items-center justify-center gap-2 rounded-full px-6 py-3.5 text-center text-sm font-bold text-white shadow-[0_18px_34px_-16px_rgba(4,78,116,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-16px_rgba(4,78,116,0.6)] active:scale-[.99] sm:mt-8 md:text-base"
+            style={{
+              backgroundImage:
+                "linear-gradient(115deg, #12b39b 0%, #0d8f92 48%, #0a5079 100%)",
+            }}
+          >
+            Know Your Score
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 md:h-4.5 md:w-4.5" aria-hidden="true" />
+          </Link>
 
-        {/* Disclaimer */}
-        <p className="mt-1 text-[11px] text-slate-400 text-center max-w-xs mb-4">
-          Checking Your Own Credit Score Doesn't Affect It.
-        </p>
+          <p className="mt-3 max-w-xs text-center text-[11px] text-slate-500">
+            Checking Your Own Credit Score Doesn't Affect It.
+          </p>
 
-        <Link
-          to="/how-to-improve-credit-score"
-          className="mt-3 text-[12.5px] font-bold text-(--brand-navy) underline decoration-(--brand-teal) decoration-2 underline-offset-4 transition-colors hover:text-(--brand-teal) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) rounded"
-        >
-          How To Improve Your Credit Score →
-        </Link>
+          {/* Improve link */}
+          <div className="mt-6 flex w-full max-w-md items-center gap-4">
+            <span aria-hidden="true" className="h-px flex-1 bg-[linear-gradient(90deg,transparent,var(--brand-teal-44))]" />
+            <Link
+              to="/how-to-improve-credit-score"
+              className="shrink-0 text-[12.5px] font-bold text-(--brand-navy) transition-colors hover:text-(--brand-teal) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) rounded"
+            >
+              How To Improve Your Credit Score →
+            </Link>
+            <span aria-hidden="true" className="h-px flex-1 bg-[linear-gradient(90deg,var(--brand-teal-44),transparent)]" />
+          </div>
+        </div>
       </div>
     </section>
   );
