@@ -163,7 +163,7 @@ const ProductDetails = () => {
                 Product-Wise Checklist
               </span>
             </span>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] m-1">
               List of <span style={{ color: "var(--brand-yellow)" }}>Documents</span>
             </h3>
             <p className="max-w-xl text-xs sm:text-sm text-white/70">
