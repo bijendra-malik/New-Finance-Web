@@ -78,7 +78,7 @@ const FAQ = () => {
             </p>
           </div>
 
-                    {/* Right — white call-to-action card */}
+          {/* Right — white call-to-action card */}
           <div className="relative overflow-hidden rounded-[28px] bg-white p-5 shadow-[0_34px_80px_-34px_rgba(6,23,48,0.75)] sm:p-6">
             {/* Top accent line */}
             <span
@@ -90,14 +90,14 @@ const FAQ = () => {
             {/* Checklist — numbered rows with hairline dividers */}
             <ul className="divide-y divide-slate-200/80 text-left">
               {[
-                ["Instant Eligibility Check",  "Know If You Qualify In Seconds"],
+                ["Instant Eligibility Check", "Know If You Qualify In Seconds"],
                 ["Quick Approval In 48 Hours", "Get Funds Directly To Your Account"],
-                ["Transparent Process",        "Clear Steps At Every Stage"],
+                ["Transparent Process", "Clear Steps At Every Stage"],
               ].map(([title, desc], i) => (
                 <li key={title} className="flex items-start gap-3.5 py-3.5 first:pt-1.5">
                   <span
                     className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12px] font-extrabold tabular-nums"
-                    style={{ background: "rgba(242,242,49,0.28)", color: C.navy }}
+                    style={{ background: THEME.teal, color: "white" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -114,7 +114,7 @@ const FAQ = () => {
             {/* Button */}
             <Link
               to={DEFAULT_ELIGIBILITY_PATH}
-              className="group mt-4 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-(--brand-navy) px-8 py-3.5 text-base font-bold text-white shadow-[0_14px_30px_-14px_rgba(6,78,140,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[.99] sm:text-[17px]"
+              className="group mt-4 flex w-fit mx-auto items-center justify-center gap-2 whitespace-nowrap rounded-full bg-(--brand-yellow) px-8 py-3.5 text-base font-bold text-(--brand-navy) shadow-[0_14px_30px_-14px_rgba(6,78,140,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[.99] sm:text-[17px]"
             >
               Check Here
               <ArrowRight
