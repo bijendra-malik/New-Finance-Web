@@ -8,7 +8,8 @@ const CreditScore = lazy(() => import("../components/sections/CreditScore"));
 const ProductDetails = lazy(() => import("../components/sections/ProductDetails"));
 const Partners = lazy(() => import("../components/sections/Partners"));
 const Testimonials = lazy(() => import("../components/sections/Testimonials"));
-const FAQ = lazy(() => import("../components/sections/FAQ"));
+const LoanEligibilityCTA = lazy(() => import("../components/sections/LoanEligibilityCTA"));
+const HowWeWork = lazy(() => import("../components/sections/HowWeWork"));
 
 const SectionFallback = () => <div className="min-h-105 bg-white" />;
 
@@ -204,7 +205,8 @@ const Home = () => {
     </Suspense>
     <Suspense fallback={<SectionFallback />}>
       <Partners />
-      <FAQ />
+      <LoanEligibilityCTA />
+      <HowWeWork />
       <Testimonials />
     </Suspense>
     </>
