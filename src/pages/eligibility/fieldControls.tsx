@@ -188,7 +188,7 @@ export const Card = ({
         </span>
       )}
       {/* Title row — from the sm breakpoint the badge sits at the right end */}
-      <div className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap sm:gap-3.5">
+      <div className="flex items-start gap-3">
         {step !== undefined && (
           <span
             aria-hidden="true"
@@ -197,14 +197,9 @@ export const Card = ({
             {step}
           </span>
         )}
-        <h2 className="min-w-0 grow basis-[60%] text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong) sm:basis-0">
+        <h2 className="min-w-0 grow text-[16.5px] font-extrabold leading-tight tracking-tight text-(--text-strong)">
           {title}
         </h2>
-        {badge && (
-          <span className="ml-auto hidden shrink-0 rounded-full border border-(--brand-navy-22) px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-(--brand-navy) text-white sm:inline-flex">
-            {badge}
-          </span>
-        )}
       </div>
       {/* Note keeps the full card width, so it stays easy to read on a phone */}
       <p className={`mt-1 text-[12.5px] leading-5 text-(--text-muted) ${step !== undefined ? "pl-11.5" : ""}`}>
