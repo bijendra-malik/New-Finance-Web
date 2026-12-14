@@ -238,11 +238,10 @@ const LoanEligibilityCTA = () => {
                               aria-selected={active}
                               tabIndex={-1}
                               onClick={() => handleSelectProduct(key)}
-                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 ${
-                                active
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 ${active
                                   ? "bg-sky-50 text-(--brand-navy)"
                                   : "text-[#0b2b3c] hover:bg-sky-50 focus-visible:bg-sky-50"
-                              } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal-44)`}
+                                } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal-44)`}
                             >
                               <span className="truncate">{label}</span>
                               {active ? (
