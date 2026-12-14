@@ -47,4 +47,12 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     quote: "Nice experience with Indexia Finance! The team was very hambal & professional, helpful, and made the entire process smooth and hassle-free. Highly recommended & specially thanks to Mr. Bijender Malik 🤝",
     reviewUrl: "https://www.google.com/maps/contrib/116342563714831588804/place/ChIJM41tLTfI5zsRd0G2d3VMEXQ/@28.5476421,77.2067687,12z/data=!4m6!1m5!8m4!1e1!2s116342563714831588804!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D",
   },
+  {
+    id: 5,
+    name: "Lokendra Kumbhkar",
+    avatar: "/testimonials/Lokendra-Kumbhkar.png",
+    rating: 5,
+    quote: "Dreams turn into realities only with Indexia..\n Beautiful experience. 'Whenever you need a loan, who better than Indexia.'",
+    reviewUrl: "https://www.google.com/maps/contrib/118416408261424306754/place/ChIJM41tLTfI5zsRd0G2d3VMEXQ/@26.0462228,77.0521033,7z/data=!4m6!1m5!8m4!1e1!2s118416408261424306754!3m1!1e1?hl=en-IN&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  }
 ];
