@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -9,18 +10,28 @@ import {
   MessageCircleQuestion,
   Settings,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { THEME } from "../../constants/theme";
 import { FAQ_GROUPS } from "../../constants/faqs";
 
-const STEP_ICONS: Record<string, LucideIcon> = { "📝": FilePenLine, "✅": BadgeCheck, "💳": CreditCard };
-
 const STEPS = [
-  { id: 1, title: "Apply Online", desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.", icon: "📝" },
-  { id: 2, title: "Get Verified", desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.", icon: "✅" },
-  { id: 3, title: "Funds Disbursement", desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.", icon: "💳" },
+  {
+    title: "Apply Online",
+    desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.",
+    icon: FilePenLine,
+  },
+  {
+    title: "Get Verified",
+    desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.",
+    icon: BadgeCheck,
+  },
+  {
+    title: "Funds Disbursement",
+    desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.",
+    icon: CreditCard,
+  },
 ];
 
+const STEP_INTERVAL_MS = 2000;
 const FAQS = FAQ_GROUPS.map((group) => ({
   id: group.id,
   q: group.items[0].q,
@@ -30,6 +41,29 @@ const FAQS = FAQ_GROUPS.map((group) => ({
 const CARD_SHELL =
   "flex flex-col rounded-[24px] bg-white p-4 shadow-[0_28px_60px_-40px_rgba(6,106,156,0.5)] sm:p-5";
 
+const CardHeader = ({
+  icon,
+  title,
+  action,
+}: {
+  icon: ReactNode;
+  title: string;
+  action?: ReactNode;
+}) => (
+  <div className="flex items-center gap-2.5 pb-3">
+    <span className="grid shrink-0 place-items-center" style={{ color: THEME.teal }}>
+      {icon}
+    </span>
+    <h3
+      className="min-w-0 flex-1 text-[17px] font-extrabold tracking-tight sm:text-lg"
+      style={{ color: THEME.navy }}
+    >
+      {title}
+    </h3>
+    {action}
+  </div>
+);
+
 const HowWeWork = () => {
   const [expandedFAQ, setExpandedFAQ] = useState<string | null>(FAQS[0].id);
   const [activeStep, setActiveStep] = useState(0);
@@ -38,7 +72,7 @@ const HowWeWork = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveStep((step) => (step + 1) % STEPS.length);
-    }, 1600);
+    }, STEP_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -48,7 +82,6 @@ const HowWeWork = () => {
       style={{ paddingBlock: "clamp(1.25rem, 2vw, 2rem)" }}
     >
       <div className="section-inner">
-
         {/* Heading */}
         <div className="mb-5 text-center md:mb-6">
           <span aria-hidden="true" className="mx-auto mb-2 flex w-fit items-center gap-1.5">
@@ -69,43 +102,40 @@ const HowWeWork = () => {
 
         {/* Two Column Grid */}
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-
           {/* LEFT — Process steps */}
           <div className={CARD_SHELL}>
-            <div className="flex items-center gap-2.5 pb-3">
-              <span className="grid shrink-0 place-items-center" style={{ color: THEME.teal }}>
-                <Settings size={22} strokeWidth={2.2} />
-              </span>
-              <h3
-                className="min-w-0 flex-1 text-[17px] font-extrabold tracking-tight sm:text-lg"
-                style={{ color: THEME.navy }}
-              >
-                Our Process
-              </h3>
-              <span
-                className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold"
-                style={{ background: "var(--brand-teal-14)", color: THEME.teal }}
-              >
-                3 Steps
-              </span>
-            </div>
+            <CardHeader
+              icon={<Settings size={22} strokeWidth={2.2} />}
+              title="Our Process"
+              action={
+                <span
+                  className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold"
+                  style={{ background: "var(--brand-teal-14)", color: THEME.teal }}
+                >
+                  3 Steps
+                </span>
+              }
+            />
 
             <div className="relative flex flex-col pl-5 lg:flex-1">
               {STEPS.map((step, index) => {
-                const StepIcon = STEP_ICONS[step.icon];
+                const StepIcon = step.icon;
+                const isActive = activeStep === index;
+
                 return (
-                  <Fragment key={step.id}>
+                  <Fragment key={step.title}>
                     <div className="flex lg:flex-1">
                       <div className="flex min-w-0 flex-1 items-center gap-2.5">
                         <span
-                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 transition-all duration-500 ${activeStep === index
+                          className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 transition-all duration-500 ${isActive
                             ? "text-white ring-transparent shadow-[0_10px_22px_-10px_rgba(6,106,156,0.65)]"
                             : "bg-white ring-slate-100 shadow-[0_12px_26px_-16px_rgba(6,106,156,0.5)]"
                             }`}
                           style={
-                            activeStep === index
+                            isActive
                               ? {
-                                background: "linear-gradient(135deg, var(--brand-teal), var(--brand-teal-deep))",
+                                background:
+                                  "linear-gradient(135deg, var(--brand-teal), var(--brand-teal-deep))",
                                 transform: "scale(1.06)",
                               }
                               : { color: THEME.teal }
@@ -121,7 +151,7 @@ const HowWeWork = () => {
                             {step.title}
                           </h4>
                           <p
-                            className={`mt-0.5 text-[12.5px] leading-[1.45] transition-opacity duration-500 ${activeStep === index ? "opacity-100" : "opacity-65"
+                            className={`mt-0.5 text-[12.5px] leading-[1.45] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-65"
                               }`}
                             style={{ color: THEME.gray }}
                           >
@@ -131,23 +161,30 @@ const HowWeWork = () => {
                       </div>
                     </div>
 
-                    {/* Connector from this step's icon to the next step's icon */}
                     {index < STEPS.length - 1 && (
                       <div aria-hidden="true" className="relative h-11 w-full">
-                        <span
-                          className="absolute bottom-0 left-5 top-0 w-0.5 -translate-x-1/2 rounded-full"
-                          style={{ background: "rgba(38, 174, 144, 0.22)" }}
-                        />
-                        <span
-                          className={`hww-flow absolute left-5 top-0 flex w-4 -translate-x-1/2 flex-col items-center ${activeStep === index ? "hww-flow-run" : ""
-                            }`}
-                        >
+                        <div className="absolute -bottom-10 -top-10 left-5 w-0.5 -translate-x-1/2">
                           <span
-                            className="h-3 w-0.5 rounded-full"
-                            style={{ background: "linear-gradient(to bottom, transparent, var(--brand-teal))" }}
+                            className="absolute inset-0 rounded-full"
+                            style={{ background: "rgba(38, 174, 144, 0.22)" }}
                           />
-                          <ChevronDown size={10} strokeWidth={3} style={{ color: THEME.teal, marginTop: -3 }} />
-                        </span>
+                          <span
+                            className={`hww-flow absolute left-1/2 top-0 flex w-4 -translate-x-1/2 flex-col items-center ${isActive ? "hww-flow-run" : ""
+                              }`}
+                          >
+                            <span
+                              className="h-3 w-0.5 rounded-full"
+                              style={{
+                                background: "linear-gradient(to bottom, transparent, var(--brand-teal))",
+                              }}
+                            />
+                            <ChevronDown
+                              size={10}
+                              strokeWidth={3}
+                              style={{ color: THEME.teal, marginTop: -3 }}
+                            />
+                          </span>
+                        </div>
                       </div>
                     )}
                   </Fragment>
@@ -158,28 +195,25 @@ const HowWeWork = () => {
 
           {/* RIGHT — FAQ */}
           <div className={CARD_SHELL}>
-            <div className="flex items-center gap-2.5 pb-3">
-              <span className="grid shrink-0 place-items-center" style={{ color: THEME.teal }}>
-                <MessageCircleQuestion size={22} strokeWidth={2.2} />
-              </span>
-              <h3
-                className="min-w-0 flex-1 text-[17px] font-extrabold tracking-tight sm:text-lg"
-                style={{ color: THEME.navy }}
-              >
-                Frequently Asked Questions
-              </h3>
-              <Link
-                to="/faqs"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(38,174,144,0.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_22px_-8px_rgba(38,174,144,1)] active:scale-95"
-                style={{ background: "linear-gradient(135deg, var(--brand-teal), var(--brand-teal-deep))" }}
-              >
-                All FAQs <ArrowRight size={14} strokeWidth={2.8} />
-              </Link>
-            </div>
+            <CardHeader
+              icon={<MessageCircleQuestion size={22} strokeWidth={2.2} />}
+              title="Frequently Asked Questions"
+              action={
+                <Link
+                  to="/faqs"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(38,174,144,0.95)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_22px_-8px_rgba(38,174,144,1)] active:scale-95"
+                  style={{ background: "linear-gradient(135deg, var(--brand-teal), var(--brand-teal-deep))" }}
+                >
+                  All FAQs <ArrowRight size={14} strokeWidth={2.8} />
+                </Link>
+              }
+            />
 
             <div className="space-y-1.5">
               {FAQS.map((item, index) => {
-                const active = expandedFAQ === item.id;
+                const isOpen = expandedFAQ === item.id;
+                const panelId = `faq-panel-${item.id}`;
+
                 return (
                   <div
                     key={item.id}
@@ -187,16 +221,16 @@ const HowWeWork = () => {
                   >
                     <button
                       type="button"
-                      aria-expanded={active}
-                      aria-controls={`faq-panel-${item.id}`}
-                      onClick={() => setExpandedFAQ(active ? null : item.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setExpandedFAQ(isOpen ? null : item.id)}
                       className="flex w-full cursor-pointer items-center gap-2.5 px-2.5 py-2.5 text-left sm:px-3"
                     >
                       <span
                         className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold transition-colors duration-300"
                         style={{
-                          background: active ? THEME.teal : "var(--brand-teal-14)",
-                          color: active ? "#fff" : THEME.teal,
+                          background: isOpen ? THEME.teal : "var(--brand-teal-14)",
+                          color: isOpen ? "#fff" : THEME.teal,
                         }}
                       >
                         {index + 1}
@@ -213,20 +247,20 @@ const HowWeWork = () => {
                         aria-hidden="true"
                         size={17}
                         strokeWidth={2.4}
-                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${active ? "rotate-180" : ""
+                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180" : ""
                           }`}
                       />
                     </button>
 
                     <div
-                      id={`faq-panel-${item.id}`}
-                      aria-hidden={!active}
-                      inert={!active}
+                      id={panelId}
+                      aria-hidden={!isOpen}
+                      inert={!isOpen}
                       className="grid transition-all duration-300"
                       style={{
-                        gridTemplateRows: active ? "1fr" : "0fr",
-                        opacity: active ? 1 : 0,
-                        visibility: active ? "visible" : "hidden",
+                        gridTemplateRows: isOpen ? "1fr" : "0fr",
+                        opacity: isOpen ? 1 : 0,
+                        visibility: isOpen ? "visible" : "hidden",
                       }}
                     >
                       <div className="overflow-hidden">
