@@ -87,7 +87,7 @@ const ROW2 = ALL_LOGOS.slice(19);
 const LogoCard = ({ logo }: { logo: { src: string; name: string } }) => (
   <div
     title={logo.name}
-    className="relative mr-4.25 flex h-21 w-37.5 shrink-0 items-center justify-center rounded-[19px] border border-(--brand-teal)/12 bg-white p-1.25 opacity-70 shadow-[0_5px_18px_color-mix(in_srgb,var(--brand-navy)_7%,transparent)] transition-all duration-300 hover:z-10 hover:scale-105 hover:opacity-100 hover:grayscale-0 hover:border-(--brand-teal)/40 hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--brand-navy)_15%,transparent)] max-[768px]:mr-3 max-[768px]:h-19.5 max-[768px]:w-40 max-[768px]:rounded-[14px] max-[768px]:p-3.5 max-[480px]:h-18.5 max-[480px]:w-37.5"
+    className="relative mr-4.25 flex h-21 w-37.5 shrink-0 items-center justify-center rounded-[19px] border border-(--brand-teal)/12 bg-white p-1.25 shadow-[0_5px_18px_color-mix(in_srgb,var(--brand-navy)_7%,transparent)] transition-all duration-300 hover:z-10 hover:scale-105 hover:grayscale-0 hover:border-(--brand-teal)/60 hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--brand-navy)_15%,transparent)] max-[768px]:mr-3 max-[768px]:h-19.5 max-[768px]:w-40 max-[768px]:rounded-[14px] max-[768px]:p-3.5 max-[480px]:h-18.5 max-[480px]:w-37.5"
   >
     <img
       src={logo.src}
@@ -138,7 +138,7 @@ const Partners = () => {
 
         <p className="mx-auto mt-1.5 max-w-xl text-[11.5px] leading-relaxed text-slate-500 sm:text-[13px]">
           <span className="font-extrabold text-(--brand-teal)">43+</span> Top Banks &amp; NBFCs
-          Bringing You The Best Loan Offers At The Lowest Rates
+          Bringing You <span className="font-extrabold text-(--brand-teal)">The Best Loan Offers</span> At The Lowest Rates
         </p>
       </div>
 
