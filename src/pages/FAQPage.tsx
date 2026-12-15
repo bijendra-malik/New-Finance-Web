@@ -1,147 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Minus, Plus } from "lucide-react";
+import { Mail, Minus, Phone, Plus } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
 import { EMAIL_SUPPORT, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/contact";
-
-interface Faq {
-  q: string;
-  a: string;
-}
-
-interface FaqGroup {
-  id: string;
-  title: string;
-  blurb: string;
-  items: Faq[];
-}
-
-const GROUPS: FaqGroup[] = [
-  {
-    id: "applying",
-    title: "Applying for a loan",
-    blurb: "From the first form to money in your account.",
-    items: [
-      {
-        q: "How do I apply for a loan?",
-        a: "Pick the product you need, fill the quick form, verify the OTP sent to your mobile, complete the eligibility check and upload your documents. Most applications are approved within 48 hours.",
-      },
-      {
-        q: "Which loan products can I apply for?",
-        a: "We facilitate 18 products, including personal, business, home, loan against property, balance transfer, vehicle, education, project, working capital, lease rental discounting, gold, loan against share, OD/CC limit, commercial purchase, film funding, credit cards, FDI and NPA resolution.",
-      },
-      {
-        q: "Who is eligible to apply?",
-        a: "Applicants must be Indian residents between 18 and 65 years of age with a steady income and a valid PAN. Each lender also applies its own income and credit-score criteria for the product you choose.",
-      },
-      {
-        q: "Can I apply for more than one product at a time?",
-        a: "Yes. Each application is filed separately for the product you choose, and each one needs its own OTP verification. A submitted application for the same product reopens only after the lender's cooling-off period.",
-      },
-      {
-        q: "Is my application really completed online?",
-        a: "Yes. Details, KYC, document upload and e-signature are all handled digitally. A lender may still call you to confirm a few details before sanction.",
-      },
-    ],
-  },
-  {
-    id: "documents",
-    title: "Documents & KYC",
-    blurb: "What to keep ready, and why we ask for it.",
-    items: [
-      {
-        q: "Which documents are required?",
-        a: "Typically Aadhaar and PAN, an address proof, income proof (salary slips or ITR), six months of bank statements and an employment or business proof. Secured products ask for the related property or asset papers as well.",
-      },
-      {
-        q: "Where can I see the list for my product?",
-        a: "Every product has its own checklist on the List of Documents page, linked from the home page and from each product page. You can open it before you apply so nothing is missing later.",
-      },
-      {
-        q: "Is a hard copy of any document needed?",
-        a: "Not at the application stage. Clear scans or photographs are enough; the lender may ask for originals for verification before disbursal.",
-      },
-      {
-        q: "How is my personal data used?",
-        a: "Your details are used to assess the application and are shared only with the lender reviewing it. See our Privacy Policy for the full picture, including how to request correction or deletion.",
-      },
-    ],
-  },
-  {
-    id: "interest-fees",
-    title: "Interest, fees & EMI",
-    blurb: "What you pay, and what you never pay.",
-    items: [
-      {
-        q: "What is the processing fee?",
-        a: "It ranges from 0.5% to 1.5% of the loan amount and is deducted from the approved amount. There are no hidden charges — the fee is disclosed before you accept the offer.",
-      },
-      {
-        q: "Who decides my interest rate?",
-        a: "The lending bank or NBFC sets the rate based on the product, your credit profile and the tenure you pick. We show indicative rates on each product page, but the sanction letter is final.",
-      },
-      {
-        q: "How is my EMI calculated?",
-        a: "EMI uses the standard reducing-balance method: EMI = [P × R × (1+R)^N] / [(1+R)^N − 1], where P is the principal, R the monthly rate and N the tenure in months. The EMI Calculator shows the full break-up.",
-      },
-      {
-        q: "Can I prepay or foreclose the loan early?",
-        a: "Most products allow part-prepayment or foreclosure. Charges, if any, depend on the lender and the product terms, and are listed in your sanction letter.",
-      },
-      {
-        q: "Does a longer tenure reduce my EMI?",
-        a: "It lowers the monthly instalment but raises the total interest paid. Compare a few tenures in the EMI Calculator before you choose.",
-      },
-    ],
-  },
-  {
-    id: "credit-score",
-    title: "Credit score & eligibility",
-    blurb: "How lenders read your credit history.",
-    items: [
-      {
-        q: "What is a CIBIL score?",
-        a: "A three-digit number between 300 and 900 that summarises your creditworthiness. A higher score usually means better rates and faster approval; many lenders look for 700 or above.",
-      },
-      {
-        q: "Does checking my score lower it?",
-        a: "No. Checking your own score is a soft enquiry and has no impact on the number.",
-      },
-      {
-        q: "How much loan can I get?",
-        a: "It depends on your net Monthly Net Income, existing EMIs, credit score and the product. The Eligibility Calculator gives an instant estimate, but the lender's sanction is final.",
-      },
-      {
-        q: "What if my application is not eligible?",
-        a: "You can reapply from the date the lender reopens the product for you. Clearing existing dues, reducing obligations or applying with a co-applicant often changes the outcome.",
-      },
-    ],
-  },
-  {
-    id: "repayments",
-    title: "Repayments & support",
-    blurb: "After disbursal — and who to call.",
-    items: [
-      {
-        q: "How do I repay my loan?",
-        a: "Repayment is by monthly EMI through an auto-debit mandate or standing instruction on the account you nominate. The lender's schedule shows the exact debit date.",
-      },
-      {
-        q: "What happens if I miss an EMI?",
-        a: "Late payment can attract a penalty and is reported to the credit bureaus, which affects your score. Contact the lender as soon as you know a debit will bounce; most will help you restructure.",
-      },
-      {
-        q: "How do I track my application?",
-        a: "Use Track Application from the footer or the My Applications page. Status moves through submitted, under review, approved and disbursed.",
-      },
-      {
-        q: "How do I reach a human?",
-        a: `Call our landline at ${PHONE_LANDLINE} or email ${EMAIL_SUPPORT}. Our specialists answer loan, repayment and account questions.`,
-      },
-    ],
-  },
-];
+import { FAQ_GROUPS } from "../constants/faqs";
 
 const FAQPage = () => {
   useSEO({
@@ -152,9 +15,9 @@ const FAQPage = () => {
   });
 
   const [category, setCategory] = useState("all");
-  const [openKey, setOpenKey] = useState<string | null>(`${GROUPS[0].id}-0`);
+  const [openKey, setOpenKey] = useState<string | null>(`${FAQ_GROUPS[0].id}-0`);
 
-  const groups = category === "all" ? GROUPS : GROUPS.filter((group) => group.id === category);
+  const groups = category === "all" ? FAQ_GROUPS : FAQ_GROUPS.filter((group) => group.id === category);
 
   return (
     <>
@@ -182,8 +45,8 @@ const FAQPage = () => {
           </header>
 
           {/* Category filters */}
-          <div className="mb-8 flex flex-wrap gap-2">
-            {[{ id: "all", title: "All questions" }, ...GROUPS].map((group) => {
+          <div className="mb-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            {[{ id: "all", title: "All questions" }, ...FAQ_GROUPS].map((group) => {
               const active = category === group.id;
               return (
                 <button
@@ -191,11 +54,10 @@ const FAQPage = () => {
                   type="button"
                   aria-pressed={active}
                   onClick={() => { setCategory(group.id); setOpenKey(null); }}
-                  className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all ${
-                    active
-                      ? "border-(--brand-navy) bg-(--brand-navy) text-white shadow-[0_4px_12px_rgba(6,106,156,0.25)]"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-(--brand-teal) hover:text-(--brand-navy)"
-                  }`}
+                  className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border px-3 py-2 text-center text-[11.5px] font-bold leading-tight transition-all sm:px-4 sm:py-2.5 sm:text-xs ${active
+                    ? "border-(--brand-navy) bg-(--brand-navy) text-white shadow-[0_4px_12px_rgba(6,106,156,0.25)]"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-(--brand-teal) hover:text-(--brand-navy)"
+                    }`}
                 >
                   {group.title}
                 </button>
@@ -247,8 +109,14 @@ const FAQPage = () => {
                         </button>
                         <div
                           id={`faq-answer-${key}`}
+                          aria-hidden={!active}
+                          inert={!active}
                           className="overflow-hidden transition-all duration-300"
-                          style={{ maxHeight: active ? "320px" : "0px", opacity: active ? 1 : 0 }}
+                          style={{
+                            maxHeight: active ? "320px" : "0px",
+                            opacity: active ? 1 : 0,
+                            visibility: active ? "visible" : "hidden",
+                          }}
                         >
                           <p className="border-t border-(--brand-teal-20) px-4 pb-4 pt-3 text-sm leading-relaxed text-slate-600 sm:px-5">
                             {item.a}
@@ -270,11 +138,22 @@ const FAQPage = () => {
             <div className="flex flex-col gap-4 px-6 py-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-xl font-extrabold">Still have questions?</h3>
-                <p className="mt-1 text-sm text-white/75">
-                  Call <a href={PHONE_LANDLINE_HREF} className="font-semibold underline underline-offset-4">{PHONE_LANDLINE}</a>{" "}
-                  or write to{" "}
-                  <a href={`mailto:${EMAIL_SUPPORT}`} className="font-semibold underline underline-offset-4">{EMAIL_SUPPORT}</a>.
-                </p>
+                <div className="mt-5 flex flex-row items-start gap-5 text-sm text-white/75">
+                  <a
+                    href={PHONE_LANDLINE_HREF}
+                    className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 transition-colors duration-300 hover:text-(--brand-yellow)"
+                  >
+                    <Phone size={15} aria-hidden="true" className="shrink-0" />
+                    {PHONE_LANDLINE}
+                  </a>
+                  <a
+                    href={`mailto:${EMAIL_SUPPORT}`}
+                    className="inline-flex items-center gap-2 break-all font-semibold text-white underline underline-offset-4 transition-colors duration-300 hover:text-(--brand-yellow)"
+                  >
+                    <Mail size={15} aria-hidden="true" className="shrink-0" />
+                    {EMAIL_SUPPORT}
+                  </a>
+                </div>
               </div>
               <Link
                 to="/contact"
