@@ -3,31 +3,31 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  BadgeCheck,
   ChevronDown,
-  CreditCard,
-  FilePenLine,
   MessageCircleQuestion,
   Settings,
 } from "lucide-react";
 import { THEME } from "../../constants/theme";
 import { FAQ_GROUPS } from "../../constants/faqs";
+import applyOnlineImg from "../../assets/How-We-Work/applyOnline.png";
+import getVerifiedImg from "../../assets/How-We-Work/getVerified.png";
+import fundsDisbursementImg from "../../assets/How-We-Work/fundsDisbursement.png";
 
 const STEPS = [
   {
     title: "Apply Online",
     desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.",
-    icon: FilePenLine,
+    image: applyOnlineImg,
   },
   {
     title: "Get Verified",
     desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.",
-    icon: BadgeCheck,
+    image: getVerifiedImg,
   },
   {
     title: "Funds Disbursement",
     desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.",
-    icon: CreditCard,
+    image: fundsDisbursementImg,
   },
 ];
 
@@ -117,71 +117,73 @@ const HowWeWork = () => {
               }
             />
 
-            <div className="relative flex flex-col pl-5 lg:flex-1">
+            <div className="relative flex flex-col lg:flex-1">
               {STEPS.map((step, index) => {
-                const StepIcon = step.icon;
                 const isActive = activeStep === index;
 
                 return (
                   <Fragment key={step.title}>
-                    <div className="flex lg:flex-1">
-                      <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                        <span
-                          className={`relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 transition-all duration-500 ${isActive
-                            ? "text-white ring-transparent shadow-[0_10px_22px_-10px_rgba(6,106,156,0.65)]"
-                            : "bg-white ring-slate-100 shadow-[0_12px_26px_-16px_rgba(6,106,156,0.5)]"
-                            }`}
-                          style={
-                            isActive
-                              ? {
-                                background:
-                                  "linear-gradient(135deg, var(--brand-teal), var(--brand-teal-deep))",
-                                transform: "scale(1.06)",
-                              }
-                              : { color: THEME.teal }
-                          }
+                    <div className="flex min-w-0 items-center gap-3 lg:flex-1">
+                      <span
+                        className={`hww-step-img relative z-10 block shrink-0 overflow-hidden transition-all duration-500 ${isActive
+                          ? "scale-[1.04] grayscale-0"
+                          : "grayscale"
+                          }`}
+                      >
+                        <img
+                          src={step.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <h4
+                          className={`text-[15px] font-bold leading-tight transition-all duration-500 ${isActive ? "opacity-100" : "opacity-55"}`}
+                          style={{ color: isActive ? THEME.teal : THEME.navy }}
                         >
-                          <StepIcon size={17} strokeWidth={2} />
-                        </span>
-                        <div className="min-w-0">
-                          <h4
-                            className="text-[15px] font-bold leading-tight"
-                            style={{ color: THEME.navy }}
-                          >
-                            {step.title}
-                          </h4>
-                          <p
-                            className={`mt-0.5 text-[12.5px] leading-[1.45] transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-65"
-                              }`}
-                            style={{ color: THEME.gray }}
-                          >
-                            {step.desc}
-                          </p>
-                        </div>
+                          {step.title}
+                        </h4>
+                        <p
+                          className={`mt-0.5 text-[12.5px] leading-[1.45] transition-all duration-500 ${isActive ? "opacity-100" : "opacity-55"
+                            }`}
+                          style={{ color: isActive ? THEME.navy : THEME.gray }}
+                        >
+                          {step.desc}
+                        </p>
                       </div>
                     </div>
 
                     {index < STEPS.length - 1 && (
-                      <div aria-hidden="true" className="relative h-11 w-full">
-                        <div className="absolute -bottom-10 -top-10 left-5 w-0.5 -translate-x-1/2">
+                      <div aria-hidden="true" className="relative h-6 w-full">
+                        <div className="hww-step-track absolute w-0.5 -translate-x-1/2">
                           <span
-                            className="absolute inset-0 rounded-full"
-                            style={{ background: "rgba(38, 174, 144, 0.22)" }}
+                            className="absolute inset-0 rounded-full transition-colors duration-500"
+                            style={{
+                              background: isActive
+                                ? "var(--brand-teal)"
+                                : "rgba(38, 174, 144, 0.22)",
+                            }}
                           />
                           <span
                             className={`hww-flow absolute left-1/2 top-0 flex w-4 -translate-x-1/2 flex-col items-center ${isActive ? "hww-flow-run" : ""
                               }`}
                           >
                             <span
-                              className="h-3 w-0.5 rounded-full"
+                              className="h-4 w-0.5 rounded-full"
                               style={{
                                 background: "linear-gradient(to bottom, transparent, var(--brand-teal))",
                               }}
                             />
                             <ChevronDown
-                              size={10}
-                              strokeWidth={3}
-                              style={{ color: THEME.teal, marginTop: -3 }}
+                              size={18}
+                              strokeWidth={3.4}
+                              style={{
+                                color: THEME.teal,
+                                marginTop: -4,
+                                filter: "drop-shadow(0 0 4px rgba(38, 174, 144, 0.85))",
+                              }}
                             />
                           </span>
                         </div>
