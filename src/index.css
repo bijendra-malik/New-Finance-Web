@@ -389,3 +389,33 @@ footer a:focus-visible,
   animation: site-loader-fade-in 250ms ease-out both;
 }
 
+@keyframes hww-flow-down {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 20px);
+    opacity: 0;
+  }
+}
+
+.hww-flow {
+  opacity: 0;
+}
+
+.hww-flow-run {
+  animation: hww-flow-down 1s ease-in-out 0.6s 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hww-flow-run {
+    animation: none;
+  }
+}
