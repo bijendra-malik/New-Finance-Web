@@ -110,8 +110,8 @@ const LoanEligibilityCTA = () => {
           </span>
 
           <p className="text-sm md:text-[15px] leading-relaxed text-white/85 mt-8 max-w-xl mx-auto lg:mx-0">
-            Join thousands of satisfied customers who've unlocked their financial dreams.
-            Fast approvals, transparent pricing, and exceptional support.
+            Choose your loan product and share a few basic details. Check how much you may be
+            eligible for in minutes — free, with no documents needed.
           </p>
         </div>
 
@@ -133,9 +133,9 @@ const LoanEligibilityCTA = () => {
             {/* Checklist — numbered rows with hairline dividers */}
             <ul className="divide-y divide-slate-200/80 text-left">
               {[
-                ["Instant Eligibility Check", "Know If You Qualify In Seconds"],
-                ["Quick Approval In 48 Hours", "Get Funds Directly To Your Account"],
-                ["Transparent Process", "Clear Steps At Every Stage"],
+                ["Instant Estimate", "Answer A Few Questions And See How Much You May Borrow."],
+                ["Free, No Documents", "No Papers Or Branch Visit Needed To Check Your Eligibility."],
+                ["Soft Check Only", "Checking Your Loan Eligibility Does Not Affect Your Credit Score."],
               ].map(([title, desc], i) => (
                 <li key={title} className="flex items-start gap-3.5 py-3.5 first:pt-1.5">
                   <span
