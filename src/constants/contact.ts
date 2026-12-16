@@ -20,7 +20,7 @@ export const OFFICE_MAP_DIRECTIONS_URL = `https://www.google.com/maps/search/?ap
 
 export const PHONE_LANDLINE = "+91 11 4629 1155";
 export const PHONE_LANDLINE_HREF = "tel:+911146291155";
-export const PHONE_MOBILE = "86551 68551";
+export const PHONE_MOBILE = "+91 86551 68551";
 export const PHONE_MOBILE_HREF = "tel:+918655168551";
 
 export const EMAIL_LOANS = "loans@indexiafinance.com";

@@ -174,12 +174,17 @@ const ContactPage = () => {
                           className="group flex items-start justify-between gap-3 rounded-sm py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-yellow)"
                         >
                           <span className="min-w-0">
-                            <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
+                            <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-(--brand-yellow) underline">
                               {label}
                             </span>
-                            <span className="mt-1 block break-all text-[14px] font-semibold text-white/85 transition-colors group-hover:text-(--brand-yellow)">
-                              {email}
-                            </span>
+                            <div className="flex min-w-0 items-baseline gap-2">
+                              <span className="block text-[11px] font-mono uppercase tracking-[0.16em] text-white/80">
+                                Email:
+                              </span>
+                              <span className="mt-1 block break-all text-[14px] font-semibold text-white/85 transition-colors group-hover:text-(--brand-yellow)">
+                                {email}
+                              </span>
+                            </div>
                           </span>
                           <span
                             aria-hidden="true"
