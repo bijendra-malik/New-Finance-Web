@@ -102,11 +102,11 @@ const HowWeWork = () => {
           </p>
         </div>
 
-        {/* Two Column Grid */}
-        <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        {/* Two panels with 3 dots between them — horizontal when stacked, vertical side by side */}
+        <div className="flex flex-col lg:flex-row lg:items-stretch">
           {/* LEFT — Process steps */}
           <div
-            className={CARD_SHELL}
+            className={`${CARD_SHELL} min-w-0 flex-1`}
             onPointerEnter={() => setProcessHovered(true)}
             onPointerLeave={() => setProcessHovered(false)}
           >
@@ -201,8 +201,29 @@ const HowWeWork = () => {
             </div>
           </div>
 
+          {/* Three dots separator */}
+          <span
+            aria-hidden="true"
+            className="flex shrink-0 items-center justify-center gap-1.5 py-2 lg:flex-col lg:px-3 lg:py-0"
+          >
+            {[
+              { color: "var(--brand-teal)", glow: "rgba(38, 174, 144, 0.55)" },
+              { color: "var(--brand-yellow)", glow: "rgba(242, 242, 49, 0.55)" },
+              { color: THEME.navy, glow: "rgba(6, 106, 156, 0.55)" },
+            ].map((dot) => (
+              <span
+                key={dot.color}
+                className="h-1.5 w-1.5 rounded-full"
+                style={{
+                  background: dot.color,
+                  boxShadow: `0 0 6px ${dot.glow}`,
+                }}
+              />
+            ))}
+          </span>
+
           {/* RIGHT — FAQ */}
-          <div className={CARD_SHELL}>
+          <div className={`${CARD_SHELL} min-w-0 flex-1`}>
             <CardHeader
               icon={<MessageCircleQuestion size={22} strokeWidth={2.2} />}
               title="Frequently Asked Questions"
