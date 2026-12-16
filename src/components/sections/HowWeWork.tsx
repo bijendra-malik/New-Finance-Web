@@ -15,18 +15,18 @@ import fundsDisbursementImg from "../../assets/How-We-Work/fundsDisbursement.png
 
 const STEPS = [
   {
-    title: "Apply Online",
-    desc: "Share Basic Details & Loan Amount. Takes Under 2 Minutes — No Paperwork, No Hassle.",
-    image: applyOnlineImg,
-  },
-  {
-    title: "Get Verified",
-    desc: "Instant Eligibility & CIBIL Check. Our Smart System Verifies Documents In Real-Time.",
+    title: "Verify & Soft Check",
+    desc: "We Verify Your PAN & Aadhaar And Run A Soft CIBIL Check. Your Credit Score Is Not Affected.",
     image: getVerifiedImg,
   },
   {
-    title: "Funds Disbursement",
-    desc: "Amount Disbursed To Your Account In 24–48 Hours. Safe, Secure & Direct Transfer.",
+    title: "Apply Online",
+    desc: "You Fill In Your Loan Application Online. It Takes Under 2 Minutes — No Paperwork, No Branch Visit.",
+    image: applyOnlineImg,
+  },
+  {
+    title: "Review & Send",
+    desc: "Our System Reviews Your Application And Finds Lenders With The Highest Approval Chance. We Send It To Banks & NBFCs.",
     image: fundsDisbursementImg,
   },
 ];
@@ -67,14 +67,16 @@ const CardHeader = ({
 const HowWeWork = () => {
   const [expandedFAQ, setExpandedFAQ] = useState<string | null>(FAQS[0].id);
   const [activeStep, setActiveStep] = useState(0);
+  const [processHovered, setProcessHovered] = useState(false);
 
   useEffect(() => {
+    if (processHovered) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveStep((step) => (step + 1) % STEPS.length);
     }, STEP_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [processHovered]);
 
   return (
     <section
@@ -103,7 +105,11 @@ const HowWeWork = () => {
         {/* Two Column Grid */}
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
           {/* LEFT — Process steps */}
-          <div className={CARD_SHELL}>
+          <div
+            className={CARD_SHELL}
+            onPointerEnter={() => setProcessHovered(true)}
+            onPointerLeave={() => setProcessHovered(false)}
+          >
             <CardHeader
               icon={<Settings size={22} strokeWidth={2.2} />}
               title="Our Process"
