@@ -69,7 +69,7 @@ const ShowDetailLayout = ({
 
         <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 py-12">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-white/50 mb-7">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-white/50 mb-5">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>›</span>
             <span aria-current="page" className="text-white/85 font-medium">{breadcrumb}</span>
@@ -77,17 +77,21 @@ const ShowDetailLayout = ({
 
           {/* Split layout */}
           <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-            {/* LEFT — title + tagline + docs button */}
-            <div className="flex-1 max-w-xl">
-              {/* Title */}
-              <h1 className="text-2xl md:text-4xl font-extrabold text-white leading-tight mb-2">
+            {/* LEFT — subheading + name + tagline + buttons */}
+            <div className="flex-1 max-w-2xl">
+              {/* Subheading */}
+              <p className="text-sm md:text-base font-semibold text-white/85">
                 {bannerTitle}
+              </p>
+              {/* Name */}
+              <h1 className="text-3xl md:text-5xl font-extrabold text-white leading-tight mt-1 mb-2">
+                {loanName}
               </h1>
               {/* Gradient underline — two-bar accent */}
               <div className="flex items-center gap-1.5 mb-3">
-                <div className="h-1 w-10 rounded-full" style={{ background: "#27ae90" }} />
-                <div className="h-1 w-6 rounded-full" style={{ background: "var(--brand-yellow)" }} />
-                <div className="h-1 w-3 rounded-full" style={{ background: "rgba(255,255,255,0.25)" }} />
+                <div className="h-1 w-14 rounded-full" style={{ background: "#27ae90" }} />
+                <div className="h-1 w-12 rounded-full" style={{ background: "var(--brand-yellow)" }} />
+                <div className="h-1 w-10 rounded-full" style={{ background: "rgba(255,255,255,0.25)" }} />
               </div>
 
               <p className="text-base md:text-lg font-semibold italic mb-8" style={{ color: "var(--brand-yellow)" }}>
