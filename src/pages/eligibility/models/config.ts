@@ -79,5 +79,5 @@ export const PRODUCTS: readonly ProductSpec[] = [
   { key: "leaseRentalDiscounting", label: "Lease Rental Discounting", family: "lrd", roi: LRD_ROI, maxTenureMonths: LRD_TENURE_YEARS * 12 },
   { key: "odCcLimit", label: "OD / CC Limit", family: "wc", roi: 10, maxTenureMonths: 12 },
   { key: "goldLoan", label: "Gold Loan", family: "gold", roi: 9, maxTenureMonths: GOLD_MAX_TENURE_MONTHS },
-  { key: "loanAgainstShares", label: "Loan Against Shares", family: "share", roi: 11, maxTenureMonths: 120 },
+  { key: "loanAgainstShare", label: "Loan Against Shares", family: "share", roi: 11, maxTenureMonths: 120 },
 ];

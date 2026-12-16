@@ -39,7 +39,7 @@ const FORM_FIELDS_FOR_PRODUCT: Readonly<Record<string, readonly (keyof FormState
   ],
   leaseRentalDiscounting: ["lrdRent", "lrdLeaseYears", "lrdPropertyValue"],
   goldLoan: ["goldGrams", "goldRate", "monthlyIncome", "existingEmi", "coApplicantIncome", "coApplicantEmi"],
-  loanAgainstShares: [
+  loanAgainstShare: [
     "shareValue",
     "shareExposure",
     "monthlyIncome",

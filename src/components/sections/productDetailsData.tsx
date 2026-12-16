@@ -251,27 +251,33 @@ export const products: Product[] = [
 
 export const VISIBLE_COUNT = 5;
 
-const PRODUCT_IDS_WITH_DIFFERENT_ELIGIBILITY_KEY: Record<string, string> = {
-  loanAgainstShare: "loanAgainstShares",
-};
 const STATIC_PRODUCT_META: Record<string, string> = {
+  personal: "Start With 10.5% P.A.",
+  business: "Start With 11.5% P.A.",
+  home: "Start With 7.25% P.A.",
+  vehicleLoan: "Start With 7.5% P.A.",
+  educationLoan: "Start With 6% P.A.",
+  commercialPurchase: "Start With 10.5% P.A.",
+  leaseRentalDiscounting: "Start With 9% P.A.",
+  workingCapital: "Start With 10.5% P.A.",
+  loanAgainstShare: "Start With 10% P.A.",
+  goldLoan: "Start With 8% P.A.",
   balanceTransfer: "Save Up To 40%",
   creditCard: "0% Interest",
-  filmFunding: "From 14% p.a.",
-  fdiLoan: "Case-By-Case",
-  npaLoan: "From 15% p.a.",
+  filmFunding: "Equity Against Valuation",
+  fdiLoan: "Tailored Funding",
+  npaLoan: "Start With 12.5% P.A.",
 };
 
 const eligibilityRateLabel = (id: string): string | undefined => {
-  const key = PRODUCT_IDS_WITH_DIFFERENT_ELIGIBILITY_KEY[id] ?? id;
-  const spec = ELIGIBILITY_PRODUCTS.find((product) => product.key === key);
-  return spec ? `From ${spec.roi}% p.a.` : undefined;
+  const spec = ELIGIBILITY_PRODUCTS.find((product) => product.key === id);
+  return spec ? `Start With ${spec.roi}% P.A.` : undefined;
 };
 
 const productMeta: Record<string, string> = { ...STATIC_PRODUCT_META };
 for (const { id } of products) {
   const label = eligibilityRateLabel(id);
-  if (label) productMeta[id] = label;
+  if (label && !productMeta[id]) productMeta[id] = label;
 }
 
 export const PRODUCT_META: Record<string, string> = productMeta;

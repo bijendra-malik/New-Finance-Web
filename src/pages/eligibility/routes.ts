@@ -13,7 +13,7 @@ const PRODUCT_BY_LOAN_KEY: Readonly<Record<string, string>> = {
   leaseRentalDiscounting: "leaseRentalDiscounting",
   odCcLimit: "odCcLimit",
   goldLoan: "goldLoan",
-  loanAgainstShare: "loanAgainstShares",
+  loanAgainstShare: "loanAgainstShare",
 };
 
 export const eligibilityPathForLoanKey = (key: string | null | undefined): string | null => {
