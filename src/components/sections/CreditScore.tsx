@@ -81,11 +81,16 @@ const LabelCard = memo(({
   text,
   tip,
   iconKey,
+  variant = "pill",
+  tipAlign = "center",
 }: {
   text: string;
   tip: string;
   iconKey: keyof typeof labelIcons;
+  variant?: "pill" | "tile";
+  tipAlign?: "start" | "center" | "end";
 }) => {
+  const isTile = variant === "tile";
   const [show, setShow] = useState(false);
   const [placement, setPlacement] = useState<"above" | "below">("above");
   const cardRef = useRef<HTMLDivElement>(null);
@@ -118,7 +123,10 @@ const LabelCard = memo(({
   return (
     <div
       ref={cardRef}
-      className="group relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-full bg-white py-2.5 pl-2.5 pr-4 shadow-[0_14px_34px_-22px_rgba(6,106,156,0.55)] ring-1 ring-white/70 transition-all duration-200 hover:z-30 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-20px_rgba(6,106,156,0.5)] focus-within:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44)"
+      className={`group relative z-10 flex w-full cursor-pointer bg-white shadow-[0_14px_34px_-22px_rgba(6,106,156,0.55)] ring-1 ring-white/70 transition-all duration-200 hover:z-30 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-20px_rgba(6,106,156,0.5)] focus-within:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) ${isTile
+          ? "flex-col items-center justify-start gap-2 rounded-2xl px-2 py-3 text-center"
+          : "items-center gap-3 rounded-full py-2.5 pl-2.5 pr-4"
+        }`}
       tabIndex={0}
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
@@ -150,27 +158,44 @@ const LabelCard = memo(({
       }}
       onBlur={() => setShow(false)}
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e6f5f1] text-(--brand-teal-deep)">
+      <span
+        className={`flex shrink-0 items-center justify-center rounded-full bg-[#e6f5f1] text-(--brand-teal-deep) ${isTile ? "h-10 w-10" : "h-11 w-11"
+          }`}
+      >
         {labelIcons[iconKey]}
       </span>
-      <span className="flex-1 text-[13.5px] font-bold leading-tight text-[#1e293b] sm:text-sm">
+      <span
+        className={`font-bold leading-tight text-[#1e293b] ${isTile ? "text-[11px] sm:text-xs" : "flex-1 text-[13.5px] sm:text-sm"
+          }`}
+      >
         {text}
       </span>
-      <ChevronRight
-        className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
-        aria-hidden="true"
-      />
+      {!isTile && (
+        <ChevronRight
+          className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
+          aria-hidden="true"
+        />
+      )}
 
       {show && (
         <div
-          className={`pointer-events-none absolute left-1/2 z-40 w-56 -translate-x-1/2 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${placement === "above" ? "bottom-full mb-2" : "top-full mt-2"
-            }`}
+          className={`pointer-events-none absolute z-40 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${isTile ? "w-40 sm:w-48" : "w-56"
+            } ${tipAlign === "start"
+              ? "left-0"
+              : tipAlign === "end"
+                ? "right-0"
+                : "left-1/2 -translate-x-1/2"
+            } ${placement === "above" ? "bottom-full mb-2" : "top-full mt-2"}`}
         >
           {tip}
           <span
             aria-hidden="true"
-            className={`absolute left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-800 ${placement === "above" ? "top-full -translate-y-1" : "bottom-full translate-y-1"
-              }`}
+            className={`absolute h-2 w-2 rotate-45 bg-slate-800 ${tipAlign === "start"
+                ? "left-5"
+                : tipAlign === "end"
+                  ? "right-5"
+                  : "left-1/2 -translate-x-1/2"
+              } ${placement === "above" ? "top-full -translate-y-1" : "bottom-full translate-y-1"}`}
           />
         </div>
       )}
@@ -285,8 +310,12 @@ const CreditScore = () => {
         <h2 className="mx-auto max-w-2xl text-center text-[26px] font-extrabold leading-tight tracking-tight text-[#0f2a4a] sm:text-3xl md:text-[34px]">
           Get Your <span style={{ color: "var(--brand-teal)" }}>Credit Score</span> and Report
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-center text-[12.5px] text-slate-500 sm:text-sm">
-          Powered By TransUnion/Experian · Updated Instantly · No Impact On Score
+        <p className="mx-auto mt-2 flex max-w-xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-center text-[11.5px] leading-snug text-slate-500 sm:text-sm">
+          <span>Powered By TransUnion/Experian</span>
+          <span aria-hidden="true" className="hidden text-slate-400 sm:inline">·</span>
+          <span>Updated Instantly</span>
+          <span aria-hidden="true" className="hidden text-slate-400 sm:inline">·</span>
+          <span>No Impact On Score</span>
         </p>
 
         {/* Gauge row with pill cards on both sides */}
@@ -326,10 +355,17 @@ const CreditScore = () => {
             ))}
           </div>
 
-          {/* Mobile labels */}
-          <div className="flex flex-col gap-3 md:hidden">
-            {labelDefs.map((l) => (
-              <LabelCard key={l.text} text={l.text} tip={l.tip} iconKey={l.iconKey} />
+          {/* Mobile labels: 3 columns x 2 rows, icon above text */}
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 md:hidden">
+            {labelDefs.map((l, index) => (
+              <LabelCard
+                key={l.text}
+                text={l.text}
+                tip={l.tip}
+                iconKey={l.iconKey}
+                variant="tile"
+                tipAlign={index % 3 === 0 ? "start" : index % 3 === 2 ? "end" : "center"}
+              />
             ))}
           </div>
         </div>
