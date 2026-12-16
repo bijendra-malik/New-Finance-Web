@@ -22,6 +22,8 @@ const ProductDetails = () => {
   const [sectionVisible, setSectionVisible] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -57,6 +59,9 @@ const ProductDetails = () => {
       setDisplayId(id);
       setActiveId(id);
       setVisible(true);
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }, 260);
   };
 
@@ -75,8 +80,30 @@ const ProductDetails = () => {
           to { opacity: 1; transform: none; }
         }
         .pd-enter { animation: slideInFromRight 0.3s cubic-bezier(0.22,1,0.36,1) both; }
+        @keyframes pdContentUp {
+          from { opacity: 0; transform: translateY(32px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        /* When the product list sits below the content (mobile), new content rises from below */
+        @media (max-width: 1023px) {
+          .pd-enter { animation: pdContentUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+        }
         .pd-btn-list::-webkit-scrollbar { display: none; }
-        .pd-btn-list { scrollbar-width: none; overflow-x: hidden; }
+        .pd-btn-list {
+          scrollbar-width: none;
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x mandatory;
+        }
+        @media (min-width: 1024px) {
+          .pd-btn-list {
+            overflow-x: hidden;
+            overflow-y: auto;
+            scroll-snap-type: none;
+            max-height: 260px;
+          }
+        }
         @keyframes pdFadeUp {
           from { opacity: 0; transform: translateY(24px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -174,7 +201,7 @@ const ProductDetails = () => {
           <div className="flex flex-col lg:flex-row gap-5 lg:gap-7 w-full min-w-0">
 
             {/* LEFT content */}
-            <div className="flex-1 flex flex-col overflow-hidden min-w-0 p-4 sm:p-5">
+            <div ref={contentRef} className="flex-1 flex flex-col overflow-hidden min-w-0 p-4 sm:p-5 scroll-mt-24">
               <div
                 key={displayId}
                 className={visible ? "pd-enter" : ""}
@@ -211,8 +238,8 @@ const ProductDetails = () => {
                   {active.subtitle}
                 </p>
 
-                {/* Features — glass cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 mb-5">
+                {/* Features — 2×2 glass cards on mobile, 4 across on large screens */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 mb-5">
                   {active.features.map((feat, i) => (
                     <FeatureItem key={feat.title} feat={feat} delay={i * 60} visible={visible} />
                   ))}
@@ -221,19 +248,30 @@ const ProductDetails = () => {
               </div>
             </div>
 
-            {/* RIGHT: scrollable product rail */}
+            {/* RIGHT: product rail — swipe panel on mobile, scrollable rail on desktop */}
             <div
-              className="lg:w-60 lg:self-start flex flex-col gap-1 shrink-0 rounded-2xl border border-white/12 bg-white/[0.07] p-2.5"
+              ref={railRef}
+              className="w-full lg:w-60 lg:self-start flex flex-col gap-1 shrink-0 rounded-2xl border border-white/12 bg-white/[0.07] p-3 lg:p-2.5"
               style={{
                 boxShadow:
                   "0 22px 46px -26px rgba(0,0,0,0.85), 0 0 0 1px rgba(94,234,212,0.20), 0 0 30px -6px rgba(94,234,212,0.30)",
               }}
             >
 
+              {/* Mobile panel header */}
+              <div className="flex items-center justify-between gap-2 px-0.5 pb-1.5 lg:hidden">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/75">
+                  Select Product
+                </span>
+                <span className="text-[10px] font-semibold text-white/45">
+                  Swipe to explore →
+                </span>
+              </div>
+
               {/* Up chevron */}
               <button
                 onClick={() => scrollBy(-1)}
-                className="flex items-center justify-center mb-1 rounded-lg transition-all duration-200"
+                className="hidden lg:flex items-center justify-center mb-1 rounded-lg transition-all duration-200"
                 style={{ opacity: canScrollUp ? 1 : 0, pointerEvents: canScrollUp ? "auto" : "none", cursor: "pointer" }}
                 aria-label="Scroll up"
               >
@@ -246,8 +284,7 @@ const ProductDetails = () => {
               <div
                 ref={listRef}
                 onScroll={handleListScroll}
-                className="pd-btn-list flex flex-col gap-3 overflow-y-auto"
-                style={{ maxHeight: `${VISIBLE_COUNT * ITEM_H}px` }}
+                className="pd-btn-list flex flex-row lg:flex-col gap-2 lg:gap-3"
               >
                 {products.map((p, i) => {
                   const isActive = p.id === activeId;
@@ -258,7 +295,7 @@ const ProductDetails = () => {
                       onClick={() => handleSelect(p.id)}
                       onMouseEnter={() => setHoveredId(p.id)}
                       onMouseLeave={() => setHoveredId(null)}
-                      className="pd-product-btn w-full text-left pl-3 pr-8 py-2.5 text-sm select-none whitespace-nowrap shrink-0 flex items-center gap-2.5"
+                      className="pd-product-btn w-auto lg:w-full snap-start text-left pl-3 pr-3 lg:pr-8 py-2 lg:py-2.5 text-xs sm:text-sm select-none whitespace-nowrap shrink-0 flex items-center gap-2 lg:gap-2.5"
                       style={{
                         borderRadius: "10px",
                         cursor: isActive ? "default" : "pointer",
@@ -307,7 +344,7 @@ const ProductDetails = () => {
               {/* Down chevron */}
               <button
                 onClick={() => scrollBy(1)}
-                className="flex items-center justify-center rounded-lg mt-1 transition-all duration-200"
+                className="hidden lg:flex items-center justify-center rounded-lg mt-1 transition-all duration-200"
                 style={{ opacity: canScrollDown ? 1 : 0, pointerEvents: canScrollDown ? "auto" : "none", cursor: "pointer" }}
                 aria-label="Scroll down"
               >
@@ -369,7 +406,7 @@ const FeatureItem = ({
   const [hovered, setHovered] = useState(false);
   return (
     <div
-      className="flex cursor-default items-start gap-3 rounded-xl border p-3 sm:block sm:p-3.5"
+      className="flex cursor-default flex-col items-start gap-2 sm:gap-3 rounded-xl border p-2.5 sm:p-3.5"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0)" : "translateY(14px)",
@@ -383,7 +420,7 @@ const FeatureItem = ({
       onMouseLeave={() => setHovered(false)}
     >
       <div
-        className="mb-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 sm:mb-3 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:stroke-[2.25]"
+        className="mb-0 flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl transition-colors duration-300 sm:mb-3 [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-5 sm:[&>svg]:w-5 [&>svg]:stroke-[2.25]"
         style={{
           background: hovered ? "rgba(94,234,212,0.28)" : "rgba(94,234,212,0.18)",
           border: "1px solid rgba(94,234,212,0.60)",
@@ -392,14 +429,14 @@ const FeatureItem = ({
       >
         {feat.icon}
       </div>
-      <div className="min-w-0 flex-1 sm:flex-none">
+      <div className="w-full min-w-0 flex-1 sm:flex-none">
         <p
-          className="text-[13px] font-bold leading-snug transition-colors duration-200"
+          className="text-[12px] sm:text-[13px] font-bold leading-snug transition-colors duration-200"
           style={{ color: hovered ? "var(--brand-yellow)" : "#fff" }}
         >
           {feat.title}
         </p>
-        <p className="mt-0.5 text-[11.5px] leading-snug" style={{ color: "rgba(255,255,255,0.62)" }}>
+        <p className="mt-0.5 text-[10.5px] sm:text-[11.5px] leading-snug" style={{ color: "rgba(255,255,255,0.62)" }}>
           {feat.desc}
         </p>
       </div>
