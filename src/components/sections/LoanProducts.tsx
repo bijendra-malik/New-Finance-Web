@@ -31,8 +31,8 @@ const loans: LoanItem[] = (() => {
   }));
 })();
 
-// ── Globe Wireframe (without hover) ───────────────────────────────────────────
-import { ColoredRing, GlobeEarth, GlobeWireframe } from "./LoanGlobes";
+import { ColoredRing, GlobeWireframe } from "./LoanGlobes";
+import loanGlobe from "../../assets/loanGlobe.png";
 
 const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void }) => {
   const { id, label, ringColors, onApplyClick } = props;
@@ -61,7 +61,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
           transform: hovered ? "scale(1.08)" : "scale(1)",
         }}
       >
-        {/* Layer 1 — Globe background */}
+        {/* Layer 1 — Globe background: wireframe globe in normal state, image on hover */}
         <div
           style={{
             position: "absolute",
@@ -69,9 +69,18 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
             borderRadius: "50%",
             overflow: "hidden",
             zIndex: 1,
+            background: "radial-gradient(circle at 50% 36%, #f4faff 0%, #e4f1fd 42%, #cfe6f9 76%, #b6d8f2 100%)",
           }}
         >
-          {hovered ? <GlobeEarth /> : <GlobeWireframe />}
+          <GlobeWireframe />
+          <img
+            src={loanGlobe}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-300"
+            style={{ opacity: hovered ? 1 : 0 }}
+          />
         </div>
 
         {/* Layer 2 — 4-color ring */}
@@ -110,7 +119,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
               <span
                 style={{
                   color: "#ffffff",
-                  fontSize: "max(8px, 10.9cqw)",
+                  fontSize: "max(12px, 12cqw)",
                   fontWeight: 800,
                   letterSpacing: 0.2,
                   lineHeight: 1.35,
@@ -190,14 +199,17 @@ const LoanProducts = () => {
           div::-webkit-scrollbar {
             display: none;
           }
-          /* Pill background — same box as the gradient border, so it can never
-             spill past the rounded ends at any viewport size. */
           .lp-ring {
-            background: var(--brand-blue-200);
-            -webkit-backdrop-filter: blur(5px);
-            backdrop-filter: blur(5px);
+            background: linear-gradient(180deg, rgba(236, 246, 253, 0.94) 0%, rgba(223, 240, 251, 0.9) 48%, rgba(163, 224, 246, 0.9) 100%);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(235, 252, 255, 0.95);
+            box-shadow:
+              0 8px 22px -4px rgba(60, 200, 235, 0.65),
+              0 0 16px rgba(110, 226, 250, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9),
+              inset 0 -3px 8px rgba(160, 235, 255, 0.55);
           }
-          /* Product globe: fluid so it shrinks with the slide, text scales with it */
           .lp-globe {
             position: relative;
             width: 100%;
@@ -207,22 +219,12 @@ const LoanProducts = () => {
             flex-shrink: 0;
             border-radius: 50%;
             container-type: inline-size;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 18px -4px rgba(9, 60, 100, 0.45), 0 4px 7px -1px rgba(9, 60, 100, 0.25);
           }
-          /* Gradient border ring — 3px, all four brand colors */
-          .lp-ring::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 2px;
-            background: conic-gradient(from 0deg, var(--brand-dark) 0deg, var(--brand-teal) 90deg, var(--brand-navy) 180deg, var(--brand-yellow) 270deg, var(--brand-dark) 360deg);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            pointer-events: none;
-            z-index: 2;
+          .loan-products-swiper {
+            overflow-x: clip;
+            overflow-y: visible;
           }
         `}</style>
 
@@ -234,18 +236,19 @@ const LoanProducts = () => {
             disabled={!canScrollLeft}
             className="hidden md:flex"
             style={{
-              width: 20,
-              height: 20,
-              borderRadius: "20%",
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
               border: "none",
-              color: canScrollLeft ? "#1e293b" : "#cbd5e1",
-              backgroundColor: canScrollLeft ? "rgba(255,255,255,0.9)" : "rgba(241,245,249,0.6)",
+              color: canScrollLeft ? "#0f6e8c" : "#94a3b8",
+              backgroundColor: canScrollLeft ? "#ffffff" : "rgba(255,255,255,0.55)",
               cursor: canScrollLeft ? "pointer" : "not-allowed",
               alignItems: "center",
               justifyContent: "center",
-              padding: 2,
+              padding: 0,
               flexShrink: 0,
-              opacity: canScrollLeft ? 1 : 0.5,
+              opacity: canScrollLeft ? 1 : 0.6,
+              boxShadow: "0 2px 8px rgba(9, 60, 100, 0.18)",
               transition: "all 200ms ease",
             }}
             aria-label="Scroll left"
@@ -295,18 +298,19 @@ const LoanProducts = () => {
             disabled={!canScrollRight}
             className="hidden md:flex"
             style={{
-              width: 20,
-              height: 20,
-              borderRadius: "20%",
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
               border: "none",
-              color: canScrollRight ? "#1e293b" : "#cbd5e1",
-              backgroundColor: canScrollRight ? "rgba(255,255,255,0.9)" : "rgba(241,245,249,0.6)",
+              color: canScrollRight ? "#0f6e8c" : "#94a3b8",
+              backgroundColor: canScrollRight ? "#ffffff" : "rgba(255,255,255,0.55)",
               cursor: canScrollRight ? "pointer" : "not-allowed",
               alignItems: "center",
               justifyContent: "center",
-              padding: 2,
+              padding: 0,
               flexShrink: 0,
-              opacity: canScrollRight ? 1 : 0.5,
+              opacity: canScrollRight ? 1 : 0.6,
+              boxShadow: "0 2px 8px rgba(9, 60, 100, 0.18)",
               transition: "all 200ms ease",
             }}
             aria-label="Scroll right"
