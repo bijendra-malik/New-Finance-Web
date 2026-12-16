@@ -235,7 +235,7 @@ const FilmLoanDetail = () => (
   <ShowDetailLayout
     loanName="Film Funding"
     breadcrumb="Film Funding"
-    bannerTitle="Finance Your Film Project From Start To Finish"
+    bannerTitle="Bring Your Next Production To The Screen"
     bannerTagline="Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/film-funding"

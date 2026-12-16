@@ -130,7 +130,7 @@ const HomeLoanDetail = () => (
   <ShowDetailLayout
     loanName="Home Loan"
     breadcrumb="Home Loan"
-    bannerTitle="Secure Your Dream Home with the Best Home Loan"
+    bannerTitle="Move Into Your Dream Home Sooner"
     bannerTagline="Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/home-loan"

@@ -114,7 +114,7 @@ const CommercialPurchaseDetail = () => (
   <ShowDetailLayout
     loanName="Commercial Purchase"
     breadcrumb="Commercial Purchase Loan"
-    bannerTitle="Finance Your Commercial Purchase With Ease"
+    bannerTitle="Buy Commercial Space With Easy Finance"
     bannerBg={bannerBg}
     docsHref="/requireddocument/commercial-purchase"
     applySlug="commercial-purchase"

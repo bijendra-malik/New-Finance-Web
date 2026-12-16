@@ -140,7 +140,7 @@ const sections: DetailSection[] = [
   <ShowDetailLayout
     loanName="Vehicle Loan"
     breadcrumb="Vehicle Loan"
-    bannerTitle="Drive Your Dream Vehicle with the Best Vehicle Loan"
+    bannerTitle="Drive Home Your Dream Vehicle Sooner"
     docsHref="/requireddocument/vehicle-loan"
     applySlug="vehicle-loan"
     sections={sections} bannerBg={""}  />

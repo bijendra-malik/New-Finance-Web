@@ -274,7 +274,7 @@ const PersonalLoanDetail = () => (
   <ShowDetailLayout
     loanName="Personal Loan"
     breadcrumb="Personal Loan"
-    bannerTitle="Get The Best Personal Loan At Competitive Rates"
+    bannerTitle="Borrow Up To ₹50 Lakh At Competitive Rates"
     bannerBg={bannerBg}
     docsHref="/requireddocument/personal-loan"
     applySlug="personal-loan"

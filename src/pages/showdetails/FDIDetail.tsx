@@ -234,7 +234,7 @@ const FDIDetail = () => (
   <ShowDetailLayout
     loanName="FDI"
     breadcrumb="FDI"
-    bannerTitle="Foreign Direct Investment For Your Business Growth"
+    bannerTitle="Grow Your Business With Global Capital"
     bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     applySlug="fdi"

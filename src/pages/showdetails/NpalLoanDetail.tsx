@@ -128,7 +128,7 @@ const NpalLoanDetail = () => (
   <ShowDetailLayout
     loanName="NPA"
     breadcrumb="NPA"
-    bannerTitle="Resolve Non-Performing Assets With Expert Support"
+    bannerTitle="Resolve Stressed Assets With Expert Support"
     bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     applySlug="npa"

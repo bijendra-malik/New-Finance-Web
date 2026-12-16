@@ -142,7 +142,7 @@ const CreditCardDetail = () => (
   <ShowDetailLayout
     loanName="Credit Card"
     breadcrumb="Credit Card"
-    bannerTitle="Credit Cards — Convenience & Rewards in One"
+    bannerTitle="Convenience And Rewards In One Card"
     bannerBg={bannerFallback}
     docsHref="/requireddocument/credit-card"
     applySlug="credit-card"

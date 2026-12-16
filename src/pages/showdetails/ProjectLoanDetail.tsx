@@ -85,7 +85,7 @@ const ProjectLoanDetail = () => (
   <ShowDetailLayout
     loanName="Project Loan"
     breadcrumb="Project Loan"
-    bannerTitle="Get Project Financing For Your Next Venture"
+    bannerTitle="Finance Your Next Big Venture"
     bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/project-loan"

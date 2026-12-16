@@ -168,7 +168,7 @@ const BusinessLoanDetail = () => (
   <ShowDetailLayout
     loanName="Business Loan"
     breadcrumb="Business Loan"
-    bannerTitle="Do You Require A Loan for Your Business?"
+    bannerTitle="Get Funding To Grow Your Business"
     bannerBg={bannerBg}
     docsHref="/requireddocument/business-loan"
     applySlug="business-loan"
