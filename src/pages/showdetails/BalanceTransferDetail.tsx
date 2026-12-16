@@ -134,7 +134,7 @@ const BalanceTransferDetail = () => (
   <ShowDetailLayout
     loanName="Balance Transfer"
     breadcrumb="Balance Transfer"
-    bannerTitle="Balance Transfer"
+    bannerTitle="Transfer Your Balance And Save On Interest"
     bannerTagline="Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/balance-transfer"

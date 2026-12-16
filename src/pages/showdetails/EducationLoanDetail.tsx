@@ -107,7 +107,7 @@ const EducationLoanDetail = () => (
   <ShowDetailLayout
     loanName="Education Loan"
     breadcrumb="Education Loan"
-    bannerTitle="Education Loan"
+    bannerTitle="Fund Your Education With The Best Loan Options"
     bannerBg={bannerBg}
     docsHref="/requireddocument/education-loan"
     applySlug="education-loan"

@@ -130,7 +130,7 @@ const LoanAgainstPropertyDetail = () => (
   <ShowDetailLayout
     loanName="Loan Against Property"
     breadcrumb="Loan Against Property"
-    bannerTitle="Loan Against Property"
+    bannerTitle="Unlock Funds From Your Property At Best Rates"
     bannerBg={bannerBg}
     docsHref="/requireddocument/loan-against-property"
     applySlug="loanAP-loan"

@@ -195,7 +195,7 @@ const ODCCLimitDetail = () => (
   <ShowDetailLayout
     loanName="OD/CC Limit"
     breadcrumb="OD/CC Limit"
-    bannerTitle="OD / CC Limit"
+    bannerTitle="Flexible Credit Lines For Your Business Needs"
     bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/od-cc-limit"
