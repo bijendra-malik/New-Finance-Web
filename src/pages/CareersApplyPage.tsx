@@ -100,6 +100,7 @@ const CareersApplyPage = () => {
     role: roleParam || "",
     about: "",
   });
+  const effectiveRole = form.role || matchedJob?.title || roleParam || "";
   const [errors, setErrors] = useState<Partial<Record<keyof FormState | "resume", string>>>({});
   const [resume, setResume] = useState<File | null>(null);
   const [apiError, setApiError] = useState("");
@@ -126,11 +127,6 @@ const CareersApplyPage = () => {
     add(OPEN_APPLICATION);
     return list;
   }, [jobs, roleParam]);
-
-  useEffect(() => {
-    if (!matchedJob) return;
-    setForm((prev) => (prev.role ? prev : { ...prev, role: matchedJob.title }));
-  }, [matchedJob]);
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
@@ -160,7 +156,7 @@ const CareersApplyPage = () => {
     if (!EMAIL_REGEX.test(form.email.trim())) next.email = "Enter a valid email address";
     if (form.phone.replace(/\D/g, "").length !== 10) next.phone = "Enter a valid 10-digit phone number";
     if (!form.experience) next.experience = "Choose your experience level";
-    if (!form.role) next.role = "Choose the role you are applying for";
+    if (!effectiveRole) next.role = "Choose the role you are applying for";
     if (!form.about.trim()) next.about = "Tell us a little about yourself";
     else if (form.about.length > ABOUT_MAX_LENGTH) next.about = `Keep this within ${ABOUT_MAX_LENGTH} characters`;
     if (!resume) next.resume = "Attach your resume";
@@ -172,9 +168,11 @@ const CareersApplyPage = () => {
     event.preventDefault();
     if (!validate() || !resume) return;
 
-    const selectedTitle = form.role.trim().toLowerCase();
+    const selectedTitle = effectiveRole.trim().toLowerCase();
     const selectedJob =
-      jobs.find((job) => job.title.trim().toLowerCase() === selectedTitle) ?? null;
+      matchedJob ??
+      jobs.find((job) => job.title.trim().toLowerCase() === selectedTitle) ??
+      null;
     const jobId = selectedJob?.id;
     const department = selectedJob?.department || deptParam;
 
@@ -186,7 +184,7 @@ const CareersApplyPage = () => {
         email: form.email.trim(),
         phone: form.phone.replace(/\D/g, ""),
         jobId,
-        role: form.role,
+        role: effectiveRole,
         department,
         experience: form.experience,
         about: form.about.trim(),
@@ -232,7 +230,7 @@ const CareersApplyPage = () => {
               <h2 className="text-2xl font-extrabold text-emerald-900">Application sent</h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-emerald-800">
                 Thank you, {form.fullName.split(" ")[0] || "candidate"}. Your application for{" "}
-                <strong>{form.role}</strong> is with our HR team at {EMAIL_CAREERS}. We will get back to you
+                <strong>{effectiveRole}</strong> is with our HR team at {EMAIL_CAREERS}. We will get back to you
                 on {form.email} if your profile matches.
               </p>
               <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -365,7 +363,7 @@ const CareersApplyPage = () => {
                     <label htmlFor="career-role" className={labelCls}>Position *</label>
                     <select
                       id="career-role"
-                      value={form.role}
+                      value={effectiveRole}
                       onChange={(e) => set("role", e.target.value)}
                       className={inputCls(Boolean(errors.role))}
                     >

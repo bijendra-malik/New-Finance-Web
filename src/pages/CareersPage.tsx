@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
@@ -45,25 +45,36 @@ const CareersPage = () => {
   const [jobs, setJobs] = useState<CareerJob[]>([]);
   const [loading, setLoading] = useState(true);
   const [jobsError, setJobsError] = useState("");
-
-  const loadJobs = useCallback(async () => {
-    setLoading(true);
-    setJobsError("");
-    try {
-      setJobs(await fetchCareerJobs(50));
-    } catch (error) {
-      setJobs([]);
-      setJobsError(
-        error instanceof Error ? error.message : "We could not load the open roles. Please try again.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    void loadJobs();
-  }, [loadJobs]);
+    let active = true;
+    fetchCareerJobs(50)
+      .then((list) => {
+        if (!active) return;
+        setJobs(list);
+        setJobsError("");
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setJobs([]);
+        setJobsError(
+          error instanceof Error ? error.message : "We could not load the open roles. Please try again.",
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
+
+  const retryJobs = () => {
+    setLoading(true);
+    setJobsError("");
+    setReloadKey((key) => key + 1);
+  };
 
   const roleGroups = useMemo(() => {
     const groups = new Map<string, CareerJob[]>();
@@ -154,7 +165,7 @@ const CareersPage = () => {
                 <p>{jobsError}</p>
                 <button
                   type="button"
-                  onClick={() => { void loadJobs(); }}
+                  onClick={retryJobs}
                   className="mt-3 cursor-pointer rounded-full border border-red-300 px-4 py-1.5 text-xs font-bold text-red-600 transition-colors hover:bg-red-100"
                 >
                   Try again

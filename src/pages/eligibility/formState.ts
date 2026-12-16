@@ -2,12 +2,12 @@ import { ALL_EMPLOYMENT_TYPES, SALARIED, SELF_EMPLOYMENT } from "../../constants
 
 import { formatINRRounded } from "../../utils/formatters";
 
-export const MIN_MONTHLY_INCOME = 1_000;
-export const MIN_ANNUAL_INCOME = MIN_MONTHLY_INCOME * 12;
+const MIN_MONTHLY_INCOME = 1_000;
+const MIN_ANNUAL_INCOME = MIN_MONTHLY_INCOME * 12;
 
 export const OCCUPATIONS = ALL_EMPLOYMENT_TYPES;
 export const BUSINESS_OCCUPATIONS = SELF_EMPLOYMENT;
-export const INCOME_COPY: Record<string, { label: string; hint: string }> = {
+const INCOME_COPY: Record<string, { label: string; hint: string }> = {
   [SALARIED]: { label: "Monthly Net Income", hint: "Take Home Salary After Deduction" },
   ...Object.fromEntries(
     SELF_EMPLOYMENT.map((type) => [
@@ -20,7 +20,7 @@ export const incomeIsAnnual = (occupation: string): boolean => occupation !== SA
 
 export const incomeCopyFor = (occupation: string) => INCOME_COPY[occupation] ?? INCOME_COPY[SALARIED];
 
-export const toMonthlyIncome = (value: number, occupation: string): number =>
+const toMonthlyIncome = (value: number, occupation: string): number =>
   incomeIsAnnual(occupation) ? value / 12 : value;
 
 export const incomeFloorError = (value: number, occupation: string, subject = ""): string => {

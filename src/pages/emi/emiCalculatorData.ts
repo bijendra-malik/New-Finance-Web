@@ -114,7 +114,5 @@ export const banks: readonly Bank[] = [
   },
 ];
 
-export const bankById = (id: string): Bank | undefined => banks.find(bank => bank.id === id);
-
 // ── Helpers ───────────────────────────────────────────────────────────────────
 export const fmt = formatINRRounded;

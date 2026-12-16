@@ -44,7 +44,7 @@ const asTextList = (value: unknown): string[] => {
   return [];
 };
 
-export const parseCareerJob = (payload: unknown): CareerJob | null => {
+const parseCareerJob = (payload: unknown): CareerJob | null => {
   const raw = asRecord(payload);
   const id = asText(raw.id) || asText(raw._id);
   const title = asText(raw.title) || asText(raw.name);
@@ -81,7 +81,7 @@ export const fetchCareerJobs = async (limit = 50): Promise<CareerJob[]> => {
       params: { limit },
     });
   } catch (error) {
-    throw new Error(getApiErrorMessage(error, JOBS_FALLBACK));
+    throw new Error(getApiErrorMessage(error, JOBS_FALLBACK), { cause: error });
   }
 
   const body = asRecord(response.data);
@@ -100,7 +100,7 @@ export const fetchCareerJobs = async (limit = 50): Promise<CareerJob[]> => {
     .filter((job): job is CareerJob => job !== null);
 };
 
-export interface CareerApplicationPayload {
+interface CareerApplicationPayload {
   fullName: string;
   email: string;
   phone: string;
@@ -112,7 +112,7 @@ export interface CareerApplicationPayload {
   resume: File;
 }
 
-export interface CareerApplicationResponse {
+interface CareerApplicationResponse {
   success: boolean;
   message: string;
 }
@@ -141,7 +141,7 @@ export const submitCareerApplication = async (
       { headers: { "Content-Type": "multipart/form-data" } },
     );
   } catch (error) {
-    throw new Error(getApiErrorMessage(error, APPLY_FALLBACK));
+    throw new Error(getApiErrorMessage(error, APPLY_FALLBACK), { cause: error });
   }
 
   const data = response.data;
