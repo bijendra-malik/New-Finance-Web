@@ -1,7 +1,8 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { CAREER_ROLES } from "../constants/careers";
+import { fetchCareerJobs, type CareerJob } from "../api/careers";
 import { EMAIL_CAREERS, OFFICE_ADDRESS_LINES, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/contact";
 
 const VALUES = [
@@ -23,11 +24,6 @@ const VALUES = [
   },
 ];
 
-const ROLE_GROUPS = [
-  { label: "Full-time", roles: CAREER_ROLES.filter((role) => role.type === "Full-time") },
-  { label: "Internships", roles: CAREER_ROLES.filter((role) => role.type === "Intern") },
-];
-
 const HIRING_STEPS = [
   { step: "01", title: "Apply", desc: "Send your CV with the role in the subject line. Every application is read by a person." },
   { step: "02", title: "Conversation", desc: "A 30-minute call about your experience, what you want next and how the role fits." },
@@ -45,6 +41,42 @@ const CareersPage = () => {
 
   const mailto = (role?: string) =>
     `mailto:${EMAIL_CAREERS}?subject=${encodeURIComponent(role ? `Application — ${role}` : "Career enquiry")}`;
+
+  const [jobs, setJobs] = useState<CareerJob[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [jobsError, setJobsError] = useState("");
+
+  const loadJobs = useCallback(async () => {
+    setLoading(true);
+    setJobsError("");
+    try {
+      setJobs(await fetchCareerJobs(50));
+    } catch (error) {
+      setJobs([]);
+      setJobsError(
+        error instanceof Error ? error.message : "We could not load the open roles. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadJobs();
+  }, [loadJobs]);
+
+  const roleGroups = useMemo(() => {
+    const groups = new Map<string, CareerJob[]>();
+    for (const job of jobs) {
+      const label = /intern/i.test(job.employmentType)
+        ? "Internships"
+        : job.employmentType || "Open roles";
+      const list = groups.get(label) ?? [];
+      list.push(job);
+      groups.set(label, list);
+    }
+    return [...groups.entries()].map(([label, roles]) => ({ label, roles }));
+  }, [jobs]);
 
   return (
     <>
@@ -106,56 +138,104 @@ const CareersPage = () => {
                 Open Roles
               </h3>
               <p className="text-xs text-slate-500">
-                {CAREER_ROLES.length} openings · {OFFICE_ADDRESS_LINES[2]}
+                {loading ? "Loading roles…" : `${jobs.length} openings`} · {OFFICE_ADDRESS_LINES[2]}
               </p>
             </div>
 
-            <div className="space-y-6">
-              {ROLE_GROUPS.map((group) => (
-                <div key={group.label}>
-                  <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
-                    {group.label} · {group.roles.length}
-                  </p>
-                  <ul className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-                    {group.roles.map((role) => (
-                      <li
-                        key={role.title}
-                        className="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 last:border-0 sm:flex-row sm:items-start sm:justify-between"
-                      >
-                        <div className="min-w-0">
-                          <h4 className="text-[15px] font-bold text-(--brand-teal)">{role.title}</h4>
-                          <p className="mt-1 text-sm leading-relaxed text-slate-600">{role.description}</p>
-                          <ul className="mt-2.5 grid gap-1.5 text-[13px] leading-relaxed text-slate-500">
-                            {role.requirements.map((requirement) => (
-                              <li key={requirement} className="flex gap-2">
-                                <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-(--brand-teal)" />
-                                <span>{requirement}</span>
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="mt-3 flex flex-wrap gap-1.5">
-                            {[role.team, role.location, role.type].map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                        <Link
-                          to={`/careers/apply?role=${encodeURIComponent(role.title)}&dept=${encodeURIComponent(role.team)}`}
-                          className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-(--brand-navy) px-5 py-2.5 text-xs font-bold text-(--brand-navy) transition-all duration-300 hover:bg-(--brand-navy) hover:text-white active:scale-95"
+            {loading ? (
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">
+                Loading open roles…
+              </div>
+            ) : jobsError ? (
+              <div
+                role="alert"
+                className="rounded-2xl border border-red-200 bg-red-50 px-5 py-6 text-sm text-red-600"
+              >
+                <p>{jobsError}</p>
+                <button
+                  type="button"
+                  onClick={() => { void loadJobs(); }}
+                  className="mt-3 cursor-pointer rounded-full border border-red-300 px-4 py-1.5 text-xs font-bold text-red-600 transition-colors hover:bg-red-100"
+                >
+                  Try again
+                </button>
+              </div>
+            ) : roleGroups.length === 0 ? (
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">
+                There are no open roles right now. Send an open application below and we will keep it on file.
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {roleGroups.map((group) => (
+                  <div key={group.label}>
+                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
+                      {group.label} · {group.roles.length}
+                    </p>
+                    <ul className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+                      {group.roles.map((role) => (
+                        <li
+                          key={role.id}
+                          className="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 last:border-0 sm:flex-row sm:items-start sm:justify-between"
                         >
-                          Apply now →
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+                          <div className="min-w-0">
+                            <h4 className="text-[15px] font-bold text-(--brand-teal)">{role.title}</h4>
+                            {role.description && (
+                              <p className="mt-1 text-sm leading-relaxed text-slate-600">{role.description}</p>
+                            )}
+                            {role.requirements.length > 0 && (
+                              <ul className="mt-2.5 grid gap-1.5 text-[13px] leading-relaxed text-slate-500">
+                                {role.requirements.map((requirement, index) => (
+                                  <li key={`${requirement}-${index}`} className="flex gap-2">
+                                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-(--brand-teal)" />
+                                    <span>{requirement}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {role.skills.length > 0 && (
+                              <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
+                                <span className="font-semibold text-slate-600">Skills: </span>
+                                {role.skills.join(", ")}
+                              </p>
+                            )}
+                            <div className="mt-3 flex flex-wrap gap-1.5">
+                              {[
+                                role.department,
+                                role.location,
+                                role.employmentType,
+                                role.experience,
+                                role.salaryLabel,
+                              ]
+                                .filter(Boolean)
+                                .map((tag, index) => (
+                                  <span
+                                    key={`${tag}-${index}`}
+                                    className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                            </div>
+                          </div>
+                          {role.isAcceptingApplications ? (
+                            <Link
+                              to={`/careers/apply?role=${encodeURIComponent(role.title)}&dept=${encodeURIComponent(role.department)}&jobId=${encodeURIComponent(role.id)}`}
+                              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-(--brand-navy) px-5 py-2.5 text-xs font-bold text-(--brand-navy) transition-all duration-300 hover:bg-(--brand-navy) hover:text-white active:scale-95"
+                            >
+                              Apply now →
+                            </Link>
+                          ) : (
+                            <span className="shrink-0 self-start rounded-full border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-500">
+                              Applications closed
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
 
             <p className="mt-3 text-xs text-slate-500">
               Nothing matching your skills?{" "}

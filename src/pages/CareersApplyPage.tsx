@@ -1,16 +1,15 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
 import {
   ABOUT_MAX_LENGTH,
-  CAREER_ROLES,
   EXPERIENCE_LEVELS,
   OPEN_APPLICATION,
   RESUME_EXTENSIONS,
   RESUME_MAX_BYTES,
 } from "../constants/careers";
-import { submitCareerApplication } from "../api/careers";
+import { fetchCareerJobs, submitCareerApplication, type CareerJob } from "../api/careers";
 import { EMAIL_CAREERS, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/contact";
 import { EMAIL_REGEX } from "../utils/validation";
 
@@ -25,14 +24,6 @@ interface FormState {
 
 const MAX_RESUME_MB = Math.round(RESUME_MAX_BYTES / (1024 * 1024));
 
-const readAsBase64 = (file: File): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result ?? "").split(",")[1] ?? "");
-    reader.onerror = () => reject(new Error("That file could not be read. Please try another."));
-    reader.readAsDataURL(file);
-  });
-
 const inputCls = (invalid: boolean) =>
   `w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-800 bg-white transition-all focus:outline-none focus:ring-2 focus:ring-(--brand-teal-20) focus:border-(--brand-teal) ${
     invalid ? "border-red-400" : "border-slate-200 hover:border-slate-300"
@@ -44,11 +35,55 @@ const CareersApplyPage = () => {
   const [searchParams] = useSearchParams();
   const roleParam = (searchParams.get("role") ?? "").trim();
   const deptParam = (searchParams.get("dept") ?? "").trim();
+  const jobIdParam = (searchParams.get("jobId") ?? "").trim();
 
-  const role = useMemo(
-    () => CAREER_ROLES.find((item) => item.title === roleParam) ?? null,
-    [roleParam],
+  const [jobs, setJobs] = useState<CareerJob[]>([]);
+  const [jobsLoading, setJobsLoading] = useState(true);
+  const [jobsError, setJobsError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetchCareerJobs(50)
+      .then((list) => {
+        if (active) setJobs(list);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setJobs([]);
+          setJobsError(
+            error instanceof Error
+              ? error.message
+              : "We could not load the open roles. Please try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setJobsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const matchedJob = useMemo(
+    () =>
+      jobs.find((job) => job.id === jobIdParam) ??
+      jobs.find((job) => job.title.toLowerCase() === roleParam.toLowerCase()) ??
+      null,
+    [jobs, jobIdParam, roleParam],
   );
+
+  const role = matchedJob;
+
+  const roleTags = matchedJob
+    ? [
+        matchedJob.department,
+        matchedJob.location,
+        matchedJob.employmentType,
+        matchedJob.experience,
+        matchedJob.salaryLabel,
+      ]
+    : [];
 
   useSEO({
     title: roleParam ? `Apply for ${roleParam} — Indexia Finance Careers` : "Apply — Indexia Finance Careers",
@@ -66,7 +101,7 @@ const CareersApplyPage = () => {
     about: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState | "resume", string>>>({});
-  const [resume, setResume] = useState<{ name: string; data: string } | null>(null);
+  const [resume, setResume] = useState<File | null>(null);
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -77,12 +112,27 @@ const CareersApplyPage = () => {
     setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
-  const positionOptions = useMemo(
-    () => [...CAREER_ROLES.map((item) => item.title), OPEN_APPLICATION],
-    [],
-  );
+  const positionOptions = useMemo(() => {
+    const list: string[] = [];
+    const seen = new Set<string>();
+    const add = (title: string) => {
+      const key = title.trim().toLowerCase();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      list.push(title.trim());
+    };
+    jobs.forEach((job) => add(job.title));
+    if (roleParam) add(roleParam);
+    add(OPEN_APPLICATION);
+    return list;
+  }, [jobs, roleParam]);
 
-  const handleFile = async (file: File | undefined) => {
+  useEffect(() => {
+    if (!matchedJob) return;
+    setForm((prev) => (prev.role ? prev : { ...prev, role: matchedJob.title }));
+  }, [matchedJob]);
+
+  const handleFile = (file: File | undefined) => {
     if (!file) return;
     const extension = `.${file.name.split(".").pop()?.toLowerCase() ?? ""}`;
     if (!RESUME_EXTENSIONS.includes(extension as (typeof RESUME_EXTENSIONS)[number])) {
@@ -95,14 +145,8 @@ const CareersApplyPage = () => {
       setErrors((prev) => ({ ...prev, resume: `That file is ${MAX_RESUME_MB} MB+ — please attach a smaller resume` }));
       return;
     }
-    try {
-      const data = await readAsBase64(file);
-      setResume({ name: file.name, data });
-      setErrors((prev) => ({ ...prev, resume: "" }));
-    } catch (error) {
-      setResume(null);
-      setErrors((prev) => ({ ...prev, resume: error instanceof Error ? error.message : "Could not read that file" }));
-    }
+    setResume(file);
+    setErrors((prev) => ({ ...prev, resume: "" }));
   };
 
   const removeFile = () => {
@@ -128,8 +172,11 @@ const CareersApplyPage = () => {
     event.preventDefault();
     if (!validate() || !resume) return;
 
-    const department =
-      CAREER_ROLES.find((item) => item.title === form.role)?.team ?? deptParam;
+    const selectedTitle = form.role.trim().toLowerCase();
+    const selectedJob =
+      jobs.find((job) => job.title.trim().toLowerCase() === selectedTitle) ?? null;
+    const jobId = selectedJob?.id;
+    const department = selectedJob?.department || deptParam;
 
     setSubmitting(true);
     setApiError("");
@@ -138,9 +185,10 @@ const CareersApplyPage = () => {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.replace(/\D/g, ""),
-        experience: form.experience,
+        jobId,
         role: form.role,
         department,
+        experience: form.experience,
         about: form.about.trim(),
         resume,
       });
@@ -160,9 +208,9 @@ const CareersApplyPage = () => {
     <>
       <PageBanner
         breadcrumb="Careers / Apply"
-        title={roleParam ? "Apply for" : "Apply with"}
-        highlight={roleParam || "us"}
-        tagline={role?.team ?? deptParam ?? "Send your resume and we will be in touch"}
+        title={matchedJob || roleParam ? "Apply for" : "Apply with"}
+        highlight={matchedJob?.title || roleParam || "us"}
+        tagline={matchedJob?.department || deptParam || "Send your resume and we will be in touch"}
       />
 
       <div className="bg-white">
@@ -211,7 +259,7 @@ const CareersApplyPage = () => {
                   <h2 className="text-lg font-bold text-slate-900">{role.title}</h2>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">{role.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {[role.team, role.location, role.type].map((tag) => (
+                    {roleTags.filter(Boolean).map((tag) => (
                       <span
                         key={tag}
                         className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-600"
@@ -231,6 +279,20 @@ const CareersApplyPage = () => {
                     * are required.
                   </p>
                 </header>
+
+                {!jobsLoading && jobsError && (
+                  <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                    <span aria-hidden="true" className="shrink-0">⚠️</span>
+                    <span>
+                      We could not load the current job list, so this form shows a local role list. Your
+                      application cannot include a job ID. You can still send an open application, or email{" "}
+                      <a href={`mailto:${EMAIL_CAREERS}`} className="font-semibold underline underline-offset-2">
+                        {EMAIL_CAREERS}
+                      </a>{" "}
+                      directly to apply for a specific role.
+                    </span>
+                  </div>
+                )}
 
                 {apiError && (
                   <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
@@ -307,7 +369,9 @@ const CareersApplyPage = () => {
                       onChange={(e) => set("role", e.target.value)}
                       className={inputCls(Boolean(errors.role))}
                     >
-                      <option value="">Select the role you are applying for</option>
+                      <option value="">
+                        {jobsLoading ? "Loading roles…" : "Select the role you are applying for"}
+                      </option>
                       {positionOptions.map((title) => (
                         <option key={title} value={title}>{title}</option>
                       ))}
@@ -324,7 +388,7 @@ const CareersApplyPage = () => {
                       type="file"
                       accept={RESUME_EXTENSIONS.join(",")}
                       className="sr-only"
-                      onChange={(e) => { void handleFile(e.target.files?.[0]); }}
+                      onChange={(e) => handleFile(e.target.files?.[0])}
                     />
                     {resume ? (
                       <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
