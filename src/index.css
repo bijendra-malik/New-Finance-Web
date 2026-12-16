@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --header-h: 96px;
+  /* Header row is 96px + 1px bottom border. */
+  --header-h: 97px;
   --subnav-h: 52px;
 
   /* ── Typography ─────────────────────────────────────────────────────── */

@@ -80,7 +80,7 @@ const Header = () => {
   return (
     <>
       <header
-        className="fixed w-full top-0 border-b"
+        className="fixed top-0 h-(--header-h) w-full border-b"
         style={{
           zIndex: "var(--z-header)",
           background: "linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.55) 100%)",

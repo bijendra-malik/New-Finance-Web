@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import React from "react";
 import { useApplyGate } from "../../hooks/useApplyGate";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Mousewheel } from "swiper/modules";
+import { Mousewheel, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 
@@ -155,6 +155,9 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
                     letterSpacing: 0.5,
                     lineHeight: 1,
                     whiteSpace: "nowrap",
+                    background: "#d9e8fb",
+                    borderRadius: 9999,
+                    padding: "0.2em 0.6em",
                   }}
                 >
                   Apply
@@ -171,6 +174,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
 // ── LoanProducts ──────────────────────────────────────────────────────────────
 const LoanProducts = () => {
   const swiperRef = useRef<SwiperType | null>(null);
+  const [paginationEl, setPaginationEl] = useState<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const { requestApply, gate } = useApplyGate();
@@ -226,31 +230,75 @@ const LoanProducts = () => {
             overflow-x: clip;
             overflow-y: visible;
           }
+          .loan-products-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+          }
+          .loan-products-stage {
+            flex: 1 1 0%;
+            min-width: 0;
+            overflow: visible;
+            padding-block: 6px;
+          }
+          .lp-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: none;
+            color: #0f6e8c;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(9, 60, 100, 0.18);
+            transition: all 200ms ease;
+            cursor: pointer;
+          }
+          .lp-arrow:disabled {
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.55);
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+          .loan-products-pagination { display: none; }
+          @media (max-width: 767px) {
+            .lp-globe { max-width: 84px; }
+            .loan-products-controls { flex-wrap: wrap; }
+            .loan-products-stage { flex: 1 0 100%; }
+            .lp-arrow { display: none; }
+            .loan-products-pagination {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              margin-top: 0.9rem;
+            }
+            .loan-products-pagination .swiper-pagination-bullet {
+              width: 10px;
+              height: 10px;
+              margin: 0 !important;
+              border-radius: 9999px;
+              background: #c3d3e3;
+              opacity: 1;
+              transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+            }
+            .loan-products-pagination .swiper-pagination-bullet-active {
+              width: 42px;
+              height: 10px;
+              background: var(--brand-teal);
+            }
+          }
         `}</style>
 
         {/* ONE shared Swiper instance for all breakpoints */}
-          <div className="relative flex items-center gap-2 px-3 md:px-4" style={{ zIndex: 1 }}>
-          {/* Desktop/tablet arrow — hidden on mobile */}
+          <div className="loan-products-controls px-3 md:px-4" style={{ zIndex: 1 }}>
           <button
             onClick={goPrev}
             disabled={!canScrollLeft}
-            className="hidden md:flex"
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              border: "none",
-              color: canScrollLeft ? "#0f6e8c" : "#94a3b8",
-              backgroundColor: canScrollLeft ? "#ffffff" : "rgba(255,255,255,0.55)",
-              cursor: canScrollLeft ? "pointer" : "not-allowed",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 0,
-              flexShrink: 0,
-              opacity: canScrollLeft ? 1 : 0.6,
-              boxShadow: "0 2px 8px rgba(9, 60, 100, 0.18)",
-              transition: "all 200ms ease",
-            }}
+            className="lp-arrow lp-arrow-prev"
             aria-label="Scroll left"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -258,13 +306,15 @@ const LoanProducts = () => {
             </svg>
           </button>
 
-          <div className="flex-1 min-w-0 overflow-visible py-1.5">
+          <div className="loan-products-stage">
             <Swiper
-              modules={[Mousewheel]}
+              key={paginationEl ? "with-pagination" : "no-pagination"}
+              modules={[Mousewheel, Pagination]}
               mousewheel={{
                 releaseOnEdges: true,
                 sensitivity: 1,
               }}
+              pagination={paginationEl ? { el: paginationEl, clickable: true } : false}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
                 updateNavState(swiper);
@@ -273,13 +323,15 @@ const LoanProducts = () => {
               onResize={updateNavState}
               slidesPerView={3}
               spaceBetween={4}
-              slidesPerGroup={1}
+              slidesPerGroup={3}
               breakpoints={{
                 768: {
                   slidesPerView: 5,
+                  slidesPerGroup: 1,
                 },
                 1024: {
                   slidesPerView: 8,
+                  slidesPerGroup: 1,
                 },
               }}
               className="loan-products-swiper"
@@ -292,27 +344,10 @@ const LoanProducts = () => {
             </Swiper>
           </div>
 
-          {/* Desktop/tablet arrow — hidden on mobile */}
           <button
             onClick={goNext}
             disabled={!canScrollRight}
-            className="hidden md:flex"
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              border: "none",
-              color: canScrollRight ? "#0f6e8c" : "#94a3b8",
-              backgroundColor: canScrollRight ? "#ffffff" : "rgba(255,255,255,0.55)",
-              cursor: canScrollRight ? "pointer" : "not-allowed",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 0,
-              flexShrink: 0,
-              opacity: canScrollRight ? 1 : 0.6,
-              boxShadow: "0 2px 8px rgba(9, 60, 100, 0.18)",
-              transition: "all 200ms ease",
-            }}
+            className="lp-arrow lp-arrow-next"
             aria-label="Scroll right"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -321,78 +356,9 @@ const LoanProducts = () => {
           </button>
           </div>
 
-        {/* MOBILE: buttons + "Swipe to see more" — kept inside the pill so the
-            background and gradient border always wrap the whole control group */}
-        <div className="md:hidden flex items-center justify-center gap-3 px-4 pb-2">
-          <button
-            onClick={goPrev}
-            disabled={!canScrollLeft}
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: "50%",
-              border: "none",
-              color: canScrollLeft ? "#050505ff" : "#cbd5e1",
-              backgroundColor: canScrollLeft ? "rgba(6,182,212,0.1)" : "rgba(226,232,240,0.3)",
-              cursor: canScrollLeft ? "pointer" : "not-allowed",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 0,
-              opacity: canScrollLeft ? 1 : 0.5,
-              transition: "all 200ms ease",
-            }}
-            aria-label="Scroll left"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path d="M15 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <p className="text-xs text-slate-400 font-medium whitespace-nowrap">
-            Swipe To See More
-          </p>
-
-          <button
-            onClick={goNext}
-            disabled={!canScrollRight}
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: "50%",
-              border: "none",
-              color: canScrollRight ? "#000000ff" : "#cbd5e1",
-              backgroundColor: canScrollRight ? "rgba(6,182,212,0.1)" : "rgba(226,232,240,0.3)",
-              cursor: canScrollRight ? "pointer" : "not-allowed",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 0,
-              opacity: canScrollRight ? 1 : 0.5,
-              transition: "all 200ms ease",
-            }}
-            aria-label="Scroll right"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
         </div>
-        </div>
+
+        <div ref={setPaginationEl} className="loan-products-pagination" />
       </section>
 
       {/* Application Modal */}
