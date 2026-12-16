@@ -277,9 +277,9 @@ const Footer = () => {
       {/* Main */}
       <div className="relative z-1">
         <div className={CONTAINER}>
-          <div className="grid grid-cols-1 gap-6 py-5.5 md:grid-cols-2 md:gap-x-8 md:gap-y-7 md:py-5.5 lg:grid-cols-[1.6fr_1fr_0.72fr_0.95fr] lg:gap-8 lg:pb-6.5 lg:pt-7.5">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-5 py-5.5 md:gap-x-8 md:gap-y-7 md:py-5.5 lg:grid-cols-[1.6fr_1fr_0.72fr_0.95fr] lg:gap-8 lg:pb-6.5 lg:pt-7.5">
             {/* Brand + contact */}
-            <div className="md:col-span-2 lg:col-span-1">
+            <div className="col-span-2 lg:col-span-1">
               <Link
                 to="/"
                 className="group/logo inline-flex items-baseline gap-1.5 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-yellow)"
@@ -326,7 +326,7 @@ const Footer = () => {
             </div>
 
             {/* Globe */}
-            <div className="md:col-span-2 lg:col-span-1">
+            <div className="col-span-2 lg:col-span-1">
               <div className="relative mx-auto aspect-square w-full max-w-42.5 md:max-w-50 lg:max-w-58">
                 <div
                   aria-hidden="true"
