@@ -80,10 +80,7 @@ const SiteLoader = () => {
           aria-hidden="true"
           className="block h-1 w-16 rounded-full bg-(--brand-teal)"
         />
-        <p className="max-w-sm text-base italic leading-relaxed text-gray-200 sm:text-lg">
-          Now, Right Bank will come to your doorstep.
-        </p>
-        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/65">
+        <p className="mt-3 font-semibold uppercase tracking-[0.2em] text-white/85">
           An Indexia Group Company
         </p>
       </div>
