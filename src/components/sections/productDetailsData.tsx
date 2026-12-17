@@ -18,7 +18,7 @@ export const products: Product[] = [
     id: "personal",
     label: "Personal Loan",
     heading: "Personal Loan",
-    subtitle: "Fulfill Your Dreams Instantly With Collateral-Free Personal Loans Up To ₹40 Lakhs",
+    subtitle: "Fulfill Your Dreams Instantly With Collateral-Free Personal Loans",
     features: [
       { icon: <Banknote />, title: "Instant Disbursal", desc: "Amount Credited To Your Account Within 24 Hours Of Document Verification" },
       { icon: <ShieldCheck />, title: "No Collateral", desc: "100% Unsecured Loan — No Property Or Asset Required As Security" },
@@ -30,9 +30,9 @@ export const products: Product[] = [
     id: "business",
     label: "Business Loan",
     heading: "Business Loan",
-    subtitle: "Fuel Your Business Growth With Fast, Flexible Funding Up To ₹2 Crores",
+    subtitle: "Fuel Your Business Growth With Fast, Flexible Funding",
     features: [
-      { icon: <PiggyBank />, title: "Up To ₹2 Crores", desc: "Unsecured Business Loans For Expansion, Inventory, Working Capital And Equipment" },
+      { icon: <PiggyBank />, title: "Flexible Funding", desc: "Unsecured Business Loans For Expansion, Inventory, Working Capital And Equipment" },
       { icon: <Landmark />, title: "Overdraft Facility", desc: "Flexible Overdraft Limit To Manage Cash Flow Fluctuations With Ease" },
       { icon: <Users />, title: "Dedicated Manager", desc: "Assigned Relationship Manager Guides You From Application To Disbursal" },
       { icon: <ShieldCheck />, title: "Collateral Free", desc: "No Security Deposit Required — Just Healthy Business Financials And Credit History" },
@@ -42,9 +42,9 @@ export const products: Product[] = [
     id: "home",
     label: "Home Loan",
     heading: "Home Loan",
-    subtitle: "Make Your Dream Home A Reality With Loans Up To ₹5 Crores At Lowest Rates",
+    subtitle: "Make Your Dream Home A Reality With Loans At Lowest Rates",
     features: [
-      { icon: <PiggyBank />, title: "Up To ₹5 Crores", desc: "Finance Your Dream Home — Purchase, Construction, Or Renovation — At Competitive Rates" },
+      { icon: <PiggyBank />, title: "Home Financing", desc: "Finance Your Dream Home — Purchase, Construction, Or Renovation — At Competitive Rates" },
       { icon: <CalendarRange />, title: "30-Year Tenure", desc: "Extended Repayment Period Up To 30 Years Keeping Your EMIs Affordable" },
       { icon: <Receipt />, title: "Tax Savings", desc: "Save Up To ₹3.5 Lakhs Annually On Interest And Principal Under 80C And 24(b)" },
       { icon: <ArrowLeftRight />, title: "Balance Transfer", desc: "Switch Your Existing Home Loan To Us And Save Significantly On Interest Outgo" },
@@ -56,7 +56,7 @@ export const products: Product[] = [
     heading: "Loan Against Property",
     subtitle: "Leverage Your Property To Meet Large Financial Needs At Lower Interest Rates",
     features: [
-      { icon: <PiggyBank />, title: "High Loan Value", desc: "Get Up To 70% Of Your Property's Market Value As Loan Amount" },
+      { icon: <PiggyBank />, title: "Property-Based Funding", desc: "Funding Based On The Market Value Of Your Property" },
       { icon: <Percent />, title: "Lower Interest Rate", desc: "Secured Nature Means Significantly Lower Rates Compared To Personal Loans" },
       { icon: <Layers />, title: "Multi-Purpose Use", desc: "Use For Business Expansion, Education, Medical Emergencies, Or Any Personal Need" },
       { icon: <CalendarRange />, title: "Up To 15 Years", desc: "Comfortable Repayment Tenure With Part-Prepayment Allowed Without Penalty" },
@@ -118,9 +118,9 @@ export const products: Product[] = [
     id: "educationLoan",
     label: "Education Loan",
     heading: "Education Loan",
-    subtitle: "Invest In Your Future With Flexible Education Financing Up To ₹75 Lakhs",
+    subtitle: "Invest In Your Future With Flexible Education Financing",
     features: [
-      { icon: <PiggyBank />, title: "Up To ₹75 Lakhs", desc: "Cover Tuition, Accommodation, Travel And All Academic Expenses For Top Institutions Globally" },
+      { icon: <PiggyBank />, title: "All-Inclusive Coverage", desc: "Cover Tuition, Accommodation, Travel And All Academic Expenses For Top Institutions Globally" },
       { icon: <Clock />, title: "Moratorium Period", desc: "No Repayment During Course Duration + 6 Months Grace Period After Completion" },
       { icon: <Receipt />, title: "Tax Benefits", desc: "Claim Deduction On Interest Paid Under Section 80E Of Income Tax Act" },
       { icon: <Banknote />, title: "Quick Disbursal", desc: "Funds Disbursed Directly To Institution Within 7 Working Days Of Approval" },
@@ -130,7 +130,7 @@ export const products: Product[] = [
     id: "projectLoan",
     label: "Project Loan",
     heading: "Project Loan",
-    subtitle: "Finance Your Business Projects With Tailored Funding Up To ₹5 Crores",
+    subtitle: "Finance Your Business Projects With Tailored Funding",
     features: [
       { icon: <PiggyBank />, title: "Project Financing", desc: "Structured Financing For Infrastructure, Manufacturing, And Development Projects" },
       { icon: <Banknote />, title: "Quick Disbursal", desc: "Seamless Fund Disbursement Based On Project Milestones" },
@@ -142,9 +142,9 @@ export const products: Product[] = [
     id: "commercialPurchase",
     label: "Commercial Purchase",
     heading: "Commercial Purchase",
-    subtitle: "Buy Commercial Properties And Spaces With Secured Financing Up To ₹3 Crores",
+    subtitle: "Buy Commercial Properties And Spaces With Secured Financing",
     features: [
-      { icon: <Scale />, title: "High LTV Ratio", desc: "Up To 80% Financing On Commercial Property Value" },
+      { icon: <Scale />, title: "Property Financing", desc: "Financing Based On Commercial Property Value" },
       { icon: <Percent />, title: "Competitive Rates", desc: "Industry-Leading Interest Rates From 11% p.a." },
       { icon: <BadgeCheck />, title: "Quick Approval", desc: "Fast-Track Approval Within 48 Hours For Eligible Properties" },
       { icon: <CalendarRange />, title: "Extended Tenure", desc: "Up To 20 Years Repayment Period For Commercial Property" },
@@ -154,7 +154,7 @@ export const products: Product[] = [
     id: "leaseRentalDiscounting",
     label: "Lease Rental Discounting",
     heading: "Lease Rental Discounting",
-    subtitle: "Unlock Working Capital Against Lease Rental Agreements Up To ₹2 Crores",
+    subtitle: "Unlock Working Capital Against Lease Rental Agreements",
     features: [
       { icon: <PiggyBank />, title: "Instant Liquidity", desc: "Immediate Cash Against Future Lease Rental Income" },
       { icon: <Zap />, title: "Simple Process", desc: "Minimal Documentation — Just Lease Agreement And Financials" },
@@ -166,7 +166,7 @@ export const products: Product[] = [
     id: "workingCapital",
     label: "Working Capital",
     heading: "Working Capital",
-    subtitle: "Boost Business Operations With Flexible Working Capital Up To ₹1.5 Crores",
+    subtitle: "Boost Business Operations With Flexible Working Capital",
     features: [
       { icon: <Zap />, title: "Quick Access", desc: "Immediate Funds To Manage Inventory And Receivables" },
       { icon: <Landmark />, title: "Overdraft Facility", desc: "Flexible Line Of Credit For Seasonal Business Variations" },
@@ -178,7 +178,7 @@ export const products: Product[] = [
     id: "filmFunding",
     label: "Film Funding",
     heading: "Film Funding",
-    subtitle: "Finance Your Creative Projects With Dedicated Film Production Loans Up To ₹50 Crores",
+    subtitle: "Finance Your Creative Projects With Dedicated Film Production Loans",
     features: [
       { icon: <Layers />, title: "Creative Financing", desc: "Tailored Solutions For Film Production, Distribution, And Marketing" },
       { icon: <Banknote />, title: "Quick Disbursement", desc: "Funds Disbursed At Different Project Milestones" },

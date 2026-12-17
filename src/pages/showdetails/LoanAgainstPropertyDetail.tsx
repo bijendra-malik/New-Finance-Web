@@ -16,16 +16,14 @@ const sections: DetailSection[] = [
             <p className="text-gray-600 leading-relaxed">
               A Loan Against Property (LAP) lets you unlock the value of your residential or
               commercial property without selling it. Borrow from{" "}
-              <strong className="text-gray-800">₹5 Lakh onwards</strong> — up to{" "}
-              <strong className="text-gray-800">100% of the market value</strong> of your property —
-              at some of the lowest interest rates available.
+              <strong className="text-gray-800">₹5 Lakh onwards</strong> against the market value of
+              your property — at some of the lowest interest rates available.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
               {[
                 ["Loan from", "₹5 Lakh onwards"],
-                ["Max LTV", "Up to 100% of property value"],
                 ["Repayment", "EMI-based or Overdraft"],
-                ["Tenure", "Up to 20 years"],
+                ["Tenure", "Flexible options"],
                 ["Interest Rate", "Among the lowest available"],
                 ["Eligibility", "Salaried, self-employed & businessmen"],
               ].map(([label, value]) => (
@@ -51,7 +49,7 @@ const sections: DetailSection[] = [
     content: (
       <BulletList gap="tight" items={[
         ["Cheaper than Personal Loans", "LAP interest rates are far lower than personal loans, which typically range from 11.5% – 21% p.a."],
-        ["Longer Loan Tenure", "LAP tenures can go up to 20 years, giving you much more breathing room than a personal loan."],
+        ["Longer Loan Tenure", "LAP tenures are longer, giving you much more breathing room than a personal loan."],
         ["Lower EMI", "Because the interest rate is lower and tenure is longer, your monthly outgo is significantly reduced."],
         ["Simple Documentation & Fast Approvals", "Being a secured loan, LAP has comparatively minimal documentation requirements and faster processing."],
       ]} />

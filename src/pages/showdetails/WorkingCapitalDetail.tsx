@@ -56,10 +56,10 @@ const sections: DetailSection[] = [
         </p>
         <div className="rounded-xl border border-gray-100 overflow-hidden">
           {[
-            ["Quantum of Assistance", "75% of the working capital requirement for one operational cycle"],
-            ["Promoters' Contribution", "25%"],
+            ["Quantum of Assistance", "Based on the working capital requirement for one operational cycle"],
+            ["Promoters' Contribution", "As per applicable lender norms"],
             ["Interest Rate", "PLR + Risk Weightage"],
-            ["Repayment Period", "Maximum 5 years"],
+            ["Repayment Period", "Flexible repayment options"],
             ["Upfront Fee", "0.1% of the loan amount"],
           ].map(([param, value], i) => (
             <div key={param} className="flex justify-between items-center px-4 py-3 text-sm"

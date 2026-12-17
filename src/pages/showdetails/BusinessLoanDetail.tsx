@@ -39,7 +39,6 @@ const sections: DetailSection[] = [
           ["Minimum Loan Amount", "₹1,00,000"],
           ["Minimum Business Existence", "3 years"],
           ["Minimum Loan Tenure", "1 year"],
-          ["Maximum Loan Tenure", "5 years"],
         ].map(([param, value], i) => (
           <div key={param} className="flex justify-between items-center px-4 py-3 text-sm"
             style={{ background: i % 2 === 0 ? "#F8FAFC" : "#FFFFFF" }}>

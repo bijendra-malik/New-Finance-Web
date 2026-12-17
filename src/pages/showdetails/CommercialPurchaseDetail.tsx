@@ -30,7 +30,6 @@ const sections: DetailSection[] = [
     heading: "Features & Benefits",
     content: (
       <BulletList items={[
-        ["Maximum Loan Amount", "Unlock the potential for significant commercial property acquisition."],
         ["Higher Loan Eligibility", "Tailored to meet the diverse needs of both Salaried and Self-Employed individuals."],
         ["Flexible Loan Tenure", "Choose the repayment schedule that suits you, facilitated through simple EMIs."],
         ["Special 'No Income Document' Programme", "Offering flexibility for a variety of financial situations."],

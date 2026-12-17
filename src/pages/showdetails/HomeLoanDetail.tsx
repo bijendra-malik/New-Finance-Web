@@ -59,7 +59,7 @@ const sections: DetailSection[] = [
           ["Loan Tenure", "Longer tenures lower your EMI but increase total interest paid."],
           ["Interest Rate", "Rates vary by lender — comparing deals is essential for a cost-effective decision."],
           ["EMI", "The fixed monthly repayment amount covering both principal and interest."],
-          ["Eligible Loan Amount", "The maximum amount a lender will sanction based on your overall financial profile."],
+          ["Eligible Loan Amount", "The amount a lender may sanction based on your overall financial profile."],
         ]} />
       </div>
     ),
