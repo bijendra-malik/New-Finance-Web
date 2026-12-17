@@ -375,6 +375,55 @@ footer a:focus-visible,
   .apply-now-btn {
     width: 100%;
   }
+
+  .detail-hero-actions .banner-btn {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .detail-hero-actions .banner-btn-docs {
+    flex: 1.35 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .detail-hero-actions .apply-now-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .detail-hero-actions .apply-now-wrap {
+    display: flex;
+    padding: 4px;
+  }
+
+  .detail-hero-actions .apply-now-btn {
+    height: 100%;
+  }
+
+  .detail-hero-actions .banner-btn-icon {
+    flex-shrink: 0;
+  }
+
+  .detail-hero-actions .banner-btn-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .detail-hero-actions .banner-btn {
+    padding: 0 5px;
+    font-size: 11px;
+    gap: 4px;
+  }
 }
 
 @keyframes site-loader-fade-in {
