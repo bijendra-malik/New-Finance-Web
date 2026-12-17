@@ -51,24 +51,48 @@ const SiteLoader = () => {
       role="status"
       aria-live="polite"
       aria-label="Loading Indexia Finance"
-      className="site-loader fixed inset-0 flex flex-col items-center justify-center gap-6"
+      className="site-loader fixed inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center"
       style={{
         zIndex: 9999,
         background:
-          "linear-gradient(150deg, var(--brand-navy-deep, #04395e) 0%, var(--brand-navy, #066a9c) 55%, var(--brand-teal-deep, #0f7f7a) 100%)",
+          "radial-gradient(circle at 50% 35%, rgba(38, 174, 144, 0.35) 0%, transparent 55%), linear-gradient(150deg, var(--brand-navy-deep, #04395e) 0%, var(--brand-navy, #066a9c) 55%, var(--brand-teal-deep, #0f7f7a) 100%)",
       }}
     >
-      <img
-        src={siteLoaderEarth}
-        alt=""
-        aria-hidden="true"
-        className="h-auto w-[min(48vw,28vh,200px)] select-none"
-        draggable={false}
-      />
+      <div className="site-loader-earth relative flex items-center justify-center">
+        <span
+          aria-hidden="true"
+          className="site-loader-ring absolute inset-0 rounded-full"
+        />
+        <img
+          src={siteLoaderEarth}
+          alt=""
+          aria-hidden="true"
+          className="relative h-auto w-[min(48vw,26vh,180px)] select-none drop-shadow-[0_12px_28px_rgba(4,40,58,0.45)]"
+          draggable={false}
+        />
+      </div>
 
-      <p className="text-sm font-medium tracking-[0.2em] text-(--brand-yellow) uppercase">
-        Indexia Finance
-      </p>
+      <div className="mt-2 flex flex-col items-center gap-2">
+        <p className="text-xl font-bold tracking-[0.22em] text-(--brand-yellow) uppercase sm:text-2xl">
+          Indexia Finance
+        </p>
+        <span
+          aria-hidden="true"
+          className="block h-1 w-16 rounded-full bg-(--brand-teal)"
+        />
+        <p className="max-w-sm text-base leading-relaxed text-gray-200 sm:text-lg">
+          Now, Right Bank will come to your doorstep
+        </p>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="mt-2 flex items-center gap-2.5"
+      >
+        <span className="site-loader-dot" />
+        <span className="site-loader-dot" />
+        <span className="site-loader-dot" />
+      </div>
       <span className="sr-only">Loading, please wait</span>
     </div>
   );
