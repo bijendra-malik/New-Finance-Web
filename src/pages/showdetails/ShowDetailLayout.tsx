@@ -22,6 +22,7 @@ interface ShowDetailLayoutProps {
   applySlug: string;
   sections: DetailSection[];
   previewCount?: number;
+  seoDescription?: string;
 }
 
 const ShowDetailLayout = ({
@@ -34,13 +35,16 @@ const ShowDetailLayout = ({
   applySlug,
   sections,
   previewCount = 3,
+  seoDescription,
 }: ShowDetailLayoutProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
   useSEO({
     title: `${loanName} — Rates, Eligibility & Documents`,
-    description: `Apply for a ${loanName.toLowerCase()} with Indexia Finance. Check eligibility, interest rates, required documents and apply online in minutes.`,
+    description:
+      seoDescription ??
+      `Apply for a ${loanName.toLowerCase()} with Indexia Finance. Check eligibility, interest rates, required documents and apply online in minutes.`,
     path: `/showdetails/${applySlug}`,
   });
 
