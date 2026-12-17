@@ -131,7 +131,7 @@ const HomeLoanDetail = () => (
     loanName="Home Loan"
     breadcrumb="Home Loan"
     bannerTitle="Move Into Your Dream Home Sooner"
-    bannerTagline="Bank will come to your doorstep"
+    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/home-loan"
     applySlug="home-loan"
