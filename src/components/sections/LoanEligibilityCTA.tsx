@@ -129,9 +129,9 @@ const LoanEligibilityCTA = () => {
             {/* Three compact trust points — always in one row */}
             <ul className="mt-7 grid grid-cols-3 gap-1.5 sm:gap-2.5">
               {[
-                [Clock, "2 Minutes", "Quick estimate"],
-                [FileText, "No Papers", "To start"],
-                [ShieldCheck, "Safe Check", "No score impact"],
+                [Clock, "2 Minutes", "Quick Estimate"],
+                [FileText, "No Papers", "To Start"],
+                [ShieldCheck, "Safe Check", "No Score Impact"],
               ].map(([Icon, label, note]) => {
                 const IconComponent = Icon as typeof Clock;
                 return (
