@@ -129,7 +129,7 @@ const ShowDetailLayout = ({
             </div>
 
             {/* RIGHT — button panel on large screens, button row below the text on small screens */}
-            <div className="detail-hero-actions relative mx-auto flex w-full max-w-md flex-nowrap items-stretch justify-center gap-1.5 lg:mx-0 lg:w-64 lg:max-w-none lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-3 lg:rounded-2xl lg:border lg:border-white/20 lg:bg-white/9 lg:p-4 lg:shadow-[0_28px_60px_-28px_rgba(2,16,32,0.9)] lg:backdrop-blur-md">
+            <div className="detail-hero-actions relative flex w-full flex-nowrap items-stretch justify-start gap-1.5 lg:w-64 lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-3 lg:rounded-2xl lg:border lg:border-white/20 lg:bg-white/9 lg:p-4 lg:shadow-[0_28px_60px_-28px_rgba(2,16,32,0.9)] lg:backdrop-blur-md">
               <span
                 aria-hidden="true"
                 className="hidden lg:block absolute inset-x-4 top-0 h-0.5 rounded-full"
