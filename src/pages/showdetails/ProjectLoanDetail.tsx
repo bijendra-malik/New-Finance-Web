@@ -86,7 +86,6 @@ const ProjectLoanDetail = () => (
     loanName="Project Loan"
     breadcrumb="Project Loan"
     bannerTitle="Finance Your Next Big Venture"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/project-loan"
     applySlug="project-loan"

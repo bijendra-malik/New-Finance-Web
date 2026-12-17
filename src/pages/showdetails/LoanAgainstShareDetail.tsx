@@ -226,7 +226,6 @@ const LoanAgainstShareDetail = () => (
     loanName="Loan Against Share"
     breadcrumb="Loan Against Share"
     bannerTitle="Unlock Funds Against Your Shares At Competitive Rates"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/loan-against-share"
     applySlug="loan-against-share"

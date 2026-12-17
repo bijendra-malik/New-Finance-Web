@@ -102,7 +102,6 @@ const LeaseRentalDetail = () => (
     loanName="Lease Rental Discounting"
     breadcrumb="Lease Rental Discounting"
     bannerTitle="Unlock Funding From Your Rental Income"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/lease-rental"
     applySlug="lease-rental"

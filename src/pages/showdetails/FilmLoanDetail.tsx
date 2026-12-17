@@ -236,7 +236,6 @@ const FilmLoanDetail = () => (
     loanName="Film Funding"
     breadcrumb="Film Funding"
     bannerTitle="Bring Your Next Production To The Screen"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/film-funding"
     applySlug="film-funding"

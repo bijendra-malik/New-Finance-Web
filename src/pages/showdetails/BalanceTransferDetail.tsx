@@ -135,7 +135,6 @@ const BalanceTransferDetail = () => (
     loanName="Balance Transfer"
     breadcrumb="Balance Transfer"
     bannerTitle="Move Your Existing Loan And Save On Interest"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/balance-transfer"
     applySlug="balance-loan"

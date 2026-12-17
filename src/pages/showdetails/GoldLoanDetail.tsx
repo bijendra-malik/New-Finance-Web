@@ -224,7 +224,6 @@ const GoldLoanDetail = () => (
     loanName="Gold Loan"
     breadcrumb="Gold Loan"
     bannerTitle="Get Instant Funds Against Your Gold"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     applySlug="gold-loan"
     docsHref="/requireddocument/gold-loan"

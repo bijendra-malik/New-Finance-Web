@@ -117,7 +117,6 @@ const WorkingCapitalDetail = () => (
     loanName="Working Capital"
     breadcrumb="Working Capital Loan"
     bannerTitle="Keep Your Business Cash Flow Moving"
-    bannerTagline="Now, Right Bank will come to your doorstep"
     bannerBg={bannerBg}
     docsHref="/requireddocument/working-capital"
     applySlug="working-capital"
