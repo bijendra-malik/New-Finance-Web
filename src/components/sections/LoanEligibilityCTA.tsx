@@ -1,7 +1,7 @@
 // Check Your Loan Eligibility — home page call-to-action section
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown, Wallet } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Clock, FileText, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { THEME } from "../../constants/theme";
 import { DEFAULT_ELIGIBILITY_PATH, eligibilityPathForLoanKey } from "../../pages/eligibility/routes";
 import eligibilityImage from "../../assets/LoanEligibility.webp";
@@ -96,23 +96,69 @@ const LoanEligibilityCTA = () => {
         }}
       />
       <div className="relative z-10 mx-auto grid max-w-6xl gap-9 px-6 py-14 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
-        {/* Left — heading and description */}
-        <div className="text-center lg:text-left">
-          <h3 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-white">
-            Check Your{" "}
-            <span style={{ color: THEME.yellow }}>Loan Eligibility</span>
-          </h3>
+        {/* Left — heading, highlights and trust points */}
+        <div className="relative text-center lg:text-left">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-16 -top-16 hidden h-64 w-64 rounded-full blur-3xl lg:block"
+            style={{ background: "rgba(38, 174, 144, 0.28)" }}
+          />
 
-          <span aria-hidden="true" className="mx-auto lg:mx-0 mt-5 flex w-fit items-center gap-1.5">
-            <span className="block h-1 w-14 rounded-full" style={{ background: THEME.yellow }} />
-            <span className="block h-1 w-12 rounded-full bg-(--brand-teal)" />
-            <span className="block h-1 w-10 rounded-full bg-white" />
-          </span>
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+              <Sparkles size={14} strokeWidth={2.25} aria-hidden="true" style={{ color: THEME.yellow }} />
+              Free Eligibility Check
+            </span>
 
-          <p className="text-sm md:text-[15px] leading-relaxed text-white/85 mt-8 max-w-xl mx-auto lg:mx-0">
-            Choose your loan product and share a few basic details. Check how much you may be
-            eligible for in minutes — free, with no documents needed.
-          </p>
+            <h3 className="mt-5 text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+              Check Your{" "}
+              <span style={{ color: THEME.yellow }}>Loan Eligibility</span>
+            </h3>
+
+            <span aria-hidden="true" className="mx-auto lg:mx-0 mt-6 flex w-fit items-center gap-1.5">
+              <span className="block h-1 w-14 rounded-full" style={{ background: THEME.yellow }} />
+              <span className="block h-1 w-12 rounded-full bg-(--brand-teal)" />
+              <span className="block h-1 w-10 rounded-full bg-white" />
+            </span>
+
+            <p className="text-sm md:text-base leading-relaxed text-white/85 mt-6 max-w-xl mx-auto lg:mx-0">
+              Choose your loan product and share a few basic details. Check how much you may be
+              eligible for in minutes — free, with no documents needed.
+            </p>
+
+            {/* Three compact trust points — always in one row */}
+            <ul className="mt-7 grid grid-cols-3 gap-1.5 sm:gap-2.5">
+              {[
+                [Clock, "2 Minutes", "Quick estimate"],
+                [FileText, "No Papers", "To start"],
+                [ShieldCheck, "Safe Check", "No score impact"],
+              ].map(([Icon, label, note]) => {
+                const IconComponent = Icon as typeof Clock;
+                return (
+                  <li
+                    key={label as string}
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-1.5 py-2.5 text-center backdrop-blur-sm sm:flex-row sm:justify-start sm:gap-2.5 sm:px-3 sm:text-left"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+                      style={{ background: "rgba(38, 174, 144, 0.25)", color: "white" }}
+                    >
+                      <IconComponent size={16} strokeWidth={2.25} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-bold leading-tight text-white">
+                        {label as string}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-tight text-white/70">
+                        {note as string}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
         {/* Right — white call-to-action card */}
@@ -239,8 +285,8 @@ const LoanEligibilityCTA = () => {
                               tabIndex={-1}
                               onClick={() => handleSelectProduct(key)}
                               className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 ${active
-                                  ? "bg-sky-50 text-(--brand-navy)"
-                                  : "text-[#0b2b3c] hover:bg-sky-50 focus-visible:bg-sky-50"
+                                ? "bg-sky-50 text-(--brand-navy)"
+                                : "text-[#0b2b3c] hover:bg-sky-50 focus-visible:bg-sky-50"
                                 } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal-44)`}
                             >
                               <span className="truncate">{label}</span>
