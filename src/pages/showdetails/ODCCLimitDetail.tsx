@@ -1,205 +1,404 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import type { DetailSection } from "./ShowDetailLayout";
-import { BulletGrid, BulletList } from "../../components/ui/DetailContent";
+import { buildSections, documentsSection } from "./seoSections";
 import bannerBg from "../../assets/loan-images/business-banner.webp";
-import ODCCImg from "../../assets/personal-loan/business-details02.webp";
 
-const sections: DetailSection[] = [
+const faqs: readonly (readonly [string, string])[] = [
+  ["What is the full form of OD and CC?", "OD stands for Overdraft, while CC stands for Cash Credit. Both are credit facilities that may provide access to funds within an approved limit."],
+  ["What is an OD limit?", "It is a sanctioned credit limit that allows eligible borrowers to withdraw funds for permitted purposes, subject to the facility's terms and available drawing power."],
+  ["What is the difference between OD and CC?", "CC is generally linked to eligible current assets such as stock and receivables, with drawing power periodically assessed. An OD allows withdrawals beyond the available account balance up to an agreed limit and may be secured or unsecured."],
+  ["Who is eligible for a CC limit?", "Businesses such as manufacturers, traders, distributors and eligible MSMEs may apply, subject to the lender's financial, operational and security requirements."],
+  ["Can a small business apply for an OD limit?", "Yes, eligible small businesses may explore OD facilities. Approval depends on the lender's product criteria, business profile and repayment capacity."],
+  ["Is collateral compulsory for an OD facility?", "Not in every case. Some ODs are secured against fixed deposits, property or other assets, while certain products may be unsecured."],
+  ["Is property required for a CC limit?", "Not necessarily. CC is commonly assessed against eligible current assets, although additional collateral may be required depending on the lender and facility."],
+  ["How is the CC drawing power calculated?", "The lender assesses eligible current assets and applies its prescribed deductions and margin to determine drawing power. The calculation may include stock, receivables and other eligible items."],
+  ["Is interest charged on the full OD limit?", "Interest is generally linked to the utilised outstanding amount, subject to the facility's terms, applicable charges and lender policy. Confirm the calculation method with the lender."],
+  ["Can an OD limit be used for business working capital?", "Yes, these facilities are commonly used for eligible working-capital requirements such as inventory purchases, supplier payments and operating cash-flow needs."],
+  ["Can an OD limit be obtained against a fixed deposit?", "Many lenders offer OD facilities against eligible fixed deposits. The available amount, margin and interest terms depend on the institution."],
+  ["Can an OD limit be obtained against property?", "Some lenders offer property-backed OD facilities after property valuation, legal verification and borrower assessment."],
+  ["What is the tenure of an OD facility?", "The validity and renewal terms depend on the lender and sanction letter. These facilities are often subject to periodic review rather than operating like a fixed-tenure term loan."],
+  ["Can an OD limit be increased?", "A borrower may request an enhancement. The lender will reassess the business, financial position, security and working-capital requirement before deciding."],
+  ["Can a business have both OD and CC facilities?", "Depending on the borrower's requirements, banking arrangements and applicable lender and regulatory conditions, different working-capital facilities may be available. The lender determines the permitted structure."],
+  ["What happens if a borrower exceeds the sanctioned limit?", "Excess drawings may be treated as irregular and may attract additional charges or other consequences under the facility agreement. The borrower should contact the lender promptly."],
+  ["How long does an OD limit approval take?", "Processing time varies depending on the lender, business assessment, documentation, collateral verification and internal approval process."],
+  ["Can a new business apply for an OD limit?", "Some lenders may consider newer businesses under specific products or schemes. However, business history, financial information, promoter profile, security and repayment assessment can affect eligibility."],
+];
+
+const sections = buildSections([
   {
     id: "intro",
-    heading: "What is OD / CC Limit?",
-    content: (
-      <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-        <div className="flex-1 min-w-0 space-y-4">
-          <p className="text-gray-600 leading-relaxed">
-            Overdraft (OD) and Cash Credit (CC) Limit are working capital facilities designed to help
-            businesses manage their day-to-day financial requirements. These facilities provide
-            access to funds up to an approved limit, enabling businesses to manage temporary
-            cash-flow gaps, operational expenses, inventory purchases, and other working capital
-            needs.
-          </p>
-          <p className="text-gray-600 leading-relaxed">
-            An Overdraft (OD) facility allows eligible customers to withdraw funds up to a sanctioned
-            limit as required. A Cash Credit (CC) facility is generally provided to businesses to
-            meet their working capital requirements and may be secured against eligible assets,
-            stock, receivables, or other approved security.
-          </p>
-          <p className="text-gray-600 leading-relaxed">
-            The sanctioned limit, interest rate, repayment terms, security requirements, and other
-            conditions are determined based on the applicant's financial profile, business
-            requirements, credit assessment, and applicable lending policies.
-          </p>
-        </div>
-        <div className="shrink-0 w-full lg:w-80">
-          <img loading="lazy" decoding="async" src={ODCCImg} alt="OD/CC Limit"
-            className="w-full h-72 object-contain grayscale hover:grayscale-0 transition-all duration-500" />
-        </div>
-      </div>
-    ),
+    heading: "OD/CC Limit in India",
+    blocks: [
+      { p: "Businesses often need funds to manage inventory, pay suppliers, meet operating expenses and handle delays in customer payments. An OD / CC Limit can provide access to working capital within a limit sanctioned by a bank or eligible lending institution." },
+      { p: "Indexia Finance helps businesses, traders, manufacturers, MSMEs and other eligible applicants explore OD and CC limit options through participating lending partners. Businesses can use these facilities to manage short-term cash-flow needs." },
+      { p: "Explore available facilities, understand eligibility requirements and compare financing terms before choosing a suitable working-capital arrangement." },
+      { cta: { label: "Explore OD Limit Options", note: "Share your business requirement to explore OD and CC facilities." } },
+    ],
   },
   {
-    id: "features",
-    heading: "Features of OD / CC Limit",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">
-          OD/CC facilities offer businesses flexible access to working capital according to their
-          operational requirements. Key features may include:
-        </p>
-        <BulletList items={[
-          "Access to funds up to an approved limit",
-          "Flexible utilisation of available funds",
-          "Support for short-term working capital requirements",
-          "Assistance in managing cash-flow fluctuations",
-          "Funding support for inventory and operational expenses",
-          "Facility terms based on the applicant's financial and credit profile",
-          "Security or collateral may be required depending on the facility and lender's assessment",
-          "Periodic review of the sanctioned limit may be applicable",
-        ]} />
-      </div>
-    ),
+    id: "what-is",
+    heading: "What Is an OD/CC Limit?",
+    blocks: [
+      { p: "An OD limit is a working-capital credit facility that allows an eligible business to access funds up to a sanctioned limit, subject to the lender's terms and conditions." },
+      { p: "Unlike a conventional term loan, where the borrower receives a fixed amount and repays it through scheduled instalments, OD and CC facilities generally operate as revolving credit arrangements. Businesses can utilise funds when required and repay the outstanding amount through business receipts or other available funds." },
+      { p: "The lender determines the sanctioned limit, applicable security, drawing conditions, interest rate and repayment requirements." },
+    ],
+  },
+  {
+    id: "cash-credit",
+    heading: "What Is a Cash Credit (CC) Limit?",
+    blocks: [
+      { p: "A CC limit is a working-capital facility generally provided against eligible current assets such as inventory, stock and book debts. A CC Account is commonly used by businesses to manage their operating cycle." },
+      { p: "The borrower can withdraw funds within the sanctioned limit and available drawing power. The lender may periodically assess the value of eligible assets through stock statements, receivable statements and other financial information." },
+    ],
+  },
+  {
+    id: "cc-working",
+    heading: "How Does a CC Facility Work?",
+    blocks: [
+      {
+        steps: [
+          ["Submit Information", "A business submits its financial information and working-capital requirements."],
+          ["Lender Evaluation", "The lender evaluates the business, operating cycle, eligible current assets and repayment capacity."],
+          ["Sanction of Limit", "The lender sanctions a CC limit subject to its assessment and security requirements."],
+          ["Stock and Receivable Reporting", "The borrower submits stock and receivable information as required."],
+          ["Drawing Power Assessment", "The lender determines the available drawing power."],
+          ["Utilisation", "The business can utilise funds within the available drawing power and sanctioned limit."],
+        ],
+      },
+    ],
+  },
+  {
+    id: "drawing-power",
+    heading: "What Is Drawing Power in a CC Account?",
+    blocks: [
+      { p: "Drawing Power (DP) is the amount a borrower can draw against eligible assets after applying the lender's prescribed valuation, margin and adjustments." },
+      { p: "A simplified illustrative formula is:" },
+      { p: "Drawing Power = Eligible Stock + Eligible Receivables − Applicable Deductions − Required Margin." },
+      { p: "The actual calculation may include adjustments for creditors, ineligible stock, overdue receivables and other items under the lender's policy." },
+      { p: "The available drawing power may be lower than the sanctioned CC limit. A borrower cannot automatically withdraw the entire sanctioned limit if the available drawing power is lower." },
+    ],
+  },
+  {
+    id: "OD",
+    heading: "What Is an Overdraft (OD) Limit?",
+    blocks: [
+      { p: "An OD facility allows a borrower to withdraw more money than the available balance in an eligible bank account, up to an agreed credit limit." },
+      { p: "Depending on the product, an OD facility may be secured against fixed deposits, property or other acceptable collateral. Certain products may also be offered without conventional collateral, subject to lender eligibility and assessment. Not every OD facility is unsecured." },
+      { p: "Interest is generally calculated on the utilised amount rather than the entire sanctioned limit, according to the lender's product terms." },
+    ],
+  },
+  {
+    id: "od-types",
+    heading: "Types of OD Facilities",
+    blocks: [
+      {
+        cards: [
+          ["OD Against Fixed Deposit", "A borrower may obtain an OD against an eligible fixed deposit. The deposit serves as security, and the available limit depends on the lender's margin and deposit conditions."],
+          ["OD Against Property", "Eligible residential or commercial property may be accepted as collateral for certain OD facilities. The lender assesses property value, ownership, legal documents and repayment capacity."],
+          ["Business OD", "Businesses may explore OD facilities to manage temporary cash-flow gaps, supplier payments, operational expenses and other eligible business requirements."],
+          ["Unsecured OD", "Some lenders may offer OD facilities without conventional collateral to eligible customers. These are subject to product-specific conditions, credit assessment and pricing."],
+        ],
+      },
+    ],
+  },
+  {
+    id: "comparison",
+    heading: "Difference Between OD and CC Limit",
+    blocks: [
+      { p: "Although both facilities support working-capital requirements, their structure and security arrangements can differ." },
+      {
+        cards: [
+          ["CC", "Stock and receivables-based working capital. The limit is generally assessed against eligible current assets, and drawing is based on the sanctioned limit and available drawing power."],
+          ["OD", "Flexible credit against an approved limit. It allows withdrawals beyond the available account balance up to the sanctioned limit, and it may be secured or unsecured."],
+        ],
+      },
+      {
+        bullets: [
+          ["Primary Purpose", "CC: business working capital. OD: short-term liquidity."],
+          ["Common Security", "CC: stock, inventory and receivables. OD: fixed deposits, property or other acceptable security."],
+          ["Drawing Mechanism", "CC: based on sanctioned limit and drawing power. OD: based on sanctioned OD limit."],
+          ["Utilisation", "CC: revolving business credit. OD: revolving credit linked to an eligible account."],
+          ["Monitoring", "CC: may require regular stock and receivable statements. OD: depends on facility and security."],
+          ["Interest", "CC: generally based on utilisation and lender terms. OD: generally based on utilisation and lender terms."],
+          ["Suitable Applicants", "CC: businesses with working-capital cycles. OD: eligible individuals and businesses, depending on product."],
+        ],
+      },
+      { p: "The most suitable facility depends on the applicant's business model, cash-flow cycle, available security and lender requirements." },
+    ],
+  },
+  {
+    id: "interest",
+    heading: "OD/CC Limit Interest Rate",
+    blocks: [
+      { p: "OD interest rate and CC interest rate vary across banks and lending institutions. The rate offered to a borrower depends on several factors, including:" },
+      {
+        bullets: [
+          "Business turnover and profitability.",
+          "Banking and repayment history.",
+          "Credit profile and existing liabilities.",
+          "Sanctioned credit limit.",
+          "Nature and value of security.",
+          "Business vintage and operating cycle.",
+          "Financial statements and cash-flow position.",
+          "Applicable lender benchmark and risk assessment.",
+        ],
+      },
+      { p: "Some facilities may also involve processing fees, renewal charges, documentation costs, inspection charges and other applicable expenses." },
+      { p: "Compare the effective borrowing cost, not just the advertised interest rate. Review the sanction letter and applicable Key Fact Statement or other disclosures before accepting the facility." },
+    ],
   },
   {
     id: "eligibility",
-    heading: "Eligibility for OD / CC Limit",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">
-          OD/CC facilities are generally intended for businesses that require working capital to
-          manage their regular operations. Eligible applicants may include:
-        </p>
-        <BulletGrid items={[
-          "Manufacturers",
-          "Traders",
-          "Wholesalers",
-          "Retailers",
-          "Distributors",
-          "Service Providers",
-          "MSMEs",
-          "Partnership Firms",
-          "LLPs",
-          "Private Limited Companies",
-          "Other eligible business entities",
-        ]} />
-        <p className="text-gray-500 text-sm pt-1">
-          Eligibility is generally assessed based on factors such as business vintage, turnover,
-          profitability, banking history, credit profile, existing liabilities, cash flow, working
-          capital requirements, and available security.
-        </p>
-      </div>
-    ),
+    heading: "OD/CC Limit Eligibility Criteria",
+    blocks: [
+      { p: "OD Limit Eligibility depends on the lender's product, the applicant's financial position and the proposed use of funds." },
+      { p: "Common assessment factors include:" },
+      {
+        bullets: [
+          "Business vintage and operational history.",
+          "Annual turnover and sales performance.",
+          "Profitability and cash-flow position.",
+          "Existing loans and credit facilities.",
+          "Banking transaction history.",
+          "Credit bureau information, where applicable.",
+          "Stock, inventory and receivable position.",
+          "Collateral and ownership documents, where required.",
+          "Repayment capacity and working-capital requirement.",
+        ],
+      },
+    ],
   },
+  {
+    id: "who",
+    heading: "Who Can Apply for an OD/CC Limit?",
+    blocks: [
+      { p: "Eligible applicants may include:" },
+      {
+        bullets: [
+          "Proprietorship firms.",
+          "Partnership firms.",
+          "Limited Liability Partnerships (LLPs).",
+          "Private Limited Companies.",
+          "Public Limited Companies.",
+          "Manufacturers.",
+          "Traders and wholesalers.",
+          "Retailers and distributors.",
+          "Service-sector businesses.",
+          "Eligible MSMEs and small businesses.",
+        ],
+      },
+      { p: "The actual applicant categories accepted depend on the lending institution and product." },
+    ],
+  },
+  {
+    id: "msme",
+    heading: "OD/CC Limit for MSMEs and Small Businesses",
+    blocks: [
+      { p: "MSMEs may require working capital to purchase raw materials, maintain inventory, pay suppliers and manage the time gap between sales and customer collections. Benefits of OD / CC Limit include flexible utilisation within the sanctioned limit and repayment through business receipts." },
+      { p: "A CC or OD facility may help eligible businesses manage these short-term requirements without taking a separate term loan for every cash-flow gap. A CC Limit for MSME or OD Limit for Small Business is subject to the lender's assessment." },
+      { p: "The lender evaluates the business's operating cycle, financial records, turnover, existing liabilities and genuine working-capital needs before deciding the limit." },
+    ],
+  },
+  {
+    id: "traders",
+    heading: "OD Limit for Traders and Manufacturers",
+    blocks: [
+      { p: "For traders: CC for Traders or a Working Capital OD facility may support inventory purchases, wholesale transactions, supplier payments and receivable cycles." },
+      { p: "For manufacturers: CC for Manufacturers or other working-capital finance may help manage raw material purchases, production expenses, inventory holding and delays in receiving customer payments." },
+      { p: "For distributors and wholesalers: A revolving Business OD or credit facility may help manage bulk purchases and the gap between supplier payments and customer collections." },
+      { p: "The permitted use of funds is subject to the facility agreement and lender conditions." },
+    ],
+  },
+  {
+    id: "security",
+    heading: "OD Limit Against Property or Other Security",
+    blocks: [
+      { p: "Depending on the product, a lender may provide an overdraft against property, an overdraft against a fixed deposit or a cash credit facility against stock. Not every CC limit requires property collateral, and not every OD facility is unsecured." },
+      { p: "For a property-backed OD, the lender may evaluate:" },
+      {
+        bullets: [
+          "Ownership and title documents.",
+          "Property location and market valuation.",
+          "Legal and technical verification.",
+          "Existing mortgage or encumbrances.",
+          "Applicant's income and repayment capacity.",
+          "Applicable margin and security requirements.",
+        ],
+      },
+      { p: "A property-backed OD is not the same as an unsecured OD or a standard CC facility. The security, end-use and repayment structure should be checked in the lender's offer." },
+    ],
+  },
+  {
+    id: "calculation",
+    heading: "How Is an OD Limit Calculated?",
+    blocks: [
+      { p: "There is no single universal formula for calculating an OD or CC limit. Banks and other lending institutions use their credit policies, financial assessment methods and applicable regulatory requirements. The CC Limit Calculation and Working Capital Limit Calculation depend on the business's genuine working-capital requirement." },
+      { p: "For a CC facility, the lender may consider:" },
+      {
+        bullets: [
+          "Estimated working-capital requirement.",
+          "Stock and inventory.",
+          "Eligible receivables and book debts.",
+          "Trade creditors and other deductions.",
+          "Required margin.",
+          "Business operating cycle.",
+          "Existing credit facilities.",
+        ],
+      },
+      { p: "For an OD facility, the lender may consider the value of the security, applicable margin, income, banking activity and repayment capacity." },
+      { p: "Do not rely on a fixed turnover percentage as a universal CC eligibility formula. Lenders assess the genuine working-capital requirement with reference to business cycles and short-term needs." },
+    ],
+  },
+  {
+    id: "calculator",
+    heading: "CC Drawing Power Calculator and OD Interest Estimator",
+    blocks: [
+      { p: "Use the calculator below to get an indicative drawing power under a CC facility and an estimated interest cost on an OD utilisation. Enter your own values from the lender's assessment or offer." },
+      { p: "Drawing Power Calculation: Drawing Power = (Eligible Stock + Eligible Receivables − Applicable Deductions) × (1 − Margin)." },
+      { p: "OD Interest Calculation: Interest = (Utilised Amount × Annual Rate × Days) ÷ (365 × 100)." },
+      { p: "Use the formulas above with the values from the lender's assessment or offer to estimate drawing power and interest." },
+      { link: { before: "Use our", label: "EMI Calculator", to: "/emi-calculator", after: "to estimate monthly repayments for term facilities." } },
+      { link: { before: "For general eligibility guidance, use our", label: "OD Limit Eligibility Calculator", to: "/eligibility-calculator/od-cc-limit", after: "page." } },
+    ],
+  },
+  {
+    id: "dp-example",
+    heading: "Illustrative Drawing Power Calculation",
+    blocks: [
+      { p: "Assume a business has:" },
+      {
+        bullets: [
+          "Eligible stock: ₹30 lakh.",
+          "Eligible receivables: ₹20 lakh.",
+          "Applicable deductions: ₹10 lakh.",
+          "Illustrative margin: 25% on the remaining eligible assets.",
+        ],
+      },
+      { p: "Eligible assets after deductions = ₹30 lakh + ₹20 lakh − ₹10 lakh = ₹40 lakh." },
+      { p: "Illustrative drawing power = ₹40 lakh × 75% = ₹30 lakh." },
+      { p: "If the sanctioned CC limit is ₹25 lakh, the available drawing amount would generally be restricted by the lower applicable amount, subject to the lender's account conditions." },
+      { p: "This example is only illustrative. Actual drawing power calculations and margins depend on the lender's assessment and facility agreement." },
+    ],
+  },
+  documentsSection({
+    to: "/requireddocument/od-cc-limit",
+    label: "OD/CC limit documents",
+    covers: "KYC, business and financial papers",
+  }),
   {
     id: "process",
-    heading: "Application Process",
-    content: (
-      <BulletList items={[
-        ["Application Submission", "The applicant provides basic personal, business, financial, and facility-related information"],
-        ["Documentation", "Required KYC, business, financial, banking, and security documents are submitted"],
-        ["Verification", "Submitted information and documents are verified"],
-        ["Financial Assessment", "The applicant's financial performance, cash flow, turnover, existing liabilities, and working capital requirements are assessed"],
-        ["Credit Assessment", "Credit history, repayment capacity, and overall risk profile are evaluated"],
-        ["Security Assessment", "Where applicable, the proposed collateral or security is evaluated"],
-        ["Approval", "Based on the assessment, the applicable limit and facility terms are determined"],
-        ["Documentation & Activation", "After approval and completion of the required documentation, the OD/CC facility is activated as per the sanctioned terms"],
-      ]} />
-    ),
+    heading: "OD Limit Application Process",
+    blocks: [
+      { p: "You can start exploring OD and CC facilities through Indexia Finance." },
+      {
+        steps: [
+          ["Submit an Enquiry", "Share your business details, required credit limit and purpose of borrowing."],
+          ["Initial Discussion", "Discuss the business's working-capital requirements and available financing options."],
+          ["Document Submission", "Provide the documents requested for lender assessment."],
+          ["Lender Evaluation", "The lending institution reviews the business, financials, banking history and security."],
+          ["Offer and Sanction", "The lender communicates its decision, applicable limit, interest rate and conditions."],
+          ["Account Activation", "Following completion of documentation and applicable formalities, the lender activates the facility if approved."],
+        ],
+      },
+      { p: "An enquiry or document submission does not guarantee sanction. The final decision rests with the lending institution." },
+    ],
   },
   {
-    id: "documents",
-    heading: "Required Documents",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">Applicants may be required to provide the following documents:</p>
-        <BulletList items={[
-          ["Identification Proof", "PAN Card, Aadhaar Card, passport, or other valid identity documents"],
-          ["Address Proof", "Utility bills, rental agreement, business address proof, or other valid documents"],
-          ["Business Proof", "Business registration certificate, GST certificate, Udyam Registration, partnership deed, incorporation documents, or other applicable business documents"],
-          ["Income & Financial Proof", "Income Tax Returns, balance sheets, profit and loss statements, GST returns, and other financial records"],
-          ["Bank Statements", "Recent bank statements to assess banking transactions and cash-flow patterns"],
-          ["Existing Loan Details", "Details of existing loans, OD/CC facilities, outstanding balances, and repayment obligations"],
-          ["Security / Collateral Documents", "Property documents, stock details, receivables, valuation reports, or other applicable security documents"],
-          ["Other Supporting Documents", "Any additional documents required for credit assessment and verification"],
-        ]} />
-      </div>
-    ),
+    id: "renewal",
+    heading: "OD Limit Renewal and Review",
+    blocks: [
+      { p: "OD and CC facilities are generally subject to periodic review or renewal according to the sanction terms and lender policy." },
+      { p: "During a review, the lender may assess:" },
+      {
+        bullets: [
+          "Updated financial statements.",
+          "Latest GST returns and bank statements.",
+          "Stock and receivable position.",
+          "Account conduct and utilisation.",
+          "Repayment history.",
+          "Business performance.",
+          "Existing liabilities and security value.",
+        ],
+      },
+      { p: "The lender may renew, revise, reduce or decline continuation of the facility based on its assessment and applicable terms." },
+    ],
   },
   {
-    id: "benefits",
-    heading: "Benefits of OD / CC Limit",
-    content: (
-      <BulletList items={[
-        ["Flexible Working Capital", "Access funds according to business requirements within the approved limit"],
-        ["Cash-Flow Management", "Helps businesses manage temporary gaps between receivables and payments"],
-        ["Operational Support", "Can support eligible day-to-day business expenses and working capital requirements"],
-        ["Inventory Management", "Helps businesses manage inventory and supplier payment requirements"],
-        ["Business Continuity", "Provides additional financial flexibility for regular business operations"],
-        ["Growth Support", "Adequate working capital can help businesses manage expansion and increasing operational requirements"],
-      ]} />
-    ),
+    id: "charges",
+    heading: "OD Limit Charges and Other Costs",
+    blocks: [
+      { p: "Apart from interest, borrowers should check OD charges where applicable:" },
+      {
+        bullets: [
+          "Processing fees.",
+          "Renewal or review fees.",
+          "Documentation charges.",
+          "Legal and valuation charges.",
+          "Inspection charges.",
+          "Penal charges for applicable defaults.",
+          "Other fees disclosed by the lender.",
+        ],
+      },
+      { p: "Charges vary by institution and product. Request a complete breakdown before accepting the facility." },
+    ],
   },
   {
-    id: "technology",
-    heading: "Role of Technology in OD / CC Management",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">
-          Technology plays an important role in improving the management of OD/CC facilities through:
-        </p>
-        <BulletGrid
-          columns={2}
-          items={[
-            "Digital application processing",
-            "Online document submission",
-            "Automated data verification",
-            "Financial data analysis",
-            "Bank statement analysis",
-            "Credit risk assessment",
-            "Application status tracking",
-            "Digital document management",
-            "Limit monitoring",
-            "Automated notifications",
-            "Portfolio reporting and analytics",
-          ]}
-        />
-        <p className="text-gray-500 text-sm pt-1">
-          These technologies can help improve transparency, reduce processing time, and provide
-          better visibility into the customer's financial and credit profile.
-        </p>
-      </div>
-    ),
+    id: "delhi",
+    heading: "OD/CC Limit in Delhi",
+    blocks: [
+      { p: "Businesses operating in Delhi can explore OD and CC facilities from banks and eligible lending institutions, subject to product availability and lender policies." },
+      { p: "Manufacturers, traders, wholesalers, retailers, service providers and MSMEs may explore working-capital arrangements based on their business requirements, financial position and available security." },
+      { p: "Indexia Finance helps applicants explore suitable lending options through participating partners. Availability, processing requirements and final terms must be confirmed with the respective lender." },
+    ],
   },
   {
-    id: "conclusion",
-    heading: "Conclusion",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-600 leading-relaxed">
-          OD and CC facilities provide businesses with flexible working capital support to manage
-          day-to-day financial requirements and cash-flow fluctuations. By combining appropriate
-          credit assessment, proper documentation, responsible utilisation, and effective
-          monitoring, these facilities can help businesses maintain smooth operations and manage
-          their working capital more efficiently.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          The availability, eligibility, sanctioned limit, interest rate, security requirements, and
-          other terms are subject to the applicable lender policies and assessment criteria. Apply
-          now and let the right bank come to your doorstep.
-        </p>
-      </div>
-    ),
+    id: "explore",
+    heading: "Explore Your Options with Indexia Finance",
+    blocks: [
+      { p: "Looking for working-capital finance for your business? Indexia Finance helps businesses explore OD and CC options through participating banks and lending institutions." },
+      { p: "Submit an enquiry to discuss your business requirements, understand documentation and explore available financing options." },
+      { cta: { label: "Enquire About OD Facilities", note: "Share your business details to explore OD and CC options." } },
+      { link: { before: "For broader business finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
+      { link: { before: "For term funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
+      { link: { before: "For project finance, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
+    ],
   },
-];
+  {
+    id: "near-me",
+    heading: "Best OD/CC limit near me",
+    blocks: [
+      { p: "Looking for the best OD/CC limit near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
+    ],
+  },
+  {
+    id: "faq",
+    heading: "Frequently Asked Questions About OD and CC Limits",
+    blocks: [{ bullets: faqs }],
+  },
+  {
+    id: "disclaimer",
+    heading: "Disclaimer",
+    blocks: [
+      { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse OD or CC facilities. Credit limits, interest rates, eligibility, drawing power, security requirements, charges, renewal and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or sanction." },
+    ],
+  },
+]);
 
 const ODCCLimitDetail = () => (
   <ShowDetailLayout
     loanName="OD/CC Limit"
+    heroTitle="Overdraft (OD) & Cash Credit (CC) Limit"
+    heroSubtitle="Explore Working Capital Facilities for Businesses and MSMEs"
+    bannerTitle="Manage Business Cash Flow With Flexible Credit Facilities"
+    seoTitle="OD/CC Limit in India | Cash Credit & Overdraft Facility"
+    seoDescription="Explore Cash Credit (CC) and Overdraft (OD) facilities in India. Understand eligibility, drawing power, interest rates, working capital and documents."
     breadcrumb="OD/CC Limit"
-    bannerTitle="Flexible Credit Lines For Your Business Needs"
     bannerBg={bannerBg}
     docsHref="/requireddocument/od-cc-limit"
     applySlug="od-cc-limit"
+    seoPath="/od-cc-limit/"
     sections={sections}
+    faqs={faqs}
   />
 );
 

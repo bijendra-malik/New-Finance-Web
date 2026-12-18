@@ -28,7 +28,7 @@ export const PRODUCT_FORMS: Readonly<Record<string, LazyExoticComponent<ProductF
   "working-capital": load(() => import("../../dashboard/loans/WorkingCapital/components/ApplicationForm")),
   "lease-rental-discounting": load(() => import("../../dashboard/loans/LeaseRentalDiscounting/components/ApplicationForm")),
   "od-cc-limit": load(() => import("../../dashboard/loans/ODCCLimit/components/ApplicationForm")),
-  "loan-against-share": load(() => import("../../dashboard/loans/LoanAgainstShare/components/ApplicationForm")),
+  "loan-against-shares": load(() => import("../../dashboard/loans/LoanAgainstShare/components/ApplicationForm")),
   "film-funding": load(() => import("../../dashboard/loans/FilmLoan/components/ApplicationForm")),
   npa: load(() => import("../../dashboard/loans/NPA/components/ApplicationForm")),
   "gold-loan": load(() => import("../../dashboard/loans/GoldLoan/components/ApplicationForm")),

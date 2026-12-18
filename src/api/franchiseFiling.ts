@@ -46,7 +46,7 @@ const APPLY_PATHS: Readonly<Record<string, string>> = {
   "/working-capital/apply": "working-capital",
   "/lease-rental-discounting/apply": "lease-rental-discounting",
   "/od-cc-limit/apply": "od-cc-limit",
-  "/loan-against-share/apply": "loan-against-share",
+  "/loan-against-shares/apply": "loan-against-shares",
   "/film-funding/apply": "film-funding",
   "/npa/apply": "npa",
   "/gold-loan/apply": "gold-loan",

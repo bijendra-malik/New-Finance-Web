@@ -10,8 +10,8 @@ import type { Feature } from "./productDetailsData";
 const detailRouteFor = (id: string): string =>
   loanRouteFor(id)?.detail ?? "/products-services";
 
-const docRouteFor = (id: string, heading: string): string =>
-  loanRouteFor(id)?.documents ?? `/requireddocument?loan=${encodeURIComponent(heading)}`;
+const docRouteFor = (id: string): string =>
+  loanRouteFor(id)?.documents ?? "/contact";
 
 const ProductDetails = () => {
   const [activeId, setActiveId] = useState(products[0].id);
@@ -369,7 +369,7 @@ const ProductDetails = () => {
             </Link>
 
             <Link
-              to={docRouteFor(active.id, active.heading)}
+              to={docRouteFor(active.id)}
               className="pd-cta inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-2.5 text-sm font-bold shadow-[0_10px_26px_-14px_rgba(242,242,49,0.85)] transition-all duration-200 hover:brightness-105 active:scale-95 sm:flex-none sm:min-w-52"
               style={{ background: "var(--brand-yellow)", color: "#0b2b3c" }}
             >

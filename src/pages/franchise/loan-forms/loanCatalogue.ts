@@ -21,7 +21,7 @@ export const LOAN_PRODUCTS: readonly LoanProduct[] = [
   { key: "working-capital", name: "Working Capital", icon: "⚙️", amount: "As per requirement", tenure: "Up to 5 years", category: "Unsecured" },
   { key: "lease-rental-discounting", name: "Lease Rental Discounting", icon: "📜", amount: "Lease receivables", tenure: "Up to 10 years", category: "Secured" },
   { key: "od-cc-limit", name: "OD / CC Limit", icon: "📊", amount: "As sanctioned", tenure: "1–20 years", category: "Unsecured" },
-  { key: "loan-against-share", name: "Loan Against Share", icon: "📈", amount: "Market value × LTV", tenure: "Up to 6 years", category: "Secured" },
+  { key: "loan-against-shares", name: "Loan Against Share", icon: "📈", amount: "Market value × LTV", tenure: "Up to 6 years", category: "Secured" },
   { key: "film-funding", name: "Film Funding", icon: "🎬", amount: "Project cost", tenure: "Up to 5 years", category: "Secured" },
   { key: "npa", name: "NPA", icon: "⚠️", amount: "As per case", tenure: "Up to 5 years", category: "Secured" },
   { key: "gold-loan", name: "Gold Loan", icon: "🥇", amount: "Gold value × LTV", tenure: "Up to 4 years", category: "Secured" },

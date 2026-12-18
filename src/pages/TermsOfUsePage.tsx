@@ -84,7 +84,7 @@ const INFO_GROUPS: InfoGroup[] = [
       "Property type, age and location — for home, loan against property, commercial purchase, lease rental discounting and OD/CC applications",
       "Vehicle type, transmission, manufacturer, model, fuel type and whether the vehicle is new or used",
       "Course, institution, study country and parent or co-applicant details for education loans",
-      "Gold, security, share portfolio and pledge details for gold and loan-against-share applications",
+      "Gold, security, share portfolio and pledge details for gold and loan-against-shares applications",
       "Project, film, FDI, NPA and credit-card information where that product applies",
     ],
   },

@@ -14,7 +14,7 @@ export const LOAN_SLUGS = {
   workingCapital: "working-capital",
   filmFunding: "film-funding",
   odCcLimit: "od-cc-limit",
-  loanAgainstShare: "loan-against-share",
+  loanAgainstShare: "loan-against-shares",
   goldLoan: "gold-loan",
   fdiLoan: "fdi",
   npaLoan: "npa",

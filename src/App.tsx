@@ -53,7 +53,6 @@ const GoldLoanDashboard = lazy(() => import("./pages/dashboard/loans/GoldLoan/Go
 const FDIDashboard = lazy(() => import("./pages/dashboard/loans/FDI/FDIDashboard"));
 
 // ── Required-documents pages ──────────────────────────────────────────────────
-const RequiredDocumentLandingPage = lazy(() => import("./pages/requireddocument/RequiredDocumentLandingPage"));
 const RequiredDocumentDetailPage = lazy(() => import("./pages/requireddocument/RequiredDocumentDetailPage"));
 
 // ── Loan detail pages ─────────────────────────────────────────────────────────
@@ -72,7 +71,7 @@ const WorkingCapitalDetail = lazy(() => import("./pages/showdetails/WorkingCapit
 const FilmLoanDetail = lazy(() => import("./pages/showdetails/FilmLoanDetail"));
 const ODCCLimitDetail = lazy(() => import("./pages/showdetails/ODCCLimitDetail"));
 const LoanAgainstShareDetail = lazy(() => import("./pages/showdetails/LoanAgainstShareDetail"));
-const NpalLoanDetail = lazy(() => import("./pages/showdetails/NpalLoanDetail"));
+const NpaLoanDetail = lazy(() => import("./pages/showdetails/NpaLoanDetail"));
 const GoldLoanDetail = lazy(() => import("./pages/showdetails/GoldLoanDetail"));
 const FDIDetail = lazy(() => import("./pages/showdetails/FDIDetail"));
 
@@ -117,7 +116,7 @@ const dashboardRoutes: [string, React.ReactNode][] = [
   ["/dashboard/loanagainstproperty", <LoanAgainstPropertyDashboard />],
   ["/dashboard/balancetransfer", <BalanceTransferDashboard />],
   ["/dashboard/projectloan", <ProjectLoanDashboard />],
-  ["/dashboard/Vehicleloan", <VehicleLoanDashboard />],
+  ["/dashboard/vehicleloan", <VehicleLoanDashboard />],
   ["/dashboard/educationloan", <EducationLoanDashboard />],
   ["/dashboard/creditcard", <CreditCardDashboard />],
   ["/dashboard/workingcapital", <WorkingCapitalDashboard />],
@@ -132,24 +131,24 @@ const dashboardRoutes: [string, React.ReactNode][] = [
 ];
 
 const detailRoutes: [string, React.ReactNode][] = [
-  ["/showdetails/personal-loan", <PersonalLoanDetail />],
-  ["/showdetails/business-loan", <BusinessLoanDetail />],
-  ["/showdetails/home-loan", <HomeLoanDetail />],
-  ["/showdetails/loanAP-loan", <LoanAgainstPropertyDetail />],
-  ["/showdetails/balance-loan", <BalanceTransferDetail />],
-  ["/showdetails/vehicle-loan", <VehicleLoanDetail />],
-  ["/showdetails/credit-card", <CreditCardDetail />],
-  ["/showdetails/education-loan", <EducationLoanDetail />],
-  ["/showdetails/project-loan", <ProjectLoanDetail />],
-  ["/showdetails/commercial-purchase", <CommercialPurchaseDetail />],
-  ["/showdetails/lease-rental", <LeaseRentalDetail />],
-  ["/showdetails/working-capital", <WorkingCapitalDetail />],
-  ["/showdetails/film-funding", <FilmLoanDetail />],
-  ["/showdetails/od-cc-limit", <ODCCLimitDetail />],
-  ["/showdetails/loan-against-share", <LoanAgainstShareDetail />],
-  ["/showdetails/npa", <NpalLoanDetail />],
-  ["/showdetails/gold-loan", <GoldLoanDetail />],
-  ["/showdetails/fdi", <FDIDetail />],
+  ["/personal-loan", <PersonalLoanDetail />],
+  ["/business-loan", <BusinessLoanDetail />],
+  ["/home-loan", <HomeLoanDetail />],
+  ["/loan-against-property", <LoanAgainstPropertyDetail />],
+  ["/balance-transfer", <BalanceTransferDetail />],
+  ["/vehicle-loan", <VehicleLoanDetail />],
+  ["/credit-card", <CreditCardDetail />],
+  ["/education-loan", <EducationLoanDetail />],
+  ["/project-loan", <ProjectLoanDetail />],
+  ["/commercial-purchase", <CommercialPurchaseDetail />],
+  ["/working-capital", <WorkingCapitalDetail />],
+  ["/film-loan", <FilmLoanDetail />],
+  ["/lease-rental", <LeaseRentalDetail />],
+  ["/non-performing-assets", <NpaLoanDetail />],
+  ["/gold-loan", <GoldLoanDetail />],
+  ["/od-cc-limit", <ODCCLimitDetail />],
+  ["/loan-against-shares", <LoanAgainstShareDetail />],
+  ["/fdi", <FDIDetail />],
 ];
 
 function App() {
@@ -165,7 +164,6 @@ function App() {
 
               <Route path="/login" element={<Navigate to="/" replace />} />
 
-              <Route path="/requireddocument" element={<RequiredDocumentLandingPage />} />
               <Route path="/requireddocument/:slug" element={<RequiredDocumentDetailPage />} />
 
               {detailRoutes.map(([path, element]) => (

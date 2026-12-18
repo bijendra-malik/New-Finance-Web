@@ -30,9 +30,10 @@ export const BulletList = ({
     {bulletItems(items).map(({ key, title, detail }) => (
       <li key={key} className="flex items-start gap-3">
         <span
-          className={`${size === "sm" ? "mt-2" : "mt-1.5"} w-1.5 h-1.5 rounded-full shrink-0`}
-          style={{ background: ACCENT }}
-        />
+          className={`${size === "sm" ? "text-sm" : "text-sm md:text-base"} flex h-[1.625em] shrink-0 items-center`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full" style={{ background: ACCENT }} />
+        </span>
         <span className={`${size === "sm" ? "text-sm" : "text-sm md:text-base"} text-gray-600 leading-relaxed`}>
           {detail ? (
             <>

@@ -1,177 +1,473 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import type { DetailSection } from "./ShowDetailLayout";
+import { buildSections, documentsSection } from "./seoSections";
 import bannerBg from "../../assets/loan-images/business-banner.webp";
-import businessloanDetails from "../../assets/personal-loan/business-details02.webp";
-import { NumberedSteps } from "../../components/ui/DetailContent";
-import { DETAIL_ACCENT as ACCENT } from "../../constants/theme";
 
-const sections: DetailSection[] = [
+const faqs: readonly (readonly [string, string])[] = [
+  ["What is a business loan?", "It is a financial facility offered by banks and NBFCs to eligible businesses for working capital, operational expenses, machinery purchases, expansion and other business requirements."],
+  ["Who can apply?", "Eligible proprietors, partnership firms, companies, LLPs, self-employed individuals and MSMEs may apply, depending on the lender's requirements and the selected financing product."],
+  ["Can I get a loan without collateral?", "Yes, eligible applicants may explore unsecured options. Certain MSME lending provisions also provide collateral-free credit subject to applicable RBI directions and lender requirements."],
+  ["How much can I get?", "The eligible loan amount depends on business turnover, profitability, cash flow, credit history, existing liabilities, collateral availability and the lender's policies."],
+  ["Can a new business apply?", "Some lenders and schemes consider newer businesses, while others require a minimum operating history. Eligibility depends on the selected product and lender."],
+  ["Is a CIBIL score mandatory?", "Lenders commonly evaluate credit history and repayment records. The specific credit assessment requirements differ between institutions and loan products."],
+  ["Can I apply with a low credit score?", "Some lenders may consider applications with different credit profiles. However, a low score or past defaults can affect eligibility, interest rates and the sanctioned amount."],
+  ["What documents are required?", "Common documents include PAN, acceptable KYC proof, business registration details, bank statements, ITR, financial statements and GST records, where applicable. Additional documents depend on the lender."],
+  ["What is the difference between a secured and unsecured loan?", "A secured loan involves providing acceptable collateral, whereas an unsecured loan generally does not require collateral. Their interest rates, limits and conditions may differ."],
+  ["Can traders and shop owners apply for MSME loans?", "Eligible traders and shop owners can explore MSME financing. Retail and wholesale trade are recognised for specified MSME registration and priority-sector lending purposes, subject to applicable conditions."],
+  ["How long does approval take?", "The processing time varies by lender and depends on document verification, financial assessment, credit checks and internal approval procedures."],
+  ["Can I apply online?", "Yes. Many banks and NBFCs provide digital application facilities. Applicants can submit their details and supporting documents online, subject to the lender's process."],
+  ["What is the difference between a term loan and a working capital loan?", "A term loan may be used for different financing requirements, including expansion and equipment purchases. A working capital loan is specifically intended to support short-term operational cash flow requirements."],
+  ["What is the repayment tenure?", "The repayment tenure depends on the loan product, lender, loan amount and financial profile. Short-term and longer-term facilities may have different repayment structures."],
+  ["Does Indexia Finance directly sanction loans?", "No. Indexia Finance facilitates loan applications and connects applicants with participating banks and NBFCs. The respective lending institution independently evaluates the application and makes the final decision."],
+];
+
+const sections = buildSections([
   {
     id: "intro",
-    heading: "What is a Business Loan?",
-    content: (
-      <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-        <div className="flex-1 min-w-0">
-          <p className="text-gray-600 leading-relaxed">
-            In the fast-paced world of entrepreneurship, securing the right Business Loan is a
-            strategic move that can propel your ventures to unprecedented heights. Whether you are
-            looking to manage working capital, purchase equipment, expand operations, or consolidate
-            existing debt — a business loan provides the financial fuel your enterprise needs to grow
-            sustainably.
-          </p>
-        </div>
-        <div className="shrink-0 w-full lg:w-80">
-          <img loading="lazy" decoding="async" src={businessloanDetails} alt="Business Loan"
-            className="w-full h-72 object-contain grayscale hover:grayscale-0 transition-all duration-500" />
-        </div>
-      </div>
-    ),
+    heading: "Business Loan in India",
+    blocks: [
+      { p: "Every business needs financial resources to operate, manage expenses and explore new growth opportunities. Whether you are running a small shop, managing a manufacturing unit, operating a trading business or expanding an established enterprise, the right financing facility can help you meet your financial requirements." },
+      { p: "Indexia Finance helps business owners, entrepreneurs, traders, manufacturers and self-employed individuals explore potential financing options from participating banks and NBFCs." },
+      { p: "From MSME finance to working capital and expansion funding, our platform helps you understand available lending options based on your business profile, financial records and funding requirements." },
+      { p: "Looking for business funding in India? Start by exploring your eligibility and understanding the financing options available for your business." },
+      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/business-loan", after: "before you apply." } },
+      { link: { before: "Estimate repayments with our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare loan amounts and tenures." } },
+      { cta: { label: "Apply Now", note: "Check your eligibility, then start your online application." } },
+    ],
   },
   {
-    id: "eligibility",
-    heading: "Eligibility Criteria",
-    content: (
-      <div className="rounded-xl border border-gray-100 overflow-hidden">
-        {[
-          ["Minimum Age", "21 years"],
-          ["Maximum Age", "65 years"],
-          ["Minimum Annual Income", "₹4,00,000"],
-          ["Minimum Loan Amount", "₹1,00,000"],
-          ["Minimum Business Existence", "3 years"],
-          ["Minimum Loan Tenure", "1 year"],
-        ].map(([param, value], i) => (
-          <div key={param} className="flex justify-between items-center px-4 py-3 text-sm"
-            style={{ background: i % 2 === 0 ? "#F8FAFC" : "#FFFFFF" }}>
-            <span className="font-medium text-gray-700">{param}</span>
-            <span className="text-gray-500">{value}</span>
-          </div>
-        ))}
-      </div>
-    ),
+    id: "what-is",
+    heading: "What Is a Business Loan?",
+    blocks: [
+      { p: "It is a financial facility offered by banks and Non-Banking Financial Companies (NBFCs) to meet the funding requirements of businesses and eligible self-employed individuals." },
+      { p: "Unlike personal borrowing, business financing is generally evaluated using business income, turnover, profitability, banking transactions, existing liabilities and the purpose of funding." },
+      { p: "The facility can help businesses arrange funds for:" },
+      {
+        bullets: [
+          "Managing day-to-day operational expenses.",
+          "Purchasing raw materials and inventory.",
+          "Expanding existing business operations.",
+          "Purchasing machinery and equipment.",
+          "Opening new branches or business locations.",
+          "Managing supplier and vendor payments.",
+          "Meeting seasonal cash flow requirements.",
+          "Renovating or upgrading business premises.",
+          "Supporting eligible commercial activities.",
+        ],
+      },
+      { p: "The type of loan, amount, interest rate, tenure and security requirements depend on the lender and the applicant's financial profile." },
+    ],
   },
   {
-    id: "dynamics",
-    heading: "The Dynamics of Business Loans",
-    content: (
-      <p className="text-gray-600 leading-relaxed">
-        In the diverse financial landscape of India, business loans come in various forms —
-        tailored to meet the unique needs of different enterprises. From term loans to working
-        capital loans, overdraft facilities to equipment financing, businesses can choose the
-        financial tool that aligns best with their objectives and repayment capacity.
-      </p>
-    ),
+    id: "services",
+    heading: "Services by Indexia Finance",
+    blocks: [
+      { p: "Finding suitable financing for a business can involve comparing multiple lenders, understanding eligibility requirements and preparing financial documents." },
+      { p: "Indexia Finance provides business finance assistance to help applicants explore potential lending options through participating banks and NBFCs." },
+      { p: "Our services include:" },
+      {
+        bullets: [
+          "Understanding your business funding requirements.",
+          "Reviewing business turnover and financial information.",
+          "Assessing indicative borrowing eligibility.",
+          "Exploring suitable secured and unsecured financing options.",
+          "Providing information about applicable interest rates and charges.",
+          "Assisting with application documentation.",
+          "Coordinating with relevant lending partners during the application process.",
+        ],
+      },
+      { p: "Whether you need small business finance, MSME funding or a commercial facility, Indexia Finance helps you explore available options based on your requirements." },
+      { p: "Indexia Finance facilitates loan applications and referrals. The concerned bank or NBFC independently evaluates each application and makes the final lending decision." },
+    ],
   },
   {
     id: "types",
-    heading: "Types of Business Loans",
-    content: (
-      <div className="space-y-4">
-        {[
-          {
-            num: "1",
-            title: "Secured Business Loan",
-            desc: "A secured business loan requires the borrower to pledge collateral — raw materials, finished goods, land, machinery, or even cash. Because the lender's risk is reduced, secured loans typically come with lower interest rates and more flexible repayment options.",
-          },
-          {
-            num: "2",
-            title: "Unsecured Business Loan",
-            desc: "No collateral is required for an unsecured loan, making it accessible to a broader range of businesses. However, lenders offset the higher risk with higher interest rates and generally shorter loan tenures compared to secured options.",
-          },
-        ].map((item) => (
-          <div key={item.num} className="rounded-xl border border-gray-100 p-5" style={{ background: "#F8FAFC" }}>
-            <p className="font-semibold text-gray-800 mb-2">{item.num}. {item.title}</p>
-            <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-    ),
+    heading: "Types of Financing Facilities",
+    blocks: [
+      { p: "Different businesses have different financial requirements. Choosing the appropriate financing facility depends on the purpose, amount, repayment capacity and nature of the business." },
+    ],
   },
   {
-    id: "loan-terms",
-    heading: "Short-Term, Intermediate & Long-Term Loans",
-    content: (
-      <div className="space-y-4">
-        <p className="text-gray-600 text-sm leading-relaxed">
-          Business loans can also be classified by tenure — each suited to a different stage or need:
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[
-            { label: "Short-Term", period: "Up to 1 year", use: "Managing immediate cash flow gaps, seasonal inventory, or urgent working capital needs." },
-            { label: "Intermediate", period: "1 – 3 years", use: "Starting a business, buying equipment, upgrading infrastructure, or building inventory." },
-            { label: "Long-Term", period: "3 – 5 years", use: "Expanding an established business, acquiring fixed assets, or major business acquisitions." },
-          ].map((item) => (
-            <div key={item.label} className="rounded-xl border border-gray-100 p-4" style={{ background: "#F8FAFC" }}>
-              <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: ACCENT }}>{item.label}</p>
-              <p className="font-semibold text-gray-800 text-sm mb-2">{item.period}</p>
-              <p className="text-gray-500 text-xs leading-relaxed">{item.use}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
+    id: "unsecured",
+    heading: "Unsecured and Collateral-Free Loans",
+    blocks: [
+      { p: "An unsecured loan generally does not require the borrower to pledge property or other assets as collateral." },
+      { p: "It may suit eligible businesses that need funds for inventory, operational expenses, marketing, supplier payments or business development." },
+      { p: "Lenders may evaluate:" },
+      {
+        bullets: [
+          "Business turnover and profitability.",
+          "Banking transactions.",
+          "Business vintage.",
+          "Credit score and repayment history.",
+          "Existing loan obligations.",
+          "Financial statements and ITR records.",
+        ],
+      },
+      { p: "Collateral-free finance may also be available through applicable MSME schemes. For eligible Micro and Small Enterprises, banks are subject to RBI's collateral-free lending directions. Under the February 2026 amendment, banks must not accept collateral security for MSE loans up to ₹20 lakh, effective for loans sanctioned or renewed from 1 April 2026, subject to the conditions in those directions." },
+      { p: "Not every facility is automatically collateral-free. Check the eligibility and scheme conditions with the lender." },
+    ],
   },
   {
-    id: "indexia",
-    heading: "Why Indexia Finance for Business Loans?",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-600 leading-relaxed">
-          Indexia Finance is one of the best business loan providers in India — ranked among the
-          top 3 finance companies and top 3 loan service providers in the country.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-          {[
-            ["Top-Rated Provider", "Ranked among India's top 3 loan service providers."],
-            ["Wide Lender Network", "Access to 30+ banks and NBFCs for the best rate."],
-            ["Fast Disbursal", "Funds credited within days of document verification."],
-            ["Expert Guidance", "Dedicated advisor from application to disbursal."],
-          ].map(([title, desc]) => (
-            <div key={title} className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-              <p className="font-semibold text-gray-800 text-sm mb-1">{title}</p>
-              <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
+    id: "secured",
+    heading: "Secured Loans",
+    blocks: [
+      { p: "A secured loan requires the borrower to provide eligible collateral or security, depending on the facility and lender's policies." },
+      { p: "Possible collateral may include:" },
+      {
+        bullets: [
+          "Commercial or residential property.",
+          "Eligible land and buildings.",
+          "Other accepted assets.",
+          "Receivables or other security structures, where permitted.",
+        ],
+      },
+      { p: "The lender evaluates the asset, ownership, valuation and repayment capacity before deciding the terms." },
+    ],
   },
   {
-    id: "best-options",
-    heading: "Best Business Loan Options",
-    content: (
-      <NumberedSteps
-        className="space-y-5"
-        items={[
-          { num: "1", title: "Best Business Loan Provider", desc: "Competitive rates and flexible terms tailored to your business model. From startups to established enterprises — personalised funding solutions with fast approvals." },
-          { num: "2", title: "Best Business Loan", desc: "From small business loans to equipment financing and working capital — options designed to fuel growth at every stage of your business journey." },
-          { num: "3", title: "Best Business Loan Company", desc: "Transparent lending, efficient processes, and expert guidance. These companies are committed to helping businesses thrive with reliable financing." },
-          { num: "4", title: "Best Business Loan Provider Company", desc: "Whether seeking working capital or funds for expansion, partner with providers known for expertise, integrity, and dedication to client success." },
-        ]}
-      />
-    ),
+    id: "working-capital",
+    heading: "Working Capital Loan",
+    blocks: [
+      { p: "A working capital loan helps businesses manage short-term operational requirements and maintain regular business activities." },
+      { p: "It can be used for:" },
+      {
+        bullets: [
+          "Purchasing inventory and raw materials.",
+          "Paying suppliers and vendors.",
+          "Managing receivables and payment cycles.",
+          "Meeting salary and operating expenses.",
+          "Managing seasonal fluctuations in demand.",
+        ],
+      },
+      { p: "Working capital requirements are assessed based on the business cycle, turnover, operational expenses and financial position." },
+    ],
   },
   {
-    id: "conclusion",
-    heading: "Ready to Grow Your Business?",
-    content: (
-      <p className="text-gray-600 leading-relaxed">
-        Whether you are acquiring capital to promote your business or consolidating existing
-        debts, Indexia Finance has the right loan product for you. Explore your options today
-        and take your business to new heights.
-      </p>
-    ),
+    id: "expansion",
+    heading: "Expansion Loan",
+    blocks: [
+      { p: "A business expansion loan may help established businesses finance growth-related activities, including:" },
+      {
+        bullets: [
+          "Opening additional branches.",
+          "Expanding production capacity.",
+          "Purchasing machinery.",
+          "Increasing inventory.",
+          "Entering new markets.",
+          "Upgrading business infrastructure.",
+        ],
+      },
+      { p: "The lender may evaluate projected cash flows, business performance, profitability and the proposed use of funds." },
+    ],
   },
-];
+  {
+    id: "commercial",
+    heading: "Commercial Finance",
+    blocks: [
+      { p: "Commercial finance can support eligible commercial requirements, including infrastructure improvements, equipment purchases, commercial property-related requirements and other business investments." },
+      { p: "The loan structure, collateral requirements and repayment conditions depend on the purpose and lending institution." },
+    ],
+  },
+  {
+    id: "short-term",
+    heading: "Short-Term Loans",
+    blocks: [
+      { p: "Short-term facilities are designed for eligible businesses requiring funds for relatively short repayment periods." },
+      { p: "They may be considered for temporary working capital requirements, inventory purchases, seasonal business expenses or urgent operational needs." },
+      { p: "Before selecting a short-term facility, compare its repayment schedule, interest cost and other charges with the expected cash flow of your business." },
+    ],
+  },
+  {
+    id: "msme",
+    heading: "MSME Loans for Micro, Small and Medium Enterprises",
+    blocks: [
+      { p: "An MSME Loan is a financing facility offered to eligible micro, small and medium enterprises to support their operational, financial and expansion requirements." },
+      { p: "An MSME loan may be used for working capital, machinery, equipment, inventory, business expansion and other eligible business activities." },
+      { p: "MSME financing can be available through different products offered by banks, NBFCs and applicable government-supported schemes." },
+    ],
+  },
+  {
+    id: "msme-eligibility",
+    heading: "MSME Loan Eligibility",
+    blocks: [
+      { p: "The eligibility of an MSME loan application may depend on:" },
+      {
+        bullets: [
+          "Udyam Registration, where applicable.",
+          "Nature of business activity.",
+          "Business vintage and continuity.",
+          "Annual turnover.",
+          "Profitability and financial performance.",
+          "Banking transactions.",
+          "Existing financial liabilities.",
+          "Credit history.",
+          "Proposed loan amount and purpose.",
+        ],
+      },
+      { p: "MSME classification, scheme eligibility and lender-specific credit requirements should be evaluated separately." },
+    ],
+  },
+  {
+    id: "eligibility",
+    heading: "Who Can Apply?",
+    blocks: [
+      { p: "Eligibility varies across banks, NBFCs and financing products. Lenders assess the applicant's business profile and financial position before deciding whether to extend credit." },
+      { p: "Common eligibility considerations include:" },
+      {
+        bullets: [
+          "Applicant's age and legal capacity.",
+          "Business constitution and ownership.",
+          "Business operating history.",
+          "Annual turnover and profitability.",
+          "Banking and cash flow records.",
+          "Income Tax Returns.",
+          "Existing loans and repayment obligations.",
+          "Credit score and repayment history.",
+          "Business purpose and requested loan amount.",
+        ],
+      },
+      { link: { before: "Try our", label: "Eligibility Calculator", to: "/eligibility-calculator/business-loan", after: "to get an indicative view of your borrowing capacity." } },
+      { cta: { label: "Apply Now", note: "Check your eligibility with our team and start your application." } },
+    ],
+  },
+  {
+    id: "small-business",
+    heading: "For Small Businesses",
+    blocks: [
+      { p: "Small business owners can use this facility to help manage everyday operations, purchase inventory, upgrade equipment or finance expansion plans." },
+      { p: "Small businesses may include local shops, service providers, distributors, wholesalers, retailers and other eligible enterprises." },
+      { p: "Lenders may evaluate business turnover, income, banking transactions and financial stability before offering a suitable financing facility." },
+    ],
+  },
+  {
+    id: "traders",
+    heading: "For Traders",
+    blocks: [
+      { p: "Traders, wholesalers and distributors can use this facility to manage inventory purchases, supplier payments and operational cash flow." },
+      { p: "Lenders may evaluate sales and purchase records, GST returns, bank statements, turnover and existing liabilities." },
+    ],
+  },
+  {
+    id: "manufacturers",
+    heading: "For Manufacturers",
+    blocks: [
+      { p: "Manufacturers can use this facility to finance raw materials, machinery, equipment, production capacity and operational requirements." },
+      { p: "Lenders may assess production capacity, business turnover, financial statements, existing machinery and proposed investment." },
+    ],
+  },
+  {
+    id: "self-employed",
+    heading: "For Self-Employed Applicants",
+    blocks: [
+      { p: "Self-employed applicants may be considered based on business income, financial records, professional activity and repayment capacity." },
+      { p: "Self-employed applicants may include:" },
+      {
+        bullets: [
+          "Independent business owners.",
+          "Proprietors.",
+          "Consultants and freelancers operating eligible businesses.",
+          "Professionals.",
+          "Partnership firms.",
+          "Other eligible self-employed entities.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "firms",
+    heading: "Proprietorship and Partnership Firms",
+    blocks: [
+      { p: "Proprietorship firms may be assessed using the proprietor's KYC, business proof, income tax records, banking transactions and business financial statements. The lender may also check the proprietor's credit history and existing commitments." },
+      { p: "Partnership firms may need to provide the partnership deed, firm PAN, financial statements, business registration documents and KYC of the relevant partners. The lender may assess turnover, profitability, partner details, existing obligations and repayment capacity." },
+    ],
+  },
+  {
+    id: "interest-rate",
+    heading: "What Determines the Interest Rate?",
+    blocks: [
+      { p: "The interest rate represents the cost of borrowing funds from a bank or NBFC." },
+      { p: "Interest rates vary depending on the loan type, lender, applicant's credit profile, business financial performance and whether collateral is offered." },
+      { p: "Factors affecting the interest rate:" },
+      {
+        steps: [
+          ["Credit Score", "The credit history of the business and relevant applicants may influence the lender's risk assessment."],
+          ["Business Turnover", "Consistent revenue and healthy business performance may support the credit evaluation."],
+          ["Profitability", "Business earnings and cash flow help lenders assess repayment capacity."],
+          ["Business Vintage", "The operating history of the enterprise may influence eligibility."],
+          ["Existing Liabilities", "Current loans and repayment obligations affect financial assessment."],
+          ["Collateral", "Secured and unsecured facilities may have different pricing structures."],
+          ["Loan Tenure", "The selected repayment period may affect the overall borrowing cost."],
+        ],
+      },
+    ],
+  },
+  {
+    id: "choose",
+    heading: "How to Choose a Financing Facility",
+    blocks: [
+      { p: "Understanding how to choose a financing facility is essential before accepting any financing offer." },
+      { p: "Consider these factors:" },
+      {
+        steps: [
+          ["Identify the Purpose", "Know the actual purpose of borrowing."],
+          ["Estimate the Funds", "Estimate the funds required by your business."],
+          ["Review Cash Flow", "Review your monthly cash flow and repayment capacity."],
+          ["Compare Options", "Compare secured and unsecured financing options."],
+          ["Check Costs", "Evaluate interest rates and processing charges."],
+          ["Check Tenure", "Check the repayment tenure and EMI structure."],
+          ["Review Security", "Review collateral and guarantee requirements."],
+          ["Understand Conditions", "Understand the lender's documentation and approval conditions."],
+          ["Read the Agreement", "Read the loan agreement and Key Facts Statement, where applicable."],
+        ],
+      },
+      { p: "The most suitable financing option is one that addresses your business requirement without placing unnecessary pressure on your cash flow." },
+    ],
+  },
+  documentsSection({
+    id: "requirements",
+    to: "/requireddocument/business-loan",
+    label: "business loan documents",
+    covers: "KYC, income, business registration and financial papers",
+  }),
+  {
+    id: "emi",
+    heading: "EMI Calculator",
+    blocks: [
+      { p: "Before choosing a financing facility, calculate the estimated monthly repayment using an EMI calculator." },
+      { p: "The calculator helps you understand how the loan amount, interest rate and repayment tenure affect your monthly EMI." },
+      { p: "How EMI Is Calculated:" },
+      { p: "The EMI for a reducing-balance loan can be estimated using:" },
+      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
+      { p: "Where:" },
+      {
+        bullets: [
+          "P = Principal loan amount.",
+          "R = Monthly interest rate.",
+          "N = Total number of monthly instalments.",
+        ],
+      },
+      { p: "Example of EMI Calculation:" },
+      { p: "Suppose your business requires a loan of ₹10,00,000." },
+      {
+        bullets: [
+          "Loan Amount: ₹10,00,000.",
+          "Illustrative Annual Interest Rate: 12%.",
+          "Repayment Tenure: 5 years.",
+          "Estimated Monthly EMI: ₹22,244.",
+          "Estimated Total Repayment: ₹13,34,640.",
+          "Estimated Total Interest: ₹3,34,640.",
+        ],
+      },
+      { p: "These figures are illustrative and rounded. Actual repayments depend on the lender's interest calculation method, loan structure, applicable charges and final terms." },
+      { link: { before: "Use the Indexia Finance", label: "EMI Calculator", to: "/emi-calculator", after: "to explore different loan amounts, interest rates and repayment periods before making a borrowing decision." } },
+    ],
+  },
+  {
+    id: "online-apply",
+    heading: "How to Apply Online",
+    blocks: [
+      { p: "If you are planning to apply online, preparing your business and financial details in advance can make the application process easier." },
+      { p: "No online application can guarantee instant approval or disbursement. Processing time depends on the lender." },
+      { p: "With Indexia Finance, the application journey generally involves the following stages." },
+      {
+        steps: [
+          ["Submit Your Business Requirements", "Complete the online application with your personal details, business information, funding requirement and preferred loan amount."],
+          ["Share Your Financial Profile", "Provide relevant information about business turnover, profitability, operating history, existing loans and other financial commitments."],
+          ["Explore Potential Lending Options", "Your profile may be evaluated for potential matching with participating banks and NBFCs based on their lending requirements."],
+          ["Submit Required Documents", "Provide the KYC, business registration, financial statements, bank statements and other documents requested by the relevant lender."],
+          ["Lender Verification and Assessment", "The concerned bank or NBFC independently verifies the submitted information, assesses the credit profile and evaluates repayment capacity."],
+          ["Loan Offer and Approval", "If the application meets the lender's requirements, the lender may issue an offer specifying the sanctioned amount, interest rate, tenure, EMI and applicable charges."],
+          ["Agreement and Disbursement", "After accepting the offer and completing the necessary formalities, the lending institution proceeds with disbursement according to its policies."],
+        ],
+      },
+    ],
+  },
+  {
+    id: "bad-credit",
+    heading: "Can I Apply With Bad Credit?",
+    blocks: [
+      { p: "Businesses with an unfavourable credit history may find it more difficult to obtain financing. However, eligibility depends on the lender, the nature of the credit issue and the overall financial position of the business." },
+      { p: "When exploring bad credit business financing, consider the following:" },
+      {
+        bullets: [
+          "Review your business and personal credit reports.",
+          "Identify overdue payments or outstanding liabilities.",
+          "Check for inaccuracies in credit bureau records.",
+          "Prepare updated financial statements and bank records.",
+          "Demonstrate business cash flow and repayment capacity.",
+          "Explore suitable financing products based on your profile.",
+        ],
+      },
+      { p: "A poor credit score may result in higher borrowing costs, stricter eligibility conditions, a lower sanctioned amount or rejection." },
+      { p: "No lender can be assumed to approve an application simply because it is submitted through an online platform." },
+    ],
+  },
+  {
+    id: "emergency",
+    heading: "Business Funding for Urgent Needs",
+    blocks: [
+      { p: "Emergency financing may help eligible enterprises address unexpected financial requirements that could affect their regular operations." },
+      { p: "These requirements may include:" },
+      {
+        bullets: [
+          "Urgent inventory purchases.",
+          "Unexpected equipment repairs.",
+          "Supplier payment obligations.",
+          "Temporary working capital shortages.",
+          "Unexpected operational expenses.",
+        ],
+      },
+      { p: "Before selecting a facility, evaluate the urgency of the requirement, expected business cash flow and ability to meet repayment obligations." },
+      { p: "Choose a financing option that addresses the immediate need without creating an unsustainable repayment burden." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best business loan near me",
+    blocks: [
+      { p: "Looking for the best business loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
+    ],
+  },
+  {
+    id: "faq",
+    heading: "Frequently Asked Questions",
+    blocks: [{ bullets: faqs }],
+  },
+  {
+    id: "explore",
+    heading: "Explore Financing Options with Indexia Finance",
+    blocks: [
+      { p: "Your business deserves financing decisions based on its actual requirements, financial position and future plans." },
+      { p: "Whether you need working capital, an MSME loan, a small business facility or funds for expansion, Indexia Finance can help you explore potential lending options." },
+      { p: "Apply Online – Start Exploring Your Options Today." },
+      { link: { before: "Start your application or", label: "Check Your Eligibility", to: "/eligibility-calculator/business-loan", after: "today." } },
+      { cta: { label: "Apply Now", note: "Begin your online application today." } },
+    ],
+  },
+  {
+    id: "important",
+    heading: "Important Information",
+    blocks: [
+      { p: "Indexia Finance is a loan facilitation and referral platform, not a bank or NBFC. It helps applicants explore potential financing options through participating lending institutions. Loan approval, sanctioned amount, interest rate, collateral requirements, processing charges and disbursement are determined solely by the concerned bank or NBFC. All applications are subject to lender-specific eligibility criteria, verification, credit assessment and final approval. Applicants should carefully review the applicable Key Facts Statement, fee schedule and loan agreement before accepting any loan offer." },
+    ],
+  },
+]);
 
 const BusinessLoanDetail = () => (
   <ShowDetailLayout
     loanName="Business Loan"
+    heroTitle="Business Loan"
+    heroSubtitle="Explore Business Financing Options for Your Growth"
+    bannerTitle="Find the Right Funding for Your Business"
+    seoTitle="Business Loan in India | MSME & Business Finance"
+    seoDescription="Looking for the best business loan near me? Explore MSME and business financing options, compare interest rates, check eligibility and required documents."
     breadcrumb="Business Loan"
-    bannerTitle="Get Funding To Grow Your Business"
     bannerBg={bannerBg}
     docsHref="/requireddocument/business-loan"
     applySlug="business-loan"
+    seoPath="/business-loan/"
     sections={sections}
+    faqs={faqs}
   />
 );
 

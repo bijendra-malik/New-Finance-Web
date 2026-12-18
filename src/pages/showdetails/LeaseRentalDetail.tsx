@@ -1,110 +1,138 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import type { DetailSection } from "./ShowDetailLayout";
+import { buildSections } from "./seoSections";
 import bannerBg from "../../assets/loan-images/LeaseRental-banner.webp";
-import LeaseRentalImg from "../../assets/personal-loan/leaserental-Details.webp";
-import { NumberedSteps, NumberedList } from "../../components/ui/DetailContent";
 
-const sections: DetailSection[] = [
+const sections = buildSections([
   {
     id: "intro",
-    heading: "What is Lease Rental Discounting (LRD)?",
-    content: (
-      <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-        <div className="flex-1 min-w-0">
-          <p className="text-gray-600 leading-relaxed">
-            Lease Rental Discounting (LRD) provides an alternative avenue to secure finance from
-            banks and lending institutions. This arrangement involves the premises owner (borrower),
-            the tenant (occupying or leasing the premises), and the financial entity. Loan approval
-            is based on fixed rental income over the lease period — with the unique condition that
-            rent is deposited directly with the lender. Indexia Finance specialises in LRD and is
-            your trusted partner.
-          </p>
-        </div>
-        <div className="shrink-0 w-full lg:w-80">
-          <img loading="lazy" decoding="async" src={LeaseRentalImg} alt="Lease Rental Discounting"
-            className="w-full h-72 object-contain grayscale hover:grayscale-0 transition-all duration-500" />
-        </div>
-      </div>
-    ),
+    heading: "Lease Rental Discounting (LRD) in India",
+    blocks: [
+      { p: "Lease Rental Discounting lets a commercial property owner borrow against future rent. Indexia Finance helps property owners explore this financing option through banks and NBFCs. The loan is based on the rent agreement, tenant profile and lease tenure. You keep ownership of the property." },
+      { p: "Banks and NBFCs offer LRD to eligible owners of rented commercial property. The terms depend on the lender's assessment of the lease and the borrower." },
+    ],
+  },
+  {
+    id: "property",
+    heading: "Loan Against Rental Income",
+    blocks: [
+      { p: "A loan against rental income turns future rent into funds today. It is secured by rent from commercial tenants. Lenders assess the lease agreement, tenant quality and rent value before deciding the amount." },
+      { p: "A strong tenant and a long lease can support eligibility. The final terms depend on the lender's policy." },
+    ],
+  },
+  {
+    id: "types",
+    heading: "LRD for Different Commercial Properties",
+    blocks: [
+      { p: "Offices, shops, retail showrooms, malls, warehouses and industrial properties can be considered. A bank branch or ATM lease can also support a loan against bank lease rent, subject to the lender's policy." },
+    ],
+  },
+  {
+    id: "how",
+    heading: "How Does LRD Work?",
+    blocks: [
+      { p: "The lender checks the lease agreement, tenant rating and rent, then sets the loan amount. Rent is paid to the lender until the loan is repaid." },
+      { p: "LRD uses rent income, while a loan against property uses the property value. Choose LRD when your commercial property has a strong lease." },
+      { p: "The lender applies a discount to future rent to fix the loan amount. Our team can help you estimate it." },
+    ],
+  },
+  {
+    id: "terms",
+    heading: "Interest Rate, Fees and Eligibility",
+    blocks: [
+      { p: "Compare interest rates and processing fees from different lenders before you choose. Eligibility depends on lease tenure, tenant profile, rent amount and property type." },
+      {
+        bullets: [
+          ["Documents Required", "Lease agreement and latest rent receipt, property title deeds, and KYC and address proof of the borrower and guarantors."],
+          ["Business Documents", "Business proof, partnership deed or certificate of incorporation, last 3 years financial statements and last 1 year bank statements."],
+          ["Existing Loans", "Sanction letter and repayment schedule of any existing loan."],
+        ],
+      },
+      { link: { before: "See the full", label: "documents checklist", to: "/requireddocument/lease-rental", after: "for LRD." } },
+    ],
   },
   {
     id: "process",
-    heading: "Lease Rent Process — Step by Step",
-    content: (
-      <NumberedList items={[
-        ["Personal Interview & Discussions", "Bank officials engage in discussions to gain a comprehensive understanding of the customer's financial needs."],
-        ["Field Investigation", "The bank's investigation team visits the applicant's business or workplace to gather essential information."],
-        ["Document Verification", "All submitted documents are meticulously verified against originals to establish authenticity."],
-        ["Credit Verification", "The applicant's credit history is checked through agencies like CIBIL."],
-        ["Project Analysis", "Background, technical feasibility, financial viability, and market conditions are assessed."],
-        ["Sanction & Disbursement", "A sanction letter is issued with specified terms upon approval, which the applicant accepts."],
-        ["Processing Charges", "Processing charges are paid as per the bank's specifications to proceed with disbursement."],
-        ["Documentation Procedure", "Includes legal opinions on property documents and valuation reports."],
-        ["Loan Disbursement", "Loan is disbursed after the Legal Department certifies the correctness of all documents."],
-      ]} />
-    ),
+    heading: "Lease Rental Discounting Process",
+    blocks: [
+      {
+        steps: [
+          ["Personal Interview and Discussions", "Bank officials discuss your financial needs and the lease details."],
+          ["Field Investigation", "The bank's team visits the property or workplace to gather facts."],
+          ["Document Verification", "The bank checks all documents against the originals."],
+          ["Credit Verification", "The bank checks your credit history through CIBIL and other agencies."],
+          ["Project Analysis", "The bank reviews the background, technical feasibility, financial viability and market conditions."],
+          ["Sanction and Disbursement", "The bank issues a sanction letter with the terms, which you accept."],
+          ["Processing Charges", "You pay the processing charges as per the bank's rules."],
+          ["Documentation Procedure", "The bank gets a legal opinion on the property papers and a valuation report. You submit the original property documents."],
+          ["Loan Disbursement", "The loan is disbursed after the legal team confirms all documents."],
+        ],
+      },
+    ],
   },
   {
     id: "benefits",
     heading: "Benefits of Lease Rental Discounting",
-    content: (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-1">
-        {[
-          ["Enhanced Liquidity", "Immediate access to funds based on anticipated rental income."],
-          ["Flexible Repayment", "Repayment terms align with the lease period for a manageable commitment."],
-          ["Efficient Financial Planning", "Fixed rental income as the loan basis facilitates structured planning."],
-          ["Streamlined Approval", "Clear rental income assessment leads to quicker disbursal."],
-          ["Property Asset Utilisation", "Unlock the financial potential of real estate without selling."],
-          ["Risk Mitigation", "Backed by tangible rental income — lower risk for lenders and borrowers."],
-          ["Competitive Interest Rates", "Attractive rates make LRD a cost-effective financing option."],
-          ["Business Expansion", "Obtain funds for expansion without straining existing resources."],
-          ["Tax Advantages", "Potential tax benefits on interest paid on LRD loans."],
-          ["Professional Guidance", "Expert advisors from Indexia Finance guide you through every step."],
-        ].map(([title, desc]) => (
-          <div key={title} className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-            <p className="font-semibold text-gray-800 text-sm mb-1">{title}</p>
-            <p className="text-gray-500 text-xs leading-relaxed">{desc}</p>
-          </div>
-        ))}
-      </div>
-    ),
+    blocks: [
+      {
+        bullets: [
+          ["Enhanced Liquidity", "Get funds based on expected rent income for your financial needs."],
+          ["Flexible Repayment Terms", "Repayment terms match the lease period for a manageable commitment."],
+          ["Efficient Financial Planning", "Fixed rent income as the loan base makes planning easier."],
+          ["Streamlined Approval", "Clear rent assessment and property valuation can help speed up disbursal."],
+          ["Use of Property Assets", "Unlock the value of your property without selling it."],
+          ["Lower Risk for the Lender", "The loan is backed by rent income, which may support lender comfort."],
+          ["Competitive Interest Rates", "Compare rates across lenders to find a suitable option."],
+          ["Business Expansion", "Get funds for growth without straining current resources."],
+          ["Tax Advantages", "You may get tax benefits on the interest paid, subject to applicable tax laws."],
+          ["Professional Guidance", "Our team guides you through each step of the process."],
+        ],
+      },
+    ],
   },
   {
-    id: "best-options",
-    heading: "Best Lease Rental Discounting Options",
-    content: (
-      <NumberedSteps
-        className="space-y-5"
-        items={[
-          { num: "1", title: "Best LRD Provider", desc: "Known for competitive rates and tailored solutions — secure financing against future rental income with ease." },
-          { num: "2", title: "Best Lease Rental Discounting", desc: "From property expansion to working capital — flexible terms designed to suit your specific LRD requirements." },
-          { num: "3", title: "Best LRD Company", desc: "Transparent terms and reliable service — committed to a seamless borrowing experience from start to finish." },
-          { num: "4", title: "Best LRD Provider Company", desc: "Whether you're an individual or a corporation, these providers offer comprehensive financial support for your real estate ventures." },
-        ]}
-      />
-    ),
+    id: "banks",
+    heading: "Banks and LRD Finance Providers in India",
+    blocks: [
+      { p: "Public and private banks offer LRD loans. Compare rates and terms before you choose. We help borrowers in Delhi NCR, Mumbai, Bangalore, Gurgaon, Noida and Pune connect with suitable lenders." },
+    ],
   },
   {
-    id: "conclusion",
-    heading: "Secure Financing for Your Real Estate Ventures",
-    content: (
-      <p className="text-gray-600 leading-relaxed">
-        When it comes to Lease Rental Discounting, trust the expertise and reliability of
-        Indexia Finance. Explore your options today and secure financing for your real estate
-        ventures with confidence. Apply now — the right bank will come to your doorstep.
-      </p>
-    ),
+    id: "apply",
+    heading: "Apply for an LRD Loan",
+    blocks: [
+      {
+        steps: [
+          ["Apply Online", "Use our application form with your contact and property details."],
+          ["Share Documents", "Add the lease agreement, rent receipts, property papers and KYC."],
+          ["Review", "Our team checks tenant profile, rent and lease tenure."],
+          ["Compare Offers", "We share offers from banks and NBFCs that fund LRD."],
+          ["Sanction and Disbursal", "Choose an offer, sign the agreement and receive funds in your account."],
+        ],
+      },
+    ],
   },
-];
+  {
+    id: "near-me",
+    heading: "Best lease rental discounting near me",
+    blocks: [
+      { p: "Looking for lease rental discounting options near you? Indexia Finance helps property owners explore LRD options from participating banks and NBFCs. Lenders assess the property, tenant profile and lease terms, along with your financial profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The final decision rests with the lender." },
+    ],
+  },
+]);
 
 const LeaseRentalDetail = () => (
   <ShowDetailLayout
     loanName="Lease Rental Discounting"
+    heroTitle="Lease Rental Discounting (LRD) Loan"
+    heroSubtitle="Raise Funds Against Future Rental Income From Commercial Property"
+    bannerTitle="Turn Your Rental Income Into Financing Opportunities"
+    seoTitle="Lease Rental Discounting (LRD) in India | Loan Options"
+    seoDescription="Explore Lease Rental Discounting (LRD) in India. Understand rental income-based financing, eligibility, property requirements, documents and repayment terms."
     breadcrumb="Lease Rental Discounting"
-    bannerTitle="Unlock Funding From Your Rental Income"
     bannerBg={bannerBg}
     docsHref="/requireddocument/lease-rental"
     applySlug="lease-rental"
+    seoPath="/lease-rental/"
     sections={sections}
   />
 );

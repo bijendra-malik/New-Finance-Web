@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://indexiafinance.com/</loc></url>
-  <url><loc>https://indexiafinance.com/requireddocument</loc></url>
   <url><loc>https://indexiafinance.com/franchise</loc></url>
   <url><loc>https://indexiafinance.com/franchise-login</loc></url>
   <url><loc>https://indexiafinance.com/application-status</loc></url>
@@ -40,24 +39,24 @@
   <url><loc>https://indexiafinance.com/faqs</loc></url>
   <url><loc>https://indexiafinance.com/careers</loc></url>
 
-  <url><loc>https://indexiafinance.com/showdetails/personal-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/business-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/home-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/loanAP-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/balance-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/vehicle-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/credit-card</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/education-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/project-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/commercial-purchase</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/lease-rental</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/working-capital</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/film-funding</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/od-cc-limit</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/loan-against-share</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/npa</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/gold-loan</loc></url>
-  <url><loc>https://indexiafinance.com/showdetails/fdi</loc></url>
+  <url><loc>https://indexiafinance.com/personal-loan</loc></url>
+  <url><loc>https://indexiafinance.com/business-loan</loc></url>
+  <url><loc>https://indexiafinance.com/home-loan</loc></url>
+  <url><loc>https://indexiafinance.com/loan-against-property</loc></url>
+  <url><loc>https://indexiafinance.com/balance-transfer</loc></url>
+  <url><loc>https://indexiafinance.com/vehicle-loan</loc></url>
+  <url><loc>https://indexiafinance.com/credit-card</loc></url>
+  <url><loc>https://indexiafinance.com/education-loan</loc></url>
+  <url><loc>https://indexiafinance.com/project-loan</loc></url>
+  <url><loc>https://indexiafinance.com/commercial-purchase</loc></url>
+  <url><loc>https://indexiafinance.com/lease-rental</loc></url>
+  <url><loc>https://indexiafinance.com/working-capital</loc></url>
+  <url><loc>https://indexiafinance.com/film-loan</loc></url>
+  <url><loc>https://indexiafinance.com/od-cc-limit</loc></url>
+  <url><loc>https://indexiafinance.com/loan-against-shares</loc></url>
+  <url><loc>https://indexiafinance.com/non-performing-assets</loc></url>
+  <url><loc>https://indexiafinance.com/gold-loan</loc></url>
+  <url><loc>https://indexiafinance.com/fdi</loc></url>
 
   <url><loc>https://indexiafinance.com/requireddocument/personal-loan</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/business-loan</loc></url>
@@ -73,7 +72,7 @@
   <url><loc>https://indexiafinance.com/requireddocument/working-capital</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/film-funding</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/od-cc-limit</loc></url>
-  <url><loc>https://indexiafinance.com/requireddocument/loan-against-share</loc></url>
+  <url><loc>https://indexiafinance.com/requireddocument/loan-against-shares</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/npa</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/gold-loan</loc></url>
   <url><loc>https://indexiafinance.com/requireddocument/fdi</loc></url>

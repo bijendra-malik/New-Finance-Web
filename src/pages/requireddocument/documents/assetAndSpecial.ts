@@ -99,7 +99,7 @@ export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
     ],
   },
 
-  "loan-against-share": {
+  "loan-against-shares": {
     loanName: "Loan Against Share",
     breadcrumb: "Loan Against Share · Required Documents",
     bannerBg: loanAgainstPropertyBanner,

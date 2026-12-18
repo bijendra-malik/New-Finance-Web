@@ -1,245 +1,307 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import type { DetailSection } from "./ShowDetailLayout";
-import { BulletGrid, BulletList } from "../../components/ui/DetailContent";
+import { buildSections, documentsSection } from "./seoSections";
 import bannerBg from "../../assets/loan-images/Film-banner.webp";
 
-const sections: DetailSection[] = [
+const faqs: readonly (readonly [string, string])[] = [
+  ["What is a film loan?", "It is debt financing used to meet eligible expenses associated with film production or related activities. The borrower must repay the amount according to the agreed financing terms."],
+  ["How can I get funding in India?", "Prepare a detailed project proposal, production budget, funding plan and supporting documents. You can submit an enquiry to explore potential financing options. Approval depends on the financing provider's assessment."],
+  ["Can I get a loan for film production?", "Film production financing may be available for eligible projects, depending on the lender's policies, producer's background, project budget, repayment arrangements and available security."],
+  ["Who can apply for a film loan?", "Film producers, production companies and other eligible applicants involved in film production may explore financing options. The applicant must meet the requirements of the respective financing provider."],
+  ["Can a first-time filmmaker get film financing?", "A first-time filmmaker may explore funding options, but the absence of a previous production record can affect the assessment. A credible budget, experienced production team, confirmed funding commitments and suitable repayment arrangements may help present the project."],
+  ["What documents are required?", "Common requirements include a project report, production budget, pitch deck, applicant KYC, company documents, financial statements, bank statements and relevant agreements. The exact list varies by financing provider."],
+  ["Can I get finance for a web series?", "Financing may be explored for eligible digital productions and web series, subject to the funding provider's policies and project assessment."],
+  ["What is the difference between film financing and a loan?", "Film financing is a broad term covering different funding methods, including loans, equity investment, producer contribution, pre-sales and distribution advances. A film loan specifically refers to borrowed funds that must be repaid."],
+  ["Can a loan cover post-production expenses?", "Some financing arrangements may support eligible post-production costs, but the permitted end-use depends on the lender and the agreed funding structure."],
+  ["Can I get funding against OTT or distribution rights?", "Where valid agreements and eligible receivables exist, certain financing providers may consider funding against contractual payments. The agreement, counterparty, payment conditions and assignment arrangements are subject to due diligence."],
+  ["How much can I get?", "There is no universal loan amount for film projects. The amount depends on the project budget, promoter contribution, funding already arranged, financial position, repayment capacity and financing provider's assessment."],
+  ["What is the interest rate?", "Interest rates vary according to the financing structure, applicant profile, project risk, security and lender terms. Obtain a written offer to understand the applicable rate and total cost."],
+  ["Do I need collateral?", "Collateral or other security may be required depending on the financing arrangement. Some structures may also consider guarantees, contractual receivables or other acceptable security."],
+  ["Can a production company apply for film project finance?", "An eligible production company may explore film project financing by providing its registration documents, financial information, project budget, funding plan and relevant agreements."],
+  ["Does Indexia Finance provide loans directly?", "Indexia Finance facilitates financing enquiries and helps applicants explore potential options through lending partners. It is not the lender. The respective bank, NBFC or financing provider independently determines eligibility, terms, approval and disbursement."],
+];
+
+const sections = buildSections([
   {
     id: "intro",
-    heading: "What is Film Funding?",
-    content: (
-      <div className="space-y-4">
-        <p className="text-gray-600 leading-relaxed">
-          Film Funding is a financing facility that provides financial support for the development
-          and production of films and other eligible audiovisual projects. It can help producers and
-          production companies meet expenses such as pre-production, production, post-production,
-          marketing, distribution, and other approved project-related requirements.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          Under a Film Funding facility, the lender or financier assesses the proposed project,
-          production budget, business plan, expected revenues, promoter or production company's
-          financial profile, and other relevant factors. Funding may be structured through loans,
-          project finance, or other approved financing arrangements depending on the financier and
-          project structure.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          The sanctioned funding amount, interest rate or financing cost, repayment terms, security
-          requirements, disbursement schedule, project conditions, and other terms depend on the
-          financier's assessment, project viability, applicable policies, and agreed financing
-          structure.
-        </p>
-      </div>
-    ),
+    heading: "Film Loan in India",
+    blocks: [
+      { p: "Planning a film requires more than a creative vision. From pre-production and shooting to editing, marketing and distribution, each stage involves financial commitments. Suitable film financing can help producers and production companies organise these expenses and move their projects forward." },
+      { p: "Indexia Finance helps filmmakers, film producers and production companies explore potential financing options in India. Whether you are planning a feature film, short film, documentary, regional film or web series, you can submit your project details to explore suitable financing possibilities based on your requirements. You can also use this page to explore finance for film production and funding for filmmakers." },
+      { p: "Financing availability, eligibility, loan amount, interest rate, security and repayment terms depend on the lender's assessment and the proposed funding structure." },
+      { cta: { label: "Apply Now", note: "Share your film project details to explore financing options." } },
+    ],
   },
   {
-    id: "features",
-    heading: "Features of Film Funding",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">
-          Film Funding can provide financial support for eligible film and audiovisual projects. Key
-          features may include:
-        </p>
-        <BulletList items={[
-          "Funding support for eligible film production and related project expenses",
-          "Financing may cover approved pre-production, production, and post-production requirements",
-          "Funding may be provided based on the project's estimated budget and financial requirements",
-          "Disbursement may be linked to project milestones or agreed production stages",
-          "Project viability and expected revenue may be considered during the assessment",
-          "Financing terms may vary depending on the project, applicant, and financier",
-          "Security or collateral may be required depending on the financing structure",
-          "Periodic monitoring of project progress and utilisation of funds may be applicable",
-        ]} />
-      </div>
-    ),
+    id: "what-is",
+    heading: "What Is a Film Loan?",
+    blocks: [
+      { p: "It is a form of debt financing used to meet eligible expenses associated with film production or related activities. Depending on the arrangement, financing may support pre-production, production, post-production or other approved project expenses." },
+      { p: "Unlike equity investment, a loan generally has to be repaid according to agreed terms, irrespective of whether the film generates the expected commercial returns." },
+      { p: "Film financing may also involve other arrangements, such as producer contributions, private investment, distribution advances and pre-sale agreements. These are different from conventional loans and may be combined to fund a project. In simple terms, movie financing may include a Movie Production Loan or other approved funding arrangements." },
+    ],
+  },
+  {
+    id: "options",
+    heading: "Film Financing Options in India",
+    blocks: [
+      { p: "Film financing in India can take different forms. The funding structure for a film depends on its budget, production stage, commercial prospects, distribution arrangements and the financial background of the producer." },
+      { p: "Common funding structures include:" },
+      {
+        cards: [
+          ["Film Production Loan", "Funding for approved production costs, crew, equipment, locations and travel."],
+          ["Film Project Finance", "Financing arranged around a specific film project's budget and structure."],
+          ["Gap Financing", "Funding the difference between secured funds and the remaining budget."],
+          ["Bridge Financing", "Short-term funding until an expected payment or committed funding arrives."],
+          ["Distribution Rights Finance", "Funding against eligible receivables from valid distribution or digital rights agreements."],
+          ["Equity Investment", "Investors contribute capital for an ownership interest or agreed share in returns."],
+        ],
+      },
+      { p: "1. Film Production Loan:" },
+      { p: "Film production financing may help eligible producers meet expenses associated with making a film. The funding requirement may cover approved production costs, including crew payments, equipment, locations, sets, travel and other project-related expenses." },
+      { p: "2. Film Project Finance:" },
+      { p: "Film project finance refers to financing arranged around the requirements and financial structure of a specific film project. The assessment may consider the production budget, funding already secured, contracts, distribution arrangements and expected cash flows." },
+      { p: "3. Gap Financing:" },
+      { p: "Gap financing is used to address the difference between the available project funds and the remaining funding requirement. It may be considered when a producer has already secured part of the budget through equity, pre-sales or other commitments." },
+      { p: "4. Bridge Financing:" },
+      { p: "Bridge financing is short-term funding intended to meet a temporary cash-flow requirement until an expected payment or committed funding becomes available. The repayment source and timing need to be clearly established." },
+      { p: "5. Financing Against Distribution or Digital Rights:" },
+      { p: "Where a producer has valid and enforceable agreements with distributors, broadcasters or digital platforms, certain financing arrangements may be explored against eligible receivables or contractual payments. The strength of the counterparty, contract terms and payment conditions can influence the assessment." },
+      { p: "6. Equity Investment:" },
+      { p: "Equity financing involves investors contributing capital in exchange for an ownership interest or an agreed share in the project's returns. Unlike a loan, equity investment does not ordinarily involve fixed loan repayments, although the investor participates in the project's financial outcome under the agreement." },
+    ],
+  },
+  {
+    id: "applicants",
+    heading: "Who Can Apply?",
+    blocks: [
+      { p: "Producers, production companies and filmmakers can explore options based on the lender's or investor's requirements. The following applicants may apply:" },
+      {
+        bullets: [
+          "Established film producers.",
+          "New and independent filmmakers.",
+          "Film production companies.",
+          "Production houses, studios and media and entertainment companies.",
+          "Directors and production partners applying through an eligible business entity.",
+          "Documentary and short-film production teams.",
+          "Regional and feature-film producers.",
+          "Web-series and digital-content production companies.",
+        ],
+      },
+      { p: "An applicant's experience, financial position, project structure and available supporting documents may influence the financing assessment. A first-time filmmaker should not assume that a project will qualify solely because a proposal has been prepared." },
+    ],
+  },
+  {
+    id: "projects",
+    heading: "Which Film Projects May Require Financing?",
+    blocks: [
+      { p: "Film financing requirements can differ according to the type and scale of production. Potential project categories include:" },
+      {
+        bullets: [
+          "Feature films.",
+          "Independent films.",
+          "Short films.",
+          "Documentary films.",
+          "Regional-language films.",
+          "Animation and visual-effects projects.",
+          "Web series and digital productions.",
+          "Film post-production projects.",
+        ],
+      },
+      { p: "The availability of financing for any particular category depends on the funding provider's policies and the project's financial and commercial assessment." },
+    ],
+  },
+  {
+    id: "expenses",
+    heading: "Film Production Expenses That May Require Funding",
+    blocks: [
+      { p: "A film budget should identify the costs associated with each production stage. Depending on the project and financing agreement, expenses may include:" },
+      { p: "Pre-Production:" },
+      {
+        bullets: [
+          "Script development and screenplay.",
+          "Casting and artist agreements.",
+          "Location research and permissions.",
+          "Production planning.",
+          "Budgeting and scheduling.",
+        ],
+      },
+      { p: "Production:" },
+      {
+        bullets: [
+          "Artist and crew payments.",
+          "Camera, lighting and sound equipment.",
+          "Studio and location expenses.",
+          "Sets, costumes and props.",
+          "Travel, accommodation and logistics.",
+          "Production management.",
+        ],
+      },
+      { p: "Post-Production:" },
+      {
+        bullets: [
+          "Video editing.",
+          "Sound design and mixing.",
+          "Dubbing and background music.",
+          "Visual effects and animation.",
+          "Colour grading.",
+          "Final mastering and deliverables.",
+        ],
+      },
+      { p: "Marketing and Distribution:" },
+      {
+        bullets: [
+          "Promotional material.",
+          "Publicity and advertising.",
+          "Distribution-related expenses.",
+          "Other approved release costs.",
+        ],
+      },
+      { p: "Not every lender finances every expense category. Applicants should confirm the permitted use of funds before accepting a financing offer." },
+    ],
   },
   {
     id: "eligibility",
-    heading: "Eligibility for Film Funding",
-    content: (
-      <div className="space-y-4">
-        <div>
-          <p className="text-gray-500 text-sm mb-2">Film Funding may be available to eligible:</p>
-          <BulletGrid items={[
-            "Film Production Companies",
-            "Producers",
-            "Production Houses",
-            "Studios",
-            "Media & Entertainment Companies",
-            "Established Film Production Entities",
-            "Other eligible applicants or project entities",
-          ]} />
-        </div>
-        <div>
-          <p className="text-gray-500 text-sm mb-2">Eligibility may depend on:</p>
-          <BulletGrid items={[
-            "Applicant's business and financial profile",
-            "Experience of the producer or production team",
-            "Viability of the proposed film project",
-            "Estimated project budget",
-            "Funding requirement",
-            "Production plan and timeline",
-            "Expected revenue and commercial prospects",
-            "Existing financial obligations",
-            "Availability of security, where applicable",
-            "Financier's internal policies and assessment criteria",
-          ]} />
-        </div>
-        <p className="text-gray-500 text-sm">
-          The project and applicant must meet the financier's applicable eligibility and credit
-          requirements.
-        </p>
-      </div>
-    ),
+    heading: "Eligibility Criteria",
+    blocks: [
+      { p: "Eligibility is not determined by a single universal formula. Financing providers may assess the applicant, production company, project budget, repayment source and overall financial risk." },
+      { p: "Factors that may be considered include:" },
+      {
+        bullets: [
+          ["Producer's Experience", "Previous film projects, production history and repayment record."],
+          ["Project Budget", "Detailed and realistic cost estimates supported by relevant documentation."],
+          ["Promoter Contribution", "The amount of capital already invested or proposed by the producer."],
+          ["Funding Arrangements", "Existing investor commitments, distribution advances, pre-sales or other confirmed sources of funds."],
+          ["Commercial Arrangements", "Relevant agreements with distributors, broadcasters, digital platforms or other counterparties."],
+          ["Financial Position", "Income, financial statements, existing liabilities and repayment capacity."],
+          ["Security and Guarantees", "Collateral, guarantees or assignment of eligible receivables, where required."],
+          ["Project Documentation", "Agreements, permissions, production schedules and other relevant records."],
+        ],
+      },
+      { p: "Meeting basic documentation requirements does not guarantee approval. The financing provider makes the final decision." },
+      { cta: { label: "Apply Now", note: "Share your project details to start your film financing enquiry." } },
+    ],
   },
+  {
+    id: "costs",
+    heading: "Interest Rates and Charges",
+    blocks: [
+      { p: "Film financing costs vary depending on the funding structure, applicant profile, project risk, security, repayment period and financing provider." },
+      { p: "Before accepting an offer, review:" },
+      {
+        bullets: [
+          "Applicable interest rate.",
+          "Fixed or floating rate structure, where relevant.",
+          "Processing and documentation charges.",
+          "Legal and valuation expenses, if applicable.",
+          "Security or guarantee requirements.",
+          "Repayment schedule.",
+          "Prepayment or foreclosure conditions.",
+          "Default interest and late-payment charges.",
+        ],
+      },
+      { p: "Compare the total financing cost rather than relying only on the advertised interest rate. Obtain the applicable terms in writing before proceeding." },
+    ],
+  },
+  documentsSection({
+    heading: "Documents Required for Film Financing",
+    to: "/requireddocument/film-funding",
+    label: "film financing documents",
+    covers: "KYC, project, production and financial papers",
+  }),
   {
     id: "process",
-    heading: "Application Process for Film Funding",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">The application process generally involves the following steps:</p>
-        <BulletList items={[
-          ["Application Submission", "The applicant provides personal, business, project, financial, and funding-related details"],
-          ["Project Documentation", "The film concept, screenplay, budget, production plan, agreements, and other required documents are submitted"],
-          ["KYC & Business Verification", "The identity, address, business registration, and other relevant details are verified"],
-          ["Project Assessment", "The proposed film, production plan, estimated budget, commercial viability, and expected revenues are evaluated"],
-          ["Financial Assessment", "The applicant's financial statements, banking history, cash flow, existing liabilities, and repayment capacity are assessed"],
-          ["Credit Assessment", "The applicant and project are evaluated based on the applicable credit and risk criteria"],
-          ["Security Assessment", "Where applicable, the proposed collateral, rights, receivables, or other security arrangements are evaluated"],
-          ["Approval", "Based on the assessment, the applicable funding amount, financing cost, repayment terms, disbursement schedule, and other conditions are determined"],
-          ["Documentation & Agreement", "Financing agreements and other required documentation are completed"],
-          ["Disbursement", "Approved funds are released according to the agreed financing structure and applicable project milestones"],
-        ]} />
-      </div>
-    ),
+    heading: "How to Apply for Film Financing Through Indexia Finance",
+    blocks: [
+      { p: "Indexia Finance provides a channel to submit financing enquiries and explore potential options with lending partners. The process may involve the following steps:" },
+      {
+        steps: [
+          ["Submit Your Enquiry", "Share your contact details, applicant information and basic film project requirements."],
+          ["Provide Project Details", "Submit the project budget, production stage, proposed funding requirement and available supporting documents."],
+          ["Initial Review", "The submitted information may be reviewed to understand the project structure and identify potential financing routes."],
+          ["Explore Financing Options", "Where suitable options are available, your enquiry may be shared with relevant banks, NBFCs or other financing partners, subject to applicable consent and requirements."],
+          ["Lender Assessment", "The financing provider independently evaluates the applicant, project, repayment capacity, security and supporting documents."],
+          ["Offer and Disbursement", "Any approval, sanction, agreement and disbursement are handled by the respective financing provider according to its terms and conditions."],
+        ],
+      },
+    ],
   },
   {
-    id: "documents",
-    heading: "Required Documents",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">Applicants may be required to provide the following documents:</p>
-        <BulletList items={[
-          ["Identification Proof", "PAN Card, Aadhaar Card, passport, or other valid identity documents of the applicant, promoters, or authorised representatives"],
-          ["Address Proof", "Utility bills, rental agreement, registered office proof, or other valid address documents"],
-          ["Business Proof", "Certificate of Incorporation, GST certificate, partnership deed, LLP documents, or other applicable business registration documents"],
-          ["Film Project Details", "Film concept, synopsis, screenplay, project profile, production plan, and other relevant project information"],
-          ["Detailed Project Report", "Project budget, production schedule, funding requirement, estimated revenues, and financial projections"],
-          ["Financial Statements", "Balance sheets, profit and loss statements, Income Tax Returns, and other financial records of the production company or applicant"],
-          ["Bank Statements", "Recent bank statements to assess financial transactions, cash flow, and repayment capacity"],
-          ["Production Agreements", "Relevant agreements with producers, directors, actors, distributors, studios, or other parties, where applicable"],
-          ["Rights & Intellectual Property Documents", "Details of ownership or rights relating to the screenplay, story, music, distribution, or other relevant intellectual property"],
-          ["Existing Loan Details", "Details of existing loans, financial obligations, and outstanding liabilities, where applicable"],
-          ["Security / Collateral Documents", "Details and documents relating to any collateral or other security offered for the financing, where applicable"],
-          ["Other Supporting Documents", "Any additional documents required for project evaluation, verification, and credit assessment"],
-        ]} />
-      </div>
-    ),
+    id: "prepare",
+    heading: "Why Prepare Your Film Project Before Applying?",
+    blocks: [
+      { p: "A well-organised project proposal helps present the financial requirements clearly. Before approaching a financing provider, consider preparing:" },
+      {
+        bullets: [
+          "A realistic, itemised production budget.",
+          "A clear funding plan showing promoter contribution and funds already arranged.",
+          "A production timeline with expected payment milestones.",
+          "Details of confirmed distribution or digital agreements.",
+          "Projected cash flows and expected repayment sources.",
+          "Supporting contracts and permissions.",
+          "A contingency plan for delays or cost overruns.",
+        ],
+      },
+      { p: "Avoid relying only on optimistic box-office estimates or unsigned distribution discussions when presenting repayment projections." },
+      { link: { before: "For related funding needs, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
+      { link: { before: "For production cash flow needs, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
+      { link: { before: "For business funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
+    ],
   },
   {
-    id: "benefits",
-    heading: "Benefits of Film Funding",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">Film Funding can provide several benefits to eligible applicants:</p>
-        <BulletList items={[
-          ["Production Support", "Provides financial resources for eligible film production requirements"],
-          ["Project Continuity", "Helps producers manage expenses across different stages of a film project"],
-          ["Working Capital Support", "Can assist with approved production-related cash-flow requirements"],
-          ["Structured Funding", "Financing may be structured according to the project's production schedule and requirements"],
-          ["Growth Opportunities", "Can support production companies in undertaking eligible projects that require significant upfront capital"],
-          ["Financial Flexibility", "Provides an additional source of funding alongside the producer's or company's own resources"],
-          ["Milestone-Based Funding", "Where applicable, staged disbursement can align funding with project progress"],
-        ]} />
-      </div>
-    ),
+    id: "delhi",
+    heading: "Film Financing in Delhi and Across India",
+    blocks: [
+      { p: "Film producers and production companies may explore financing enquiries for projects based in different parts of India. The availability of a suitable financing option depends on the applicant, project documentation, funding structure and participating lender's policies." },
+      { p: "Indexia Finance can receive enquiries from applicants across India and help explore potential financing routes where available." },
+      { p: "Financing can support eligible projects through milestone-based funding, help with project continuity and working capital." },
+    ],
   },
   {
-    id: "technology",
-    heading: "Role of Technology in Film Funding",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-500 text-sm">Technology can simplify and improve the Film Funding process through:</p>
-        <BulletGrid
-          columns={2}
-          items={[
-            "Digital application processing",
-            "Online document submission",
-            "Digital KYC and business verification",
-            "Project and financial data management",
-            "Digital document management",
-            "Financial statement analysis",
-            "Credit risk assessment",
-            "Project progress monitoring",
-            "Digital agreement management",
-            "Funding and disbursement tracking",
-            "Automated alerts and notifications",
-            "Portfolio reporting and analytics",
-          ]}
-        />
-        <p className="text-gray-500 text-sm pt-1">
-          Technology can help financiers evaluate project information more efficiently, improve
-          documentation, and provide better visibility into funding utilisation and project
-          progress.
-        </p>
-      </div>
-    ),
+    id: "explore",
+    heading: "Explore Film Financing Options with Indexia Finance",
+    blocks: [
+      { p: "Have a film project planned and need to understand potential funding options? Submit your enquiry with the project budget, production details and funding requirement." },
+      { p: "Indexia Finance can help you explore potential financing routes based on your submitted information and available partner options. Financing options may include loans, project finance or other arrangements offered by participating lenders." },
+      { p: "Apply Now or discuss your film financing requirement with our team." },
+      { cta: { label: "Apply Now", note: "Submit your film project details to explore financing options." } },
+    ],
   },
   {
-    id: "considerations",
-    heading: "Important Considerations",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-600 leading-relaxed">
-          Before availing Film Funding, applicants should carefully evaluate the project's budget,
-          production schedule, expected revenues, financing costs, repayment obligations, and other
-          applicable terms.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          Film projects can involve commercial, production, and revenue-related uncertainties.
-          Changes in production schedules, project costs, distribution arrangements, or expected
-          revenues may affect the project's financial position and ability to meet repayment
-          obligations.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          Applicants should also understand the applicable security requirements, disbursement
-          conditions, project monitoring requirements, fees, financing costs, and other terms before
-          entering into a financing arrangement.
-        </p>
-      </div>
-    ),
+    id: "near-me",
+    heading: "Best film loan near me",
+    blocks: [
+      { p: "Looking for the best film loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
+    ],
   },
   {
-    id: "conclusion",
-    heading: "Conclusion",
-    content: (
-      <div className="space-y-3">
-        <p className="text-gray-600 leading-relaxed">
-          Film Funding provides eligible producers and production companies with access to financing
-          for approved film and audiovisual projects. It can help support production-related
-          expenses and manage funding requirements across different stages of a project, subject to
-          the agreed financing structure.
-        </p>
-        <p className="text-gray-600 leading-relaxed">
-          The eligible project, funding amount, financing cost, repayment requirements, security,
-          disbursement schedule, and other terms are subject to the financier's policies, applicable
-          regulations, project assessment, and individual credit evaluation. Apply now and let the
-          right bank come to your doorstep.
-        </p>
-      </div>
-    ),
+    id: "faq",
+    heading: "Frequently Asked Questions",
+    blocks: [{ bullets: faqs }],
   },
-];
+  {
+    id: "disclaimer",
+    heading: "Disclaimer",
+    blocks: [
+      { p: "Indexia Finance is a financing facilitation platform and does not independently sanction or disburse loans. It is not a lender. All financing options are subject to availability, lender policies, due diligence, eligibility criteria, documentation and final approval by the respective financing provider. Interest rates, fees, security requirements, repayment terms and funding amounts may vary. Submission of an enquiry does not guarantee financing or loan approval." },
+    ],
+  },
+]);
 
 const FilmLoanDetail = () => (
   <ShowDetailLayout
     loanName="Film Funding"
-    breadcrumb="Film Funding"
-    bannerTitle="Bring Your Next Production To The Screen"
+    heroTitle="Film Financing"
+    heroSubtitle="Explore Film Production Funding Options in India"
+    bannerTitle="Bring Your Film Production Plans to Life"
+    seoTitle="Film Financing in India | Film Production Funding"
+    seoDescription="Explore film financing options in India for producers and filmmakers. Understand funding requirements, eligibility, documents and financing processes."
+    breadcrumb="Film Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/film-funding"
-    applySlug="film-funding"
+    applySlug="film-loan"
+    seoPath="/film-loan/"
     sections={sections}
+    faqs={faqs}
   />
 );
 

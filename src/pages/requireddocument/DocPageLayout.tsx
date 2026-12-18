@@ -69,7 +69,7 @@ const DocPageLayout = ({ loanName, breadcrumb, bannerBg, sections, applySlug }: 
   useSEO({
     title: `Required Documents for ${loanName}`,
     description: `Complete document checklist for a ${loanName.toLowerCase()} application with Indexia Finance — KYC, address proof, income documents and more.`,
-    path: applySlug ? `/requireddocument/${applySlug}` : "/requireddocument",
+    path: `/requireddocument/${applySlug}`,
   });
 
   return (
