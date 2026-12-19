@@ -335,9 +335,18 @@ const sections = buildSections([
     id: "apply",
     heading: "Apply with Indexia Finance",
     blocks: [
+      {
+        toolCards: [
+          {
+            title: "Check Your Eligibility",
+            description: "Use the eligibility calculator to see which loan options may suit your profile.",
+            to: "/eligibility-calculator",
+            icon: "eligibility",
+          },
+        ],
+      },
       { p: "Your financial requirements deserve a borrowing solution that considers your income, repayment capacity and financial goals." },
       { p: "Start by reviewing your eligibility, estimating your EMI and exploring available options through Indexia Finance." },
-      { link: { before: "Start your application or", label: "Check Your Eligibility", to: "/eligibility-calculator", after: "today." } },
       { cta: { label: "Apply Now", note: "Begin your online loan application today." } },
     ],
   },
