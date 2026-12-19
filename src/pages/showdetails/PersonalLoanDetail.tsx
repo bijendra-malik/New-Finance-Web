@@ -181,10 +181,28 @@ const sections = buildSections([
     blocks: [
       { p: "An EMI calculator helps you estimate the monthly instalment and total repayment for a proposed loan." },
       { p: "The calculator uses the loan amount, annual interest rate and repayment tenure." },
-      { p: "For a reducing-balance loan, the formula is:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Here, P is the principal loan amount, R is the monthly interest rate and N is the total number of monthly instalments." },
-      { p: "For example, a loan of ₹5,00,000 at an assumed annual interest rate of 12% for 3 years gives an estimated monthly EMI of ₹16,607, total repayment of ₹5,97,852 and total interest of ₹97,852. These figures are illustrative and rounded." },
+      {
+        formula: {
+          label: "Reducing-balance EMI formula",
+          expr: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]",
+          vars: [
+            ["P", "Principal loan amount"],
+            ["R", "Monthly interest rate"],
+            ["N", "Total number of monthly instalments"],
+          ],
+        },
+      },
+      {
+        statCards: {
+          title: "Example: ₹5,00,000 at 12% for 3 years",
+          items: [
+            { label: "Monthly EMI", value: "₹16,607" },
+            { label: "Total repayment", value: "₹5,97,852" },
+            { label: "Total interest", value: "₹97,852" },
+          ],
+          note: "These figures are illustrative and rounded.",
+        },
+      },
       { p: "Actual EMI and repayment amounts depend on the lender's calculation method, applicable rate and loan terms." },
       { link: { before: "Open our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare different loan amounts, interest rates and tenures." } },
     ],
