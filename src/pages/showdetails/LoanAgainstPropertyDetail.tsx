@@ -31,7 +31,6 @@ const sections = buildSections([
       { p: "Indexia Finance helps individuals, property owners, entrepreneurs and businesses explore potential property-backed financing options through participating banks and NBFCs." },
       { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/loan-against-property", after: "before you apply." } },
       { link: { before: "Estimate repayments with our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare loan amounts and tenures." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility, then start your online application." } },
     ],
   },
   {
