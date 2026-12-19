@@ -132,8 +132,6 @@ const sections = buildSections([
         ],
       },
       { p: "Co-applicants may be considered to improve the overall repayment profile and borrowing eligibility, subject to lender rules and acceptable relationships." },
-      { link: { before: "Try our", label: "Eligibility Calculator", to: "/eligibility-calculator/home-loan", after: "to get an indicative view of your borrowing capacity." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility with our team and start your application." } },
     ],
   },
   {

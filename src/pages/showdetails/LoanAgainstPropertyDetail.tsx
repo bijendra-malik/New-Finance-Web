@@ -146,8 +146,6 @@ const sections = buildSections([
           "Proposed loan amount and tenure.",
         ],
       },
-      { link: { before: "Try our", label: "Eligibility Calculator", to: "/eligibility-calculator/loan-against-property", after: "to get an indicative view of your borrowing capacity." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility with our team and start your application." } },
     ],
   },
   {

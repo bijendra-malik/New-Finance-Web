@@ -125,8 +125,6 @@ const sections = buildSections([
         ],
       },
       { p: "Eligibility criteria differ across lending institutions. Meeting the basic requirements does not guarantee loan approval." },
-      { link: { before: "Try our", label: "Eligibility Calculator", to: "/eligibility-calculator", after: "to get an indicative estimate of your borrowing capacity." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility with our team and start your application." } },
     ],
   },
   {
@@ -210,13 +208,13 @@ const sections = buildSections([
       { p: "With Indexia Finance, applicants can explore the following process:" },
       {
         steps: [
-          ["Submit Your Requirements", "Complete the online application form with your basic personal, employment and loan requirement details."],
-          ["Review Your Profile", "Your income, employment category, existing obligations and other relevant details can help identify potential lending options."],
-          ["Explore Suitable Lenders", "Your application may be evaluated for potential matching with banks or NBFCs based on their lending criteria."],
-          ["Complete Documentation", "Submit the KYC, income, employment and banking documents requested by the relevant lending institution."],
-          ["Lender Verification", "The bank or NBFC independently verifies the information, assesses your credit profile and evaluates your repayment capacity."],
-          ["Loan Approval and Offer", "If your application meets the lender's requirements, the lender may issue a loan offer specifying the sanctioned amount, interest rate, tenure, EMI and applicable charges."],
-          ["Agreement and Disbursement", "After accepting the offer and completing the required formalities, the lender proceeds with disbursement as per its policies."],
+          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your full name, date of birth, PAN, email, mobile number, continent and country. Verify your email and mobile number with the one-time passwords (OTPs) sent to them, complete the security check and click Continue. If your mobile number is already registered with us, the pop-up switches to LogIn automatically."],
+          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number to open the application form. You can resend the OTP if you did not get it."],
+          ["Fill the Application Form", "Enter your loan amount, repayment tenure, employment type, income details, residence details and existing loan details. You can also add your existing banks and loan types."],
+          ["Review Your Details", "Click Proceed to open the Final Review window. Check every detail, edit any section that is not locked, accept the Terms of Use and Privacy Policy and complete the security check. Then click Confirm & Proceed."],
+          ["Enter Your Credit Score", "The application details are saved for 24 hours. Enter your credit score (between 300 and 900) to complete the form. You can enter the score only once, so check it carefully. Do not close the window while we check your eligibility."],
+          ["Check Your Eligibility Result", "After analysis, you see if you are eligible. If you are eligible, our team completes the due-diligence process in 2 to 3 working days. Our team contacts you on your registered mobile number or email. If you are not eligible, the screen tells you when you can apply again."],
+          ["Track Your Application", "Go to My Applications and verify with an OTP sent to your registered mobile number. You can see your live application status, the timeline and the details you submitted. Keep your KYC and income documents ready for verification."],
         ],
       },
     ],
@@ -307,7 +305,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best personal loan near me",
+    heading: "Best Personal Loan Near Me",
     blocks: [
       { p: "Looking for the best personal loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],

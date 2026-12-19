@@ -225,8 +225,6 @@ const sections = buildSections([
           "Business purpose and requested loan amount.",
         ],
       },
-      { link: { before: "Try our", label: "Eligibility Calculator", to: "/eligibility-calculator/business-loan", after: "to get an indicative view of your borrowing capacity." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility with our team and start your application." } },
     ],
   },
   {
