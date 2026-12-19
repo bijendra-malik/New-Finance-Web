@@ -427,7 +427,7 @@ const HomeLoanDetail = () => (
     heroSubtitle="Explore Home Financing Options to Buy or Build Your Property"
     bannerTitle="Take the Next Step Towards Owning Your Home"
     seoTitle="Home Loan in India | Interest Rates & Eligibility"
-    seoDescription="Explore home loans in India with Indexia Finance. Compare interest rates, check eligibility, calculate EMIs and understand the required documents."
+    seoDescription="Affordable best home loan near me in India with low interest rates, easy eligibility, EMI calculator, quick approval and hassle-free online application."
     breadcrumb="Home Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/home-loan"

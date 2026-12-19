@@ -245,7 +245,7 @@ const LoanAgainstPropertyDetail = () => (
     heroSubtitle="Explore Financing Options Against Residential or Commercial Property"
     bannerTitle="Unlock Financing Opportunities With Your Property"
     seoTitle="Loan Against Property in India | LAP Rates & Eligibility"
-    seoDescription="Explore Loan Against Property (LAP) in India. Check eligibility, interest rates, property valuation, loan-to-value (LTV) and required documents."
+    seoDescription="Compare best loan against property near me, residential and commercial property mortgage loans with low interest rates, easy eligibility and quick approval."
     breadcrumb="Loan Against Property"
     bannerBg={bannerBg}
     docsHref="/requireddocument/loan-against-property"

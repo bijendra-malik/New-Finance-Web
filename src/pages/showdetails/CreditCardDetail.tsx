@@ -442,7 +442,7 @@ const CreditCardDetail = () => (
     heroSubtitle="Explore Credit Cards and Apply Online in India"
     bannerTitle="Discover Credit Cards That Match Your Spending Needs"
     seoTitle="Credit Card in India | Apply Online & Explore Benefits"
-    seoDescription="Explore credit cards in India with Indexia Finance. Compare cashback, rewards, travel, lifetime-free, secured and business credit card options."
+    seoDescription="Apply online for the best credit card in India with lifetime free cards, instant approval, easy eligibility, cashback, rewards, high limits and no annual fee."
     breadcrumb="Credit Card"
     bannerBg={bannerBg}
     docsHref="/requireddocument/credit-card"

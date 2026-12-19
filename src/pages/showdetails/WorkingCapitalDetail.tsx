@@ -373,7 +373,7 @@ const WorkingCapitalDetail = () => (
     heroSubtitle="Explore Financing to Manage Your Business Operations and Cash Flow"
     bannerTitle="Keep Your Business Operations Running Smoothly"
     seoTitle="Working Capital Loan in India | MSME Business Finance"
-    seoDescription="Explore working capital loans in India for MSMEs and businesses. Understand CC, OD, invoice discounting, inventory finance, eligibility and documents."
+    seoDescription="Online best working capital loan near me for small businesses, MSMEs, companies, traders, manufacturers, retailers and self-employed business owners."
     breadcrumb="Working Capital Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/working-capital"

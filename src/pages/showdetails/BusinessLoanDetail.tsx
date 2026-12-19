@@ -459,7 +459,7 @@ const BusinessLoanDetail = () => (
     heroSubtitle="Explore Business Financing Options for Your Growth"
     bannerTitle="Find the Right Funding for Your Business"
     seoTitle="Business Loan in India | MSME & Business Finance"
-    seoDescription="Looking for the best business loan near me? Explore MSME and business financing options, compare interest rates, check eligibility and required documents."
+    seoDescription="Unsecured best business loan near me in India with low interest rates, instant online approval, MSME loans, easy eligibility, low EMI and no collateral."
     breadcrumb="Business Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/business-loan"

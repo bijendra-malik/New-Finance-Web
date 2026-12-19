@@ -47,7 +47,7 @@ const sections = buildSections([
     id: "what-is",
     heading: "What Is a Personal Loan?",
     blocks: [
-      { p: "It is an unsecured credit facility offered by banks and Non-Banking Financial Companies (NBFCs). Unlike secured loans, it generally does not require the borrower to provide property, gold or other assets as collateral." },
+      { p: "It is an unsecured credit facility offered by Banks and Non-Banking Financial Companies (NBFCs). Unlike secured loans, it generally does not require the borrower to provide property, gold or other assets as collateral." },
       { p: "The loan can be used to meet various financial requirements, including:" },
       {
         bullets: [
@@ -338,7 +338,7 @@ const PersonalLoanDetail = () => (
     heroSubtitle="Explore Unsecured Personal Loan Options in India"
     bannerTitle="Find Personal Financing Options That Suit Your Needs"
     seoTitle="Personal Loan in India | Interest Rates & Eligibility"
-    seoDescription="Explore personal loans in India with Indexia Finance. Check eligibility, compare interest rates, calculate EMIs and understand required documents."
+    seoDescription="Instant best personal loan near me in India with low interest rates, instant online approval, easy eligibility, EMI calculator and quick online application."
     breadcrumb="Personal Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/personal-loan"

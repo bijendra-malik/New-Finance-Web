@@ -127,7 +127,7 @@ const LeaseRentalDetail = () => (
     heroSubtitle="Raise Funds Against Future Rental Income From Commercial Property"
     bannerTitle="Turn Your Rental Income Into Financing Opportunities"
     seoTitle="Lease Rental Discounting (LRD) in India | Loan Options"
-    seoDescription="Explore Lease Rental Discounting (LRD) in India. Understand rental income-based financing, eligibility, property requirements, documents and repayment terms."
+    seoDescription="Compare best lease rental discounting loan near me for commercial buildings, office spaces, warehouses, industrial properties, retail showrooms and malls."
     breadcrumb="Lease Rental Discounting"
     bannerBg={bannerBg}
     docsHref="/requireddocument/lease-rental"

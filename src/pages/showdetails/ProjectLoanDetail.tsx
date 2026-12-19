@@ -394,7 +394,7 @@ const ProjectLoanDetail = () => (
     heroSubtitle="Explore Project Finance for Business and Infrastructure Development"
     bannerTitle="Find Funding Solutions for Your Next Project"
     seoTitle="Project Loan in India | Project Finance & Funding"
-    seoDescription="Explore project loans and project finance in India for infrastructure, construction, real estate and manufacturing. Check eligibility and funding requirements."
+    seoDescription="Online best project loan near me in India with low interest rates, easy eligibility, project finance, business funding and hassle-free online application."
     breadcrumb="Project Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/project-loan"

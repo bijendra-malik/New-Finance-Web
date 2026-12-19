@@ -462,7 +462,7 @@ const EducationLoanDetail = () => (
     heroSubtitle="Explore Education Financing for Studies in India and Abroad"
     bannerTitle="Make Higher Education More Accessible With the Right Funding"
     seoTitle="Education Loan in India | Study in India & Abroad"
-    seoDescription="Explore education loans for studying in India and abroad. Check eligibility, interest rates, collateral requirements, documents and repayment options."
+    seoDescription="Unsecured best education loan near me in India for higher studies and study abroad with low interest rates, no collateral, easy eligibility and online approval."
     breadcrumb="Education Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/education-loan"

@@ -373,7 +373,7 @@ const GoldLoanDetail = () => (
     heroSubtitle="Explore Loan Options Against Your Gold Jewellery"
     bannerTitle="Access Funds Against Your Gold Assets"
     seoTitle="Gold Loan in India | Interest Rates & Eligibility"
-    seoDescription="Explore gold loans in India with Indexia Finance. Understand gold valuation, per-gram rates, loan-to-value (LTV), eligibility and repayment options."
+    seoDescription="Instant best gold loan near me without income proof or salary slip, with low interest rates, minimal documents, easy eligibility and instant online approval."
     breadcrumb="Gold Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/gold-loan"

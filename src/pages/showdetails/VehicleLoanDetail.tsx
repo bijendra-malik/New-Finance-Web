@@ -500,7 +500,7 @@ const VehicleLoanDetail = () => (
     heroSubtitle="Explore Financing Options for Cars, Bikes and Commercial Vehicles"
     bannerTitle="Find the Right Financing for Your Next Vehicle"
     seoTitle="Vehicle Loan in India | Car, Bike & Commercial Finance"
-    seoDescription="Explore vehicle loans in India for new and used cars, two-wheelers and commercial vehicles. Check eligibility, interest rates, down payment and EMI options."
+    seoDescription="Compare best vehicle loan near me in India with car loans, two-wheeler loans, commercial vehicle loans, truck finance, low interest rates and quick approval."
     breadcrumb="Vehicle Loan"
     bannerBg={bannerBg}
     docsHref="/requireddocument/vehicle-loan"
