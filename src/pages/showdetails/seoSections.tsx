@@ -82,7 +82,7 @@ const renderBlock = (block: SeoBlock): ReactNode => {
         {block.imageCards.map((card) => (
           <div
             key={card.title}
-            className="group overflow-hidden rounded-2xl border border-gray-200 bg-(--brand-yellow-30) shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-navy)/30 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
+            className="group overflow-hidden rounded-2xl border border-gray-200 bg-(--brand-yellow)/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-navy)/30 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
           >
             <div className="aspect-2/1 overflow-hidden bg-gray-100">
               <img
