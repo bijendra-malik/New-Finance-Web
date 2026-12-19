@@ -25,9 +25,22 @@ const sections = buildSections([
       { p: "Looking for a convenient way to manage planned purchases or unexpected financial requirements? A personal loan can help you arrange funds without pledging property or other assets as collateral. Whether you need financial support for medical bills, education, home improvements, travel, weddings or other personal requirements, exploring the right borrowing option is an important first step." },
       { p: "Indexia Finance helps individuals explore suitable personal loan options from banks and NBFCs based on their income, employment profile, credit history and repayment capacity. With our loan assistance service, you can understand available lending options, review applicable terms and receive assistance throughout the application process." },
       { p: "Explore your options and take the first step towards your financial requirements with Indexia Finance." },
-      { link: { before: "Check your borrowing capacity with our", label: "Eligibility Calculator", to: "/eligibility-calculator", after: "before you apply." } },
-      { link: { before: "Estimate your monthly EMI with our", label: "EMI Calculator", to: "/emi-calculator", after: "to plan repayment." } },
-      { cta: { label: "Apply Now", note: "Check your eligibility, then start your online application." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
     ],
   },
   {
