@@ -1,6 +1,12 @@
 import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection } from "./seoSections";
 import bannerBg from "../../assets/loan-images/personal-banner.webp";
+import healthcareImage from "../../assets/personalLoan/healthcare.png";
+import functionsImage from "../../assets/personalLoan/functions.png";
+import educationImage from "../../assets/personalLoan/education.png";
+import householdImage from "../../assets/personalLoan/household.png";
+import travelImage from "../../assets/personalLoan/travel.png";
+import existingDebtsImage from "../../assets/personalLoan/existing-debts.png";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is the minimum salary required to apply?", "The minimum salary requirement varies between banks and NBFCs. Lenders may consider monthly income, employment profile, existing EMIs and credit history while assessing eligibility."],
@@ -50,14 +56,13 @@ const sections = buildSections([
       { p: "It is an unsecured credit facility offered by Banks and Non-Banking Financial Companies (NBFCs). Unlike secured loans, it generally does not require the borrower to provide property, gold or other assets as collateral." },
       { p: "The loan can be used to meet various financial requirements, including:" },
       {
-        bullets: [
-          "Medical emergencies and healthcare expenses.",
-          "Wedding and other family functions.",
-          "Higher education and professional courses.",
-          "Home renovation and household purchases.",
-          "Travel and planned personal expenses.",
-          "Consolidation of eligible existing debts.",
-          "Other urgent financial requirements.",
+        imageCards: [
+          { title: "Medical emergencies and healthcare expenses.", image: healthcareImage },
+          { title: "Wedding and other family functions.", image: functionsImage },
+          { title: "Higher education and professional courses.", image: educationImage },
+          { title: "Home renovation and household purchases.", image: householdImage },
+          { title: "Travel and planned personal expenses.", image: travelImage },
+          { title: "Consolidation of eligible existing debts.", image: existingDebtsImage },
         ],
       },
       { p: "The loan amount, interest rate, repayment tenure and eligibility conditions depend on the respective lender's policies and the applicant's financial profile." },
@@ -70,7 +75,7 @@ const sections = buildSections([
       { p: "Finding a suitable lender can involve comparing multiple financial institutions and understanding different lending requirements. Indexia Finance provides application assistance to help applicants explore available options without having to navigate the entire process alone." },
       { p: "Our services include:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your borrowing requirements.",
           "Reviewing your income and existing financial obligations.",
           "Exploring suitable bank and NBFC lending options.",
