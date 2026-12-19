@@ -7,6 +7,10 @@ import { ApplyModalContext } from "../../context/applyModalContext";
 import { DETAIL_ACCENT as ACCENT } from "../../constants/theme";
 import { buildBreadcrumbSchema, buildFaqSchema, type FaqItem } from "./seoSchema";
 
+const SECTION_PAIRS: readonly (readonly [string, string])[] = [
+  ["salaried", "self-employed"],
+];
+
 // ─────────────────────────────────────────────────────────────────────────────
 export interface DetailSection {
   id: string;
@@ -64,6 +68,29 @@ const ShowDetailLayout = ({
 
   const visible = expanded ? sections : sections.slice(0, previewCount);
   const canToggleSections = sections.length > previewCount;
+
+  const rows: DetailSection[][] = [];
+  for (let index = 0; index < visible.length; index += 1) {
+    const first = visible[index];
+    const second = visible[index + 1];
+
+    if (first && second && SECTION_PAIRS.some(([a, b]) => first.id === a && second.id === b)) {
+      rows.push([first, second]);
+      index += 1;
+    } else {
+      rows.push([first]);
+    }
+  }
+
+  const renderSection = (section: DetailSection) => (
+    <section
+      key={section.id}
+      className="h-full rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_16px_40px_-32px_rgba(6,43,70,0.4)] md:p-8"
+    >
+      <SectionHeading>{section.heading}</SectionHeading>
+      <div>{section.content}</div>
+    </section>
+  );
 
   return (
     <>
@@ -209,45 +236,45 @@ const ShowDetailLayout = ({
 
       {/* CONTENT */}
       <ApplyModalContext.Provider value={() => setIsModalOpen(true)}>
-      <div className="bg-linear-to-b from-sky-50/70 via-white to-white">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-14">
+        <div className="bg-linear-to-b from-sky-50/70 via-white to-white">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-14">
 
-          <div className="space-y-5 md:space-y-6">
-            {visible.map((section) => (
-              <section
-                key={section.id}
-                className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_16px_40px_-32px_rgba(6,43,70,0.4)] md:p-8"
-              >
-                <SectionHeading>{section.heading}</SectionHeading>
-                <div>{section.content}</div>
-              </section>
-            ))}
-          </div>
-
-          {/* Read More / Read Less */}
-          {canToggleSections && (
-            <div className="mt-8 flex justify-center">
-              <button
-                onClick={() => setExpanded((value) => !value)}
-                className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-sm cursor-pointer transition-all duration-200 hover:bg-white hover:shadow-md"
-                style={{ borderColor: "var(--brand-navy-55)", color: ACCENT, background: "#ffffff" }}
-              >
-                {expanded ? "Read Less" : "Read More"}
-                <svg
-                  className="w-4 h-4 transition-transform duration-200"
-                  style={{ transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+            <div className="space-y-5 md:space-y-6">
+              {rows.map((row) =>
+                row.length === 2 ? (
+                  <div key={row[0].id} className="grid gap-5 md:gap-6 lg:grid-cols-2">
+                    {row.map(renderSection)}
+                  </div>
+                ) : (
+                  renderSection(row[0])
+                ),
+              )}
             </div>
-          )}
+
+            {/* Read More / Read Less */}
+            {canToggleSections && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  onClick={() => setExpanded((value) => !value)}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-sm cursor-pointer transition-all duration-200 hover:bg-white hover:shadow-md"
+                  style={{ borderColor: "var(--brand-navy-55)", color: ACCENT, background: "#ffffff" }}
+                >
+                  {expanded ? "Read Less" : "Read More"}
+                  <svg
+                    className="w-4 h-4 transition-transform duration-200"
+                    style={{ transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
       </ApplyModalContext.Provider>
 
       {/* Modal */}
