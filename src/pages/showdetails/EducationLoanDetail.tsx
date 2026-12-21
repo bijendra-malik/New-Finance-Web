@@ -172,15 +172,15 @@ const sections = buildSections([
       { p: "Common eligibility factors include:" },
       {
         bullets: [
-          ["Nationality", "Applicant's citizenship and applicable scheme requirements."],
-          ["Admission", "Confirmed admission to an eligible institution."],
-          ["Course", "Recognition, duration and academic level."],
-          ["Academic Record", "Previous qualifications and performance."],
-          ["Age", "Lender-specific age requirements."],
-          ["Co-Applicant", "Income, credit history and financial stability."],
-          ["Loan Amount", "Total eligible education expenses."],
-          ["Security", "Collateral or guarantee requirements, where applicable."],
-          ["Repayment Capacity", "Financial profile of the co-applicant and other relevant factors."],
+          "Nationality: applicant's citizenship and applicable scheme requirements.",
+          "Admission: confirmed admission to an eligible institution.",
+          "Course: recognition, duration and academic level.",
+          "Academic record: previous qualifications and performance.",
+          "Age: lender-specific age requirements.",
+          "Co-applicant: income, credit history and financial stability.",
+          "Loan amount: total eligible education expenses.",
+          "Security: collateral or guarantee requirements, where applicable.",
+          "Repayment capacity: financial profile of the co-applicant and other relevant factors.",
         ],
       },
       { p: "Eligibility for Studies in India:" },
@@ -380,7 +380,7 @@ const sections = buildSections([
       { p: "Whether you are planning to study in India or abroad, you can share your education financing requirements to explore potentially suitable loan options." },
       { p: "Our application assistance may include:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your course and funding requirements.",
           "Reviewing the estimated education expenses.",
           "Explaining general eligibility conditions.",

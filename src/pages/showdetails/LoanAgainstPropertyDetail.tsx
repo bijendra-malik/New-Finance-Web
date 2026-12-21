@@ -63,7 +63,7 @@ const sections = buildSections([
       { p: "Finding a suitable facility requires understanding both the applicant's financial profile and the property being offered as security. Indexia Finance helps applicants explore potential financing options from participating banks and NBFCs." },
       { p: "Our services include:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your financial and property requirements.",
           "Reviewing indicative loan eligibility.",
           "Exploring residential and commercial property financing options.",

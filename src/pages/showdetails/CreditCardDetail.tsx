@@ -248,14 +248,14 @@ const sections = buildSections([
       { p: "Common eligibility factors include:" },
       {
         bullets: [
-          ["Age", "Minimum and maximum age requirements."],
-          ["Income", "Salary or business income."],
-          ["Employment", "Salaried or self-employed profile."],
-          ["Credit score", "Credit history and repayment behaviour."],
-          ["Existing obligations", "Loans and other card balances."],
-          ["Banking relationship", "Existing account or customer relationship, where relevant."],
-          ["Location", "Issuer's serviceable locations."],
-          ["Documents", "Availability of identity, address and income proof."],
+          "Age: minimum and maximum age requirements.",
+          "Income: salary or business income.",
+          "Employment: salaried or self-employed profile.",
+          "Credit score: credit history and repayment behaviour.",
+          "Existing obligations: loans and other card balances.",
+          "Banking relationship: existing account or customer relationship, where relevant.",
+          "Location: issuer's serviceable locations.",
+          "Documents: availability of identity, address and income proof.",
         ],
       },
       { p: "The issuer may conduct additional credit checks, verification and underwriting before approval. An initial eligibility indication or pre-qualified offer is not final approval." },
@@ -402,7 +402,7 @@ const sections = buildSections([
       { p: "Whether you are a salaried employee, self-employed professional, first-time applicant or business owner, you can share your requirements to explore potentially suitable card options." },
       { p: "Application assistance may include:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your card requirements.",
           "Identifying potentially relevant card categories.",
           "Explaining general eligibility and documentation requirements.",

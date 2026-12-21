@@ -60,7 +60,7 @@ const sections = buildSections([
       { p: "Indexia Finance provides application assistance to help applicants explore potential lending options from participating banks and NBFCs." },
       { p: "Our assistance includes:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your property purchase and financing requirements.",
           "Reviewing your income and existing EMI commitments.",
           "Assessing indicative eligibility.",
@@ -318,7 +318,8 @@ const sections = buildSections([
           ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
           ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
           ["Fill the Application Form", "Enter the loan amount and tenure. Add the property type, age and location, income details, co-applicant, residence and existing loans."],
-          ["Review Your Details", "Tick the Terms of Use and Privacy Policy box and click Proceed. In Final Review, check your details and edit any unlocked section. Complete the security check and click Confirm & Proceed."],
+          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
+          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
           ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
           ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
           ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],

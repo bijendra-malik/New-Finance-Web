@@ -299,15 +299,15 @@ const sections = buildSections([
       { p: "Common eligibility factors include:" },
       {
         bullets: [
-          ["Age", "Applicant's age and age at loan maturity."],
-          ["Income", "Monthly salary or business income."],
-          ["Employment", "Job stability or business continuity."],
-          ["Credit History", "Credit score and repayment behaviour."],
-          ["Existing EMIs", "Current financial obligations."],
-          ["Vehicle Value", "Purchase price and lender valuation."],
-          ["Down Payment", "Applicant's contribution towards the purchase."],
-          ["Loan Tenure", "Requested repayment period."],
-          ["Documentation", "Availability of required records."],
+          "Age: applicant's age and age at loan maturity.",
+          "Income: monthly salary or business income.",
+          "Employment: job stability or business continuity.",
+          "Credit history: credit score and repayment behaviour.",
+          "Existing EMIs: current financial obligations.",
+          "Vehicle value: purchase price and lender valuation.",
+          "Down payment: applicant's contribution towards the purchase.",
+          "Loan tenure: requested repayment period.",
+          "Documentation: availability of required records.",
         ],
       },
       { p: "For new vehicles:" },
@@ -429,7 +429,7 @@ const sections = buildSections([
       { p: "Whether you need a new or used car, a two-wheeler or a commercial vehicle, you can share your requirements to explore potentially suitable options." },
       { p: "Our services include:" },
       {
-        bullets: [
+        serviceCards: [
           "Understanding your vehicle financing requirement.",
           "Collecting basic applicant and vehicle details.",
           "Assisting with application documentation.",
