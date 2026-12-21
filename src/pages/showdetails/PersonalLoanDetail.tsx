@@ -132,7 +132,17 @@ const sections = buildSections([
     heading: "For Salaried Employees",
     blocks: [
       { p: "This option is for eligible salaried individuals, including employees of private companies, government departments, public-sector organisations and other recognised employers." },
-      { p: "Lenders may evaluate monthly take-home salary, employer profile, employment continuity, salary account transactions, existing EMIs and credit history." },
+      { p: "Lenders may evaluate:" },
+      {
+        bullets: [
+          "Monthly take-home salary.",
+          "Employer profile.",
+          "Employment continuity.",
+          "Salary account transactions.",
+          "Existing EMIs.",
+          "Credit history.",
+        ],
+      },
       { p: "Government employment does not guarantee approval or a lower rate. Applicants with lower incomes may get a smaller loan amount or may not meet some lenders' minimum income rules. Check your repayment capacity before applying." },
     ],
   },
