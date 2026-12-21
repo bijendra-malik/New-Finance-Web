@@ -174,7 +174,6 @@ const sections = buildSections([
       { p: "Eligible Gold Value = Net Gold Weight × Reference Gold Price per Gram for the Applicable Purity." },
       { p: "Indicative Loan Amount = Eligible Gold Value × Applicable LTV Ratio." },
       { link: { before: "Use our", label: "EMI Calculator", to: "/emi-calculator", after: "to estimate monthly repayments." } },
-      { link: { before: "For general eligibility guidance, use our", label: "Eligibility Calculator", to: "/eligibility-calculator/gold-loan", after: "page." } },
     ],
   },
   {
@@ -341,7 +340,6 @@ const sections = buildSections([
       { link: { before: "For business funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
       { link: { before: "For operational business finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
       { link: { before: "For property-backed finance, see our", label: "Loan Against Property", to: "/loan-against-property", after: "page." } },
-      { link: { before: "For general eligibility guidance, use our", label: "eligibility calculator", to: "/eligibility-calculator/gold-loan", after: "page." } },
     ],
   },
   {

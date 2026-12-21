@@ -184,7 +184,6 @@ const sections = buildSections([
     heading: "Education Loan Eligibility",
     blocks: [
       { p: "Education loan eligibility varies depending on the bank or NBFC, course, institution, loan amount and whether the student plans to study in India or abroad." },
-      { p: "Common eligibility factors include:" },
       {
         bullets: [
           "Nationality: applicant's citizenship and applicable scheme requirements.",

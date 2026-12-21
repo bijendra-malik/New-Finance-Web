@@ -172,7 +172,6 @@ const sections = buildSections([
           "Proposed repayment tenure.",
         ],
       },
-      { link: { before: "Use the Indexia Finance", label: "eligibility calculator", to: "/eligibility-calculator", after: "to get an indicative understanding of your borrowing capacity." } },
       { p: "Important: Calculator results are estimates and should not be treated as a loan sanction or final eligibility confirmation. The lending institution makes the final decision." },
     ],
   },
@@ -305,16 +304,6 @@ const sections = buildSections([
     id: "apply",
     heading: "Apply with Indexia Finance",
     blocks: [
-      {
-        toolCards: [
-          {
-            title: "Check Your Eligibility",
-            description: "Use the eligibility calculator to see which loan options may suit your profile.",
-            to: "/eligibility-calculator",
-            icon: "eligibility",
-          },
-        ],
-      },
       { p: "Your financial requirements deserve a borrowing solution that considers your income, repayment capacity and financial goals." },
       { p: "Start by reviewing your eligibility, estimating your EMI and exploring available options through Indexia Finance." },
       { cta: { label: "Apply Now", note: "Begin your online loan application today." } },

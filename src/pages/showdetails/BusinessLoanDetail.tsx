@@ -417,7 +417,6 @@ const sections = buildSections([
       { p: "Your business deserves financing decisions based on its actual requirements, financial position and future plans." },
       { p: "Whether you need working capital, an MSME loan, a small business facility or funds for expansion, Indexia Finance can help you explore potential lending options." },
       { p: "Apply Online – Start Exploring Your Options Today." },
-      { link: { before: "Start your application or", label: "Check Your Eligibility", to: "/eligibility-calculator/business-loan", after: "today." } },
       { cta: { label: "Apply Now", note: "Begin your online application today." } },
     ],
   },

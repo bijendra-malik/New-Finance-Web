@@ -217,8 +217,6 @@ const sections = buildSections([
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Working capital loan eligibility depends on the business's operating performance, financial position, credit history and actual funding requirements." },
-      { p: "Banks and NBFCs generally evaluate:" },
-      { p: "Business Eligibility:" },
       {
         bullets: [
           "Proprietorship firms.",

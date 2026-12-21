@@ -137,8 +137,6 @@ const sections = buildSections([
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Commercial property loan eligibility depends on the applicant's financial position, property details and lender-specific requirements." },
-      { p: "Applicant Eligibility:" },
-      { p: "Depending on the lender's product policy, applicants may include:" },
       {
         bullets: [
           "Salaried individuals.",

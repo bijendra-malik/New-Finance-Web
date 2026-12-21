@@ -38,12 +38,6 @@ const sections = buildSections([
       {
         toolCards: [
           {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator",
-            icon: "eligibility",
-          },
-          {
             title: "EMI Calculator",
             description: "Estimate monthly repayments and plan a comfortable tenure.",
             to: "/emi-calculator",

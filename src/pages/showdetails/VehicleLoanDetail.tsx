@@ -419,14 +419,6 @@ const sections = buildSections([
     heading: "Vehicle Financing in India",
     blocks: [
       { p: "Vehicle financing options are available through banks and NBFCs across different parts of India, subject to lender presence, product availability and applicant eligibility." },
-      { p: "Indexia Finance helps applicants explore financing options across supported locations." },
-      { p: "When comparing lenders, share your location and vehicle requirements through our online enquiry form to explore relevant options." },
-    ],
-  },
-  {
-    id: "delhi",
-    heading: "Vehicle Finance in Delhi",
-    blocks: [
       { p: "Individuals and businesses in Delhi may explore financing options for new cars, used cars, two-wheelers and eligible commercial vehicles." },
       { p: "Indexia Finance assists applicants in connecting with potential lender options based on their financial profile and vehicle requirements." },
       { link: { before: "Also see our", label: "Loan Against Property", to: "/loan-against-property", after: "page if you want to use property as security." } },
