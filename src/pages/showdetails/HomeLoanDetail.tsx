@@ -152,14 +152,14 @@ const sections = buildSections([
     id: "salaried",
     heading: "For Salaried Employees",
     blocks: [
-      { p: "For eligible salaried individuals with regular income from private organisations, government departments and other recognised employers." },
+      { p: "For salaried individuals with regular income from private or government employers." },
       { p: "Lenders may evaluate:" },
       {
         bullets: [
-          "Monthly take-home salary and employment continuity.",
-          "Employer profile and salary account activity.",
+          "Take-home salary and job stability.",
+          "Employer profile and salary account.",
           "Existing EMIs and credit history.",
-          "Property value and proposed loan amount.",
+          "Property value and loan amount.",
         ],
       },
       { p: "Consistent income and manageable obligations may help." },
@@ -179,7 +179,7 @@ const sections = buildSections([
           "Credit history and repayment record.",
         ],
       },
-      { p: "Additional documents may be requested based on your profile." },
+      { p: "Additional documents may be requested." },
     ],
   },
   {
