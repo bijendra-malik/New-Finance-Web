@@ -31,6 +31,22 @@ const sections = buildSections([
       { p: "Need funds but don't want to sell your existing share investments? A loan against shares (LAS) allows eligible investors to borrow money by pledging approved shares as collateral with a bank or Non-Banking Financial Company (NBFC)." },
       { p: "Instead of liquidating your investment portfolio, you may be able to access funds against its eligible value while continuing to hold the underlying investments, subject to the lender's terms and the rights attached to pledged securities." },
       { p: "Indexia Finance helps individuals, investors, promoters and eligible business owners explore loans against shares and other securities-backed financing options through participating lending partners." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/loan-against-shares",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Explore Funding Options", note: "Submit an enquiry to explore securities-backed financing options." } },
     ],
   },

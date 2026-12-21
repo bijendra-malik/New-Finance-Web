@@ -35,6 +35,22 @@ const sections = buildSections([
       { p: "Planning to purchase a new car, a pre-owned vehicle, a two-wheeler or a commercial vehicle for your business? A suitable loan can help you finance the purchase while spreading the cost across manageable monthly instalments." },
       { p: "Indexia Finance helps individuals, professionals and businesses explore vehicle financing options from banks and NBFCs. Whether you need a new car, a used vehicle, a two-wheeler or a commercial vehicle, you can submit your requirements and explore potentially suitable options." },
       { p: "Compare applicable interest rates, repayment tenures, eligibility conditions and other charges before choosing a loan." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/vehicle-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Online", note: "Share your vehicle requirement to explore available options." } },
     ],
   },

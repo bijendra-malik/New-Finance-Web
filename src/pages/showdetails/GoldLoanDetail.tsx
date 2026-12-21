@@ -28,6 +28,22 @@ const sections = buildSections([
       { p: "A gold loan allows you to access funds by pledging eligible gold jewellery, ornaments or coins as collateral with a bank or Non-Banking Financial Company (NBFC). The loan amount is determined by factors such as gold purity, net gold weight, prevailing reference prices, applicable Loan-to-Value (LTV) limits and the lender's assessment." },
       { p: "Indexia Finance helps individuals, salaried professionals, self-employed applicants and business owners explore loan options from lending partners. Submit an enquiry to understand the available financing options, eligibility requirements and repayment terms." },
       { p: "You can use the Apply Online option on this page to start your enquiry. Final eligibility, loan amount, interest rate and approval are decided by the bank or NBFC." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/gold-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Online", note: "Submit an enquiry to explore loan options with lending partners." } },
     ],
   },

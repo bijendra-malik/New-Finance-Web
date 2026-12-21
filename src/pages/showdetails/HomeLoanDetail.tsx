@@ -26,8 +26,22 @@ const sections = buildSections([
       { p: "Indexia Finance helps individuals explore suitable options through participating banks and NBFCs. From understanding your borrowing eligibility to reviewing available interest rates and completing documentation, our team provides assistance throughout the application journey." },
       { p: "Whether you are a salaried employee, self-employed professional or first-time homebuyer, explore home financing options that align with your income, property requirements and repayment capacity." },
       { p: "Start exploring your options with Indexia Finance." },
-      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/home-loan", after: "before you apply." } },
-      { link: { before: "Estimate repayments with our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare loan amounts and tenures." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/home-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
     ],
   },
   {

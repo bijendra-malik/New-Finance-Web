@@ -29,8 +29,22 @@ const sections = buildSections([
       { p: "Your property can be more than a valuable asset. It can also help you access funds for important personal and business requirements. A loan against property (LAP) allows eligible property owners to borrow money by offering their residential or commercial property as security to a bank or NBFC." },
       { p: "Whether you need funds for business expansion, working capital, education, medical expenses or other financial requirements, this facility can provide access to financing based on your property's eligible value and repayment capacity." },
       { p: "Indexia Finance helps individuals, property owners, entrepreneurs and businesses explore potential property-backed financing options through participating banks and NBFCs." },
-      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/loan-against-property", after: "before you apply." } },
-      { link: { before: "Estimate repayments with our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare loan amounts and tenures." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/loan-against-property",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
     ],
   },
   {

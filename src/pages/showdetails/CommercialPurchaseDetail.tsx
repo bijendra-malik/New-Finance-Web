@@ -29,7 +29,22 @@ const sections = buildSections([
       { p: "Whether you are planning to establish a new business location, expand your existing operations or acquire commercial real estate, choosing an appropriate financing option is an important part of the purchase process." },
       { p: "Indexia Finance facilitates commercial property purchase loan enquiries by connecting applicants with potential banks and NBFCs. Explore commercial property loan options in India based on your property, financial profile and funding requirements." },
       { p: "Loan eligibility, interest rates, loan amount, tenure and approval are determined by the respective lending institution." },
-      { link: { before: "Check indicative eligibility with our", label: "Commercial Purchase Eligibility Calculator", to: "/eligibility-calculator/commercial-purchase", after: "before you apply." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/commercial-purchase",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Now", note: "Share your property details to explore financing options." } },
     ],
   },

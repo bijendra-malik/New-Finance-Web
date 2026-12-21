@@ -28,6 +28,22 @@ const sections = buildSections([
       { p: "Planning a film requires more than a creative vision. From pre-production and shooting to editing, marketing and distribution, each stage involves financial commitments. Suitable film financing can help producers and production companies organise these expenses and move their projects forward." },
       { p: "Indexia Finance helps filmmakers, film producers and production companies explore potential financing options in India. Whether you are planning a feature film, short film, documentary, regional film or web series, you can submit your project details to explore suitable financing possibilities based on your requirements. You can also use this page to explore finance for film production and funding for filmmakers." },
       { p: "Financing availability, eligibility, loan amount, interest rate, security and repayment terms depend on the lender's assessment and the proposed funding structure." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Now", note: "Share your film project details to explore financing options." } },
     ],
   },

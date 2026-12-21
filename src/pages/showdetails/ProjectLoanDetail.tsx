@@ -28,6 +28,22 @@ const sections = buildSections([
       { p: "Planning a new project or expanding an existing business requires careful financial planning and access to suitable funding. Whether you are developing a real estate project, setting up a manufacturing unit, constructing commercial infrastructure or expanding industrial operations, the right financing structure can help meet your capital requirements." },
       { p: "Indexia Finance assists businesses, companies, MSMEs, developers and project promoters in exploring project finance options from banks and Non-Banking Financial Companies (NBFCs)." },
       { p: "From understanding your funding requirements to facilitating connections with potential lending partners, we help you navigate the application process. Financing availability, eligibility, interest rates, security requirements and final approval depend on the lender's assessment of the project and applicant." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/project-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Now", note: "Share your project details to explore funding options." } },
     ],
   },
@@ -337,8 +353,8 @@ const sections = buildSections([
       { p: "Our services include loan syndication support, bank collaboration and financial modelling assistance. We help you compare offers from banks and NBFCs." },
       { p: "Our team also helps with foreign currency financing enquiries for eligible large projects, in-house project analysis and documentation support. If you are looking for project finance help, our team can assist." },
       { p: "Our assistance may include:" },
+      {
         serviceCards: [
-        bullets: [
           "Understanding the project's funding requirements.",
           "Identifying potential financing categories.",
           "Facilitating communication with lending institutions.",

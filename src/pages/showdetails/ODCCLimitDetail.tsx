@@ -31,6 +31,22 @@ const sections = buildSections([
       { p: "Businesses often need funds to manage inventory, pay suppliers, meet operating expenses and handle delays in customer payments. An OD / CC Limit can provide access to working capital within a limit sanctioned by a bank or eligible lending institution." },
       { p: "Indexia Finance helps businesses, traders, manufacturers, MSMEs and other eligible applicants explore OD and CC limit options through participating lending partners. Businesses can use these facilities to manage short-term cash-flow needs." },
       { p: "Explore available facilities, understand eligibility requirements and compare financing terms before choosing a suitable working-capital arrangement." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/od-cc-limit",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Explore OD Limit Options", note: "Share your business requirement to explore OD and CC facilities." } },
     ],
   },

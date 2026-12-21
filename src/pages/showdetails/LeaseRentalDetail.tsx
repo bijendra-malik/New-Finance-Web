@@ -9,6 +9,22 @@ const sections = buildSections([
     blocks: [
       { p: "Lease Rental Discounting lets a commercial property owner borrow against future rent. Indexia Finance helps property owners explore this financing option through banks and NBFCs. The loan is based on the rent agreement, tenant profile and lease tenure. You keep ownership of the property." },
       { p: "Banks and NBFCs offer LRD to eligible owners of rented commercial property. The terms depend on the lender's assessment of the lease and the borrower." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/lease-rental-discounting",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
     ],
   },
   {

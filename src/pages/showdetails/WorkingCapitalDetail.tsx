@@ -33,6 +33,22 @@ const sections = buildSections([
       { p: "Every business needs sufficient funds to manage its day-to-day operations. From purchasing raw materials and maintaining inventory to paying suppliers, managing salaries and meeting operational expenses, funding plays an important role in keeping a business running smoothly." },
       { p: "A working capital loan helps businesses manage short-term financial requirements arising from their operating cycle. Whether you operate a small business, manufacturing unit, trading firm, wholesale business or established company, suitable finance can help address temporary cash flow gaps and support business continuity. A working capital facility can bridge the gap between sales and payments." },
       { p: "Indexia Finance facilitates loan enquiries by connecting businesses with potential banks and Non-Banking Financial Companies (NBFCs). Explore financing options based on your business profile, funding requirement and lender eligibility criteria." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/working-capital",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Now", note: "Share your business details to explore funding options." } },
     ],
   },

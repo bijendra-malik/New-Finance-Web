@@ -29,8 +29,22 @@ const sections = buildSections([
       { p: "Indexia Finance helps business owners, entrepreneurs, traders, manufacturers and self-employed individuals explore potential financing options from participating banks and NBFCs." },
       { p: "From MSME finance to working capital and expansion funding, our platform helps you understand available lending options based on your business profile, financial records and funding requirements." },
       { p: "Looking for business funding in India? Start by exploring your eligibility and understanding the financing options available for your business." },
-      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/business-loan", after: "before you apply." } },
-      { link: { before: "Estimate repayments with our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare loan amounts and tenures." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/business-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
     ],
   },
   {

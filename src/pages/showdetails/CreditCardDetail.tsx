@@ -35,6 +35,22 @@ const sections = buildSections([
       { p: "Looking for a credit card for everyday purchases, shopping, travel, fuel expenses or business payments? The right card can help you manage eligible purchases, access issuer-provided benefits and build a credit history through responsible usage." },
       { p: "Indexia Finance helps individuals and business owners explore card options offered by banks and financial institutions. Whether you are applying for your first card or looking for a card with cashback, reward points, travel benefits or business-related features, you can share your requirements and explore potentially suitable options." },
       { p: "Our online card application process is simple. Share your requirements and compare the cards available for your profile. Check eligibility criteria, joining fees, annual charges, interest rates, reward conditions and other applicable terms before choosing a card." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply for a Card Online", note: "Share your card requirements to explore suitable options." } },
     ],
   },

@@ -37,6 +37,22 @@ const sections = buildSections([
       { p: "Planning to pursue higher education in India or overseas? A loan can help finance tuition fees, accommodation, academic expenses and other eligible costs associated with your studies." },
       { p: "Indexia Finance helps students and families explore education financing options from banks and NBFCs. Whether you are planning an MBA, MS, engineering, medical or other professional course, you can submit your requirements and explore potentially suitable loan options." },
       { p: "From domestic education financing to overseas education loans for destinations such as the USA, UK, Canada and Australia, explore available options based on your course, institution, financial profile and lender requirements." },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator/education-loan",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Online for a loan", note: "Share your course and funding details to explore options." } },
     ],
   },
