@@ -70,17 +70,17 @@ const sections = buildSections([
     id: "process",
     heading: "Lease Rental Discounting Process",
     blocks: [
+      { p: "Here is how the online application works on Indexia Finance:" },
       {
         steps: [
-          ["Personal Interview and Discussions", "Bank officials discuss your financial needs and the lease details."],
-          ["Field Investigation", "The bank's team visits the property or workplace to gather facts."],
-          ["Document Verification", "The bank checks all documents against the originals."],
-          ["Credit Verification", "The bank checks your credit history through CIBIL and other agencies."],
-          ["Project Analysis", "The bank reviews the background, technical feasibility, financial viability and market conditions."],
-          ["Sanction and Disbursement", "The bank issues a sanction letter with the terms, which you accept."],
-          ["Processing Charges", "You pay the processing charges as per the bank's rules."],
-          ["Documentation Procedure", "The bank gets a legal opinion on the property papers and a valuation report. You submit the original property documents."],
-          ["Loan Disbursement", "The loan is disbursed after the legal team confirms all documents."],
+          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
+          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
+          ["Fill the Application Form", "Enter the loan amount, tenure, monthly lease income, total lease amount, lease property duration, market value, age and location. Add income details, existing loans, personal details and residence details."],
+          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
+          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
+          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
+          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
+          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
         ],
       },
     ],
@@ -118,11 +118,11 @@ const sections = buildSections([
     blocks: [
       {
         steps: [
-          ["Apply Online", "Use our application form with your contact and property details."],
-          ["Share Documents", "Add the lease agreement, rent receipts, property papers and KYC."],
-          ["Review", "Our team checks tenant profile, rent and lease tenure."],
-          ["Compare Offers", "We share offers from banks and NBFCs that fund LRD."],
-          ["Sanction and Disbursal", "Choose an offer, sign the agreement and receive funds in your account."],
+          ["Apply Online", "Click Apply Now, register or log in, and fill the LRD application form with the loan amount, tenure and lease details."],
+          ["Check Final Review", "Tick the Terms of Use and Privacy Policy box and click Proceed. In the Final Review window, check your details, edit any unlocked section, complete the security check and click Confirm & Proceed."],
+          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
+          ["Share Documents", "After you submit your application, share the lease agreement, rent receipts, property papers and KYC when our team contacts you."],
+          ["Compare Offers and Receive Funds", "We share offers from banks and NBFCs that fund LRD. Choose an offer, sign the agreement and receive funds in your account."],
         ],
       },
     ],

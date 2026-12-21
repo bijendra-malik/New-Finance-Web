@@ -280,18 +280,20 @@ const sections = buildSections([
     id: "process",
     heading: "Online Gold Loan Application Process",
     blocks: [
-      { p: "You can begin exploring gold loan options online through Indexia Finance. The online application process is simple:" },
+      { p: "Here is how the online application works on Indexia Finance:" },
       {
         steps: [
-          ["Submit an Enquiry", "Provide your basic contact details and financing requirement."],
-          ["Discuss Available Options", "Explore suitable loan products from participating lending partners."],
-          ["Complete Lender Requirements", "Submit the KYC and other documents requested by the selected lender."],
-          ["Gold Valuation", "The lender assesses the jewellery's purity, gross weight, net gold weight and eligible value."],
-          ["Review the Offer", "Check the loan amount, interest rate, charges, tenure and repayment conditions."],
-          ["Lender Decision and Disbursement", "The lender completes its assessment and, if approved, proceeds with the loan documentation and disbursement."],
+          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
+          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
+          ["Fill the Application Form", "Enter the loan amount, tenure, gold loan type, gold karat, gold weight and approximate gold market value. For jewellery, add the gold, stone and other material weights. Then add income details, existing loans, personal details and residence details."],
+          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
+          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
+          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
+          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
+          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
         ],
       },
-      { p: "Submitting an online enquiry does not constitute loan approval. Fast approval is not guaranteed. Final approval and disbursement are subject to the lender's policies and verification." },
+      { p: "Submitting an online application does not guarantee loan approval. Fast approval is not guaranteed. Final approval and disbursement are subject to the lender's policies and verification." },
     ],
   },
   {
