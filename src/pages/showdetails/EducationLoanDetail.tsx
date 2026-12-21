@@ -399,10 +399,6 @@ const sections = buildSections([
         ],
       },
       { p: "The most suitable loan depends on the student's requirements, the total cost of education and the lender's terms." },
-      { link: { before: "For other funding needs, see our", label: "Personal Loan", to: "/personal-loan", after: ", " } },
-      { link: { before: "", label: "Home Loan", to: "/home-loan", after: ", " } },
-      { link: { before: "", label: "Loan Against Property", to: "/loan-against-property", after: "or " } },
-      { link: { before: "", label: "Credit Card", to: "/credit-card", after: "pages." } },
     ],
   },
   {

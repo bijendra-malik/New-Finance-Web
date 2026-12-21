@@ -275,7 +275,6 @@ const sections = buildSections([
       },
       { p: "The issuer may conduct additional credit checks, verification and underwriting before approval. An initial eligibility indication or pre-qualified offer is not final approval." },
       { link: { before: "Learn how credit history works on our", label: "Credit Score", to: "/credit-score", after: "page." } },
-      { cta: { label: "Apply Now", note: "Share your details to explore card options that match your profile." } },
     ],
   },
   {

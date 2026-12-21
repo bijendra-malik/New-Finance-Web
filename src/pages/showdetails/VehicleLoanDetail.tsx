@@ -271,8 +271,6 @@ const sections = buildSections([
         ],
       },
       { p: "Commercial vehicle financing may require additional business and vehicle-related documentation." },
-      { link: { before: "Check your indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/vehicle-loan", after: "before you apply." } },
-      { cta: { label: "Apply Now", note: "Share your income and vehicle details to start your enquiry." } },
     ],
   },
   {

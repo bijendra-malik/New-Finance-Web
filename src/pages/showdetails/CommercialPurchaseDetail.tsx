@@ -179,7 +179,6 @@ const sections = buildSections([
       },
       { p: "Some lenders may also consider eligible applicants under a No Income Document Programme or Surrogate Income Programme, subject to the lender's policy. Meeting general eligibility conditions does not guarantee approval. The final decision rests with the lending institution." },
       { link: { before: "Try our", label: "Commercial Purchase Eligibility Calculator", to: "/eligibility-calculator/commercial-purchase", after: "for an indicative view." } },
-      { cta: { label: "Apply Now", note: "Share your profile and property details to start your enquiry." } },
     ],
   },
   {

@@ -259,7 +259,6 @@ const sections = buildSections([
       { p: "A lender may also examine the borrower's current assets, current liabilities, drawing power, collateral and other financial parameters." },
       { p: "Meeting the indicative criteria does not guarantee loan approval or a specific funding limit." },
       { link: { before: "Check indicative eligibility with our", label: "Funding Eligibility Calculator", to: "/eligibility-calculator/working-capital", after: "before you apply." } },
-      { cta: { label: "Apply Now", note: "Share your business profile to start your funding enquiry." } },
     ],
   },
   {
@@ -358,7 +357,6 @@ const sections = buildSections([
       { link: { before: "For other business funding needs, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
       { link: { before: "For a defined capital project, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
       { link: { before: "For funding against rental income, see our", label: "Lease Rental Discounting", to: "/lease-rental", after: "page." } },
-      { cta: { label: "Apply Now", note: "Start your online enquiry today." } },
     ],
   },
   {
