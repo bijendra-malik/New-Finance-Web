@@ -131,37 +131,34 @@ const sections = buildSections([
     id: "salaried",
     heading: "For Salaried Employees",
     blocks: [
-      { p: "This option is for eligible salaried individuals, including employees of private companies, government departments, public-sector organisations and other recognised employers." },
+      { p: "For eligible salaried employees of private companies, government departments, public-sector organisations and other recognised employers." },
       { p: "Lenders may evaluate:" },
       {
         bullets: [
           "Monthly take-home salary.",
-          "Employer profile.",
-          "Employment continuity.",
-          "Salary account transactions.",
-          "Existing EMIs.",
-          "Credit history.",
+          "Employer profile and job stability.",
+          "Salary account activity and existing EMIs.",
+          "Credit history and repayment capacity.",
         ],
       },
-      { p: "Government employment does not guarantee approval or a lower rate. Applicants with lower incomes may get a smaller loan amount or may not meet some lenders' minimum income rules. Check your repayment capacity before applying." },
+      { p: "Government employment does not guarantee approval." },
     ],
   },
   {
     id: "self-employed",
     heading: "For Self-Employed Applicants",
     blocks: [
-      { p: "Self-employed applicants may be considered based on their business income, financial records, banking transactions and repayment capacity." },
-      { p: "Self-employed individuals, consultants, freelancers, proprietors and business owners may be required to provide:" },
+      { p: "For self-employed individuals, consultants, freelancers, proprietors and business owners." },
+      { p: "Lenders may ask for:" },
       {
         bullets: [
           "Income Tax Returns (ITR).",
           "Bank statements.",
-          "Business registration or proof of business existence, where applicable.",
+          "Business registration proof, where applicable.",
           "Profit and Loss statements, where required.",
-          "Other financial documents requested by the lender.",
         ],
       },
-      { p: "The documentation and income assessment process may differ from that applicable to salaried applicants." },
+      { p: "Other documents may be requested based on your profile." },
     ],
   },
   {
