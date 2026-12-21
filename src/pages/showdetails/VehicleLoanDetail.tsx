@@ -51,7 +51,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply Online", note: "Share your vehicle requirement to explore available options." } },
     ],
   },
   {

@@ -47,7 +47,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Explore OD Limit Options", note: "Share your business requirement to explore OD and CC facilities." } },
     ],
   },
   {

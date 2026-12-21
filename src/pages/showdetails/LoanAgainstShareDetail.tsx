@@ -47,7 +47,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Explore Funding Options", note: "Submit an enquiry to explore securities-backed financing options." } },
     ],
   },
   {

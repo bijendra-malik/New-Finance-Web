@@ -53,7 +53,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply Online for a loan", note: "Share your course and funding details to explore options." } },
     ],
   },
   {

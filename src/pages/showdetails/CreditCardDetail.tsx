@@ -51,7 +51,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply for a Card Online", note: "Share your card requirements to explore suitable options." } },
     ],
   },
   {

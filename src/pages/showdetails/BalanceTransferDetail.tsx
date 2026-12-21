@@ -45,7 +45,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply Online", note: "Share your existing loan details to explore available options." } },
     ],
   },
   {

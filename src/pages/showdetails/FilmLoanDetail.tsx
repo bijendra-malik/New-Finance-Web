@@ -44,7 +44,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply Now", note: "Share your film project details to explore financing options." } },
     ],
   },
   {

@@ -45,7 +45,6 @@ const sections = buildSections([
           },
         ],
       },
-      { cta: { label: "Apply Now", note: "Share your property details to explore financing options." } },
     ],
   },
   {
