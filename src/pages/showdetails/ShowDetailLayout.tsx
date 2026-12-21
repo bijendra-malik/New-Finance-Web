@@ -9,6 +9,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, type FaqItem } from "./seoSchema
 
 const SECTION_PAIRS: readonly (readonly [string, string])[] = [
   ["salaried", "self-employed"],
+  ["residential", "commercial"],
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
