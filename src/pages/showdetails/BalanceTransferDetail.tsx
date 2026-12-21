@@ -29,7 +29,22 @@ const sections = buildSections([
       { p: "Already repaying a loan? You may be able to transfer your outstanding balance to another bank or financial institution offering terms that suit you better." },
       { p: "The process allows eligible borrowers to move an existing loan from one lender to another. Depending on the loan type, outstanding balance, repayment history and lender policies, it may help reduce the overall interest cost or make repayments more manageable. It does not guarantee savings or approval." },
       { p: "Indexia Finance helps borrowers explore options to transfer home loans and personal loans from banks and NBFCs. Submit your requirements to understand available options and applicable eligibility conditions." },
-      { link: { before: "Estimate your EMI with our", label: "EMI Calculator", to: "/emi-calculator", after: "before you compare offers." } },
+      {
+        toolCards: [
+          {
+            title: "Eligibility Calculator",
+            description: "Check how much you may be eligible to borrow before you apply.",
+            to: "/eligibility-calculator",
+            icon: "eligibility",
+          },
+          {
+            title: "EMI Calculator",
+            description: "Estimate monthly repayments and plan a comfortable tenure.",
+            to: "/emi-calculator",
+            icon: "emi",
+          },
+        ],
+      },
       { cta: { label: "Apply Online", note: "Share your existing loan details to explore available options." } },
     ],
   },
