@@ -122,7 +122,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaried",
+    id: "salaried", parent: "eligibility",
     heading: "For Salaried Employees",
     blocks: [
       { p: "For eligible salaried employees of private companies and government departments." },
@@ -139,7 +139,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed",
+    id: "self-employed", parent: "eligibility",
     heading: "For Self-Employed Applicants",
     blocks: [
       { p: "For self-employed individuals, consultants, freelancers, proprietors and business owners." },
@@ -301,7 +301,7 @@ const sections = buildSections([
     blocks: [{ bullets: faqs }],
   },
   {
-    id: "apply",
+    id: "apply", applyOnline: true,
     heading: "Apply with Indexia Finance",
     blocks: [
       { p: "Your financial requirements deserve a borrowing solution that considers your income, repayment capacity and financial goals." },

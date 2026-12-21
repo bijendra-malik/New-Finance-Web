@@ -40,7 +40,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "full-form",
+    id: "full-form", parent: "what-is",
     heading: "What Does NPA Stand For?",
     blocks: [
       { p: "NPA stands for Non-Performing Asset." },
@@ -49,7 +49,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "classification",
+    id: "classification", parent: "what-is",
     heading: "How Is an Account Classified?",
     blocks: [
       { p: "The classification depends on the type of credit facility and applicable regulatory requirements." },
@@ -73,6 +73,7 @@ const sections = buildSections([
     blocks: [
       { p: "Banks commonly classify them into the following categories based on the duration of non-performance, recovery prospects and applicable prudential requirements." },
       {
+        row: true,
         cards: [
           ["Substandard Assets", "An asset classified as substandard for a period up to 12 months is generally categorised as a substandard asset under the applicable bank classification framework. These accounts indicate credit weakness, and the lender may take appropriate recovery or resolution measures."],
           ["Doubtful Assets", "An asset is generally classified as doubtful after it has remained in the substandard category for 12 months, subject to the applicable regulatory framework. The lender may face greater uncertainty regarding the recovery of the outstanding amount."],
@@ -87,19 +88,15 @@ const sections = buildSections([
     blocks: [
       { p: "Both indicators help to understand the quality of a bank's loan portfolio." },
       {
-        cards: [
-          ["Gross NPA", "It represents the total outstanding amount of loans classified as non-performing before adjusting for provisions."],
-          ["Net NPA", "It represents the remaining exposure after deducting eligible provisions and other adjustments prescribed under the applicable regulatory framework."],
-        ],
-      },
-      { p: "Key differences:" },
-      {
-        bullets: [
-          ["Meaning", "Gross NPA is the total stressed loan exposure. Net NPA is the exposure after eligible deductions."],
-          ["Provisions", "Provisions are not deducted from the gross figure. Eligible provisions are deducted from the net figure."],
-          ["Purpose", "Gross NPA measures overall stressed advances. Net NPA indicates residual exposure after provisions."],
-          ["Interpretation", "The gross figure shows the scale of stressed loans. The net figure shows the remaining risk after provisioning."],
-        ],
+        table: {
+          headers: ["Point", "Gross NPA", "Net NPA"],
+          rows: [
+            ["Meaning", "Total outstanding amount of loans classified as non-performing. It is the total stressed loan exposure.", "Remaining exposure after deducting eligible provisions and other prescribed adjustments."],
+            ["Provisions", "Provisions are not deducted.", "Eligible provisions are deducted."],
+            ["Purpose", "Measures overall stressed advances.", "Indicates residual exposure after provisions."],
+            ["Interpretation", "Shows the scale of stressed loans.", "Shows the remaining risk after provisioning."],
+          ],
+        },
       },
       { p: "A lower net figure does not necessarily mean that the bank has recovered the underlying loan amounts. Provisions are accounting adjustments and are not the same as cash recovery." },
     ],
@@ -170,7 +167,7 @@ const sections = buildSections([
     blocks: [
       { p: "Resolution and recovery may involve different approaches. These are not automatic borrower entitlements and remain subject to the applicable rules and lender approval." },
       {
-        cards: [
+        steps: [
           ["Loan Restructuring", "Loan restructuring involves modifying certain terms of an existing credit facility to address financial difficulties. Depending on the lender's policy and applicable regulations, it may involve extending the repayment period, revising instalment amounts, rescheduling repayment obligations, modifying applicable interest terms or other permitted changes to the credit arrangement. Restructuring does not automatically upgrade an NPA account to standard status. The applicable regulatory conditions and satisfactory repayment performance must be met."],
           ["One-Time Settlement (OTS)", "A One-Time Settlement is a compromise arrangement under which the lender agrees to accept a mutually agreed settlement amount to resolve outstanding dues. The settlement amount and payment conditions depend on the lender's assessment, recovery prospects, security value and applicable policy. OTS is not a borrower's automatic right. The lender decides whether to accept a settlement proposal. Borrowers should obtain written confirmation of the settlement terms, payment schedule and consequences before making payment."],
           ["Recovery Through Security Enforcement", "Where a loan is secured, a lender may have rights to enforce the security under applicable laws and procedures. For eligible secured loans, the SARFAESI Act provides a framework for enforcement of security interests, subject to its conditions and exclusions."],
@@ -178,7 +175,7 @@ const sections = buildSections([
           ["Insolvency and Bankruptcy Proceedings", "Eligible corporate borrowers may be subject to insolvency resolution proceedings under the Insolvency and Bankruptcy Code, 2016. The applicability and process depend on the nature of the borrower, financial debt, default and statutory requirements."],
         ],
       },
-      { p: "Settlement options depend on the lender, the security and the borrower's financial position. No option is guaranteed." },
+      { p: "Important: Settlement options depend on the lender, the security and the borrower's financial position. No option is guaranteed." },
     ],
   },
   {
@@ -187,13 +184,16 @@ const sections = buildSections([
     blocks: [
       { p: "These terms describe different aspects of stressed credit management." },
       {
-        bullets: [
-          ["NPA", "Classification of a financial asset as non-performing."],
-          ["Loan Restructuring", "Modification of agreed repayment or credit terms."],
-          ["One-Time Settlement", "Compromise arrangement to settle outstanding dues."],
-          ["Loan Write-Off", "Accounting action to remove an amount from the lender's books."],
-          ["Loan Recovery", "Actions taken to recover outstanding dues."],
-        ],
+        table: {
+          headers: ["Term", "What It Means"],
+          rows: [
+            ["NPA", "Classification of a financial asset as non-performing."],
+            ["Loan Restructuring", "Modification of agreed repayment or credit terms."],
+            ["One-Time Settlement", "Compromise arrangement to settle outstanding dues."],
+            ["Loan Write-Off", "Accounting action to remove an amount from the lender's books."],
+            ["Loan Recovery", "Actions taken to recover outstanding dues."],
+          ],
+        },
       },
       { p: "A technical write-off does not automatically mean that the borrower is released from the repayment obligation. The lender's right to recover the outstanding dues may continue." },
     ],

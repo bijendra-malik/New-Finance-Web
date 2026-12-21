@@ -132,7 +132,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "nbfc-ltv",
+    id: "nbfc-ltv", parent: "ltv",
     heading: "LTV Requirements for NBFC Loans",
     blocks: [
       { p: "For NBFCs with an asset size of ₹100 crore or more, RBI directions require a 50% LTV to be maintained for loans against listed shares." },
@@ -142,7 +142,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "calculator",
+    id: "calculator", parent: "ltv",
     heading: "Loan Amount Calculator",
     blocks: [
       { p: "A loan amount calculator can help estimate the potential borrowing amount based on the value of eligible securities and the applicable LTV. Do not use one universal LTV calculator for all lenders. The lender category, collateral type and loan purpose must be considered." },
@@ -186,7 +186,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "demat",
+    id: "demat", parent: "eligible",
     heading: "Loan Against Demat Shares",
     blocks: [
       { p: "A loan against demat shares is a facility in which eligible shares held in electronic form are pledged as collateral." },
@@ -205,7 +205,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "other-securities",
+    id: "other-securities", parent: "eligible",
     heading: "Loan Against Mutual Funds and Other Securities",
     blocks: [
       { p: "A loan against shares is one type of loan against securities. Depending on the lender's products and eligibility criteria, other investments may also be accepted as collateral. For example, a loan against mutual funds or ETFs may be available, subject to the lender's approved list." },
@@ -243,7 +243,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "who",
+    id: "who", parent: "eligibility",
     heading: "Who Can Apply?",
     blocks: [
       { p: "A loan against shares may be explored by:" },
@@ -262,7 +262,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "business",
+    id: "business", parent: "who",
     heading: "For Business Owners",
     blocks: [
       { p: "Eligible businesses may explore a loan against shares for the business, using securities held by the business or other permitted collateral providers, subject to the lender's policy and applicable regulatory conditions." },
@@ -400,7 +400,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Need liquidity without immediately selling your investment portfolio? Indexia Finance helps eligible applicants explore loans against shares and other securities-backed financing options through participating lending partners." },

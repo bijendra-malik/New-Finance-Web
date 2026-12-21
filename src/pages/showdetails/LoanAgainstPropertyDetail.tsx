@@ -206,7 +206,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Whether you need financing against residential or commercial property for business use, working capital or a balance transfer, Indexia Finance can help you explore potential lending options." },

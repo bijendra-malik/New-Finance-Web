@@ -74,18 +74,18 @@ const sections = buildSections([
       { p: "Project funding requirements vary across industries. Project financing in India can differ by sector, project size and lender policy. Indexia Finance facilitates enquiries for different types of project financing, subject to the availability and lending criteria of its banking and NBFC partners." },
       {
         cards: [
-          ["Real Estate Project Finance", "Funding for residential, commercial and mixed-use property developments."],
-          ["Construction Finance", "Funding for eligible construction and civil works expenses."],
-          ["Infrastructure Project Finance", "Funding for roads, logistics, power and other infrastructure projects."],
-          ["Industrial Project Finance", "Funding for new industrial units, expansion and modernisation."],
-          ["Manufacturing Project Finance", "Funding for plants, machinery, production lines and capacity expansion."],
-          ["Renewable Energy Project Finance", "Funding for eligible solar, wind and clean energy projects."],
+          ["Real Estate Project Finance", "Funding for residential, commercial and mixed-use property developments.", "real-estate"],
+          ["Construction Finance", "Funding for eligible construction and civil works expenses.", "construction"],
+          ["Infrastructure Project Finance", "Funding for roads, logistics, power and other infrastructure projects.", "infrastructure"],
+          ["Industrial Project Finance", "Funding for new industrial units, expansion and modernisation.", "industrial"],
+          ["Manufacturing Project Finance", "Funding for plants, machinery, production lines and capacity expansion.", "manufacturing"],
+          ["Renewable Energy Project Finance", "Funding for eligible solar, wind and clean energy projects.", "renewable"],
         ],
       },
     ],
   },
   {
-    id: "real-estate",
+    id: "real-estate", parent: "solutions",
     heading: "Real Estate Project Finance",
     blocks: [
       { p: "Real Estate Project Finance may be explored by builders, developers and companies undertaking property development projects. Builder project finance and real estate developer funding are other names for this category. Commercial Project Finance supports malls, offices and commercial buildings." },
@@ -104,7 +104,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "construction",
+    id: "construction", parent: "solutions",
     heading: "Construction Finance",
     blocks: [
       { p: "Construction finance supports eligible construction-related project requirements. It may be relevant to developers, contractors, companies and businesses undertaking large construction projects." },
@@ -123,7 +123,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "infrastructure",
+    id: "infrastructure", parent: "solutions",
     heading: "Infrastructure Project Finance",
     blocks: [
       { p: "Infrastructure project finance is used to explore funding for large-scale infrastructure development and expansion." },
@@ -142,7 +142,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "industrial",
+    id: "industrial", parent: "solutions",
     heading: "Industrial Project Finance",
     blocks: [
       { p: "Industrial project finance may help businesses establish, expand or modernise industrial facilities." },
@@ -161,7 +161,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "manufacturing",
+    id: "manufacturing", parent: "solutions",
     heading: "Manufacturing Project Finance",
     blocks: [
       { p: "Manufacturing project finance options may be explored by companies planning to establish new production facilities or increase the capacity of existing manufacturing units." },
@@ -180,7 +180,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "renewable",
+    id: "renewable", parent: "solutions",
     heading: "Renewable Energy Project Finance",
     blocks: [
       { p: "Renewable energy project finance may be considered for eligible projects involving clean and alternative energy generation." },
@@ -248,46 +248,48 @@ const sections = buildSections([
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Eligibility depends on the applicant's financial profile and the viability of the proposed project. Banks and NBFCs may consider the following factors:" },
-      { p: "Applicant Eligibility:" },
       {
-        bullets: [
-          "Registered companies, private limited companies and other eligible business entities.",
-          "Partnership firms and LLPs.",
-          "Proprietorship businesses, where accepted by the lender.",
-          "MSMEs and established enterprises.",
-          "Real estate developers and eligible project promoters.",
-          "Companies undertaking industrial, infrastructure or commercial projects.",
+        checklistGroups: [
+          {
+            title: "Applicant Eligibility",
+            items: [
+              "Registered companies, private limited companies and other eligible business entities.",
+              "Partnership firms and LLPs.",
+              "Proprietorship businesses, where accepted by the lender.",
+              "MSMEs and established enterprises.",
+              "Real estate developers and eligible project promoters.",
+              "Companies undertaking industrial, infrastructure or commercial projects.",
+            ],
+          },
+          {
+            title: "Project Eligibility",
+            items: [
+              "Clearly defined project purpose and scope.",
+              "Feasible project cost and implementation plan.",
+              "Reasonable financial projections.",
+              "Suitable promoter contribution or margin.",
+              "Required statutory and regulatory approvals, as applicable.",
+              "Identifiable repayment sources.",
+              "Acceptable financial and risk profile under lender policy.",
+            ],
+          },
+          {
+            title: "Financial Assessment",
+            items: [
+              "Audited financial statements.",
+              "Income tax returns.",
+              "Existing loan obligations.",
+              "Bank account transactions.",
+              "Promoter and director credit profiles.",
+              "Debt-equity structure.",
+              "Projected cash flows.",
+              "Debt Service Coverage Ratio (DSCR).",
+              "Project cost and means of finance.",
+            ],
+          },
         ],
       },
-      { p: "Project Eligibility:" },
-      {
-        bullets: [
-          "Clearly defined project purpose and scope.",
-          "Feasible project cost and implementation plan.",
-          "Reasonable financial projections.",
-          "Suitable promoter contribution or margin.",
-          "Required statutory and regulatory approvals, as applicable.",
-          "Identifiable repayment sources.",
-          "Acceptable financial and risk profile under lender policy.",
-        ],
-      },
-      { p: "Financial Assessment:" },
-      { p: "Lenders may evaluate:" },
-      {
-        bullets: [
-          "Audited financial statements.",
-          "Income tax returns.",
-          "Existing loan obligations.",
-          "Bank account transactions.",
-          "Promoter and director credit profiles.",
-          "Debt-equity structure.",
-          "Projected cash flows.",
-          "Debt Service Coverage Ratio (DSCR).",
-          "Project cost and means of finance.",
-        ],
-      },
-      { p: "Meeting these indicative criteria does not guarantee approval. Each lender follows its own underwriting and risk assessment process." },
-      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/project-loan", after: "before you apply." } },
+      { p: "Important: Meeting these indicative criteria does not guarantee approval. Each lender follows its own underwriting and risk assessment process." },
       { cta: { label: "Apply Now", note: "Share your project cost and funding need to start your enquiry." } },
     ],
   },
@@ -297,24 +299,28 @@ const sections = buildSections([
     blocks: [
       { p: "The amount of project funding depends on the total project cost, eligible expenses, promoter contribution, financial feasibility, available security and lender-specific funding limits." },
       { p: "A lender may evaluate the project's complete funding structure before deciding the eligible loan amount." },
-      { p: "Total Project Cost:" },
       {
-        bullets: [
-          "Land and site development costs, where eligible.",
-          "Building and civil construction expenses.",
-          "Plant and machinery.",
-          "Equipment and installation.",
-          "Technical and professional expenses.",
-          "Other eligible project-related expenditure.",
-        ],
-      },
-      { p: "Means of Finance:" },
-      {
-        bullets: [
-          "Promoter's equity contribution.",
-          "Proposed term loan.",
-          "Eligible unsecured or subordinated funding, where accepted.",
-          "Other approved funding sources.",
+        checklistGroups: [
+          {
+            title: "Total Project Cost",
+            items: [
+              "Land and site development costs, where eligible.",
+              "Building and civil construction expenses.",
+              "Plant and machinery.",
+              "Equipment and installation.",
+              "Technical and professional expenses.",
+              "Other eligible project-related expenditure.",
+            ],
+          },
+          {
+            title: "Means of Finance",
+            items: [
+              "Promoter's equity contribution.",
+              "Proposed term loan.",
+              "Eligible unsecured or subordinated funding, where accepted.",
+              "Other approved funding sources.",
+            ],
+          },
         ],
       },
       { p: "The final funding structure is subject to lender appraisal and applicable policies. The entire project cost may not necessarily be financed through a loan." },
@@ -375,7 +381,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Project Finance Options with Indexia Finance",
     blocks: [
       { p: "Have a project that requires funding? Submit your enquiry to explore potential funding options for construction, real estate, infrastructure, manufacturing, industrial development and business expansion." },

@@ -87,7 +87,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-month",
+    id: "interest-month", parent: "interest",
     heading: "Gold Loan Interest Rate Per Month",
     blocks: [
       { p: "Some lenders communicate interest costs as a monthly rate. However, borrowers should compare the annualised rate and total repayment obligation rather than relying only on a monthly percentage." },
@@ -95,7 +95,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "lowest-rate",
+    id: "lowest-rate", parent: "interest",
     heading: "Comparing Interest Rates",
     blocks: [
       { p: "Interest rates vary across banks and NBFCs. Offers may differ based on the lender's product, loan amount, tenure, repayment method and customer eligibility." },
@@ -142,7 +142,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaried",
+    id: "salaried", parent: "eligibility", row: "applicants",
     heading: "Gold Loan for Salaried Persons",
     blocks: [
       { p: "Salaried applicants can pledge eligible gold jewellery for a gold loan." },
@@ -150,7 +150,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed",
+    id: "self-employed", parent: "eligibility", row: "applicants",
     heading: "Gold Loan for Self-Employed Applicants and Business Owners",
     blocks: [
       { p: "Self-employed applicants, shop owners, traders and professionals can pledge eligible gold jewellery for personal or business needs." },
@@ -158,7 +158,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "no-income",
+    id: "no-income", parent: "eligibility",
     heading: "Gold Loan Without Income Proof or Salary Slip",
     blocks: [
       { p: "Some loan products may have simpler income-documentation requirements than unsecured loans because the facility is secured against pledged gold. Some lenders may offer a gold loan without income proof or a salary slip, subject to their policy." },
@@ -330,7 +330,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Gold Loan Options with Indexia Finance",
     blocks: [
       { p: "Whether you are a salaried applicant, self-employed professional or business owner, Indexia Finance can help you explore gold loan options from participating banks and NBFCs." },

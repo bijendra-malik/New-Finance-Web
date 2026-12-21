@@ -25,7 +25,7 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: "intro", toolCardsWide: true,
     heading: "OD/CC Limit in India",
     blocks: [
       { p: "Businesses often need funds to manage inventory, pay suppliers, meet operating expenses and handle delays in customer payments. An OD / CC Limit can provide access to working capital within a limit sanctioned by a bank or eligible lending institution." },
@@ -59,7 +59,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "cash-credit",
+    id: "cash-credit", parent: "what-is",
     heading: "What Is a Cash Credit (CC) Limit?",
     blocks: [
       { p: "A CC limit is a working-capital facility generally provided against eligible current assets such as inventory, stock and book debts. A CC Account is commonly used by businesses to manage their operating cycle." },
@@ -67,7 +67,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "cc-working",
+    id: "cc-working", parent: "what-is",
     heading: "How Does a CC Facility Work?",
     blocks: [
       {
@@ -83,7 +83,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "drawing-power",
+    id: "drawing-power", parent: "what-is",
     heading: "What Is Drawing Power in a CC Account?",
     blocks: [
       { p: "Drawing Power (DP) is the amount a borrower can draw against eligible assets after applying the lender's prescribed valuation, margin and adjustments." },
@@ -103,7 +103,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "od-types",
+    id: "od-types", parent: "OD",
     heading: "Types of OD Facilities",
     blocks: [
       {
@@ -122,21 +122,18 @@ const sections = buildSections([
     blocks: [
       { p: "Although both facilities support working-capital requirements, their structure and security arrangements can differ." },
       {
-        cards: [
-          ["CC", "Stock and receivables-based working capital. The limit is generally assessed against eligible current assets, and drawing is based on the sanctioned limit and available drawing power."],
-          ["OD", "Flexible credit against an approved limit. It allows withdrawals beyond the available account balance up to the sanctioned limit, and it may be secured or unsecured."],
-        ],
-      },
-      {
-        bullets: [
-          ["Primary Purpose", "CC: business working capital. OD: short-term liquidity."],
-          ["Common Security", "CC: stock, inventory and receivables. OD: fixed deposits, property or other acceptable security."],
-          ["Drawing Mechanism", "CC: based on sanctioned limit and drawing power. OD: based on sanctioned OD limit."],
-          ["Utilisation", "CC: revolving business credit. OD: revolving credit linked to an eligible account."],
-          ["Monitoring", "CC: may require regular stock and receivable statements. OD: depends on facility and security."],
-          ["Interest", "CC: generally based on utilisation and lender terms. OD: generally based on utilisation and lender terms."],
-          ["Suitable Applicants", "CC: businesses with working-capital cycles. OD: eligible individuals and businesses, depending on product."],
-        ],
+        table: {
+          headers: ["Feature", "CC (Cash Credit)", "OD (Overdraft)"],
+          rows: [
+            ["Primary Purpose", "Business working capital.", "Short-term liquidity."],
+            ["Common Security", "Stock, inventory and receivables.", "Fixed deposits, property or other acceptable security."],
+            ["Drawing Mechanism", "Based on sanctioned limit and drawing power.", "Based on sanctioned OD limit."],
+            ["Utilisation", "Revolving business credit.", "Revolving credit linked to an eligible account."],
+            ["Monitoring", "May require regular stock and receivable statements.", "Depends on facility and security."],
+            ["Interest", "Generally based on utilisation and lender terms.", "Generally based on utilisation and lender terms."],
+            ["Suitable Applicants", "Businesses with working-capital cycles.", "Eligible individuals and businesses, depending on product."],
+          ],
+        },
       },
       { p: "The most suitable facility depends on the applicant's business model, cash-flow cycle, available security and lender requirements." },
     ],
@@ -184,7 +181,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "who",
+    id: "who", parent: "eligibility",
     heading: "Who Can Apply for an OD/CC Limit?",
     blocks: [
       { p: "Eligible applicants may include:" },
@@ -206,7 +203,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "msme",
+    id: "msme", parent: "eligibility", row: "borrowers",
     heading: "OD/CC Limit for MSMEs and Small Businesses",
     blocks: [
       { p: "MSMEs may require working capital to purchase raw materials, maintain inventory, pay suppliers and manage the time gap between sales and customer collections. Benefits of OD / CC Limit include flexible utilisation within the sanctioned limit and repayment through business receipts." },
@@ -215,7 +212,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "traders",
+    id: "traders", parent: "eligibility", row: "borrowers",
     heading: "OD Limit for Traders and Manufacturers",
     blocks: [
       { p: "For traders: CC for Traders or a Working Capital OD facility may support inventory purchases, wholesale transactions, supplier payments and receivable cycles." },
@@ -225,7 +222,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "security",
+    id: "security", parent: "eligibility",
     heading: "OD Limit Against Property or Other Security",
     blocks: [
       { p: "Depending on the product, a lender may provide an overdraft against property, an overdraft against a fixed deposit or a cash credit facility against stock. Not every CC limit requires property collateral, and not every OD facility is unsecured." },
@@ -265,19 +262,41 @@ const sections = buildSections([
     ],
   },
   {
-    id: "calculator",
+    id: "calculator", parent: "calculation",
     heading: "CC Drawing Power Calculator and OD Interest Estimator",
     blocks: [
-      { p: "Use the calculator below to get an indicative drawing power under a CC facility and an estimated interest cost on an OD utilisation. Enter your own values from the lender's assessment or offer." },
-      { p: "Drawing Power Calculation: Drawing Power = (Eligible Stock + Eligible Receivables − Applicable Deductions) × (1 − Margin)." },
-      { p: "OD Interest Calculation: Interest = (Utilised Amount × Annual Rate × Days) ÷ (365 × 100)." },
-      { p: "Use the formulas above with the values from the lender's assessment or offer to estimate drawing power and interest." },
-      { link: { before: "Use our", label: "EMI Calculator", to: "/emi-calculator", after: "to estimate monthly repayments for term facilities." } },
-      { link: { before: "For general eligibility guidance, use our", label: "OD Limit Eligibility Calculator", to: "/eligibility-calculator/od-cc-limit", after: "page." } },
+      { p: "Use the formulas below with the values from the lender's assessment or offer to estimate drawing power under a CC facility and the interest cost on an OD utilisation." },
+      {
+        formula: {
+          label: "Drawing Power Calculation",
+          expr: "Drawing Power = (Eligible Stock + Eligible Receivables − Applicable Deductions) × (1 − Margin)",
+          vars: [
+            ["Stock", "Eligible stock value accepted by the lender."],
+            ["Receivables", "Eligible receivables accepted by the lender."],
+            ["Margin", "Applicable margin, for example 0.25 for 25%."],
+          ],
+        },
+      },
+      {
+        formula: {
+          label: "OD Interest Calculation",
+          expr: "Interest = (Utilised Amount × Annual Rate × Days) ÷ (365 × 100)",
+          vars: [
+            ["Utilised", "Amount used from the approved OD limit."],
+            ["Rate", "Annual interest rate in percent."],
+            ["Days", "Number of days the amount stays used."],
+          ],
+        },
+      },
+      {
+        toolCards: [
+          { title: "EMI Calculator", description: "Estimate monthly repayments for term facilities.", to: "/emi-calculator", icon: "emi" },
+        ],
+      },
     ],
   },
   {
-    id: "dp-example",
+    id: "dp-example", parent: "calculation",
     heading: "Illustrative Drawing Power Calculation",
     blocks: [
       { p: "Assume a business has:" },
@@ -369,7 +388,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Looking for working-capital finance for your business? Indexia Finance helps businesses explore OD and CC options through participating banks and lending institutions." },

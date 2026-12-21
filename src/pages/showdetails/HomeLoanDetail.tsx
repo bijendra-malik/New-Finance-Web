@@ -149,7 +149,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaried",
+    id: "salaried", parent: "eligibility",
     heading: "For Salaried Employees",
     blocks: [
       { p: "For salaried individuals with regular income from private or government employers." },
@@ -166,7 +166,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed",
+    id: "self-employed", parent: "eligibility",
     heading: "For Self-Employed Applicants",
     blocks: [
       { p: "For self-employed individuals, proprietors, business owners, consultants and freelancers." },
@@ -183,7 +183,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "first-time",
+    id: "first-time", parent: "eligibility",
     heading: "For First-Time Buyers",
     blocks: [
       { p: "Buying your first home involves several financial decisions, from selecting the property to arranging the down payment and choosing a suitable loan tenure." },
@@ -204,7 +204,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "property-purchase",
+    id: "property-purchase", parent: "eligibility",
     heading: "Buying a House or Flat",
     blocks: [
       { p: "A home loan can help eligible applicants finance the purchase of a house, apartment or flat. The borrower pays the remaining amount as a down payment." },
@@ -232,14 +232,14 @@ const sections = buildSections([
     ],
   },
   {
-    id: "home-purchase",
+    id: "home-purchase", parent: "types",
     heading: "Home Purchase Loan",
     blocks: [
       { p: "A home purchase loan helps eligible individuals finance the purchase of a new or resale residential property." },
     ],
   },
   {
-    id: "home-construction",
+    id: "home-construction", parent: "types",
     heading: "Home Construction Loan",
     blocks: [
       { p: "A home construction loan is designed for eligible applicants planning to construct a residential house on land they own." },
@@ -247,7 +247,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "home-improvement",
+    id: "home-improvement", parent: "types",
     heading: "Home Improvement and Extension Loan",
     blocks: [
       { p: "A home improvement loan can help finance eligible renovation, repair, electrical, plumbing, painting and other residential improvement work." },
@@ -255,7 +255,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "balance-transfer",
+    id: "balance-transfer", parent: "types",
     heading: "Balance Transfer",
     blocks: [
       { p: "A balance transfer allows borrowers to move their outstanding loan from one lender to another, subject to the new lender's eligibility and approval requirements." },
@@ -274,7 +274,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "top-up",
+    id: "top-up", parent: "types",
     heading: "Top-Up Loan",
     blocks: [
       { p: "A top-up is an additional borrowing facility that may be offered to existing borrowers, subject to lender eligibility and assessment." },
@@ -374,7 +374,7 @@ const sections = buildSections([
     blocks: [{ bullets: faqs }],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Review your income, property requirements and long-term financial commitments before you choose a home loan." },

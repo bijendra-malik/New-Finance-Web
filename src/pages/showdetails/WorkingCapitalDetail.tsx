@@ -60,6 +60,7 @@ const sections = buildSections([
       { p: "For example, a manufacturer may need to purchase raw materials before receiving payment from customers. Similarly, a trader may need funds to purchase inventory while waiting for outstanding invoices to be settled." },
       { p: "Operating cycle:" },
       {
+        row: true,
         steps: [
           ["Purchase Stock", "Buy raw materials or inventory for business operations."],
           ["Sell Products", "Convert stock into sales or completed orders."],
@@ -102,7 +103,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "businesses",
+    id: "businesses", parent: "types",
     heading: "Working Capital for Different Businesses",
     blocks: [
       { p: "Working capital needs differ by industry and business model. Funding is assessed on the operating cycle, cash flow and repayment capacity." },
@@ -120,20 +121,24 @@ const sections = buildSections([
     ],
   },
   {
-    id: "constitution",
+    id: "constitution", parent: "types",
     heading: "Working Capital Finance Based on Business Constitution",
     blocks: [
       { p: "Eligible businesses may explore finance based on their legal constitution and financial profile." },
-      { p: "Proprietorship firm: sole proprietors may explore funding facilities for eligible business expenses, inventory purchases, supplier payments and operating requirements. This is also called a loan for a proprietorship firm. Owners can also apply as self-employed applicants." },
-      { p: "Partnership firm: partnership businesses may explore working capital options based on business performance, partner profiles, financial statements and lender policies." },
-      { p: "Limited Liability Partnership (LLP): LLPs may apply for suitable funding facilities based on their operating history, financial performance, borrowing authority and lender eligibility." },
-      { p: "Private limited company: a private limited company can explore cash credit, overdraft, term loans, invoice financing and other eligible business credit facilities." },
-      { p: "Public limited company: established companies may require finance for inventory, trade receivables, supplier payments and large-scale operating cycles. Financing may be structured according to the company's banking arrangements and credit requirements." },
+      {
+        cards: [
+          ["Proprietorship Firm", "Sole proprietors may explore funding facilities for eligible business expenses, inventory purchases, supplier payments and operating requirements. This is also called a loan for a proprietorship firm. Owners can also apply as self-employed applicants."],
+          ["Partnership Firm", "Partnership businesses may explore working capital options based on business performance, partner profiles, financial statements and lender policies."],
+          ["Limited Liability Partnership (LLP)", "LLPs may apply for suitable funding facilities based on their operating history, financial performance, borrowing authority and lender eligibility."],
+          ["Private Limited Company", "A private limited company can explore cash credit, overdraft, term loans, invoice financing and other eligible business credit facilities."],
+          ["Public Limited Company", "Established companies may require finance for inventory, trade receivables, supplier payments and large-scale operating cycles. Financing may be structured according to the company's banking arrangements and credit requirements."],
+        ],
+      },
       { p: "Existing businesses and companies can also explore options based on the firm's operating history and financial profile." },
     ],
   },
   {
-    id: "against-property",
+    id: "against-property", parent: "types",
     heading: "Working Capital Loan Against Property",
     blocks: [
       { p: "Some businesses may explore secured finance by offering eligible property as collateral. A loan against property may be considered when the borrower requires funding for business operations and can provide acceptable security." },
@@ -154,7 +159,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "receivables",
+    id: "receivables", parent: "types",
     heading: "Working Capital Loan Against Receivables",
     blocks: [
       { p: "Businesses that sell products or services on credit may have substantial funds tied up in unpaid invoices." },
@@ -175,7 +180,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "inventory",
+    id: "inventory", parent: "types",
     heading: "Working Capital Loan for Inventory Purchase",
     blocks: [
       { p: "Inventory is an important part of the operating cycle for manufacturers, retailers, traders and distributors." },
@@ -194,7 +199,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaries",
+    id: "salaries", parent: "types",
     heading: "Working Capital for Salaries and Operational Expenses",
     blocks: [
       { p: "Businesses may experience temporary cash flow gaps while meeting regular operating expenses." },
@@ -218,45 +223,49 @@ const sections = buildSections([
     blocks: [
       { p: "Working capital loan eligibility depends on the business's operating performance, financial position, credit history and actual funding requirements." },
       {
-        bullets: [
-          "Proprietorship firms.",
-          "Partnership firms.",
-          "Limited Liability Partnerships.",
-          "Private limited companies.",
-          "Public limited companies.",
-          "Eligible MSMEs.",
-          "Traders, wholesalers and distributors.",
-          "Manufacturing and service businesses.",
-        ],
-      },
-      { p: "Financial Eligibility:" },
-      {
-        bullets: [
-          "Business turnover and revenue trends.",
-          "Profitability and operating margins.",
-          "Existing borrowing and outstanding liabilities.",
-          "Bank account transactions.",
-          "GST returns and tax filings, where applicable.",
-          "Financial statements and income tax returns.",
-          "Credit history and repayment record.",
-        ],
-      },
-      { p: "Funding Requirement:" },
-      {
-        bullets: [
-          "Nature of the business activity.",
-          "Inventory holding period.",
-          "Customer credit period.",
-          "Supplier payment cycle.",
-          "Seasonal fluctuations.",
-          "Existing funding limits.",
-          "Projected sales and operating requirements.",
-          "Actual cash flow gap.",
+        checklistGroups: [
+          {
+            title: "Business Eligibility",
+            items: [
+              "Proprietorship firms.",
+              "Partnership firms.",
+              "Limited Liability Partnerships.",
+              "Private limited companies.",
+              "Public limited companies.",
+              "Eligible MSMEs.",
+              "Traders, wholesalers and distributors.",
+              "Manufacturing and service businesses.",
+            ],
+          },
+          {
+            title: "Financial Eligibility",
+            items: [
+              "Business turnover and revenue trends.",
+              "Profitability and operating margins.",
+              "Existing borrowing and outstanding liabilities.",
+              "Bank account transactions.",
+              "GST returns and tax filings, where applicable.",
+              "Financial statements and income tax returns.",
+              "Credit history and repayment record.",
+            ],
+          },
+          {
+            title: "Funding Requirement",
+            items: [
+              "Nature of the business activity.",
+              "Inventory holding period.",
+              "Customer credit period.",
+              "Supplier payment cycle.",
+              "Seasonal fluctuations.",
+              "Existing funding limits.",
+              "Projected sales and operating requirements.",
+              "Actual cash flow gap.",
+            ],
+          },
         ],
       },
       { p: "A lender may also examine the borrower's current assets, current liabilities, drawing power, collateral and other financial parameters." },
-      { p: "Meeting the indicative criteria does not guarantee loan approval or a specific funding limit." },
-      { link: { before: "Check indicative eligibility with our", label: "Funding Eligibility Calculator", to: "/eligibility-calculator/working-capital", after: "before you apply." } },
+      { p: "Important: Meeting the indicative criteria does not guarantee loan approval or a specific funding limit." },
     ],
   },
   {
@@ -315,7 +324,7 @@ const sections = buildSections([
     covers: "KYC, business and financial papers",
   }),
   {
-    id: "process",
+    id: "process", applyOnline: true,
     heading: "How to Apply Online",
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },

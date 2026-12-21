@@ -87,7 +87,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "business-expansion",
+    id: "business-expansion", parent: "types",
     heading: "Commercial Property Loan for Business Expansion",
     blocks: [
       { p: "Purchasing commercial property can be part of a company's long-term business expansion strategy. Instead of continuing to lease premises, an eligible business may consider acquiring its own commercial space." },
@@ -138,45 +138,49 @@ const sections = buildSections([
     blocks: [
       { p: "Commercial property loan eligibility depends on the applicant's financial position, property details and lender-specific requirements." },
       {
-        bullets: [
-          "Salaried individuals.",
-          "Self-employed professionals.",
-          "Self-employed business owners.",
-          "Proprietorship firms.",
-          "Partnership firms.",
-          "Limited Liability Partnerships (LLPs).",
-          "Private limited companies.",
-          "Other eligible business entities.",
+        checklistGroups: [
+          {
+            title: "Applicant Eligibility",
+            items: [
+              "Salaried individuals.",
+              "Self-employed professionals.",
+              "Self-employed business owners.",
+              "Proprietorship firms.",
+              "Partnership firms.",
+              "Limited Liability Partnerships (LLPs).",
+              "Private limited companies.",
+              "Other eligible business entities.",
+            ],
+            note: "Accepted applicant categories depend on the lender's product policy.",
+          },
+          {
+            title: "Financial Eligibility",
+            items: [
+              "Regular income and repayment capacity.",
+              "Business turnover and profitability, where applicable.",
+              "Income Tax Returns.",
+              "Bank account statements.",
+              "Existing loan obligations.",
+              "Credit history and repayment behaviour.",
+              "Financial stability and continuity of business or employment.",
+            ],
+          },
+          {
+            title: "Property Eligibility",
+            items: [
+              "Property location and market value.",
+              "Legal ownership and title documents.",
+              "Commercial usage and property classification.",
+              "Approved building plans and applicable permissions.",
+              "Construction and occupancy status, where relevant.",
+              "Property valuation and marketability.",
+              "Legal and technical due diligence.",
+            ],
+          },
         ],
       },
-      { p: "Financial Eligibility:" },
-      { p: "Lenders may evaluate:" },
-      {
-        bullets: [
-          "Regular income and repayment capacity.",
-          "Business turnover and profitability, where applicable.",
-          "Income Tax Returns.",
-          "Bank account statements.",
-          "Existing loan obligations.",
-          "Credit history and repayment behaviour.",
-          "Financial stability and continuity of business or employment.",
-        ],
-      },
-      { p: "Property Eligibility:" },
-      { p: "The proposed property may be assessed based on:" },
-      {
-        bullets: [
-          "Property location and market value.",
-          "Legal ownership and title documents.",
-          "Commercial usage and property classification.",
-          "Approved building plans and applicable permissions.",
-          "Construction and occupancy status, where relevant.",
-          "Property valuation and marketability.",
-          "Legal and technical due diligence.",
-        ],
-      },
-      { p: "Some lenders may also consider eligible applicants under a No Income Document Programme or Surrogate Income Programme, subject to the lender's policy. Meeting general eligibility conditions does not guarantee approval. The final decision rests with the lending institution." },
-      { link: { before: "Try our", label: "Commercial Purchase Eligibility Calculator", to: "/eligibility-calculator/commercial-purchase", after: "for an indicative view." } },
+      { p: "Some lenders may also consider eligible applicants under a No Income Document Programme or Surrogate Income Programme, subject to the lender's policy." },
+      { p: "Important: Meeting general eligibility conditions does not guarantee approval. The final decision rests with the lending institution." },
     ],
   },
   {
@@ -204,7 +208,7 @@ const sections = buildSections([
     covers: "KYC, income, business and property papers",
   }),
   {
-    id: "process",
+    id: "process", applyOnline: true,
     heading: "How to Apply Online",
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },

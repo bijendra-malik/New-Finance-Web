@@ -100,7 +100,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "unsecured",
+    id: "unsecured", parent: "types",
     heading: "Unsecured and Collateral-Free Loans",
     blocks: [
       { p: "An unsecured loan generally does not require the borrower to pledge property or other assets as collateral." },
@@ -121,7 +121,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "secured",
+    id: "secured", parent: "types",
     heading: "Secured Loans",
     blocks: [
       { p: "A secured loan requires the borrower to provide eligible collateral or security, depending on the facility and lender's policies." },
@@ -138,7 +138,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "working-capital",
+    id: "working-capital", parent: "types",
     heading: "Working Capital Loan",
     blocks: [
       { p: "A working capital loan helps businesses manage short-term operational requirements and maintain regular business activities." },
@@ -156,7 +156,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "expansion",
+    id: "expansion", parent: "types",
     heading: "Expansion Loan",
     blocks: [
       { p: "A business expansion loan may help established businesses finance growth-related activities, including:" },
@@ -174,7 +174,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "commercial",
+    id: "commercial", parent: "types",
     heading: "Commercial Finance",
     blocks: [
       { p: "Commercial finance can support eligible commercial requirements, including infrastructure improvements, equipment purchases, commercial property-related requirements and other business investments." },
@@ -182,7 +182,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "short-term",
+    id: "short-term", parent: "types",
     heading: "Short-Term Loans",
     blocks: [
       { p: "Short-term facilities are designed for eligible businesses requiring funds for relatively short repayment periods." },
@@ -191,7 +191,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "msme",
+    id: "msme", parent: "types",
     heading: "MSME Loans for Micro, Small and Medium Enterprises",
     blocks: [
       { p: "An MSME Loan is a financing facility offered to eligible micro, small and medium enterprises to support their operational, financial and expansion requirements." },
@@ -200,7 +200,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "msme-eligibility",
+    id: "msme-eligibility", parent: "msme",
     heading: "MSME Loan Eligibility",
     blocks: [
       { p: "The eligibility of an MSME loan application may depend on:" },
@@ -242,7 +242,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "small-business",
+    id: "small-business", parent: "eligibility",
     heading: "For Small Businesses",
     blocks: [
       { p: "Small business owners can use this facility to help manage everyday operations, purchase inventory, upgrade equipment or finance expansion plans." },
@@ -251,7 +251,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "traders",
+    id: "traders", parent: "eligibility",
     heading: "For Traders",
     blocks: [
       { p: "Traders, wholesalers and distributors can use this facility to manage inventory purchases, supplier payments and operational cash flow." },
@@ -259,7 +259,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "manufacturers",
+    id: "manufacturers", parent: "eligibility",
     heading: "For Manufacturers",
     blocks: [
       { p: "Manufacturers can use this facility to finance raw materials, machinery, equipment, production capacity and operational requirements." },
@@ -267,7 +267,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed",
+    id: "self-employed", parent: "eligibility",
     heading: "For Self-Employed Applicants",
     blocks: [
       { p: "Self-employed applicants may be considered based on business income, financial records, professional activity and repayment capacity." },
@@ -285,7 +285,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "firms",
+    id: "firms", parent: "eligibility",
     heading: "Proprietorship and Partnership Firms",
     blocks: [
       { p: "Proprietorship firms may be assessed using the proprietor's KYC, business proof, income tax records, banking transactions and business financial statements. The lender may also check the proprietor's credit history and existing commitments." },
@@ -411,7 +411,7 @@ const sections = buildSections([
     blocks: [{ bullets: faqs }],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Financing Options with Indexia Finance",
     blocks: [
       { p: "Your business deserves financing decisions based on its actual requirements, financial position and future plans." },

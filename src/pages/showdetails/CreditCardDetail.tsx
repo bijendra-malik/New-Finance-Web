@@ -76,18 +76,20 @@ const sections = buildSections([
       { p: "Different cards are designed around different spending habits and financial requirements. Explore the major categories before applying." },
       {
         cards: [
-          ["Cashback Card", "Earn cashback on eligible transactions, subject to caps and exclusions."],
-          ["Rewards Card", "Earn points on eligible purchases and redeem them as per issuer rules."],
-          ["Travel Card", "Get travel rewards, lounge access and partner offers, subject to conditions."],
-          ["Lifetime Free Card", "A card with no joining fee or annual fee, as per issuer terms."],
-          ["Secured Card", "A card issued against a fixed deposit with the issuing bank."],
-          ["Business Credit Card", "Manage business expenses with rewards and spending controls."],
+          ["Cashback Card", "Earn cashback on eligible transactions, subject to caps and exclusions.", "cashback"],
+          ["Rewards Card", "Earn points on eligible purchases and redeem them as per issuer rules.", "rewards"],
+          ["Travel Card", "Get travel rewards, lounge access and partner offers, subject to conditions.", "travel"],
+          ["Shopping and Fuel Cards", "Earn rewards and savings on eligible shopping and fuel spends.", "shopping-fuel"],
+          ["Lifetime Free Card", "A card with no joining fee or annual fee, as per issuer terms.", "lifetime-free"],
+          ["Secured Card", "A card issued against a fixed deposit with the issuing bank.", "secured"],
+          ["Business Credit Card", "Manage business expenses with rewards and spending controls.", "business"],
+          ["Corporate Card", "A card issued to companies for eligible business expenses.", "corporate"],
         ],
       },
     ],
   },
   {
-    id: "cashback",
+    id: "cashback", parent: "types",
     heading: "Cashback Card",
     blocks: [
       { p: "A Cashback Card provides cashback on eligible transactions, according to the card's reward structure." },
@@ -107,7 +109,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "rewards",
+    id: "rewards", parent: "types",
     heading: "Rewards Card",
     blocks: [
       { p: "A Rewards Card allows cardholders to earn points or other benefits on eligible purchases." },
@@ -116,7 +118,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "travel",
+    id: "travel", parent: "types",
     heading: "Travel Card",
     blocks: [
       { p: "A Travel Card is designed for people who frequently travel for business or personal reasons." },
@@ -135,7 +137,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "shopping-fuel",
+    id: "shopping-fuel", parent: "types",
     heading: "Shopping and Fuel Cards",
     blocks: [
       { p: "A shopping card may offer discounts, vouchers or reward points on eligible online and offline purchases." },
@@ -144,7 +146,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "lifetime-free",
+    id: "lifetime-free", parent: "types",
     heading: "Lifetime Free Card",
     blocks: [
       { p: "A Lifetime Free Card generally does not carry a joining fee or recurring annual fee, subject to the issuer's terms." },
@@ -166,7 +168,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "secured",
+    id: "secured", parent: "types",
     heading: "Secured Credit Card or Card Against Fixed Deposit",
     blocks: [
       { p: "A Secured Card is generally issued against a fixed deposit maintained with the issuing bank." },
@@ -194,7 +196,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "business",
+    id: "business", parent: "types",
     heading: "Business Credit Card",
     blocks: [
       { p: "A business credit card is intended for eligible business owners and self-employed professionals who want to manage business-related spending." },
@@ -215,7 +217,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "corporate",
+    id: "corporate", parent: "types",
     heading: "Corporate Card",
     blocks: [
       { p: "A corporate credit card is generally designed for companies and organisations to manage authorised employee expenses and business-related payments." },
@@ -257,14 +259,14 @@ const sections = buildSections([
       { p: "Common eligibility factors include:" },
       {
         bullets: [
-          "Age: minimum and maximum age requirements.",
-          "Income: salary or business income.",
-          "Employment: salaried or self-employed profile.",
-          "Credit score: credit history and repayment behaviour.",
-          "Existing obligations: loans and other card balances.",
-          "Banking relationship: existing account or customer relationship, where relevant.",
-          "Location: issuer's serviceable locations.",
-          "Documents: availability of identity, address and income proof.",
+          ["Age", "Minimum and maximum age requirements."],
+          ["Income", "Salary or business income."],
+          ["Employment", "Salaried or self-employed profile."],
+          ["Credit score", "Credit history and repayment behaviour."],
+          ["Existing obligations", "Loans and other card balances."],
+          ["Banking relationship", "Existing account or customer relationship, where relevant."],
+          ["Location", "Issuer's serviceable locations."],
+          ["Documents", "Availability of identity, address and income proof."],
         ],
       },
       { p: "The issuer may conduct additional credit checks, verification and underwriting before approval. An initial eligibility indication or pre-qualified offer is not final approval." },
@@ -272,7 +274,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "process",
+    id: "process", applyOnline: true,
     heading: "Credit Card Application Process",
     blocks: [
       { p: "Applying for a credit card through Indexia Finance involves the following steps:" },

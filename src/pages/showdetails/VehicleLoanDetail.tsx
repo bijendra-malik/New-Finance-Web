@@ -81,18 +81,18 @@ const sections = buildSections([
       { p: "Different vehicles have different financing requirements. Explore the major categories below." },
       {
         cards: [
-          ["Car Loan", "Finance a new or eligible pre-owned car to match your budget."],
-          ["Two Wheeler Loan", "Finance motorcycles, scooters and other eligible two-wheelers."],
-          ["Truck Finance", "Finance new and used trucks for transport and logistics work."],
-          ["Bus Finance", "Finance eligible buses for passenger transportation services."],
-          ["Commercial Vehicles", "Finance vehicles used for business, delivery and logistics."],
-          ["Fleet Finance", "Finance multiple vehicles under one eligible arrangement."],
+          ["Car Loan", "Finance a new or eligible pre-owned car to match your budget.", "car-loan"],
+          ["Two Wheeler Loan", "Finance motorcycles, scooters and other eligible two-wheelers.", "two-wheeler"],
+          ["Truck Finance", "Finance new and used trucks for transport and logistics work.", "truck"],
+          ["Bus Finance", "Finance eligible buses for passenger transportation services.", "bus"],
+          ["Commercial Vehicles", "Finance vehicles used for business, delivery and logistics.", "commercial-vehicle"],
+          ["Fleet Finance", "Finance multiple vehicles under one eligible arrangement.", "fleet"],
         ],
       },
     ],
   },
   {
-    id: "car-loan",
+    id: "car-loan", parent: "types",
     heading: "Car Loan",
     blocks: [
       { p: "It helps individuals finance the purchase of a new or eligible pre-owned car." },
@@ -128,7 +128,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "two-wheeler",
+    id: "two-wheeler", parent: "types",
     heading: "Two Wheeler Loan",
     blocks: [
       { p: "A two-wheeler loan helps individuals purchase motorcycles, scooters and other eligible two-wheelers through financing." },
@@ -146,7 +146,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "commercial-vehicle",
+    id: "commercial-vehicle", parent: "types",
     heading: "Commercial Vehicle Loan",
     blocks: [
       { p: "It is designed for individuals and businesses purchasing vehicles for commercial operations, transportation, logistics, passenger services or other business activities." },
@@ -171,7 +171,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "truck",
+    id: "truck", parent: "types",
     heading: "Truck Loans and Truck Finance",
     blocks: [
       { p: "A truck loan helps eligible individuals and businesses purchase trucks for commercial transportation and logistics operations." },
@@ -191,7 +191,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "bus",
+    id: "bus", parent: "types",
     heading: "Bus Finance",
     blocks: [
       { p: "Bus finance helps eligible borrowers purchase buses for passenger transportation and commercial operations." },
@@ -209,7 +209,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "fleet",
+    id: "fleet", parent: "types",
     heading: "Fleet Finance",
     blocks: [
       { p: "Fleet finance is designed for businesses and operators looking to purchase or expand a group of vehicles for commercial use." },
@@ -242,8 +242,12 @@ const sections = buildSections([
   {
     id: "salaried-self-employed",
     heading: "For Salaried and Self-Employed Applicants",
+    blocks: [],
+  },
+  {
+    id: "salaried", parent: "salaried-self-employed", row: "applicants",
+    heading: "For Salaried Employees",
     blocks: [
-      { p: "For salaried employees:" },
       { p: "Salaried individuals may apply based on their monthly income, employment stability, credit history and repayment capacity." },
       { p: "Lenders may evaluate:" },
       {
@@ -256,7 +260,12 @@ const sections = buildSections([
           "Vehicle price and proposed down payment.",
         ],
       },
-      { p: "For self-employed applicants:" },
+    ],
+  },
+  {
+    id: "self-employed", parent: "salaried-self-employed", row: "applicants",
+    heading: "For Self-Employed Applicants",
+    blocks: [
       { p: "Self-employed individuals and business owners may explore vehicle financing based on their income, business stability and financial records." },
       { p: "Lenders may evaluate:" },
       {
@@ -296,7 +305,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "flat-vs-reducing",
+    id: "flat-vs-reducing", parent: "interest-rate",
     heading: "Flat Interest Rate vs Reducing Balance Interest Rate",
     blocks: [
       { p: "A flat interest rate is calculated on the original principal amount throughout the specified tenure, whereas a reducing balance rate is calculated on the outstanding principal after accounting for repayments." },
@@ -323,12 +332,16 @@ const sections = buildSections([
           "Documentation: availability of required records.",
         ],
       },
-      { p: "For new vehicles:" },
-      { p: "For new vehicle financing, lenders may assess the vehicle's purchase price, applicant profile, required loan amount and repayment capacity." },
-      { p: "For used vehicles:" },
-      { p: "For used vehicle financing, lenders may additionally assess the vehicle's age, condition, valuation, registration details and remaining useful life." },
-      { p: "For commercial vehicles:" },
-      { p: "Eligibility may depend on business continuity, transportation experience, existing fleet ownership, business financials and the intended use of the vehicle." },
+      {
+        table: {
+          headers: ["Vehicle Type", "What Lenders Assess"],
+          rows: [
+            ["For new vehicles", "The vehicle's purchase price, applicant profile, required loan amount and repayment capacity."],
+            ["For used vehicles", "The vehicle's age, condition, valuation, registration details and remaining useful life, in addition to the applicant's profile."],
+            ["For commercial vehicles", "Business continuity, transportation experience, existing fleet ownership, business financials and the intended use of the vehicle."],
+          ],
+        },
+      },
       { p: "Meeting general eligibility conditions does not guarantee loan approval. The final decision rests with the receiving bank or NBFC." },
     ],
   },
@@ -416,17 +429,18 @@ const sections = buildSections([
   },
   {
     id: "india",
-    heading: "Vehicle Financing in India",
+    heading: "Vehicle Financing in Delhi, India",
     blocks: [
       { p: "Vehicle financing options are available through banks and NBFCs across different parts of India, subject to lender presence, product availability and applicant eligibility." },
       { p: "Individuals and businesses in Delhi may explore financing options for new cars, used cars, two-wheelers and eligible commercial vehicles." },
-      { p: "Indexia Finance assists applicants in connecting with potential lender options based on their financial profile and vehicle requirements." },
+      { p: "Indexia Finance helps applicants explore financing options across supported locations and connect with potential lender options based on their financial profile and vehicle requirements." },
+      { p: "When comparing lenders, share your location and vehicle requirements through our online enquiry form to explore relevant options." },
       { link: { before: "Also see our", label: "Loan Against Property", to: "/loan-against-property", after: "page if you want to use property as security." } },
       { link: { before: "See our", label: "Home Loan", to: "/home-loan", after: "page for other secured financing options." } },
     ],
   },
   {
-    id: "apply",
+    id: "apply", applyOnline: true,
     heading: "Apply Online",
     blocks: [
       { p: "Planning to purchase a new car, used vehicle, motorcycle, truck or bus?" },

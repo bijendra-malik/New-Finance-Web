@@ -62,7 +62,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "home-loan-transfer",
+    id: "home-loan-transfer", parent: "what-is", row: "transfer",
     heading: "Transferring a Home Loan",
     blocks: [
       { p: "An existing home loan borrower can shift the outstanding amount to another bank or financial institution. Consider transferring to explore a more competitive interest rate, revised repayment terms or other lender-specific facilities. Compare the new rate with your current rate before you decide." },
@@ -83,7 +83,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "personal-loan-transfer",
+    id: "personal-loan-transfer", parent: "what-is", row: "transfer",
     heading: "Transferring a Personal Loan",
     blocks: [
       { p: "Borrowers can move an existing personal loan to another lender, subject to eligibility and lender policies. Consider it when you find an offer with more suitable interest rates or repayment terms. Check the new interest rate and eligibility before you apply." },
@@ -94,7 +94,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "other-options",
+    id: "other-options", parent: "what-is",
     heading: "Other Loan Transfer Options",
     blocks: [
       { p: "Depending on lender availability and the borrower's profile, balance transfer facilities may also be available for certain secured or business-related loans, including eligible loan against property or business loan accounts. Availability, eligibility and documentation depend on the receiving lender." },
@@ -189,20 +189,23 @@ const sections = buildSections([
     heading: "Home Loan vs Personal Loan Transfer",
     blocks: [
       {
-        bullets: [
-          ["Loan Type", "Home loan transfer relates to a secured loan. Personal loan transfer relates to an unsecured loan."],
-          ["Security", "For a home loan, the property generally remains mortgaged. A personal loan normally needs no property collateral."],
-          ["Main Evaluation", "Home loan lenders check income, property, repayment history and credit profile. Personal loan lenders check income, repayment capacity and credit profile."],
-          ["Documentation", "Home loan transfer needs income, existing loan and property documents. Personal loan transfer needs income, KYC and existing loan documents."],
-          ["Transfer Process", "Home loan transfer includes property and mortgage-related formalities. Personal loan transfer generally involves loan account and borrower verification."],
-        ],
+        table: {
+          headers: ["Point", "Home Loan Transfer", "Personal Loan Transfer"],
+          rows: [
+            ["Loan Type", "Relates to a secured loan.", "Relates to an unsecured loan."],
+            ["Security", "The property generally remains mortgaged.", "Normally needs no property collateral."],
+            ["Main Evaluation", "Lenders check income, property, repayment history and credit profile.", "Lenders check income, repayment capacity and credit profile."],
+            ["Documentation", "Needs income, existing loan and property documents.", "Needs income, KYC and existing loan documents."],
+            ["Transfer Process", "Includes property and mortgage-related formalities.", "Generally involves loan account and borrower verification."],
+          ],
+        },
       },
       { p: "The process, charges and eligibility conditions differ by lender." },
       { p: "A new credit enquiry may appear in your credit report. Check your credit score and report before applying." },
     ],
   },
   {
-    id: "apply",
+    id: "apply", applyOnline: true,
     heading: "Apply Online",
     blocks: [
       { p: "Considering transferring your existing home loan or personal loan? Share your loan details with Indexia Finance to explore available options. Review the applicable interest rates, charges, repayment terms and eligibility requirements before proceeding." },

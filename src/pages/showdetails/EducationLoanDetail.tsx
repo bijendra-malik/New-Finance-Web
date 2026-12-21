@@ -84,17 +84,17 @@ const sections = buildSections([
       { p: "Education financing requirements differ depending on where you plan to study, the course you choose and the amount of funding required." },
       {
         cards: [
-          ["Loan for Studies in India", "Finance eligible undergraduate, postgraduate and professional programmes in India."],
-          ["Study Abroad Loan", "Finance eligible higher education at recognised foreign universities."],
-          ["Overseas Loan", "Explore funding for eligible programmes outside India."],
-          ["Loan Without Collateral", "Unsecured financing for qualifying students, courses and institutions."],
-          ["Secured Loan", "Financing backed by property, fixed deposits or other accepted collateral."],
+          ["Education Loan for Studies in India", "Finance eligible undergraduate, postgraduate and professional programmes in India.", "india-studies"],
+          ["Study Abroad and Overseas Education Loans", "Finance eligible higher education at recognised foreign universities.", "study-abroad"],
+          ["Secured Education Loan", "Financing backed by property, fixed deposits or other accepted collateral.", "secured"],
+          ["Unsecured Education Loan", "Unsecured financing for qualifying students, courses and institutions.", "unsecured"],
+          ["Loans for Different Courses", "Explore funding for MBA, MS, medical, engineering and other eligible courses.", "higher-studies"],
         ],
       },
     ],
   },
   {
-    id: "india-studies",
+    id: "india-studies", parent: "types",
     heading: "Education Loan for Studies in India",
     blocks: [
       { p: "A loan for studies in India helps students finance eligible undergraduate, postgraduate, professional and other higher education programmes offered by recognised institutions." },
@@ -114,7 +114,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "study-abroad",
+    id: "study-abroad", parent: "types",
     heading: "Study Abroad and Overseas Education Loans",
     blocks: [
       { p: "A study abroad loan helps students finance eligible higher education programmes at recognised foreign universities and institutions." },
@@ -136,7 +136,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "secured",
+    id: "secured", parent: "types", row: "security",
     heading: "Secured Education Loan",
     blocks: [
       { p: "A secured loan involves providing acceptable collateral as security for the loan." },
@@ -153,7 +153,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "unsecured",
+    id: "unsecured", parent: "types", row: "security",
     heading: "Unsecured Education Loan",
     blocks: [
       { p: "An unsecured loan does not require tangible collateral security. However, the lender may still require a co-applicant or financial support from a parent or guardian." },
@@ -162,7 +162,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "higher-studies",
+    id: "higher-studies", parent: "types",
     heading: "Loans for Different Courses",
     blocks: [
       { p: "Education loans may be available for various academic and professional programmes, subject to the lender's eligibility criteria." },
@@ -180,41 +180,49 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: "eligibility", applyOnline: true,
     heading: "Education Loan Eligibility",
     blocks: [
       { p: "Education loan eligibility varies depending on the bank or NBFC, course, institution, loan amount and whether the student plans to study in India or abroad." },
       {
-        bullets: [
-          "Nationality: applicant's citizenship and applicable scheme requirements.",
-          "Admission: confirmed admission to an eligible institution.",
-          "Course: recognition, duration and academic level.",
-          "Academic record: previous qualifications and performance.",
-          "Age: lender-specific age requirements.",
-          "Co-applicant: income, credit history and financial stability.",
-          "Loan amount: total eligible education expenses.",
-          "Security: collateral or guarantee requirements, where applicable.",
-          "Repayment capacity: financial profile of the co-applicant and other relevant factors.",
+        checklistGroups: [
+          {
+            title: "Common Eligibility Factors",
+            items: [
+              "Nationality: applicant's citizenship and applicable scheme requirements.",
+              "Admission: confirmed admission to an eligible institution.",
+              "Course: recognition, duration and academic level.",
+              "Academic record: previous qualifications and performance.",
+              "Age: lender-specific age requirements.",
+              "Co-applicant: income, credit history and financial stability.",
+              "Loan amount: total eligible education expenses.",
+              "Security: collateral or guarantee requirements, where applicable.",
+              "Repayment capacity: financial profile of the co-applicant and other relevant factors.",
+            ],
+          },
+          {
+            title: "Eligibility for Studies in India",
+            items: [
+              "Secured admission to an eligible higher education programme at a recognised institution.",
+              "Academic records, course details and institution recognition may be assessed.",
+              "The financial profile of the student and co-applicant may be assessed.",
+            ],
+          },
+          {
+            title: "Eligibility for Studies Abroad",
+            items: [
+              "Admission letter from the foreign university.",
+              "Country and institution.",
+              "Course duration and programme details.",
+              "Estimated cost of attendance.",
+              "Visa-related documents, where applicable.",
+              "Co-applicant's income and credit profile.",
+              "Collateral and margin requirements, if applicable.",
+            ],
+          },
         ],
       },
-      { p: "Eligibility for Studies in India:" },
-      { p: "Applicants may be required to have secured admission to an eligible higher education programme at a recognised institution." },
-      { p: "The lender may assess academic records, course details, institution recognition and the financial profile of the student and co-applicant." },
-      { p: "Eligibility for Studies Abroad:" },
-      { p: "For overseas education, lenders may additionally consider:" },
-      {
-        bullets: [
-          "Admission letter from the foreign university.",
-          "Country and institution.",
-          "Course duration and programme details.",
-          "Estimated cost of attendance.",
-          "Visa-related documents, where applicable.",
-          "Co-applicant's income and credit profile.",
-          "Collateral and margin requirements, if applicable.",
-        ],
-      },
-      { p: "Meeting general eligibility conditions does not guarantee loan approval." },
-      { link: { before: "Check indicative eligibility with our", label: "Eligibility Calculator", to: "/eligibility-calculator/education-loan", after: "before you apply." } },
+      { p: "Important: Meeting general eligibility conditions does not guarantee loan approval." },
       { cta: { label: "Apply Now", note: "Share your course and co-applicant details to start your enquiry." } },
     ],
   },
@@ -238,11 +246,15 @@ const sections = buildSections([
       },
       { p: "Some lenders may offer interest concessions to eligible students, including concessions under specific schemes or categories. Such benefits are subject to the lender's terms and should not be assumed to apply universally." },
       { p: "Factors that affect education loan interest rates:" },
-      { p: "1. Credit Profile: the credit history of the co-applicant and other relevant applicants may influence the lender's assessment." },
-      { p: "2. Course and Institution: some lenders may offer different terms depending on the course, institution and academic programme." },
-      { p: "3. Collateral: secured and unsecured loans may have different pricing and eligibility conditions." },
-      { p: "4. Loan Amount: the amount requested and the funding structure may affect the applicable loan terms." },
-      { p: "5. Repayment Tenure: the selected repayment period affects the EMI and total interest payable." },
+      {
+        steps: [
+          ["Credit Profile", "The credit history of the co-applicant and other relevant applicants may influence the lender's assessment."],
+          ["Course and Institution", "Some lenders may offer different terms depending on the course, institution and academic programme."],
+          ["Collateral", "Secured and unsecured loans may have different pricing and eligibility conditions."],
+          ["Loan Amount", "The amount requested and the funding structure may affect the applicable loan terms."],
+          ["Repayment Tenure", "The selected repayment period affects the EMI and total interest payable."],
+        ],
+      },
       { p: "Compare the interest rate, processing charges, repayment conditions, moratorium terms and total cost before selecting a loan." },
     ],
   },
@@ -252,8 +264,18 @@ const sections = buildSections([
     blocks: [
       { p: "Students often search for a loan without collateral or security when they do not want to pledge property or other assets." },
       { p: "Collateral-free education financing may be available under certain bank schemes and lender-specific products. A study abroad loan without collateral may be possible with a strong co-applicant." },
-      { p: "For scheduled commercial banks, RBI's published guidance includes a requirement not to obtain collateral security for loans up to ₹4 lakh. The IBA Model Loan Scheme and applicable credit guarantee coverage contain additional provisions for eligible loans up to ₹7.5 lakh." },
-      { p: "These provisions should not be treated as a guarantee that every student will receive a collateral-free loan. Scheme eligibility, co-applicant requirements, guarantee coverage and lender policies still apply." },
+      {
+        statCards: {
+          title: "Collateral-Free Limits for Eligible Loans",
+          items: [
+            { label: "Scheduled commercial banks", value: "Up to ₹4 lakh" },
+            { label: "IBA Model Loan Scheme and credit guarantee cover", value: "Up to ₹7.5 lakh" },
+            { label: "Higher loan amounts", value: "Lender's assessment" },
+          ],
+          note: "RBI's published guidance covers eligible loans under the IBA Model Loan Scheme and applicable credit guarantee coverage. The exact limit and scheme terms depend on the applicable directions and conditions.",
+        },
+      },
+      { p: "Important: These provisions should not be treated as a guarantee that every student will receive a collateral-free loan. Scheme eligibility, co-applicant requirements, guarantee coverage and lender policies still apply." },
       { p: "For higher loan amounts, some lenders may offer collateral-free financing for selected institutions or courses, while others may require acceptable security." },
       { p: "Always confirm the exact collateral and guarantee conditions with the receiving lender." },
     ],
@@ -276,23 +298,34 @@ const sections = buildSections([
           ["Scholarships and Grants", "Amounts deducted from the total funding requirement."],
         ],
       },
-      { p: "Indicative funding requirement:" },
-      { p: "Total Education Cost = Course Fees + Eligible Hostel and Living Costs + Other Eligible Expenses − Scholarships and Grants" },
-      { p: "The resulting figure is an estimated funding requirement, not a guaranteed sanctioned loan amount. The lender may apply margin requirements, expense limits, institution-specific conditions and other eligibility checks." },
-      { p: "Example of Funding Requirement:" },
-      { p: "Suppose a student plans to pursue a postgraduate course abroad with the following estimated expenses:" },
       {
-        bullets: [
-          ["Tuition Fees", "₹20,00,000."],
-          ["Hostel and Living Costs", "₹8,00,000."],
-          ["Travel and Insurance", "₹2,00,000."],
-          ["Other Eligible Academic Expenses", "₹1,00,000."],
-          ["Total Estimated Expenses", "₹31,00,000."],
-          ["Scholarship or Grant", "₹3,00,000."],
-          ["Indicative Funding Requirement", "₹28,00,000."],
-        ],
+        formula: {
+          label: "Indicative Funding Requirement",
+          expr: "Total Education Cost = Course Fees + Eligible Hostel and Living Costs + Other Eligible Expenses − Scholarships and Grants",
+          vars: [
+            ["Fees", "Tuition, admission and academic fees."],
+            ["Living", "Eligible hostel and living costs."],
+            ["Other", "Other eligible education expenses."],
+            ["Grants", "Scholarships and grants deducted from the total."],
+          ],
+        },
       },
-      { p: "The lender will determine the eligible loan amount after reviewing the documents, expense limits, margin contribution and applicant's profile." },
+      { p: "The resulting figure is an estimated funding requirement, not a guaranteed sanctioned loan amount. The lender may apply margin requirements, expense limits, institution-specific conditions and other eligibility checks." },
+      {
+        statCards: {
+          title: "Example of Funding Requirement",
+          items: [
+            { label: "Tuition Fees", value: "₹20,00,000" },
+            { label: "Hostel and Living Costs", value: "₹8,00,000" },
+            { label: "Travel and Insurance", value: "₹2,00,000" },
+            { label: "Other Academic Expenses", value: "₹1,00,000" },
+            { label: "Total Estimated Expenses", value: "₹31,00,000" },
+            { label: "Scholarship or Grant", value: "− ₹3,00,000" },
+            { label: "Indicative Funding Requirement", value: "₹28,00,000" },
+          ],
+          note: "Suppose a student plans to pursue a postgraduate course abroad. The lender will determine the eligible loan amount after reviewing the documents, expense limits, margin contribution and applicant's profile.",
+        },
+      },
     ],
   },
   {
@@ -370,10 +403,14 @@ const sections = buildSections([
     heading: "Education Loans for Popular Destinations",
     blocks: [
       { p: "Students planning to pursue higher education in popular international destinations may explore overseas education financing." },
-      { p: "Loan for USA: students admitted to eligible universities in the United States may explore financing for tuition, accommodation, living expenses, travel and other eligible academic costs." },
-      { p: "Loan for UK: students planning to study in the United Kingdom can explore loan options based on the university, programme duration, tuition fees and living expenses." },
-      { p: "Loan for Canada: students admitted to eligible Canadian institutions may explore financing for tuition, accommodation and other approved expenses, subject to lender policies." },
-      { p: "Loan for Australia: students planning to pursue higher studies in Australia may explore funding options based on the course, institution, estimated cost and applicant profile." },
+      {
+        cards: [
+          ["USA", "Students admitted to eligible universities in the United States may explore financing for tuition, accommodation, living expenses, travel and other eligible academic costs."],
+          ["UK", "Students planning to study in the United Kingdom can explore loan options based on the university, programme duration, tuition fees and living expenses."],
+          ["Canada", "Students admitted to eligible Canadian institutions may explore financing for tuition, accommodation and other approved expenses, subject to lender policies."],
+          ["Australia", "Students planning to pursue higher studies in Australia may explore funding options based on the course, institution, estimated cost and applicant profile."],
+        ],
+      },
       { p: "Country-specific eligibility, accepted institutions, funding limits and documentation vary by lender. Confirm the applicable requirements before making financial commitments." },
     ],
   },

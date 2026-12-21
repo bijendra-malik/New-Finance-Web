@@ -57,26 +57,14 @@ const sections = buildSections([
       { p: "Common funding structures include:" },
       {
         cards: [
-          ["Film Production Loan", "Funding for approved production costs, crew, equipment, locations and travel."],
-          ["Film Project Finance", "Financing arranged around a specific film project's budget and structure."],
-          ["Gap Financing", "Funding the difference between secured funds and the remaining budget."],
-          ["Bridge Financing", "Short-term funding until an expected payment or committed funding arrives."],
-          ["Distribution Rights Finance", "Funding against eligible receivables from valid distribution or digital rights agreements."],
-          ["Equity Investment", "Investors contribute capital for an ownership interest or agreed share in returns."],
+          ["Film Production Loan", "May help eligible producers meet expenses associated with making a film. The funding requirement may cover approved production costs, including crew payments, equipment, locations, sets, travel and other project-related expenses."],
+          ["Film Project Finance", "Financing arranged around the requirements and financial structure of a specific film project. The assessment may consider the production budget, funding already secured, contracts, distribution arrangements and expected cash flows."],
+          ["Gap Financing", "Addresses the difference between the available project funds and the remaining funding requirement. It may be considered when a producer has already secured part of the budget through equity, pre-sales or other commitments."],
+          ["Bridge Financing", "Short-term funding to meet a temporary cash-flow requirement until an expected payment or committed funding becomes available. The repayment source and timing need to be clearly established."],
+          ["Financing Against Distribution or Digital Rights", "Where a producer has valid and enforceable agreements with distributors, broadcasters or digital platforms, funding may be explored against eligible receivables or contractual payments. Counterparty strength, contract terms and payment conditions influence the assessment."],
+          ["Equity Investment", "Investors contribute capital in exchange for an ownership interest or an agreed share in the project's returns. Unlike a loan, equity usually does not involve fixed loan repayments, although the investor participates in the project's financial outcome under the agreement."],
         ],
       },
-      { p: "1. Film Production Loan:" },
-      { p: "Film production financing may help eligible producers meet expenses associated with making a film. The funding requirement may cover approved production costs, including crew payments, equipment, locations, sets, travel and other project-related expenses." },
-      { p: "2. Film Project Finance:" },
-      { p: "Film project finance refers to financing arranged around the requirements and financial structure of a specific film project. The assessment may consider the production budget, funding already secured, contracts, distribution arrangements and expected cash flows." },
-      { p: "3. Gap Financing:" },
-      { p: "Gap financing is used to address the difference between the available project funds and the remaining funding requirement. It may be considered when a producer has already secured part of the budget through equity, pre-sales or other commitments." },
-      { p: "4. Bridge Financing:" },
-      { p: "Bridge financing is short-term funding intended to meet a temporary cash-flow requirement until an expected payment or committed funding becomes available. The repayment source and timing need to be clearly established." },
-      { p: "5. Financing Against Distribution or Digital Rights:" },
-      { p: "Where a producer has valid and enforceable agreements with distributors, broadcasters or digital platforms, certain financing arrangements may be explored against eligible receivables or contractual payments. The strength of the counterparty, contract terms and payment conditions can influence the assessment." },
-      { p: "6. Equity Investment:" },
-      { p: "Equity financing involves investors contributing capital in exchange for an ownership interest or an agreed share in the project's returns. Unlike a loan, equity investment does not ordinarily involve fixed loan repayments, although the investor participates in the project's financial outcome under the agreement." },
     ],
   },
   {
@@ -124,46 +112,16 @@ const sections = buildSections([
     heading: "Film Production Expenses That May Require Funding",
     blocks: [
       { p: "A film budget should identify the costs associated with each production stage. Depending on the project and financing agreement, expenses may include:" },
-      { p: "Pre-Production:" },
       {
-        bullets: [
-          "Script development and screenplay.",
-          "Casting and artist agreements.",
-          "Location research and permissions.",
-          "Production planning.",
-          "Budgeting and scheduling.",
-        ],
-      },
-      { p: "Production:" },
-      {
-        bullets: [
-          "Artist and crew payments.",
-          "Camera, lighting and sound equipment.",
-          "Studio and location expenses.",
-          "Sets, costumes and props.",
-          "Travel, accommodation and logistics.",
-          "Production management.",
-        ],
-      },
-      { p: "Post-Production:" },
-      {
-        bullets: [
-          "Video editing.",
-          "Sound design and mixing.",
-          "Dubbing and background music.",
-          "Visual effects and animation.",
-          "Colour grading.",
-          "Final mastering and deliverables.",
-        ],
-      },
-      { p: "Marketing and Distribution:" },
-      {
-        bullets: [
-          "Promotional material.",
-          "Publicity and advertising.",
-          "Distribution-related expenses.",
-          "Other approved release costs.",
-        ],
+        table: {
+          headers: ["Production Stage", "Expenses That May Require Funding"],
+          rows: [
+            ["Pre-Production", "Script development and screenplay; casting and artist agreements; location research and permissions; production planning; budgeting and scheduling."],
+            ["Production", "Artist and crew payments; camera, lighting and sound equipment; studio and location expenses; sets, costumes and props; travel, accommodation and logistics; production management."],
+            ["Post-Production", "Video editing; sound design and mixing; dubbing and background music; visual effects and animation; colour grading; final mastering and deliverables."],
+            ["Marketing and Distribution", "Promotional material; publicity and advertising; distribution-related expenses; other approved release costs."],
+          ],
+        },
       },
       { p: "Not every lender finances every expense category. Applicants should confirm the permitted use of funds before accepting a financing offer." },
     ],
@@ -268,7 +226,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Film Financing Options with Indexia Finance",
     blocks: [
       { p: "Have a film project planned and need to understand potential funding options? Submit your enquiry with the project budget, production details and funding requirement." },

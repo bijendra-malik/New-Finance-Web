@@ -4,7 +4,7 @@ import bannerBg from "../../assets/loan-images/LeaseRental-banner.webp";
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: "intro", toolCardsWide: true,
     heading: "Lease Rental Discounting (LRD) in India",
     blocks: [
       { p: "Lease Rental Discounting lets a commercial property owner borrow against future rent. Indexia Finance helps property owners explore this financing option through banks and NBFCs. The loan is based on the rent agreement, tenant profile and lease tenure. You keep ownership of the property." },
@@ -57,6 +57,7 @@ const sections = buildSections([
     blocks: [
       { p: "Compare interest rates and processing fees from different lenders before you choose. Eligibility depends on lease tenure, tenant profile, rent amount and property type." },
       {
+        row: true,
         bullets: [
           ["Documents Required", "Lease agreement and latest rent receipt, property title deeds, and KYC and address proof of the borrower and guarantors."],
           ["Business Documents", "Business proof, partnership deed or certificate of incorporation, last 3 years financial statements and last 1 year bank statements."],
@@ -113,7 +114,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "apply",
+    id: "apply", applyOnline: true,
     heading: "Apply for an LRD Loan",
     blocks: [
       {
