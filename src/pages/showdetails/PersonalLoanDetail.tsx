@@ -131,7 +131,7 @@ const sections = buildSections([
     id: "salaried",
     heading: "For Salaried Employees",
     blocks: [
-      { p: "For eligible salaried employees of private companies, government departments, public-sector organisations and other recognised employers." },
+      { p: "For eligible salaried employees of private companies and government departments." },
       { p: "Lenders may evaluate:" },
       {
         bullets: [
@@ -158,7 +158,7 @@ const sections = buildSections([
           "Profit and Loss statements, where required.",
         ],
       },
-      { p: "Other documents may be requested based on your profile." },
+      { p: "Other documents may be requested." },
     ],
   },
   {

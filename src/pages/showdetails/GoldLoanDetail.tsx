@@ -147,7 +147,7 @@ const sections = buildSections([
     heading: "Gold Loan for Salaried Persons",
     blocks: [
       { p: "Salaried applicants can pledge eligible gold jewellery for a gold loan." },
-      { p: "Eligibility depends on the gold value, lender assessment and repayment structure. A salary slip may not be required by every lender." },
+      { p: "Eligibility depends on the gold value, lender assessment and repayment structure. A salary slip may not be required by every lender. The lender decides the loan amount and tenure." },
     ],
   },
   {
@@ -155,7 +155,7 @@ const sections = buildSections([
     heading: "Gold Loan for Self-Employed Applicants and Business Owners",
     blocks: [
       { p: "Self-employed applicants, shop owners, traders and professionals can pledge eligible gold jewellery for personal or business needs." },
-      { p: "Lenders may ask for income or business documents based on the loan amount and purpose." },
+      { p: "Lenders may ask for income or business documents when needed." },
     ],
   },
   {
