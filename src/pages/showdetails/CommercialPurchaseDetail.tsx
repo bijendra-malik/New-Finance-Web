@@ -227,7 +227,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best commercial property purchase loan near me",
+    heading: "Best Commercial Property Purchase Loan Near Me",
     blocks: [
       { p: "Looking for a commercial property purchase loan near you? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity. The final decision rests with the lender." },
     ],

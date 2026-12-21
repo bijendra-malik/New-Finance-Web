@@ -305,7 +305,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best FDI near me",
+    heading: "Best FDI Near Me",
     blocks: [
       { p: "Looking for FDI guidance near you? The right structure depends on your business activity, sector and investment plan. Indexia Finance helps businesses and investors understand broad requirements and explore foreign investment options. Check the applicable sectoral rules and get advice from qualified professionals before you invest. Indexia is not a regulator, law firm or investment adviser, and it does not guarantee approval." },
     ],

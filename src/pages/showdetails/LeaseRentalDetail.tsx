@@ -129,7 +129,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best lease rental discounting near me",
+    heading: "Best Lease Rental Discounting Near Me",
     blocks: [
       { p: "Looking for lease rental discounting options near you? Indexia Finance helps property owners explore LRD options from participating banks and NBFCs. Lenders assess the property, tenant profile and lease terms, along with your financial profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The final decision rests with the lender." },
     ],

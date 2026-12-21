@@ -382,7 +382,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best OD/CC limit near me",
+    heading: "Best OD/CC Limit Near Me",
     blocks: [
       { p: "Looking for the best OD/CC limit near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],

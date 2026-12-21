@@ -257,7 +257,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best NPA near me",
+    heading: "Best NPA Near Me",
     blocks: [
       { p: "Looking for NPA help near you? An NPA is a loan classification, not a product you can choose. If your loan account is classified as an NPA, contact your lender to understand your account status and the options available. You can also speak with a qualified professional before agreeing to restructuring, settlement or any other resolution. Indexia Finance helps applicants explore new financing options through participating lenders, subject to eligibility and lender approval." },
     ],

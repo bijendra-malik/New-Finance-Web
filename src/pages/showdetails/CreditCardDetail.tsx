@@ -432,7 +432,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best credit card near me",
+    heading: "Best Credit Card Near Me",
     blocks: [
       { p: "Looking for the best credit card near me? Indexia Finance helps you explore card options from banks and financial institutions based on your location and profile. Compare joining fees, annual charges, reward terms and interest rates before you choose. The right card depends on your spending habits and repayment capacity. The issuer makes the final decision." },
     ],

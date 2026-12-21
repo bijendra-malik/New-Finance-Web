@@ -448,7 +448,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best vehicle loan near me",
+    heading: "Best Vehicle Loan Near Me",
     blocks: [
       { p: "Looking for the best vehicle loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],

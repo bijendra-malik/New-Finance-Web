@@ -217,7 +217,7 @@ const sections = buildSections([
   },
   {
     id: "near-me",
-    heading: "Best loan balance transfer near me",
+    heading: "Best Loan Balance Transfer Near Me",
     blocks: [
       { p: "Looking for the best loan balance transfer near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
