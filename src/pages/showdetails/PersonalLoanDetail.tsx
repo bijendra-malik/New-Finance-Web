@@ -1,12 +1,12 @@
 import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection } from "./seoSections";
 import bannerBg from "../../assets/loan-images/personal-banner.webp";
-import healthcareImage from "../../assets/personalLoan/healthcare.png";
-import functionsImage from "../../assets/personalLoan/functions.png";
-import educationImage from "../../assets/personalLoan/education.png";
-import householdImage from "../../assets/personalLoan/household.png";
-import travelImage from "../../assets/personalLoan/travel.png";
-import existingDebtsImage from "../../assets/personalLoan/existing-debts.png";
+import healthcareImage from "../../assets/personalLoan/healthcare.webp";
+import functionsImage from "../../assets/personalLoan/functions.webp";
+import educationImage from "../../assets/personalLoan/education.webp";
+import householdImage from "../../assets/personalLoan/household.webp";
+import travelImage from "../../assets/personalLoan/travel.webp";
+import existingDebtsImage from "../../assets/personalLoan/existing-debts.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is the minimum salary required to apply?", "The minimum salary requirement varies between banks and NBFCs. Lenders may consider monthly income, employment profile, existing EMIs and credit history while assessing eligibility."],
@@ -227,7 +227,8 @@ const sections = buildSections([
           ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
           ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
           ["Fill the Application Form", "Enter the loan amount, tenure, employment and salary details, existing loans and residence details."],
-          ["Review Your Details", "Tick the Terms of Use and Privacy Policy box and click Proceed. In Final Review, check your details and edit any unlocked section. Complete the security check and click Confirm & Proceed."],
+          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
+          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
           ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
           ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
           ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],

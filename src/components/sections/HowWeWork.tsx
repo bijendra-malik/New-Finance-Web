@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 import { THEME } from "../../constants/theme";
 import { FAQ_GROUPS } from "../../constants/faqs";
-import applyOnlineImg from "../../assets/How-We-Work/applyOnline.png";
-import getVerifiedImg from "../../assets/How-We-Work/getVerified.png";
-import fundsDisbursementImg from "../../assets/How-We-Work/fundsDisbursement.png";
+import applyOnlineImg from "../../assets/How-We-Work/applyOnline.webp";
+import getVerifiedImg from "../../assets/How-We-Work/getVerified.webp";
+import fundsDisbursementImg from "../../assets/How-We-Work/fundsDisbursement.webp";
 
 const STEPS = [
   {

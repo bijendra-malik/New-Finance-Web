@@ -32,7 +32,7 @@ const loans: LoanItem[] = (() => {
 })();
 
 import { ColoredRing, GlobeWireframe } from "./LoanGlobes";
-import loanGlobe from "../../assets/loanGlobe.png";
+import loanGlobe from "../../assets/loanGlobe.webp";
 
 const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void }) => {
   const { id, label, ringColors, onApplyClick } = props;
