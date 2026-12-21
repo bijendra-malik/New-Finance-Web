@@ -16,6 +16,7 @@ const FAQPage = () => {
 
   const [category, setCategory] = useState("all");
   const [openKey, setOpenKey] = useState<string | null>(`${FAQ_GROUPS[0].id}-0`);
+  const [openGroup, setOpenGroup] = useState<string>(FAQ_GROUPS[0].id);
 
   const groups = category === "all" ? FAQ_GROUPS : FAQ_GROUPS.filter((group) => group.id === category);
 
@@ -53,7 +54,11 @@ const FAQPage = () => {
                   key={group.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => { setCategory(group.id); setOpenKey(null); }}
+                  onClick={() => {
+                    setCategory(group.id);
+                    setOpenKey(group.id === "all" ? `${FAQ_GROUPS[0].id}-0` : `${group.id}-0`);
+                    setOpenGroup(group.id === "all" ? FAQ_GROUPS[0].id : group.id);
+                  }}
                   className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border px-3 py-2 text-center text-[11.5px] font-bold leading-tight transition-all sm:px-4 sm:py-2.5 sm:text-xs ${active
                     ? "border-(--brand-navy) bg-(--brand-navy) text-white shadow-[0_4px_12px_rgba(6,106,156,0.25)]"
                     : "border-slate-200 bg-white text-slate-600 hover:border-(--brand-teal) hover:text-(--brand-navy)"
@@ -92,7 +97,10 @@ const FAQPage = () => {
                           type="button"
                           aria-expanded={active}
                           aria-controls={`faq-answer-${key}`}
-                          onClick={() => setOpenKey(active ? null : key)}
+                          onClick={() => {
+                            setOpenKey(active ? null : key);
+                            if (!active) setOpenGroup(group.id);
+                          }}
                           className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left sm:px-5"
                         >
                           <h4 className="flex-1 min-w-0 text-[14px] font-semibold leading-snug text-slate-800 sm:text-[15px]">
@@ -113,9 +121,9 @@ const FAQPage = () => {
                           inert={!active}
                           className="overflow-hidden transition-all duration-300"
                           style={{
-                            maxHeight: active ? "320px" : "0px",
-                            opacity: active ? 1 : 0,
-                            visibility: active ? "visible" : "hidden",
+                            maxHeight: active && openGroup === group.id ? "320px" : "0px",
+                            opacity: active && openGroup === group.id ? 1 : 0,
+                            visibility: active && openGroup === group.id ? "visible" : "hidden",
                           }}
                         >
                           <p className="border-t border-(--brand-teal-20) px-4 pb-4 pt-3 text-sm leading-relaxed text-slate-600 sm:px-5">
