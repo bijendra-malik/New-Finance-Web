@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BadgeCheck, BadgePercent, Banknote, Building2, Calculator, Check, ChevronDown, ClipboardCheck, Clock, CreditCard, FileCheck2, FileText, Gauge, Handshake, Home, Info, Landmark, Lightbulb, ListChecks, Lock, Percent, PiggyBank, Scale, Search, ShieldCheck, Sparkles, Target, TrendingUp, Users, Wallet, type LucideIcon } from "lucide-react";
 import type { DetailSection } from "./ShowDetailLayout";
@@ -74,36 +74,71 @@ const PlainCard = ({ icon, title, desc }: { icon: LucideIcon; title: string; des
 
 /* ── FAQ accordion ─────────────────────────────────────────────────────── */
 
-const FaqAccordion = ({ items }: { items: readonly (readonly [string, string])[] }) => (
-  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_36px_-30px_rgba(6,43,70,0.5)]">
-    {items.map(([question, answer], index) => (
-      <details
-        key={question}
-        open={index === 0}
-        className="group border-b border-slate-100 last:border-b-0 open:bg-sky-50/40"
-      >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-sky-50/70 sm:px-5 [&::-webkit-details-marker]:hidden">
-          <span className="flex items-start gap-3">
-            <span
-              className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))" }}
-              aria-hidden="true"
+const FaqAccordion = ({ items }: { items: readonly (readonly [string, string])[] }) => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
+
+  return (
+    <div className="divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_18px_44px_-32px_rgba(6,43,70,0.45)]">
+      {items.map(([question, answer], index) => {
+        const open = openIndex === index;
+        const answerId = `${baseId}-answer-${index}`;
+
+        return (
+          <div key={question} className={open ? "bg-linear-to-r from-sky-50/80 via-white to-white" : "bg-white"}>
+            <h3>
+              <button
+                type="button"
+                id={`${baseId}-question-${index}`}
+                aria-expanded={open}
+                aria-controls={answerId}
+                onClick={() => setOpenIndex(open ? null : index)}
+                className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-sky-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-navy) sm:gap-4 sm:px-5 md:py-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid size-8 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold tabular-nums transition-colors duration-300 ${open ? "text-white" : "bg-slate-100 text-slate-500"}`}
+                  style={open ? { background: "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))" } : undefined}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={`min-w-0 flex-1 text-sm font-semibold leading-snug md:text-[15px] ${open ? "text-(--brand-navy)" : "text-slate-800"}`}>
+                  {question}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`grid size-7 shrink-0 place-items-center rounded-full transition-all duration-300 ${open ? "bg-(--brand-navy) text-white" : "bg-slate-100 text-slate-500"}`}
+                >
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={2.4}
+                    className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+                  />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={answerId}
+              role="region"
+              aria-labelledby={`${baseId}-question-${index}`}
+              aria-hidden={!open}
+              inert={!open}
+              className={`grid overflow-hidden transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
             >
-              Q
-            </span>
-            <span className="text-sm font-semibold leading-snug text-slate-800 md:text-[15px]">{question}</span>
-          </span>
-          <ChevronDown
-            size={18}
-            className="mt-0.5 shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180 group-open:text-(--brand-navy)"
-            aria-hidden="true"
-          />
-        </summary>
-        <div className="px-4 pb-5 pl-13 text-sm leading-relaxed text-slate-600 sm:px-5 sm:pl-14">{answer}</div>
-      </details>
-    ))}
-  </div>
-);
+              <div className="overflow-hidden">
+                <div className="px-4 pb-5 sm:px-5 sm:pb-6 sm:pl-16">
+                  <div className="border-l-2 border-(--brand-teal)/40 pl-4">
+                    <p className="text-sm leading-relaxed text-slate-600 md:text-[15px]">{answer}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
 /* ── Block renderers ───────────────────────────────────────────────────── */
 
@@ -510,13 +545,19 @@ export const buildSections = (sections: readonly SeoSection[]): DetailSection[] 
 
     const compact = PAIRED_SECTION_IDS.has(section.id);
 
+    const isFaq = section.id === "faq";
+
     if (!hasToolCards) {
       return {
         id: section.id,
         heading: section.heading,
         content: (
-          <div className="space-y-4 md:space-y-5">
-            {section.blocks.map((block, blockIndex) => renderBlock(block, blockIndex, compact))}
+          <div className={isFaq ? "space-y-5 md:space-y-6" : "space-y-4 md:space-y-5"}>
+            {isFaq ? (
+              <div>{section.blocks.map((block, blockIndex) => renderBlock(block, blockIndex, compact))}</div>
+            ) : (
+              section.blocks.map((block, blockIndex) => renderBlock(block, blockIndex, compact))
+            )}
           </div>
         ),
       };
