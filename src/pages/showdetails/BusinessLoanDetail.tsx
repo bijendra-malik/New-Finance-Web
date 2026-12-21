@@ -341,39 +341,6 @@ const sections = buildSections([
     covers: "KYC, income, business registration and financial papers",
   }),
   {
-    id: "emi",
-    heading: "EMI Calculator",
-    blocks: [
-      { p: "Before choosing a financing facility, calculate the estimated monthly repayment using an EMI calculator." },
-      { p: "The calculator helps you understand how the loan amount, interest rate and repayment tenure affect your monthly EMI." },
-      { p: "How EMI Is Calculated:" },
-      { p: "The EMI for a reducing-balance loan can be estimated using:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Where:" },
-      {
-        bullets: [
-          "P = Principal loan amount.",
-          "R = Monthly interest rate.",
-          "N = Total number of monthly instalments.",
-        ],
-      },
-      { p: "Example of EMI Calculation:" },
-      { p: "Suppose your business requires a loan of ₹10,00,000." },
-      {
-        bullets: [
-          "Loan Amount: ₹10,00,000.",
-          "Illustrative Annual Interest Rate: 12%.",
-          "Repayment Tenure: 5 years.",
-          "Estimated Monthly EMI: ₹22,244.",
-          "Estimated Total Repayment: ₹13,34,640.",
-          "Estimated Total Interest: ₹3,34,640.",
-        ],
-      },
-      { p: "These figures are illustrative and rounded. Actual repayments depend on the lender's interest calculation method, loan structure, applicable charges and final terms." },
-      { link: { before: "Use the Indexia Finance", label: "EMI Calculator", to: "/emi-calculator", after: "to explore different loan amounts, interest rates and repayment periods before making a borrowing decision." } },
-    ],
-  },
-  {
     id: "online-apply",
     heading: "How to Apply Online",
     blocks: [

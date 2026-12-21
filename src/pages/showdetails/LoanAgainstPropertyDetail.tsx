@@ -172,18 +172,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "calculator",
-    heading: "EMI Calculator",
-    blocks: [
-      { p: "Before borrowing against your property, estimate your monthly repayment. The EMI for a reducing-balance loan can be calculated using:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Where P is the principal loan amount, R is the monthly interest rate and N is the total number of monthly instalments." },
-      { p: "Calculation example only: a loan of ₹50,00,000 for 15 years at an assumed annual interest rate of 10% gives an estimated monthly EMI of ₹53,730, total repayment of ₹96,71,400 and total interest of ₹46,71,400. The 10% rate is used only to show the formula. It is not a current, typical or offered rate." },
-      { p: "These figures are illustrative and rounded. They are not a rate offer for any lender. Actual EMI depends on the lender's interest calculation method, applicable rate and loan agreement." },
-      { link: { before: "Use the Indexia Finance", label: "EMI Calculator", to: "/emi-calculator", after: "to compare different loan amounts, interest rates and repayment tenures before proceeding." } },
-    ],
-  },
-  {
     id: "balance-transfer",
     heading: "Balance Transfer and Top Up",
     blocks: [

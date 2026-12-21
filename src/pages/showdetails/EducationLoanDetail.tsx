@@ -298,51 +298,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "emi-calculator",
-    heading: "EMI Calculator",
-    blocks: [
-      { p: "An EMI Calculator helps students and families estimate their future monthly repayment obligations." },
-      { p: "The EMI depends on:" },
-      {
-        bullets: [
-          "Principal loan amount.",
-          "Applicable interest rate.",
-          "Repayment tenure.",
-          "Repayment commencement date.",
-          "Moratorium and interest treatment.",
-          "Any interest capitalised during the study period.",
-        ],
-      },
-      { p: "Loan EMI Formula:" },
-      { p: "For a standard reducing-balance repayment:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Where:" },
-      {
-        bullets: [
-          "P = Principal amount.",
-          "R = Monthly interest rate (annual interest rate divided by 12 × 100).",
-          "N = Total number of monthly instalments.",
-        ],
-      },
-      { p: "Illustrative EMI Example:" },
-      { p: "Assume the following:" },
-      {
-        bullets: [
-          ["Loan Amount", "₹20,00,000."],
-          ["Annual Interest Rate", "10% (illustrative)."],
-          ["Repayment Tenure", "10 years."],
-          ["Estimated Monthly EMI", "₹26,430."],
-          ["Approximate Total Repayment", "₹31,71,600."],
-          ["Approximate Interest", "₹11,71,600."],
-        ],
-      },
-      { p: "This example assumes that repayment begins immediately on the stated principal, at a constant reducing-balance rate, with no additional capitalisation, fees or rate changes." },
-      { p: "Important: Education loans may include a moratorium period during which repayment of principal is deferred. Interest may continue to accrue during this period. Depending on the lender's terms and payments made by the borrower, accrued interest may be payable separately or added to the outstanding loan balance. Therefore, the actual EMI after the moratorium may be different from the simple example above." },
-      { p: "Use the EMI Calculator to estimate repayment based on the applicable lender terms." },
-      { link: { before: "Open our", label: "EMI Calculator", to: "/emi-calculator", after: "to estimate your EMI." } },
-    ],
-  },
-  {
     id: "moratorium",
     heading: "Loan Moratorium and Repayment",
     blocks: [

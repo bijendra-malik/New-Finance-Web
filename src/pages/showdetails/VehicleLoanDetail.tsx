@@ -336,48 +336,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "emi-calculator",
-    heading: "EMI Calculator",
-    blocks: [
-      { p: "An EMI calculator helps estimate the monthly instalment payable towards a vehicle loan." },
-      { p: "The EMI depends on three primary factors:" },
-      {
-        bullets: [
-          "Principal: the amount financed by the lender.",
-          "Interest Rate: the annual rate charged on the loan.",
-          "Tenure: the total repayment period.",
-        ],
-      },
-      { p: "The reducing-balance EMI formula is:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Where:" },
-      {
-        bullets: [
-          "P = Principal loan amount.",
-          "R = Monthly interest rate (annual rate divided by 12 × 100).",
-          "N = Total number of monthly instalments.",
-        ],
-      },
-      { p: "Illustrative EMI Example:" },
-      { p: "Suppose you finance a vehicle with the following assumptions:" },
-      {
-        bullets: [
-          ["Vehicle Price", "₹10,00,000."],
-          ["Down Payment", "₹2,00,000."],
-          ["Loan Amount", "₹8,00,000."],
-          ["Annual Interest Rate", "9% (illustrative)."],
-          ["Loan Tenure", "5 years."],
-          ["Estimated Monthly EMI", "₹16,607."],
-          ["Total Repayment", "₹9,96,420."],
-          ["Approximate Interest", "₹1,96,420."],
-        ],
-      },
-      { p: "These figures are illustrative and rounded. Actual EMI, interest and total repayment may vary depending on the lender's rate calculation, fees, loan structure and repayment schedule." },
-      { p: "Use our EMI Calculator to estimate your monthly repayment before applying." },
-      { link: { before: "Open our", label: "EMI Calculator", to: "/emi-calculator", after: "to compare tenures and down payments." } },
-    ],
-  },
-  {
     id: "down-payment",
     heading: "Down Payment and Loan Amount",
     blocks: [

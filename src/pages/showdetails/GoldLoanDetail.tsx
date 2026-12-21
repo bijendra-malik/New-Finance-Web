@@ -197,23 +197,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "emi",
-    heading: "EMI Calculation",
-    blocks: [
-      { p: "A gold loan EMI calculator helps estimate the monthly repayment for a loan with fixed monthly instalments. For a standard reducing-balance EMI structure:" },
-      { p: "EMI = P × r × (1 + r)^n ÷ [(1 + r)^n − 1]." },
-      { p: "Where:" },
-      {
-        bullets: [
-          "P = Principal loan amount.",
-          "r = Monthly interest rate.",
-          "n = Total number of monthly instalments.",
-        ],
-      },
-      { p: "Not every loan follows a standard EMI repayment structure. Some products may require periodic interest payments or bullet repayment at maturity. Use the repayment structure specified by the lender when estimating costs." },
-    ],
-  },
-  {
     id: "22k",
     heading: "Loan Against 22 Carat Gold Jewellery",
     blocks: [

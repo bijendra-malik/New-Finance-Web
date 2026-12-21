@@ -290,39 +290,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "emi",
-    heading: "EMI Calculator",
-    blocks: [
-      { p: "Before committing to a long-term loan, estimate your monthly repayment using our EMI Calculator." },
-      { p: "The calculator helps you understand how the principal amount, annual interest rate and repayment tenure affect your EMI." },
-      { p: "How Is the EMI Calculated?" },
-      { p: "The EMI for a standard reducing-balance loan is calculated using:" },
-      { p: "EMI = P × R × (1 + R)^N / [(1 + R)^N − 1]" },
-      { p: "Where:" },
-      {
-        bullets: [
-          "P = Principal loan amount.",
-          "R = Monthly interest rate.",
-          "N = Total number of monthly instalments.",
-        ],
-      },
-      { p: "Example of EMI Calculation:" },
-      { p: "Suppose you plan to borrow ₹40,00,000 at an illustrative annual interest rate of 8.5% for 20 years." },
-      {
-        bullets: [
-          "Loan Amount: ₹40,00,000.",
-          "Annual Interest Rate: 8.5%.",
-          "Repayment Tenure: 240 months.",
-          "Estimated Monthly EMI: ₹34,713.",
-          "Estimated Total Repayment: ₹83,31,120.",
-          "Estimated Total Interest: ₹43,31,120.",
-        ],
-      },
-      { p: "Figures are illustrative and rounded. Actual EMI amounts depend on the final interest rate, loan structure and lender's repayment terms." },
-      { link: { before: "Use the Indexia Finance", label: "EMI Calculator", to: "/emi-calculator", after: "to compare different loan amounts and tenures before making a borrowing decision." } },
-    ],
-  },
-  {
     id: "how-to-apply",
     heading: "How to Apply Online",
     blocks: [
