@@ -1,10 +1,10 @@
 import { createMailTransport, escapeHtml, mailFrom } from "./mail.ts";
+import { EMAIL_RE, asRecord, fail, readString, type ApiResult } from "./apiHelpers.ts";
 
 const EXPERIENCE_LEVELS = ["Fresher", "Less than 1 year", "1-2 years", "2-5 years", "5+ years"];
 const ABOUT_MAX_LENGTH = 200;
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const CONTENT_TYPES: Record<string, string> = {
   pdf: "application/pdf",
@@ -12,27 +12,9 @@ const CONTENT_TYPES: Record<string, string> = {
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 
-interface CareersApiResult {
-  status: number;
-  body: Record<string, unknown> & { success: boolean; message: string };
-}
-
-const fail = (status: number, message: string): CareersApiResult => ({
-  status,
-  body: { success: false, message },
-});
-
-const asRecord = (body: unknown): Record<string, unknown> =>
-  body && typeof body === "object" ? (body as Record<string, unknown>) : {};
-
-const readString = (body: Record<string, unknown>, key: string): string => {
-  const value = body[key];
-  return typeof value === "string" ? value.trim() : "";
-};
-
 const hrMailbox = (): string => process.env.CAREERS_EMAIL?.trim() || "hr@indexiafinance.com";
 
-export const handleCareerApplication = async (body: unknown): Promise<CareersApiResult> => {
+export const handleCareerApplication = async (body: unknown): Promise<ApiResult> => {
   const payload = asRecord(body);
   const fullName = readString(payload, "fullName");
   const email = readString(payload, "email").toLowerCase();

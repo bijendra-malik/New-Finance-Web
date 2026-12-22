@@ -1,27 +1,9 @@
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { createMailTransport, escapeHtml, mailFrom } from "./mail.ts";
+import { EMAIL_RE, asRecord, fail, readString, type ApiResult } from "./apiHelpers.ts";
 
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_LENGTH = 6;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-interface EmailOtpResult {
-  status: number;
-  body: Record<string, unknown> & { success: boolean; message: string };
-}
-
-const fail = (status: number, message: string): EmailOtpResult => ({
-  status,
-  body: { success: false, message },
-});
-
-const asRecord = (body: unknown): Record<string, unknown> =>
-  body && typeof body === "object" ? (body as Record<string, unknown>) : {};
-
-const readString = (body: Record<string, unknown>, key: string): string => {
-  const value = body[key];
-  return typeof value === "string" ? value.trim() : "";
-};
 
 /** The signing key. SMTP_PASS is only a convenience fallback for local runs. */
 const otpSecret = (): string =>
@@ -52,7 +34,7 @@ const otpEmail = (otp: string, name: string) => {
 };
 
 /** POST /api/email-otp/send — mail a fresh code and return its signed challenge. */
-export const handleEmailOtpSend = async (body: unknown): Promise<EmailOtpResult> => {
+export const handleEmailOtpSend = async (body: unknown): Promise<ApiResult> => {
   const payload = asRecord(body);
   const email = readString(payload, "email").toLowerCase();
   const name = readString(payload, "name");
@@ -87,7 +69,7 @@ export const handleEmailOtpSend = async (body: unknown): Promise<EmailOtpResult>
 };
 
 /** POST /api/email-otp/verify — check the code against its signed challenge. */
-export const handleEmailOtpVerify = async (body: unknown): Promise<EmailOtpResult> => {
+export const handleEmailOtpVerify = async (body: unknown): Promise<ApiResult> => {
   const payload = asRecord(body);
   const email = readString(payload, "email").toLowerCase();
   const otp = readString(payload, "otp").replace(/\D/g, "");
