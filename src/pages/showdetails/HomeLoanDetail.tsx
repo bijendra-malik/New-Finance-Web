@@ -149,7 +149,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaried", parent: "eligibility",
+    id: "salaried", parent: "eligibility", row: "applicants",
     heading: "For Salaried Employees",
     blocks: [
       { p: "For salaried individuals with regular income from private or government employers." },
@@ -166,7 +166,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed", parent: "eligibility",
+    id: "self-employed", parent: "eligibility", row: "applicants",
     heading: "For Self-Employed Applicants",
     blocks: [
       { p: "For self-employed individuals, proprietors, business owners, consultants and freelancers." },
