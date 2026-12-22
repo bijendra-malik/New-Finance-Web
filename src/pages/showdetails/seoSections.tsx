@@ -764,7 +764,7 @@ const TypeCardGrid = ({
 const ApplyActionCards = ({ to }: { to?: string }) => {
   const openApply = useContext(ApplyModalContext);
   const cardClass =
-    "group relative flex min-h-36 h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/60 p-5 text-left shadow-[0_16px_36px_-28px_rgba(6,43,70,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-navy)/30 hover:shadow-[0_24px_44px_-28px_rgba(6,43,70,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2";
+    "group relative flex min-h-36 h-full w-full cursor-pointer flex-col justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/60 p-5 text-left shadow-[0_16px_36px_-28px_rgba(6,43,70,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-navy)/30 hover:shadow-[0_24px_44px_-28px_rgba(6,43,70,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2";
 
   const cardBody = (icon: LucideIcon, title: string, description: string, label: string) => (
     <>
@@ -790,7 +790,7 @@ const ApplyActionCards = ({ to }: { to?: string }) => {
   );
 
   return (
-    <div className={`grid h-full max-h-100 auto-rows-fr gap-4 ${to ? "md:grid-cols-2 lg:grid-cols-1" : ""}`}>
+    <div className={`grid h-full auto-rows-fr gap-4 ${to ? "md:grid-cols-2 lg:grid-cols-1" : ""}`}>
       <button type="button" onClick={openApply} className={cardClass}>
         {cardBody(ClipboardCheck, "Apply Now", "Start your online application in a few simple steps.", "Start application")}
       </button>
@@ -960,7 +960,7 @@ export const buildSections = (sections: readonly SeoSection[]): DetailSection[] 
       >
         {groups.map((group) =>
           group.length === 2 ? (
-            <div key={group[0].id} className="grid gap-5 md:gap-6 lg:grid-cols-2">
+            <div key={group[0].id} className="grid auto-rows-fr gap-5 md:gap-6 lg:grid-cols-2">
               {group.map(renderChild)}
             </div>
           ) : (
@@ -996,9 +996,11 @@ export const buildSections = (sections: readonly SeoSection[]): DetailSection[] 
         id: section.id,
         heading: section.heading,
         content: isApplySection ? (
-          <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_30rem]">
-            <div className="space-y-4 md:space-y-5">{renderBlockList(bodyBlocks, false, details)}</div>
-            <aside className="h-full">
+          <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
+            <div className="flex h-full flex-col justify-center rounded-2xl border border-slate-200/70 bg-white p-5 md:p-6">
+              <div className="space-y-4 md:space-y-5">{renderBlockList(bodyBlocks, false, details)}</div>
+            </div>
+            <aside className="h-full min-h-0">
               <ApplyActionCards to={section.eligibilityTo} />
             </aside>
           </div>
