@@ -4,7 +4,7 @@ import { ArrowUpRight, BadgePercent, Banknote, Calculator, Check, ClipboardCheck
 import { ApplyCta } from "../../components/common/ApplyCta";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import { TypeCardGrid } from "./TypeCardGrid";
-import { DetailCard, FaqAccordion, IconBadge, PlainCard } from "./sectionPrimitives";
+import { ActionCardBody, DetailCard, FaqAccordion, IconBadge, PlainCard, actionCardClass } from "./sectionPrimitives";
 import {
   SHORT_ITEM,
   SHORT_LABEL,
@@ -166,21 +166,15 @@ const renderBlock = (
         {block.steps.map(([title, desc], stepIndex) => (
           <li
             key={title}
-            className="group relative flex h-full gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/50 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/30 hover:shadow-[0_18px_36px_-26px_rgba(6,43,70,0.55)] md:p-5"
+            className="group relative flex h-full gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
           >
             <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-1 -top-2 font-mono text-5xl font-black leading-none tracking-tighter text-(--brand-navy)/5"
-            >
-              {String(stepIndex + 1).padStart(2, "0")}
-            </span>
-            <span
-              className="relative grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-sm"
+              className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-xs"
               style={{ background: "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))" }}
             >
               {stepIndex + 1}
             </span>
-            <div className="relative min-w-0">
+            <div className="min-w-0">
               <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
             </div>
@@ -201,7 +195,7 @@ const renderBlock = (
           return (
             <div
               key={group.title}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/50 shadow-[0_14px_36px_-30px_rgba(6,43,70,0.5)]"
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]"
             >
               <div className="flex items-center gap-3 border-b border-slate-200/70 bg-white/80 px-4 py-3.5 sm:px-5">
                 <IconBadge icon={Icon} size="sm" />
@@ -267,7 +261,7 @@ const renderBlock = (
           return (
             <div
               key={title}
-              className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_10px_28px_-24px_rgba(6,43,70,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/30 hover:shadow-[0_18px_36px_-24px_rgba(6,43,70,0.55)] md:p-5"
+              className="group flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/8 text-(--brand-navy) transition-colors duration-300 group-hover:bg-(--brand-navy) group-hover:text-white">
                 <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
@@ -275,12 +269,6 @@ const renderBlock = (
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold leading-relaxed text-slate-800">{title}</p>
               </div>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-2 font-mono text-2xl font-black leading-none text-(--brand-navy)/5"
-              >
-                {String(cardIndex + 1).padStart(2, "0")}
-              </span>
             </div>
           );
         })}
@@ -291,12 +279,12 @@ const renderBlock = (
   if ("table" in block) {
     const { headers, rows } = block.table;
     return (
-      <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_36px_-30px_rgba(6,43,70,0.5)]">
+      <div className="overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
         <table className="w-full min-w-xl border-collapse text-left text-sm">
           <thead>
             <tr className="bg-(--brand-navy) text-white">
               {headers.map((heading) => (
-                <th key={heading} scope="col" className="px-4 py-3 text-xs font-bold uppercase tracking-wider">
+                <th key={heading} scope="col" className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">
                   {heading}
                 </th>
               ))}
@@ -304,14 +292,17 @@ const renderBlock = (
           </thead>
           <tbody className="divide-y divide-slate-200/70">
             {rows.map((row, rowIndex) => (
-              <tr key={rowIndex} className={rowIndex % 2 === 1 ? "bg-sky-50/40" : "bg-white"}>
+              <tr
+                key={rowIndex}
+                className={`transition-colors hover:bg-sky-50/70 ${rowIndex % 2 === 1 ? "bg-sky-50/40" : "bg-white"}`}
+              >
                 {row.map((cell, cellIndex) =>
                   cellIndex === 0 ? (
-                    <th key={cellIndex} scope="row" className="whitespace-nowrap px-4 py-3 align-top text-[13px] font-bold text-(--brand-navy)">
+                    <th key={cellIndex} scope="row" className="whitespace-nowrap px-4 py-3.5 align-top text-[13px] font-bold text-(--brand-navy)">
                       {cell}
                     </th>
                   ) : (
-                    <td key={cellIndex} className="px-4 py-3 align-top text-[13.5px] leading-relaxed text-slate-600">
+                    <td key={cellIndex} className="px-4 py-3.5 align-top text-[13.5px] leading-relaxed text-slate-700">
                       {cell}
                     </td>
                   ),
@@ -331,29 +322,13 @@ const renderBlock = (
           const Icon = card.icon === "eligibility" ? Gauge : Calculator;
 
           return (
-            <Link
-              key={card.to}
-              to={card.to}
-              className="group relative flex min-h-36 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/60 p-5 shadow-[0_16px_36px_-28px_rgba(6,43,70,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-navy)/30 hover:shadow-[0_24px_44px_-28px_rgba(6,43,70,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-8 -top-8 size-28 rounded-full bg-(--brand-teal)/10 transition-transform duration-500 group-hover:scale-125"
+            <Link key={card.to} to={card.to} className={actionCardClass}>
+              <ActionCardBody
+                icon={Icon}
+                title={card.title}
+                description={card.description}
+                label="Open tool"
               />
-              <div className="relative mb-4 flex items-center justify-between">
-                <IconBadge icon={Icon} size="lg" />
-                <ArrowUpRight
-                  size={20}
-                  className="text-slate-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="relative mb-1.5 text-base font-bold text-slate-900">{card.title}</h3>
-              <p className="relative text-sm leading-relaxed text-slate-600">{card.description}</p>
-              <span className="relative mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-(--brand-navy)">
-                Open tool
-                <ArrowUpRight size={13} strokeWidth={2.4} aria-hidden="true" />
-              </span>
             </Link>
           );
         })}
@@ -364,8 +339,8 @@ const renderBlock = (
   if ("formula" in block) {
     const { label, expr, vars } = block.formula;
     return (
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-sky-50/70 to-white shadow-[0_14px_36px_-30px_rgba(6,43,70,0.5)]">
-        <div className="flex items-center gap-3 border-b border-slate-200/70 bg-white/70 px-4 py-3 sm:px-5">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
+        <div className="flex items-center gap-3 border-b border-slate-200/70 bg-slate-50/70 px-4 py-3 sm:px-5">
           <IconBadge icon={Calculator} size="sm" />
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
         </div>
@@ -398,7 +373,7 @@ const renderBlock = (
   if ("statCards" in block) {
     const { title, items, note } = block.statCards;
     return (
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_36px_-30px_rgba(6,43,70,0.5)] sm:p-5">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] sm:p-5">
         <p className="flex items-center gap-2 text-sm font-bold text-slate-900">
           <TrendingUp size={16} strokeWidth={2.2} className="shrink-0 text-(--brand-teal)" aria-hidden="true" />
           {title}
@@ -409,7 +384,7 @@ const renderBlock = (
             return (
               <div
                 key={item.label}
-                className="rounded-xl border border-slate-200/70 bg-linear-to-br from-sky-50/70 to-white px-4 py-3.5"
+                className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-4 py-3.5"
               >
                 <div className="flex items-center gap-2">
                   <span className="grid size-6 shrink-0 place-items-center rounded-md bg-(--brand-teal)/15 text-(--brand-teal-deep)">
@@ -430,7 +405,7 @@ const renderBlock = (
   if ("docCallout" in block) {
     const { text, covers, to, label } = block.docCallout;
     return (
-      <div className="flex flex-col gap-4 rounded-2xl border border-(--brand-navy)/15 bg-linear-to-br from-sky-50/80 to-white p-4 sm:flex-row sm:items-center sm:p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-(--brand-navy)/12 bg-sky-50/60 p-4 sm:flex-row sm:items-center sm:p-5">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/10 text-(--brand-navy)">
           <FileCheck2 size={22} strokeWidth={1.9} aria-hidden="true" />
         </span>
@@ -442,8 +417,7 @@ const renderBlock = (
         </div>
         <Link
           to={to}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
-          style={{ background: "linear-gradient(120deg, var(--brand-navy), var(--brand-teal))" }}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-(--brand-navy) px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-200 hover:bg-(--brand-navy-deep) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
         >
           <span className="capitalize">View {label}</span>
           <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
@@ -523,7 +497,7 @@ export const renderBlocks = (
       <div className="space-y-4 md:space-y-5">
         {renderBlockList(contentBlocks, false, details)}
       </div>
-      <aside className="lg:sticky lg:top-6">
+      <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
         {toolCardBlocks.map((block, blockIndex) => (
           <Fragment key={`tool-${blockIndex}`}>{renderBlock(block, blockIndex, false, details, section.toolCardsWide)}</Fragment>
         ))}

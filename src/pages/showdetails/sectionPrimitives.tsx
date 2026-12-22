@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, ChevronDown, type LucideIcon } from "lucide-react";
 
 export const IconBadge = ({
   icon: Icon,
@@ -13,13 +13,46 @@ export const IconBadge = ({
 
   return (
     <span
-      className={`grid ${box} shrink-0 place-items-center rounded-xl text-white shadow-sm`}
+      className={`grid ${box} shrink-0 place-items-center rounded-xl text-white shadow-xs`}
       style={{ background: "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))" }}
     >
       <Icon size={glyph} strokeWidth={1.9} aria-hidden="true" />
     </span>
   );
 };
+
+/** Shared surface for clickable action cards (apply, eligibility, tools). */
+export const actionCardClass =
+  "group relative flex min-h-36 h-full w-full cursor-pointer flex-col justify-center rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_16px_38px_-30px_rgba(6,43,70,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_22px_44px_-30px_rgba(6,43,70,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2";
+
+export const ActionCardBody = ({
+  icon,
+  title,
+  description,
+  label,
+}: {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  label: string;
+}) => (
+  <>
+    <span className="mb-4 flex items-center justify-between">
+      <IconBadge icon={icon} size="lg" />
+      <ArrowUpRight
+        size={20}
+        className="text-slate-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
+        aria-hidden="true"
+      />
+    </span>
+    <span className="block text-base font-bold leading-snug text-slate-900">{title}</span>
+    <span className="mt-1.5 block text-sm leading-relaxed text-slate-600">{description}</span>
+    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-(--brand-navy)">
+      {label}
+      <ArrowUpRight size={13} strokeWidth={2.4} aria-hidden="true" />
+    </span>
+  </>
+);
 
 /** White detail card with an icon badge, a bold title and a short description. */
 export const DetailCard = ({
@@ -31,7 +64,7 @@ export const DetailCard = ({
   title: string;
   desc: string;
 }) => (
-  <div className="group flex h-full items-start gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_10px_28px_-24px_rgba(6,43,70,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/30 hover:shadow-[0_18px_36px_-24px_rgba(6,43,70,0.55)] md:p-5">
+  <div className="group flex h-full items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
     <IconBadge icon={icon} />
     <div className="min-w-0">
       <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
@@ -40,7 +73,7 @@ export const DetailCard = ({
   </div>
 );
 
-/** Pale tinted card used for the “cards” block (no icon data, so icons are assigned in order). */
+/** Compact card used for the “cards” block (icons are assigned in order). */
 export const PlainCard = ({
   icon,
   title,
@@ -50,9 +83,7 @@ export const PlainCard = ({
   title: string;
   desc: string;
 }) => (
-  <div
-    className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/60 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/30 hover:shadow-[0_18px_36px_-26px_rgba(6,43,70,0.55)]"
-  >
+  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)]">
     <IconBadge icon={icon} size="sm" />
     <p className="mt-3 text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
     <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
@@ -64,13 +95,13 @@ export const FaqAccordion = ({ items }: { items: readonly (readonly [string, str
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_18px_44px_-32px_rgba(6,43,70,0.45)]">
+    <div className="divide-y divide-slate-200/70 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
       {items.map(([question, answer], index) => {
         const open = openIndex === index;
         const answerId = `${baseId}-answer-${index}`;
 
         return (
-          <div key={question} className={open ? "bg-linear-to-r from-sky-50/80 via-white to-white" : "bg-white"}>
+          <div key={question} className={open ? "bg-sky-50/60" : "bg-white"}>
             <h3>
               <button
                 type="button"
@@ -124,4 +155,3 @@ export const FaqAccordion = ({ items }: { items: readonly (readonly [string, str
     </div>
   );
 };
-

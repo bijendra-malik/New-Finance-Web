@@ -153,7 +153,6 @@ export const buildSections = (sections: readonly SectionDefinition[]): DetailSec
       return {
         id: section.id,
         heading: section.heading,
-        isApply: Boolean(section.eligibilityTo || section.applyOnline),
         content: isApplySection ? (
           <div className={DETAIL_LAYOUT.apply.grid}>
             <div className={DETAIL_LAYOUT.apply.contentCard}>

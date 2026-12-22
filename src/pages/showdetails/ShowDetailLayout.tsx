@@ -1,11 +1,10 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import ApplicationModal from "../../components/modals/ApplicationModal";
 import SectionHeading from "../../components/ui/SectionHeading";
 import useSEO from "../../hooks/useSEO";
 import { ApplyModalContext } from "../../context/applyModalContext";
-import { DETAIL_ACCENT as ACCENT } from "../../constants/theme";
 import { DetailBanner } from "./DetailBanner";
-import { DetailSubNav } from "./DetailSubNav";
 import { buildBreadcrumbSchema, buildFaqSchema, type FaqItem } from "./seoSchema";
 import {
   COMMON_PREVIEW_COUNT,
@@ -81,7 +80,7 @@ const ShowDetailLayout = ({
   const renderSection = (section: DetailSection) => (
     <section key={section.id} id={section.id} className={DETAIL_LAYOUT.sectionCard}>
       <SectionHeading>{section.heading}</SectionHeading>
-      <div>{section.content}</div>
+      <div className="min-w-0">{section.content}</div>
     </section>
   );
 
@@ -116,13 +115,11 @@ const ShowDetailLayout = ({
         onApply={() => setIsModalOpen(true)}
       />
 
-      <DetailSubNav sections={sections} expanded={expanded} onExpand={() => setExpanded(true)} />
-
       {/* CONTENT */}
       <ApplyModalContext.Provider value={() => setIsModalOpen(true)}>
-        <div className="bg-linear-to-b from-sky-50/70 via-white to-white">
+        <div className="bg-linear-to-b from-slate-50 via-white to-white">
           <div className={DETAIL_LAYOUT.contentContainer}>
-            <div className={DETAIL_LAYOUT.sectionsWrapper}>
+            <div id="detail-sections" className={DETAIL_LAYOUT.sectionsWrapper}>
               {rows.map((row) =>
                 row.length === 2 ? (
                   <div key={row[0].id} className={DETAIL_LAYOUT.pairRow}>
@@ -136,23 +133,21 @@ const ShowDetailLayout = ({
 
             {/* Read More / Read Less */}
             {canToggleSections && (
-              <div className="mt-8 flex justify-center">
+              <div className="mt-8 flex justify-center md:mt-10">
                 <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls="detail-sections"
                   onClick={() => setExpanded((value) => !value)}
-                  className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-semibold shadow-sm cursor-pointer transition-all duration-200 hover:bg-white hover:shadow-md"
-                  style={{ borderColor: "var(--brand-navy-55)", color: ACCENT, background: "#ffffff" }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-(--brand-navy) shadow-xs transition-all duration-200 hover:border-(--brand-navy)/35 hover:bg-slate-50 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
                 >
                   {expanded ? "Read Less" : "Read More"}
-                  <svg
-                    className="w-4 h-4 transition-transform duration-200"
-                    style={{ transform: expanded ? "rotate(180deg)" : "rotate(0deg)" }}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={2.4}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+                  />
                 </button>
               </div>
             )}

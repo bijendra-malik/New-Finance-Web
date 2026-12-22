@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { ApplyModalContext } from "../../context/applyModalContext";
+import Button from "../ui/Button";
 
-/** Inline application button that opens the shared application pop-up. */
 export const ApplyCta = ({
   label = "Apply Now",
   note,
@@ -11,16 +11,11 @@ export const ApplyCta = ({
 }) => {
   const openApply = useContext(ApplyModalContext);
   return (
-    <div className="flex flex-col items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
-      <button
-        type="button"
-        onClick={openApply}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:brightness-110"
-        style={{ background: "linear-gradient(120deg, var(--brand-navy), var(--brand-teal))" }}
-      >
+    <div className="flex flex-col items-start gap-4 rounded-2xl border border-(--brand-navy)/12 bg-sky-50/60 p-5 sm:flex-row sm:items-center">
+      <Button type="button" onClick={openApply} className="shrink-0">
         {label}
-      </button>
-      {note ? <p className="text-sm text-gray-600">{note}</p> : null}
+      </Button>
+      {note ? <p className="text-sm leading-relaxed text-slate-600">{note}</p> : null}
     </div>
   );
 };

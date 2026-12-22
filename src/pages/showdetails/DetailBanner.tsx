@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { FileText, Home, Zap } from "lucide-react";
+import { DETAIL_LAYOUT } from "./productPageConfig";
 
 type DetailBannerProps = {
   loanName: string;
@@ -23,69 +25,64 @@ export const DetailBanner = ({
   heroSubtitle,
   onApply,
 }: DetailBannerProps) => (
-  <section className="relative w-full min-h-76 md:min-h-88 flex items-center overflow-hidden mt-(--header-h)">
+  <section className="relative mt-(--header-h) flex w-full items-center overflow-hidden bg-(--brand-navy)">
     {/* Background image */}
     <div
       aria-hidden="true"
-      className="absolute inset-0 bg-cover bg-center scale-[1.04]"
+      className="absolute inset-0 scale-[1.03] bg-cover bg-center"
       style={{ backgroundImage: `url(${bannerBg})` }}
     />
+
     {/* Brand overlay */}
     <div
       aria-hidden="true"
       className="absolute inset-0"
       style={{
         background:
-          "linear-gradient(115deg, rgba(5,22,46,0.96) 0%, rgba(16,74,120,0.88) 50%, rgba(22,120,180,0.60) 100%)",
+          "linear-gradient(112deg, rgba(5,22,46,0.97) 0%, rgba(11,55,94,0.93) 46%, rgba(16,96,146,0.72) 100%)",
       }}
     />
-    {/* Decorative glow, dots and top accent */}
+
+    {/* Restrained decoration: soft glow and top accent line */}
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <div
-        className="absolute -top-24 -right-16 h-72 w-72 rounded-full blur-3xl"
-        style={{ background: "rgba(38,174,144,0.35)" }}
-      />
-      <div
-        className="absolute -bottom-24 -left-12 h-64 w-64 rounded-full blur-3xl"
-        style={{ background: "rgba(242,242,49,0.14)" }}
-      />
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1.5px)",
-          backgroundSize: "22px 22px",
-        }}
-      />
+      <div className="absolute -right-24 -top-24 size-80 rounded-full bg-(--brand-teal)/25 blur-3xl" />
       <div
         className="absolute inset-x-0 top-0 h-1"
         style={{ background: "linear-gradient(90deg, var(--brand-yellow), var(--brand-teal), transparent)" }}
       />
     </div>
 
-    <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-6 md:px-12 py-9 md:py-12">
-      {/* Breadcrumb — always left aligned */}
+    <div className={`relative z-10 ${DETAIL_LAYOUT.container} py-9 md:py-12`}>
+      {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-xs sm:text-sm text-white/65 backdrop-blur-sm mb-6"
+        className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs text-white/70 backdrop-blur-sm sm:gap-2 sm:px-3.5 sm:text-sm"
       >
-        <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <Link to="/" className="hover:text-white transition-colors">Home</Link>
-        <span aria-hidden="true" className="text-white/35">/</span>
-        <span aria-current="page" className="text-white/90 font-semibold">{breadcrumb}</span>
+        <Home className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+        <Link
+          to="/"
+          className="rounded-full transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          Home
+        </Link>
+        <span aria-hidden="true" className="text-white/35">
+          /
+        </span>
+        <span aria-current="page" className="font-semibold text-white/90">
+          {breadcrumb}
+        </span>
       </nav>
 
       {/* Split layout */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 lg:gap-10">
-        {/* LEFT — title, tagline */}
-        <div className="flex-1 max-w-2xl text-left">
-          <span className="inline-flex max-w-full items-center gap-2 text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.16em] leading-snug text-white/85">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--brand-teal)" }} />
-            {bannerTitle}
+      <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        {/* LEFT — title, subtitle, tagline */}
+        <div className="min-w-0 flex-1 text-left lg:max-w-2xl">
+          <span className="inline-flex max-w-full items-start gap-2 text-[11px] font-bold uppercase leading-snug tracking-[0.16em] text-sky-100/90 sm:text-xs">
+            <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 rounded-full bg-(--brand-teal)" />
+            <span>{bannerTitle}</span>
           </span>
 
-          <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.06] text-white drop-shadow-[0_4px_18px_rgba(2,20,40,0.45)]">
+          <h1 className="mt-3 text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-5xl">
             {heroTitle ?? loanName}
           </h1>
 
@@ -95,50 +92,42 @@ export const DetailBanner = ({
             </p>
           )}
 
-          {/* Accent bars */}
-          <div aria-hidden="true" className="mt-5 flex items-center justify-start gap-1.5 md:mt-4">
-            <span className="block h-1 w-10 rounded-full" style={{ background: "var(--brand-yellow)" }} />
-            <span className="block h-1 w-8 rounded-full" style={{ background: "#27ae90" }} />
-            <span className="block h-1 w-6 rounded-full bg-white/30" />
-          </div>
-
-          <p className="mt-5 text-sm sm:text-base md:text-lg font-semibold italic leading-snug md:mt-4" style={{ color: "var(--brand-yellow)" }}>
-            {bannerTagline}
+          <p className="mt-5 flex max-w-xl items-center gap-2.5 text-sm font-semibold leading-relaxed text-(--brand-yellow) sm:text-base">
+            <span aria-hidden="true" className="h-1.5 w-6 shrink-0 rounded-full bg-(--brand-yellow)" />
+            <span>{bannerTagline}</span>
           </p>
         </div>
 
-        {/* RIGHT — button panel on large screens, button row below the text on small screens */}
-        <div className="detail-hero-actions relative flex w-full flex-nowrap items-stretch justify-start gap-1.5 lg:w-64 lg:shrink-0 lg:flex-col lg:items-stretch lg:gap-3 lg:rounded-2xl lg:border lg:border-white/20 lg:bg-white/9 lg:p-4 lg:shadow-[0_28px_60px_-28px_rgba(2,16,32,0.9)] lg:backdrop-blur-md">
-          <span
-            aria-hidden="true"
-            className="hidden lg:block absolute inset-x-4 top-0 h-0.5 rounded-full"
-            style={{ background: "linear-gradient(90deg, var(--brand-yellow), var(--brand-teal))" }}
-          />
-          <span className="hidden text-center text-[10px] font-bold uppercase tracking-[0.22em] text-white/70 lg:block">
-            Get Started
-          </span>
-          {docsHref && (
-            <Link to={docsHref} className="banner-btn banner-btn-docs lg:w-full lg:flex-none lg:justify-center lg:py-3">
-              <span className="banner-btn-icon">
-                <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                  <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              Required Documents
-            </Link>
-          )}
-          <div className="apply-now-wrap lg:w-full lg:flex-none">
-            <button
-              onClick={onApply}
-              className="banner-btn apply-now-btn lg:w-full lg:justify-center lg:py-3"
-            >
-              <span className="banner-btn-icon">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M13 2L4.5 13.2h5.9L10 22l8.5-11.2h-5.9L13 2z" />
-                </svg>
-              </span>
-              Apply Now
-            </button>
+        {/* RIGHT — action panel */}
+        <div className="w-full rounded-2xl border border-white/15 bg-slate-950/30 p-3 shadow-[0_24px_60px_-32px_rgba(2,16,32,0.85)] backdrop-blur-md sm:max-w-md lg:w-72 lg:shrink-0 lg:p-4">
+          <div className="mb-3 hidden items-center justify-between px-1 lg:flex">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+              Get Started
+            </span>
+            <span aria-hidden="true" className="h-px w-10 bg-linear-to-r from-(--brand-yellow) to-transparent" />
+          </div>
+
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="detail-apply-ring">
+              <button
+                type="button"
+                onClick={onApply}
+                className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-(--brand-yellow) px-4 py-2.5 text-sm font-extrabold text-(--brand-navy) transition-[filter] duration-200 hover:brightness-[1.04] focus-visible:outline-none active:brightness-95"
+              >
+                <Zap size={16} strokeWidth={2.4} aria-hidden="true" />
+                Apply Now
+              </button>
+            </div>
+
+            {docsHref && (
+              <Link
+                to={docsHref}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              >
+                <FileText size={16} strokeWidth={2.2} aria-hidden="true" />
+                Required Documents
+              </Link>
+            )}
           </div>
         </div>
       </div>

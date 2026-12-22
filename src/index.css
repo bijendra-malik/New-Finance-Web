@@ -252,20 +252,6 @@ footer a:focus-visible {
   transform: scale(0.97);
 }
 
-/* 1. Required Documents — glass outline, white label */
-.banner-btn-docs {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(6px);
-}
-
-.banner-btn-docs:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: #ffffff;
-  transform: translateY(-2px);
-}
-
 /* 2. Apply Now — yellow primary with rotating highlight ring */
 .apply-now-wrap {
   position: relative;
@@ -313,13 +299,97 @@ footer a:focus-visible {
   box-shadow: 0 10px 26px rgba(242, 242, 49, 0.5);
 }
 
+/* Product detail hero: sci-fi neon teal border around Apply Now. */
+.detail-apply-ring {
+  --apply-ring-width: 2px;
+  --apply-button-radius: 0.75rem;
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: var(--apply-ring-width);
+  border-radius: calc(var(--apply-button-radius) + var(--apply-ring-width));
+  overflow: hidden;
+  isolation: isolate;
+  background: #041c2b;
+  box-shadow:
+    0 0 0 1px rgba(111, 255, 230, 0.12),
+    0 0 18px -2px rgba(38, 231, 198, 0.65),
+    0 12px 28px -14px rgba(2, 16, 32, 0.85);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.detail-apply-ring > button {
+  border-radius: var(--apply-button-radius);
+}
+
+.detail-apply-ring::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 200%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(
+    from 0deg,
+    #086b66 0deg,
+    #12b89e 40deg,
+    #85ffe7 75deg,
+    #1ad7b5 110deg,
+    #075a72 170deg,
+    #0c8f88 215deg,
+    #3cf4cf 255deg,
+    #b6fff3 285deg,
+    #18c7a6 320deg,
+    #086b66 360deg
+  );
+  animation: detailBorderSpin 2.8s linear infinite;
+}
+
+@keyframes detailBorderSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.detail-apply-ring:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(111, 255, 230, 0.22),
+    0 0 26px -2px rgba(38, 231, 198, 0.85),
+    0 16px 32px -14px rgba(2, 16, 32, 0.9);
+}
+
+.detail-apply-ring:has(> button:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-apply-ring,
+  .detail-apply-ring:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .detail-apply-ring::before {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* Narrow screens: the buttons stack, so give them one tidy width */
 @media (max-width: 640px) {
   .banner-btn {
     justify-content: center;
   }
 
-  .banner-btn-docs,
   .apply-now-wrap {
     width: 100%;
     max-width: 264px;
@@ -327,55 +397,6 @@ footer a:focus-visible {
 
   .apply-now-btn {
     width: 100%;
-  }
-
-  .detail-hero-actions .banner-btn {
-    width: 100%;
-    height: 2.75rem;
-    padding: 0 8px;
-    font-size: 12px;
-    gap: 5px;
-    justify-content: center;
-  }
-
-  .detail-hero-actions .banner-btn-docs {
-    flex: 1.35 1 0;
-    min-width: 0;
-    width: auto;
-    max-width: none;
-  }
-
-  .detail-hero-actions .apply-now-wrap {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-    max-width: none;
-  }
-
-  .detail-hero-actions .apply-now-wrap {
-    display: flex;
-    padding: 4px;
-  }
-
-  .detail-hero-actions .apply-now-btn {
-    height: 100%;
-  }
-
-  .detail-hero-actions .banner-btn-icon {
-    flex-shrink: 0;
-  }
-
-  .detail-hero-actions .banner-btn-icon svg {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (max-width: 380px) {
-  .detail-hero-actions .banner-btn {
-    padding: 0 5px;
-    font-size: 11px;
-    gap: 4px;
   }
 }
 

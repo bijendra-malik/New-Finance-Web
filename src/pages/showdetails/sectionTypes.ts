@@ -32,7 +32,6 @@ export type DetailSection = {
   id: string;
   heading: string;
   content: ReactNode;
-  isApply?: boolean;
 };
 
 export type LinkBlock = Extract<SectionBlock, { link: unknown }>["link"];

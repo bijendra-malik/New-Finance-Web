@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Lightbulb, X } from "lucide-react";
+import Button from "../../components/ui/Button";
 import type { SectionDefinition } from "./sectionTypes";
 import { IconBadge, PlainCard } from "./sectionPrimitives";
 import { SHORT_ITEM, detailIcon, longestLabel } from "./sectionHelpers";
@@ -14,10 +15,38 @@ const DetailDialog = ({
   renderDetail: (detail: SectionDefinition) => ReactNode;
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const root = dialogRef.current;
+      if (!root) return;
+      const focusable = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === root || document.activeElement === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -26,10 +55,9 @@ const DetailDialog = ({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
     };
   }, [onClose]);
-
-  const titleId = useId();
 
   return (
     <div
@@ -48,19 +76,10 @@ const DetailDialog = ({
       >
         {/* Header */}
         <div
-          className="relative shrink-0 overflow-hidden px-5 pb-5 pt-6 text-white md:px-7"
-          style={{ background: "linear-gradient(120deg, var(--brand-navy) 0%, #14507f 55%, var(--brand-teal) 100%)" }}
+          className="relative shrink-0 px-5 pb-5 pt-6 text-white md:px-7"
+          style={{ background: "linear-gradient(120deg, var(--brand-navy) 0%, #10527c 65%, #14656f 100%)" }}
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-8 -top-10 size-36 rounded-full bg-(--brand-yellow)/20 blur-2xl"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-1"
-            style={{ background: "linear-gradient(90deg, var(--brand-yellow), var(--brand-teal), transparent)" }}
-          />
-          <div className="relative flex items-start gap-3.5 pr-11">
+          <div className="flex items-start gap-3.5 pr-11">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 text-(--brand-yellow)">
               <Lightbulb size={22} strokeWidth={2} aria-hidden="true" />
             </span>
@@ -93,14 +112,9 @@ const DetailDialog = ({
           <p className="text-xs leading-relaxed text-slate-500">
             General information only. Final terms depend on the lender.
           </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full px-5 py-2 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
-            style={{ background: "linear-gradient(120deg, var(--brand-navy), var(--brand-teal))" }}
-          >
+          <Button type="button" size="sm" onClick={onClose} className="shrink-0">
             Got it
-          </button>
+          </Button>
         </div>
       </div>
     </div>
@@ -139,7 +153,7 @@ export const TypeCardGrid = ({
               key={title}
               type="button"
               onClick={() => setActiveId(detailId)}
-              className="group relative flex h-full cursor-pointer flex-col items-start gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-linear-to-br from-white to-sky-50/60 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/30 hover:shadow-[0_18px_36px_-26px_rgba(6,43,70,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
+              className="group flex h-full cursor-pointer flex-col items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
             >
               <IconBadge icon={Icon} size="sm" />
               <span className="min-w-0">
