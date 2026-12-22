@@ -1,5 +1,6 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection } from "./sectionBuilders";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/commercial-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -22,7 +23,7 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Non-Performing Assets (NPA) in India",
     blocks: [
       { p: "Non-Performing Assets (NPAs) are an important indicator of financial stress in the banking and lending sector. They arise when borrowers fail to meet repayment obligations according to the applicable terms and regulatory classification requirements." },
@@ -31,7 +32,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Non-Performing Asset (NPA)?",
     blocks: [
       { p: "A Non-Performing Asset (NPA) is a loan or advance that has stopped generating the expected income for a lender because the borrower has not met the required repayment obligations." },
@@ -68,7 +69,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of NPA",
     blocks: [
       { p: "Banks commonly classify them into the following categories based on the duration of non-performance, recovery prospects and applicable prudential requirements." },
@@ -199,7 +200,7 @@ const sections = buildSections([
     ],
   },
   documentsSection({
-    heading: "Documents for NPA Resolution",
+    heading: COMMON_SECTION_HEADINGS.documents,
     to: "/requireddocument/npa",
     label: "NPA documents",
     covers: "KYC, loan account and income papers",
@@ -253,14 +254,10 @@ const sections = buildSections([
       { p: "Looking for NPA help near you? An NPA is a loan classification, not a product you can choose. If your loan account is classified as an NPA, contact your lender to understand your account status and the options available. You can also speak with a qualified professional before agreeing to restructuring, settlement or any other resolution. Indexia Finance helps applicants explore new financing options through participating lenders, subject to eligibility and lender approval." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "This page is intended for general financial information and educational purposes. Classification, restructuring, settlement, recovery and security enforcement are governed by applicable regulatory directions, loan agreements and laws. Indexia Finance is a financing facilitation platform and does not independently classify loan accounts, approve OTS proposals, restructure loans, waive outstanding dues or provide legal representation. All decisions regarding loan accounts and resolution proposals rest with the respective lender or competent authority." },
     ],

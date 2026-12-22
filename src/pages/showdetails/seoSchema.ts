@@ -1,12 +1,5 @@
 export const SITE_URL = "https://indexiafinance.com";
 
-export interface SeoOptions {
-  title: string;
-  description: string;
-  path: string;
-  image?: string;
-}
-
 export type FaqItem = readonly [string, string];
 
 export const buildFaqSchema = (faqs: readonly FaqItem[]) => ({

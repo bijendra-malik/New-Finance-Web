@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/personal-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -22,32 +24,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Gold Loan in India",
     blocks: [
       { p: "A gold loan allows you to access funds by pledging eligible gold jewellery, ornaments or coins as collateral with a bank or Non-Banking Financial Company (NBFC). The loan amount is determined by factors such as gold purity, net gold weight, prevailing reference prices, applicable Loan-to-Value (LTV) limits and the lender's assessment." },
       { p: "Indexia Finance helps individuals, salaried professionals, self-employed applicants and business owners explore loan options from lending partners. Submit an enquiry to understand the available financing options, eligibility requirements and repayment terms." },
       { p: "You can use the Apply Online option on this page to start your enquiry. Final eligibility, loan amount, interest rate and approval are decided by the bank or NBFC." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/gold-loan",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/gold-loan"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Gold Loan?",
     blocks: [
       { p: "A gold loan is a secured loan in which a borrower pledges eligible gold jewellery, ornaments or coins to a lender in exchange for funds. The pledged gold remains with the lender as collateral until the loan is repaid according to the agreed terms." },
@@ -123,7 +112,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Gold Loan Eligibility Criteria",
     blocks: [
       { p: "Gold loan eligibility is primarily linked to the ownership, purity, weight and valuation of the pledged gold, along with the lender's assessment of the applicant. Criteria also depend on the lender's policy. The maximum loan amount depends on the eligible gold value, purity, net weight, applicable LTV ratio and the lender's policy." },
@@ -263,16 +252,7 @@ const sections = buildSections([
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, gold loan type, gold karat, gold weight and approximate gold market value. For jewellery, add the gold, stone and other material weights. Then add income details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, gold loan type, gold karat, gold weight and approximate gold market value. For jewellery, add the gold, stone and other material weights. Then add income details, existing loans, personal details and residence details."),
       },
       { p: "Submitting an online application does not guarantee loan approval. Fast approval is not guaranteed. Final approval and disbursement are subject to the lender's policies and verification." },
     ],
@@ -321,16 +301,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "delhi",
-    heading: "Gold Loans in Delhi",
-    blocks: [
-      { p: "Applicants in Delhi can explore gold loan options through banks and NBFCs, depending on product availability and service locations. If you are looking for nearby options in Delhi, confirm branch or doorstep availability with the lender." },
-      { p: "The available loan amount and terms depend on the gold valuation, applicable LTV, repayment capacity where assessed, KYC verification and lender policy." },
-      { p: "Indexia Finance can help connect applicants with relevant lending options. Actual branch availability, doorstep services, processing time and eligibility must be confirmed with the respective lender." },
-    ],
-  },
-  {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Gold Loan Options with Indexia Finance",
     blocks: [
       { p: "Whether you are a salaried applicant, self-employed professional or business owner, Indexia Finance can help you explore gold loan options from participating banks and NBFCs." },
@@ -349,14 +320,10 @@ const sections = buildSections([
       { p: "Looking for the best gold loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All loan offers, interest rates, eligibility decisions, gold valuations, charges, repayment conditions and disbursements are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or disbursement. Pledging gold involves the risk of losing the pledged collateral if the borrower fails to meet repayment obligations." },
       { p: "This page is for general information only. Gold loan terms vary by lender, gold purity, net gold weight, valuation, LTV limits and repayment structure. Confirm all terms with the selected lender before you pledge gold." },

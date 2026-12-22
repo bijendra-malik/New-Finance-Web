@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/Film-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -22,26 +24,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Film Loan in India",
     blocks: [
       { p: "Planning a film requires more than a creative vision. From pre-production and shooting to editing, marketing and distribution, each stage involves financial commitments. Suitable film financing can help producers and production companies organise these expenses and move their projects forward." },
       { p: "Indexia Finance helps filmmakers, film producers and production companies explore potential financing options in India. Whether you are planning a feature film, short film, documentary, regional film or web series, you can submit your project details to explore suitable financing possibilities based on your requirements. You can also use this page to explore finance for film production and funding for filmmakers." },
       { p: "Financing availability, eligibility, loan amount, interest rate, security and repayment terms depend on the lender's assessment and the proposed funding structure." },
       {
-        toolCards: [
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: [EMI_TOOL_CARD],
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Film Loan?",
     blocks: [
       { p: "It is a form of debt financing used to meet eligible expenses associated with film production or related activities. Depending on the arrangement, financing may support pre-production, production, post-production or other approved project expenses." },
@@ -127,7 +122,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Eligibility is not determined by a single universal formula. Financing providers may assess the applicant, production company, project budget, repayment source and overall financial risk." },
@@ -170,7 +165,7 @@ const sections = buildSections([
     ],
   },
   documentsSection({
-    heading: "Documents Required for Film Financing",
+    heading: COMMON_SECTION_HEADINGS.documents,
     to: "/requireddocument/film-funding",
     label: "film financing documents",
     covers: "KYC, project, production and financial papers",
@@ -181,16 +176,7 @@ const sections = buildSections([
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "In Funds Requirements, select the film category and languages, add the main star cast, total film cost, own investment, required amount and tenure. Add production company and income details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("In Funds Requirements, select the film category and languages, add the main star cast, total film cost, own investment, required amount and tenure. Add production company and income details, existing loans, personal details and residence details."),
       },
     ],
   },
@@ -217,16 +203,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "delhi",
-    heading: "Film Financing in Delhi and Across India",
-    blocks: [
-      { p: "Film producers and production companies may explore financing enquiries for projects based in different parts of India. The availability of a suitable financing option depends on the applicant, project documentation, funding structure and participating lender's policies." },
-      { p: "Indexia Finance can receive enquiries from applicants across India and help explore potential financing routes where available." },
-      { p: "Financing can support eligible projects through milestone-based funding, help with project continuity and working capital." },
-    ],
-  },
-  {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Film Financing Options with Indexia Finance",
     blocks: [
       { p: "Have a film project planned and need to understand potential funding options? Submit your enquiry with the project budget, production details and funding requirement." },
@@ -242,14 +219,10 @@ const sections = buildSections([
       { p: "Looking for the best film loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Indexia Finance is a financing facilitation platform and does not independently sanction or disburse loans. It is not a lender. All financing options are subject to availability, lender policies, due diligence, eligibility criteria, documentation and final approval by the respective financing provider. Interest rates, fees, security requirements, repayment terms and funding amounts may vary. Submission of an enquiry does not guarantee financing or loan approval." },
     ],

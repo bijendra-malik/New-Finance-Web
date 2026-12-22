@@ -1,5 +1,6 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection } from "./sectionBuilders";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/construction-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -27,7 +28,7 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Foreign Direct Investment (FDI) in India",
     blocks: [
       { p: "Foreign Direct Investment (FDI) plays an important role in bringing international capital, technology, expertise and business opportunities into India. It enables eligible foreign investors to invest in Indian companies and other permitted entities, subject to applicable investment policies and regulatory requirements." },
@@ -37,7 +38,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is Foreign Direct Investment?",
     blocks: [
       { p: "Foreign Direct Investment means investment made by a person resident outside India in eligible equity instruments of an Indian company or other permitted structures, in accordance with applicable foreign exchange regulations." },
@@ -198,7 +199,7 @@ const sections = buildSections([
     ],
   },
   documentsSection({
-    heading: "FDI Documentation Requirements",
+    heading: COMMON_SECTION_HEADINGS.documents,
     to: "/requireddocument/fdi",
     label: "FDI documents",
     covers: "investor, investee entity, transaction and compliance papers",
@@ -310,14 +311,10 @@ const sections = buildSections([
       { p: "Looking for FDI guidance near you? The right structure depends on your business activity, sector and investment plan. Indexia Finance helps businesses and investors understand broad requirements and explore foreign investment options. Check the applicable sectoral rules and get advice from qualified professionals before you invest. Indexia is not a regulator, law firm or investment adviser, and it does not guarantee approval." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions About FDI in India",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Indexia Finance is not a Government authority, investment regulator, law firm or authorised dealer bank. Information on this page is for general awareness and does not constitute legal, tax, financial or investment advice. Foreign investment is subject to FEMA, applicable rules and regulations, the prevailing FDI policy, sector-specific conditions and other applicable laws. Investment eligibility, approvals, reporting obligations and compliance requirements must be assessed for each transaction by qualified professionals and relevant authorities. Indexia does not guarantee investment approval, funding or completion of any foreign investment transaction." },
       { p: "Last reviewed: December 2026. Foreign investment policy can change. Official references: RBI Master Direction on Foreign Investment in India, the Foreign Investment Facilitation Portal (fifp.gov.in) and Press Information Bureau releases." },

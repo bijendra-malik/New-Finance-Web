@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/working-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -27,32 +29,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Working Capital Loan in India",
     blocks: [
       { p: "Every business needs sufficient funds to manage its day-to-day operations. From purchasing raw materials and maintaining inventory to paying suppliers, managing salaries and meeting operational expenses, funding plays an important role in keeping a business running smoothly." },
       { p: "A working capital loan helps businesses manage short-term financial requirements arising from their operating cycle. Whether you operate a small business, manufacturing unit, trading firm, wholesale business or established company, suitable finance can help address temporary cash flow gaps and support business continuity. A working capital facility can bridge the gap between sales and payments." },
       { p: "Indexia Finance facilitates loan enquiries by connecting businesses with potential banks and Non-Banking Financial Companies (NBFCs). Explore financing options based on your business profile, funding requirement and lender eligibility criteria." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/working-capital",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/working-capital"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is Working Capital Finance?",
     blocks: [
       { p: "Working capital finance refers to credit facilities used by businesses to manage their everyday operational expenses and short-term financial requirements." },
@@ -84,7 +73,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of Working Capital Finance",
     blocks: [
       { p: "Working capital requirements differ from one business to another. Banks and NBFCs offer different facilities depending on the nature and duration of the requirement." },
@@ -218,7 +207,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Working capital loan eligibility depends on the business's operating performance, financial position, credit history and actual funding requirements." },
@@ -269,7 +258,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Interest Rate on Working Capital Loans",
     blocks: [
       { p: "Working capital loan interest rates vary according to the lender, type of facility and applicant's financial profile." },
@@ -324,21 +313,12 @@ const sections = buildSections([
     covers: "KYC, business and financial papers",
   }),
   {
-    id: "process", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "How to Apply Online",
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount and tenure. Add collateral property details, income details, co-applicant, residence and existing loans."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount and tenure. Add business details, income details, residence and existing loans."),
       },
     ],
   },
@@ -373,14 +353,10 @@ const sections = buildSections([
       { p: "Looking for the best working capital loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Indexia Finance is a loan facilitation platform and is not a bank or NBFC. Working capital finance availability, eligibility, interest rates, loan limits, tenure, security requirements, processing charges, approval and disbursement are subject to the respective lender's policies, due diligence and final decision. Submission of an enquiry does not guarantee loan approval or funding." },
     ],

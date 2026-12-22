@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/AgainstProperty-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -23,32 +25,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Loan Against Property in India",
     blocks: [
       { p: "Your property can be more than a valuable asset. It can also help you access funds for important personal and business requirements. A loan against property (LAP) allows eligible property owners to borrow money by offering their residential or commercial property as security to a bank or NBFC." },
       { p: "Whether you need funds for business expansion, working capital, education, medical expenses or other financial requirements, this facility can provide access to financing based on your property's eligible value and repayment capacity." },
       { p: "Indexia Finance helps individuals, property owners, entrepreneurs and businesses explore potential property-backed financing options through participating banks and NBFCs." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/loan-against-property",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/loan-against-property"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Loan Against Property?",
     blocks: [
       { p: "Also called a property mortgage loan, it is a secured loan in which an eligible residential or commercial property is offered as collateral to the lending institution." },
@@ -145,7 +134,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Eligibility – Who Can Apply?",
     blocks: [
       { p: "Eligibility depends on the applicant's income, credit history, repayment capacity and the property being offered as collateral. Banks and NBFCs generally evaluate:" },
@@ -163,7 +152,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Interest Rate and Loan-to-Value (LTV)",
     blocks: [
       { p: "The interest rate represents the cost of borrowing against an eligible property. Rates vary between banks and NBFCs depending on the applicant's financial profile, property valuation, loan amount, repayment tenure and lending policies. There is no single rate that applies to every borrower." },
@@ -192,21 +181,12 @@ const sections = buildSections([
     blocks: [
       { p: "Indexia Finance assists applicants in exploring potential options through participating banks and NBFCs. A typical application may involve:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, and collateral property market value, age and location. Add income details, existing loans, co-applicant details, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, and collateral property market value, age and location. Add income details, existing loans, co-applicant details, personal details and residence details."),
       },
     ],
   },
   {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Whether you need financing against residential or commercial property for business use, working capital or a balance transfer, Indexia Finance can help you explore potential lending options." },
@@ -222,11 +202,7 @@ const sections = buildSections([
       { p: "Looking for the best loan against property near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
-  {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
+  faqSection(faqs),
   {
     id: "important",
     heading: "Important Information",

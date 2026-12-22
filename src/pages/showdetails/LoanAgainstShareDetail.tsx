@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/AgainstProperty-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -25,32 +27,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Loan Against Shares in India",
     blocks: [
       { p: "Need funds but don't want to sell your existing share investments? A loan against shares (LAS) allows eligible investors to borrow money by pledging approved shares as collateral with a bank or Non-Banking Financial Company (NBFC)." },
       { p: "Instead of liquidating your investment portfolio, you may be able to access funds against its eligible value while continuing to hold the underlying investments, subject to the lender's terms and the rights attached to pledged securities." },
       { p: "Indexia Finance helps individuals, investors, promoters and eligible business owners explore loans against shares and other securities-backed financing options through participating lending partners." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/loan-against-shares",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/loan-against-shares"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Loan Against Shares?",
     blocks: [
       { p: "A loan against shares (LAS) is a secured credit facility in which eligible shares are pledged as collateral to a lending institution." },
@@ -223,7 +212,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Eligibility depends on the lending institution's policies, the collateral portfolio and the applicant's financial profile." },
@@ -354,16 +343,7 @@ const sections = buildSections([
     blocks: [
       { p: "You can apply online and begin your enquiry through Indexia Finance. Technology supports digital KYC, demat verification and pledge management in share-backed lending." },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, share company name, value of one share and quantity of shares. Add income details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, share company name, value of one share and quantity of shares. Add income details, existing loans, personal details and residence details."),
       },
       { p: "An enquiry does not guarantee approval. The lender makes the final decision after completing its assessment." },
     ],
@@ -391,16 +371,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "delhi",
-    heading: "Loan Against Shares in Delhi",
-    blocks: [
-      { p: "Individuals and investors can explore a loan against shares in Delhi through participating banks and lending institutions, subject to their service coverage and product availability." },
-      { p: "The available loan amount depends on the accepted securities, portfolio valuation, applicable LTV, applicant profile and lender assessment." },
-      { p: "Indexia Finance can help applicants explore available financing options. Branch availability, processing timelines and lender-specific terms must be confirmed with the respective institution." },
-    ],
-  },
-  {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Need liquidity without immediately selling your investment portfolio? Indexia Finance helps eligible applicants explore loans against shares and other securities-backed financing options through participating lending partners." },
@@ -421,14 +392,10 @@ const sections = buildSections([
       { p: "Looking for the best loan against shares near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All eligibility decisions, accepted securities, valuation, LTV, interest rates, charges, repayment conditions and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval. Securities pledged as collateral are exposed to market-value fluctuations, and the lender may enforce its security rights in accordance with the loan agreement and applicable law if the borrower fails to meet obligations." },
     ],

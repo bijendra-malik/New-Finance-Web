@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/Home-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -19,7 +21,7 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Home Loan in India",
     blocks: [
       { p: "Buying a home is an important financial decision that requires careful planning, suitable financing and long-term financial commitment. Whether you are purchasing your first home, buying a residential flat, constructing a house or looking to transfer an existing loan, choosing the right financing option can make a significant difference." },
@@ -27,25 +29,12 @@ const sections = buildSections([
       { p: "Whether you are a salaried employee, self-employed professional or first-time homebuyer, explore home financing options that align with your income, property requirements and repayment capacity." },
       { p: "Start exploring your options with Indexia Finance." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/home-loan",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/home-loan"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Home Loan?",
     blocks: [
       { p: "It is a secured financial facility offered by banks and NBFCs to eligible individuals for purchasing, constructing or improving residential property." },
@@ -88,7 +77,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Understanding the Interest Rate",
     blocks: [
       { p: "The interest rate is an important factor when evaluating the total cost of purchasing a property through financing." },
@@ -127,7 +116,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Who Can Apply?",
     blocks: [
       { p: "Eligibility depends on the applicant's income, employment, age, credit history, existing obligations and property-related factors." },
@@ -225,7 +214,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of Financing",
     blocks: [
       { p: "Different options are designed to meet different residential financing requirements." },
@@ -288,16 +277,7 @@ const sections = buildSections([
     blocks: [
             { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount and tenure. Add the property type, age and location, income details, co-applicant, residence and existing loans."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount and tenure. Add the property type, age and location, income details, co-applicant, residence and existing loans."),
       },
     ],
   },
@@ -368,13 +348,9 @@ const sections = buildSections([
       { p: "Looking for the best home loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Your Options with Indexia Finance",
     blocks: [
       { p: "Review your income, property requirements and long-term financial commitments before you choose a home loan." },

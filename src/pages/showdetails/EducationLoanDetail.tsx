@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/Education-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -31,32 +33,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Education Loan in India",
     blocks: [
       { p: "Planning to pursue higher education in India or overseas? A loan can help finance tuition fees, accommodation, academic expenses and other eligible costs associated with your studies." },
       { p: "Indexia Finance helps students and families explore education financing options from banks and NBFCs. Whether you are planning an MBA, MS, engineering, medical or other professional course, you can submit your requirements and explore potentially suitable loan options." },
       { p: "From domestic education financing to overseas education loans for destinations such as the USA, UK, Canada and Australia, explore available options based on your course, institution, financial profile and lender requirements." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/education-loan",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/education-loan"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is an Education Loan?",
     blocks: [
       { p: "A loan is a financing facility that helps students meet the expenses associated with higher education." },
@@ -78,7 +67,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of Education Loans",
     blocks: [
       { p: "Education financing requirements differ depending on where you plan to study, the course you choose and the amount of funding required." },
@@ -180,7 +169,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility", applyOnline: true,
+    id: COMMON_SECTION_IDS.eligibility, applyOnline: true,
     heading: "Education Loan Eligibility",
     blocks: [
       { p: "Education loan eligibility varies depending on the bank or NBFC, course, institution, loan amount and whether the student plans to study in India or abroad." },
@@ -208,7 +197,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Education Loan Interest Rate",
     blocks: [
       { p: "The education loan interest rate is the rate charged by the bank or NBFC on the sanctioned loan amount." },
@@ -343,16 +332,7 @@ const sections = buildSections([
     blocks: [
       { p: "Applying for a loan through Indexia Finance involves the following steps:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, country, field of study, course name, university, institute name, enrollment status, course duration and education cost. Add income details for self, father or mother, existing loans, student personal and residence details, and parent details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, country, field of study, course name, university, institute name, enrollment status, course duration and education cost. Add income details for self, father or mother, existing loans, student personal and residence details, and parent details."),
       },
     ],
   },
@@ -425,14 +405,10 @@ const sections = buildSections([
       { p: "Looking for the best education loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Important Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "All loan options are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, funding limits, collateral requirements, margin contributions, moratorium periods, repayment tenures and charges may vary. Indexia Finance does not guarantee loan approval or a specific loan amount." },
     ],

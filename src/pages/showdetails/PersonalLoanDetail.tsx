@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/personal-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -19,32 +21,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Personal Loan in India",
     blocks: [
       { p: "Looking for a convenient way to manage planned purchases or unexpected financial requirements? A personal loan can help you arrange funds without pledging property or other assets as collateral. Whether you need financial support for medical bills, education, home improvements, travel, weddings or other personal requirements, exploring the right borrowing option is an important first step." },
       { p: "Indexia Finance helps individuals explore suitable personal loan options from banks and NBFCs based on their income, employment profile, credit history and repayment capacity. With our loan assistance service, you can understand available lending options, review applicable terms and receive assistance throughout the application process." },
       { p: "Explore your options and take the first step towards your financial requirements with Indexia Finance." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Personal Loan?",
     blocks: [
       { p: "It is an unsecured credit facility offered by Banks and Non-Banking Financial Companies (NBFCs). Unlike secured loans, it generally does not require the borrower to provide property, gold or other assets as collateral." },
@@ -82,7 +71,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Interest Rate and Charges",
     blocks: [
       { p: "The interest rate is one of the most important factors to consider before borrowing. Different lenders may offer different rates depending on their lending policies and the applicant's financial profile." },
@@ -101,7 +90,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Who Can Apply?",
     blocks: [
       { p: "Eligibility depends on the lender's assessment of the applicant's income, employment, credit history and repayment capacity." },
@@ -191,16 +180,7 @@ const sections = buildSections([
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, employment and salary details, existing loans and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, employment and salary details, existing loans and residence details."),
       },
     ],
   },
@@ -295,13 +275,9 @@ const sections = buildSections([
       { p: "Looking for the best personal loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "apply", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Apply with Indexia Finance",
     blocks: [
       { p: "Your financial requirements deserve a borrowing solution that considers your income, repayment capacity and financial goals." },

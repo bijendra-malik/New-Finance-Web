@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/CreditCards-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -29,26 +31,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Apply for a Credit Card Online in India",
     blocks: [
       { p: "Looking for a credit card for everyday purchases, shopping, travel, fuel expenses or business payments? The right card can help you manage eligible purchases, access issuer-provided benefits and build a credit history through responsible usage." },
       { p: "Indexia Finance helps individuals and business owners explore card options offered by banks and financial institutions. Whether you are applying for your first card or looking for a card with cashback, reward points, travel benefits or business-related features, you can share your requirements and explore potentially suitable options." },
       { p: "Our online card application process is simple. Share your requirements and compare the cards available for your profile. Check eligibility criteria, joining fees, annual charges, interest rates, reward conditions and other applicable terms before choosing a card." },
       {
-        toolCards: [
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: [EMI_TOOL_CARD],
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Credit Card?",
     blocks: [
       { p: "A credit card is a payment instrument issued by a bank or authorised card issuer that provides access to a predefined credit limit." },
@@ -70,7 +65,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of Credit Cards",
     blocks: [
       { p: "Different cards are designed around different spending habits and financial requirements. Explore the major categories before applying." },
@@ -252,7 +247,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Credit Card Eligibility",
     blocks: [
       { p: "Credit card eligibility differs across banks, issuers and card products. Applicants must meet the conditions of the selected card." },
@@ -274,21 +269,15 @@ const sections = buildSections([
     ],
   },
   {
-    id: "process", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Credit Card Application Process",
     blocks: [
       { p: "Applying for a credit card through Indexia Finance involves the following steps:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "In Credit Card Details, select whether you have an active credit card and choose the bank you wish to apply for. Add income details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team reviews your application in 2 to 3 working days and contacts you about suitable card options. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps(
+          "In Credit Card Details, select whether you have an active credit card and choose the bank you wish to apply for. Add income details, existing loans, personal details and residence details.",
+          "If eligible, our team reviews your application in 2 to 3 working days and contacts you about suitable card options. If not, the screen shows your reapply date.",
+        ),
       },
     ],
   },
@@ -432,14 +421,10 @@ const sections = buildSections([
       { p: "Looking for the best credit card near me? Indexia Finance helps you explore card options from banks and financial institutions based on your location and profile. Compare joining fees, annual charges, reward terms and interest rates before you choose. The right card depends on your spending habits and repayment capacity. The issuer makes the final decision." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions About Credit Cards",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Important Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Credit card applications are subject to the issuing bank's or financial institution's eligibility criteria, KYC verification, credit assessment and approval. Card features, interest rates, fees, credit limits, reward programmes and benefits vary by issuer and card variant. Indexia Finance does not guarantee card approval, a specific credit limit or any particular card benefit." },
     ],

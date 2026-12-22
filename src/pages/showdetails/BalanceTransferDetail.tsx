@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/BlanceTransper-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -23,26 +25,19 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Transfer Your Loan in India",
     blocks: [
       { p: "Already repaying a loan? You may be able to transfer your outstanding balance to another bank or financial institution offering terms that suit you better." },
       { p: "The process allows eligible borrowers to move an existing loan from one lender to another. Depending on the loan type, outstanding balance, repayment history and lender policies, it may help reduce the overall interest cost or make repayments more manageable. It does not guarantee savings or approval." },
       { p: "Indexia Finance helps borrowers explore options to transfer home loans and personal loans from banks and NBFCs. Submit your requirements to understand available options and applicable eligibility conditions." },
       {
-        toolCards: [
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: [EMI_TOOL_CARD],
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Loan Transfer?",
     blocks: [
       { p: "It is the process of shifting the outstanding amount of an existing loan from one financial institution to another. The new lender evaluates the borrower's profile, outstanding loan amount, repayment history, income and other eligibility factors." },
@@ -115,7 +110,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "Interest Rate and Charges",
     blocks: [
       { p: "The interest rate offered by the new lender on the eligible outstanding amount may differ depending on the loan category, applicant profile, credit history, income, repayment record, outstanding balance and lender policies." },
@@ -123,7 +118,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Eligibility Criteria",
     blocks: [
       { p: "Eligibility requirements vary between banks and NBFCs. The receiving lender generally assesses age, income, employment stability or business continuity, credit history, outstanding balance, repayment record, existing EMI obligations, remaining tenure and availability of documents." },
@@ -166,16 +161,7 @@ const sections = buildSections([
     blocks: [
       { p: "Applying for a balance transfer involves a few important steps." },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "In Transfer Requirements, select the type of balance transfer and enter the loan amount, balance transfer tenure, current property value (if secured) and top-up amount (if any). Add income details, co-applicant details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("In Transfer Requirements, select the type of balance transfer and enter the loan amount, balance transfer tenure, current property value (if secured) and top-up amount (if any). Add income details, co-applicant details, existing loans, personal details and residence details."),
       },
     ],
   },
@@ -205,7 +191,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "apply", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Apply Online",
     blocks: [
       { p: "Considering transferring your existing home loan or personal loan? Share your loan details with Indexia Finance to explore available options. Review the applicable interest rates, charges, repayment terms and eligibility requirements before proceeding." },
@@ -219,14 +205,10 @@ const sections = buildSections([
       { p: "Looking for the best loan balance transfer near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "disclaimer",
-    heading: "Important Disclaimer",
+    id: COMMON_SECTION_IDS.disclaimer,
+    heading: COMMON_SECTION_HEADINGS.disclaimer,
     blocks: [
       { p: "Loan transfer facilities are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, charges, tenure and repayment terms may vary. A transfer does not guarantee lower EMIs or savings. Borrowers should compare the total cost of the existing and proposed loans and check all applicable charges before proceeding." },
     ],

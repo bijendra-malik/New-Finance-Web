@@ -1,29 +1,18 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections } from "./seoSections";
+import { buildSections, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/LeaseRental-banner.webp";
 
 const sections = buildSections([
   {
-    id: "intro", toolCardsWide: true,
+    id: COMMON_SECTION_IDS.intro, toolCardsWide: true,
     heading: "Lease Rental Discounting (LRD) in India",
     blocks: [
       { p: "Lease Rental Discounting lets a commercial property owner borrow against future rent. Indexia Finance helps property owners explore this financing option through banks and NBFCs. The loan is based on the rent agreement, tenant profile and lease tenure. You keep ownership of the property." },
       { p: "Banks and NBFCs offer LRD to eligible owners of rented commercial property. The terms depend on the lender's assessment of the lease and the borrower." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/lease-rental-discounting",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/lease-rental-discounting"),
       },
     ],
   },
@@ -36,7 +25,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "LRD for Different Commercial Properties",
     blocks: [
       { p: "Offices, shops, retail showrooms, malls, warehouses and industrial properties can be considered. A bank branch or ATM lease can also support a loan against bank lease rent, subject to the lender's policy." },
@@ -73,16 +62,7 @@ const sections = buildSections([
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount, tenure, monthly lease income, total lease amount, lease property duration, market value, age and location. Add income details, existing loans, personal details and residence details."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount, tenure, monthly lease income, total lease amount, lease property duration, market value, age and location. Add income details, existing loans, personal details and residence details."),
       },
     ],
   },
@@ -114,7 +94,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "apply", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Apply for an LRD Loan",
     blocks: [
       {

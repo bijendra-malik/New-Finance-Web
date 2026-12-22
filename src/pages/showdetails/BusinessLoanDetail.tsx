@@ -1,5 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection } from "./seoSections";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import { onlineApplicationSteps } from "./applicationSteps";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/loan-images/business-banner.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
@@ -22,7 +24,7 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: "intro",
+    id: COMMON_SECTION_IDS.intro,
     heading: "Business Loan in India",
     blocks: [
       { p: "Every business needs financial resources to operate, manage expenses and explore new growth opportunities. Whether you are running a small shop, managing a manufacturing unit, operating a trading business or expanding an established enterprise, the right financing facility can help you meet your financial requirements." },
@@ -30,25 +32,12 @@ const sections = buildSections([
       { p: "From MSME finance to working capital and expansion funding, our platform helps you understand available lending options based on your business profile, financial records and funding requirements." },
       { p: "Looking for business funding in India? Start by exploring your eligibility and understanding the financing options available for your business." },
       {
-        toolCards: [
-          {
-            title: "Eligibility Calculator",
-            description: "Check how much you may be eligible to borrow before you apply.",
-            to: "/eligibility-calculator/business-loan",
-            icon: "eligibility",
-          },
-          {
-            title: "EMI Calculator",
-            description: "Estimate monthly repayments and plan a comfortable tenure.",
-            to: "/emi-calculator",
-            icon: "emi",
-          },
-        ],
+        toolCards: loanToolCards("/eligibility-calculator/business-loan"),
       },
     ],
   },
   {
-    id: "what-is",
+    id: COMMON_SECTION_IDS.whatIs,
     heading: "What Is a Business Loan?",
     blocks: [
       { p: "It is a financial facility offered by banks and Non-Banking Financial Companies (NBFCs) to meet the funding requirements of businesses and eligible self-employed individuals." },
@@ -93,7 +82,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "types",
+    id: COMMON_SECTION_IDS.types,
     heading: "Types of Financing Facilities",
     blocks: [
       { p: "Different businesses have different financial requirements. Choosing the appropriate financing facility depends on the purpose, amount, repayment capacity and nature of the business." },
@@ -221,7 +210,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "eligibility",
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Who Can Apply?",
     blocks: [
       { p: "Eligibility varies across banks, NBFCs and financing products. Lenders assess the applicant's business profile and financial position before deciding whether to extend credit." },
@@ -293,7 +282,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "interest-rate",
+    id: COMMON_SECTION_IDS.interestRate,
     heading: "What Determines the Interest Rate?",
     blocks: [
       { p: "The interest rate represents the cost of borrowing funds from a bank or NBFC." },
@@ -335,7 +324,7 @@ const sections = buildSections([
     ],
   },
   documentsSection({
-    id: "requirements",
+    id: COMMON_SECTION_IDS.documents,
     to: "/requireddocument/business-loan",
     label: "business loan documents",
     covers: "KYC, income, business registration and financial papers",
@@ -346,16 +335,7 @@ const sections = buildSections([
     blocks: [
             { p: "Here is how the online application works on Indexia Finance:" },
       {
-        steps: [
-          ["Register or Log In", "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In."],
-          ["Verify Your Mobile Number", "Enter the OTP sent to your mobile number and click Verify & Continue."],
-          ["Fill the Application Form", "Enter the loan amount and tenure. Add company name, type, GST, PAN, business location, transaction banks, turnover and net income, residence and existing loans."],
-          ["Tick the Terms Box", "In the form, tick the Terms of Use and Privacy Policy box. Then click Proceed."],
-          ["Check Final Review", "In the Final Review window, check your details. Edit any unlocked section, complete the security check and click Confirm & Proceed."],
-          ["Enter Your Credit Score", "Your details are saved for 24 hours and cannot be edited. Enter your credit score from 300 to 900. You can enter it only once."],
-          ["Check Your Eligibility Result", "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date."],
-          ["Track Your Application", "Click Track my application or open My Applications. Verify with the OTP sent to your mobile to see your status."],
-        ],
+        steps: onlineApplicationSteps("Enter the loan amount and tenure. Add company name, type, GST, PAN, business location, transaction banks, turnover and net income, residence and existing loans."),
       },
     ],
   },
@@ -405,13 +385,9 @@ const sections = buildSections([
       { p: "Looking for the best business loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
+  faqSection(faqs),
   {
-    id: "faq",
-    heading: "Frequently Asked Questions",
-    blocks: [{ bullets: faqs }],
-  },
-  {
-    id: "explore", applyOnline: true,
+    id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Explore Financing Options with Indexia Finance",
     blocks: [
       { p: "Your business deserves financing decisions based on its actual requirements, financial position and future plans." },
