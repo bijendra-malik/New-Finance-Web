@@ -253,7 +253,7 @@ const sections = buildSections([
     id: "opportunities",
     heading: "Investment Opportunities in India for Overseas Investors",
     blocks: [
-      { p: "India offers Investment Opportunities in India across multiple permitted sectors and business models." },
+      { p: "India offers investment opportunities across multiple permitted sectors and business models." },
       { p: "An overseas investor evaluating an Indian business should consider:" },
       {
         bullets: [
