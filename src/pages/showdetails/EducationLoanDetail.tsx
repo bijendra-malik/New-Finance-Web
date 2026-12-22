@@ -185,42 +185,23 @@ const sections = buildSections([
     blocks: [
       { p: "Education loan eligibility varies depending on the bank or NBFC, course, institution, loan amount and whether the student plans to study in India or abroad." },
       {
-        checklistGroups: [
-          {
-            title: "Common Eligibility Factors",
-            items: [
-              "Nationality: applicant's citizenship and applicable scheme requirements.",
-              "Admission: confirmed admission to an eligible institution.",
-              "Course: recognition, duration and academic level.",
-              "Academic record: previous qualifications and performance.",
-              "Age: lender-specific age requirements.",
-              "Co-applicant: income, credit history and financial stability.",
-              "Loan amount: total eligible education expenses.",
-              "Security: collateral or guarantee requirements, where applicable.",
-              "Repayment capacity: financial profile of the co-applicant and other relevant factors.",
+        table: {
+          headers: ["Eligibility Area", "Key Criteria"],
+          rows: [
+            [
+              "Common Eligibility Factors",
+              "Nationality: applicant's citizenship and applicable scheme requirements. Admission: confirmed admission to an eligible institution. Course: recognition, duration and academic level. Academic record: previous qualifications and performance. Age: lender-specific age requirements. Co-applicant: income, credit history and financial stability. Loan amount: total eligible education expenses. Security: collateral or guarantee requirements, where applicable. Repayment capacity: financial profile of the co-applicant and other relevant factors.",
             ],
-          },
-          {
-            title: "Eligibility for Studies in India",
-            items: [
-              "Secured admission to an eligible higher education programme at a recognised institution.",
-              "Academic records, course details and institution recognition may be assessed.",
-              "The financial profile of the student and co-applicant may be assessed.",
+            [
+              "Eligibility for Studies in India",
+              "Secured admission to an eligible higher education programme at a recognised institution. Academic records, course details and institution recognition may be assessed. The financial profile of the student and co-applicant may be assessed.",
             ],
-          },
-          {
-            title: "Eligibility for Studies Abroad",
-            items: [
-              "Admission letter from the foreign university.",
-              "Country and institution.",
-              "Course duration and programme details.",
-              "Estimated cost of attendance.",
-              "Visa-related documents, where applicable.",
-              "Co-applicant's income and credit profile.",
-              "Collateral and margin requirements, if applicable.",
+            [
+              "Eligibility for Studies Abroad",
+              "Admission letter from the foreign university. Country and institution. Course duration and programme details. Estimated cost of attendance. Visa-related documents, where applicable. Co-applicant's income and credit profile. Collateral and margin requirements, if applicable.",
             ],
-          },
-        ],
+          ],
+        },
       },
       { p: "Important: Meeting general eligibility conditions does not guarantee loan approval." },
       { cta: { label: "Apply Now", note: "Share your course and co-applicant details to start your enquiry." } },

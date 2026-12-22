@@ -309,6 +309,14 @@ const sections = buildSections([
     heading: "Flat Interest Rate vs Reducing Balance Interest Rate",
     blocks: [
       { p: "A flat interest rate is calculated on the original principal amount throughout the specified tenure, whereas a reducing balance rate is calculated on the outstanding principal after accounting for repayments." },
+      {
+        table: {
+          headers: ["Point", "Flat Interest Rate", "Reducing Balance Interest Rate"],
+          rows: [
+            ["Calculation basis", "Calculated on the original principal amount throughout the specified tenure.", "Calculated on the outstanding principal after accounting for repayments."],
+          ],
+        },
+      },
       { p: "These methods can result in substantially different interest costs." },
       { p: "Always compare the actual repayment schedule, annualised borrowing cost and total amount payable before accepting an offer." },
     ],

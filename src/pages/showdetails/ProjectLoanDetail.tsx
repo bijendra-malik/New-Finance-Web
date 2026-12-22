@@ -249,45 +249,23 @@ const sections = buildSections([
     blocks: [
       { p: "Eligibility depends on the applicant's financial profile and the viability of the proposed project. Banks and NBFCs may consider the following factors:" },
       {
-        checklistGroups: [
-          {
-            title: "Applicant Eligibility",
-            items: [
-              "Registered companies, private limited companies and other eligible business entities.",
-              "Partnership firms and LLPs.",
-              "Proprietorship businesses, where accepted by the lender.",
-              "MSMEs and established enterprises.",
-              "Real estate developers and eligible project promoters.",
-              "Companies undertaking industrial, infrastructure or commercial projects.",
+        table: {
+          headers: ["Eligibility Area", "Key Criteria"],
+          rows: [
+            [
+              "Applicant Eligibility",
+              "Registered companies, private limited companies and other eligible business entities. Partnership firms and LLPs. Proprietorship businesses, where accepted by the lender. MSMEs and established enterprises. Real estate developers and eligible project promoters. Companies undertaking industrial, infrastructure or commercial projects.",
             ],
-          },
-          {
-            title: "Project Eligibility",
-            items: [
-              "Clearly defined project purpose and scope.",
-              "Feasible project cost and implementation plan.",
-              "Reasonable financial projections.",
-              "Suitable promoter contribution or margin.",
-              "Required statutory and regulatory approvals, as applicable.",
-              "Identifiable repayment sources.",
-              "Acceptable financial and risk profile under lender policy.",
+            [
+              "Project Eligibility",
+              "Clearly defined project purpose and scope. Feasible project cost and implementation plan. Reasonable financial projections. Suitable promoter contribution or margin. Required statutory and regulatory approvals, as applicable. Identifiable repayment sources. Acceptable financial and risk profile under lender policy.",
             ],
-          },
-          {
-            title: "Financial Assessment",
-            items: [
-              "Audited financial statements.",
-              "Income tax returns.",
-              "Existing loan obligations.",
-              "Bank account transactions.",
-              "Promoter and director credit profiles.",
-              "Debt-equity structure.",
-              "Projected cash flows.",
-              "Debt Service Coverage Ratio (DSCR).",
-              "Project cost and means of finance.",
+            [
+              "Financial Assessment",
+              "Audited financial statements. Income tax returns. Existing loan obligations. Bank account transactions. Promoter and director credit profiles. Debt-equity structure. Projected cash flows. Debt Service Coverage Ratio (DSCR). Project cost and means of finance.",
             ],
-          },
-        ],
+          ],
+        },
       },
       { p: "Important: Meeting these indicative criteria does not guarantee approval. Each lender follows its own underwriting and risk assessment process." },
       { cta: { label: "Apply Now", note: "Share your project cost and funding need to start your enquiry." } },
