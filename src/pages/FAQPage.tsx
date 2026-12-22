@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, Minus, Phone, Plus } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { EMAIL_SUPPORT, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/contact";
+import { EMAIL_SUPPORT, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
 import { FAQ_GROUPS } from "../constants/faqs";
 
 const FAQPage = () => {

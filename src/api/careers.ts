@@ -1,6 +1,7 @@
 import type { AxiosResponse } from "axios";
 import axiosInstance from "./axiosInstance";
 import { getApiErrorMessage } from "../utils/apiError";
+import { asRecord, asText } from "../utils/objects";
 
 export interface CareerJob {
   id: string;
@@ -20,17 +21,6 @@ export interface CareerJob {
 const JOBS_FALLBACK = "We could not load the open roles. Please try again.";
 const APPLY_FALLBACK = "We could not send your application just now. Please try again.";
 
-const asRecord = (value: unknown): Record<string, unknown> =>
-  value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
-
-const asText = (value: unknown): string => {
-  if (typeof value === "string") return value.trim();
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  return "";
-};
-
 const asTextList = (value: unknown): string[] => {
   if (Array.isArray(value)) {
     return value.map(asText).filter(Boolean);
@@ -45,7 +35,7 @@ const asTextList = (value: unknown): string[] => {
 };
 
 const parseCareerJob = (payload: unknown): CareerJob | null => {
-  const raw = asRecord(payload);
+  const raw = asRecord(payload) ?? {};
   const id = asText(raw.id) || asText(raw._id);
   const title = asText(raw.title) || asText(raw.name);
   if (!id || !title) return null;
@@ -84,15 +74,16 @@ export const fetchCareerJobs = async (limit = 50): Promise<CareerJob[]> => {
     throw new Error(getApiErrorMessage(error, JOBS_FALLBACK), { cause: error });
   }
 
-  const body = asRecord(response.data);
+  const body = asRecord(response.data) ?? {};
   if (body.success === false) {
     throw new Error(asText(body.message) || JOBS_FALLBACK);
   }
 
+  const nestedData = asRecord(body.data) ?? {};
   const list = Array.isArray(body.data)
     ? body.data
-    : Array.isArray(asRecord(body.data).jobs)
-      ? (asRecord(body.data).jobs as unknown[])
+    : Array.isArray(nestedData.jobs)
+      ? (nestedData.jobs as unknown[])
       : [];
 
   return list

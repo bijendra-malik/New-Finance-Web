@@ -163,7 +163,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         removeTransactionBank={removeTransactionBank}
         mergeForm={mergeForm}
         tenure={{
-          options: masters.VehicleLoanTenureYears,
+          options: masters.vehicleLoanTenureYears,
           maxYears: VEHICLE_LOAN_MAX_TENURE_YEARS,
           required: true,
         }}

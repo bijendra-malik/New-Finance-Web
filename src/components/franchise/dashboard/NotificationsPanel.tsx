@@ -10,7 +10,7 @@ import {
   relativeTime,
   type NotificationReadState,
   type NotificationTarget,
-} from "./franchiseNotifications";
+} from "./notificationUi";
 import { formatDate } from "./franchiseFormat";
 import {
   fetchFranchiseNotifications,

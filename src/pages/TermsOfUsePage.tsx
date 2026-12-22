@@ -15,7 +15,7 @@ import {
   OFFICE_ADDRESS,
   PHONE_LANDLINE,
   PHONE_MOBILE,
-} from "../constants/contact";
+} from "../constants/companyContact";
 import useSEO from "../hooks/useSEO";
 import {
   LEGAL_SHARING_POINTS as SHARING_POINTS,

@@ -6,14 +6,14 @@ import {
   type FranchiseStatusLookupResponse,
 } from "../../api/statusTracking";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
-import { formatTimestamp, formatPAN } from "../../utils/formatters";
+import { formatTimestamp, formatPAN, maskMobile } from "../../utils/formatters";
 import { advanceOnEnter } from "../../utils/enterToNext";
 import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "../status/OtpEntryPanel";
 import { statusTone } from "../status/statusFormat";
-import { maskMobile, useStatusOtpFlow } from "../status/useStatusOtpFlow";
+import { useStatusOtpFlow } from "../status/useStatusOtpFlow";
 import FranchiseIcon from "./FranchiseIcon";
 import { FRANCHISE_EMAIL } from "./franchiseData";
 

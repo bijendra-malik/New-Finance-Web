@@ -76,7 +76,7 @@ export const MASTERS = {
   homeLoanTenureYears: HOME_LOAN_TENURE_YEARS,
   loanAgainstPropertyTenureYears: LOAN_AGAINST_PROPERTY_TENURE_YEARS,
   projectLoanTenureYears: PROJECT_LOAN_TENURE_YEARS,
-  VehicleLoanTenureYears: VEHICLE_LOAN_TENURE_YEARS,
+  vehicleLoanTenureYears: VEHICLE_LOAN_TENURE_YEARS,
   educationLoanTenureYears: EDUCATION_LOAN_TENURE_YEARS,
   workingCapitalTenureYears: WORKING_CAPITAL_TENURE_YEARS,
   commercialPurchaseTenureYears: COMMERCIAL_PURCHASE_TENURE_YEARS,

@@ -8,7 +8,7 @@ import AllLoansSection from "../components/franchise/dashboard/AllLoansSection";
 import PlanPanel from "../components/franchise/dashboard/PlanPanel";
 import NotificationBell from "../components/franchise/dashboard/NotificationBell";
 import NotificationsPanel from "../components/franchise/dashboard/NotificationsPanel";
-import { useNotificationReadState } from "../components/franchise/dashboard/franchiseNotifications";
+import { useNotificationReadState } from "../components/franchise/dashboard/notificationUi";
 import ProfilePanel from "../components/franchise/dashboard/ProfilePanel";
 import LoanFormsMenu from "./franchise/loan-forms/LoanFormsMenu";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";

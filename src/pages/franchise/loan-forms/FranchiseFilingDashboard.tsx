@@ -24,11 +24,11 @@ import {
   remainingCreditScoreWindow,
 } from "../../../utils/applicationFlowState";
 import useSEO from "../../../hooks/useSEO";
+import { asText } from "../../../utils/objects";
 import ClientPickerPanel from "./ClientPickerPanel";
 import { PRODUCT_FORMS } from "./productForms";
 import { productFor } from "./loanCatalogue";
 import {
-  asText,
   customerIdentity,
   pendingDraftFor,
   type StepKey,

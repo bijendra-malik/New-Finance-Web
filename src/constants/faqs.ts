@@ -1,4 +1,4 @@
-import { EMAIL_SUPPORT, PHONE_LANDLINE } from "./contact";
+import { EMAIL_SUPPORT, PHONE_LANDLINE } from "./companyContact";
 
 export interface Faq {
   q: string;

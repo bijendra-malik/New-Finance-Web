@@ -8,9 +8,9 @@ import {
   OPEN_APPLICATION,
   RESUME_EXTENSIONS,
   RESUME_MAX_BYTES,
-} from "../constants/careers";
+} from "../constants/careersForm";
 import { fetchCareerJobs, submitCareerApplication, type CareerJob } from "../api/careers";
-import { EMAIL_CAREERS, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/contact";
+import { EMAIL_CAREERS, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
 import { EMAIL_REGEX } from "../utils/validation";
 
 interface FormState {

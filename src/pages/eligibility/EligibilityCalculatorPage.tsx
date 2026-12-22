@@ -29,7 +29,7 @@ import { fieldClass } from "../../utils/formatters";
 import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
 import EligibilityProductFields from "./productFields";
 import EligibilityResultPanel from "./EligibilityResultPanel";
-import { validateEligibility, type EligibilityInput } from "./validation";
+import { validateEligibility, type EligibilityInput } from "./eligibilityValidation";
 import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
 import { FORM_FIELD_FOR_API_FIELD, buildEligibilityPayload } from "./payload";
 import { buildApiResult } from "./apiResult";

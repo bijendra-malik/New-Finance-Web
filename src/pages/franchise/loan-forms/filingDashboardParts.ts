@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { FranchiseCustomer } from "../../../api/franchiseCustomers";
 import type { LockableField } from "../../../utils/accountProfile";
+import { asText } from "../../../utils/objects";
 import {
   readPendingCreditScoreDraft,
   type PendingCreditScoreDraft,
@@ -15,12 +16,6 @@ export interface StepMeta {
   icon: ReactNode;
   desc: string;
 }
-
-export const asText = (value: unknown): string => {
-  if (typeof value === "string") return value.trim();
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  return "";
-};
 
 /** The identity fields the customer record fills into the form. */
 export const customerIdentity = (

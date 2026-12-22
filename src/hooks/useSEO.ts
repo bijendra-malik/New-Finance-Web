@@ -37,8 +37,8 @@ const useSEO = ({ title, description, path, image }: SeoOptions) => {
     setMeta("name", "twitter:description", description);
 
     if (image && !image.startsWith("http")) {
-      setMeta("property", "og:image", SITE_URL + image!);
-      setMeta("name", "twitter:image", SITE_URL + image!);
+      setMeta("property", "og:image", SITE_URL + image);
+      setMeta("name", "twitter:image", SITE_URL + image);
     }
 
     const existingCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -51,10 +51,7 @@ const useSEO = ({ title, description, path, image }: SeoOptions) => {
       existingCanonical.setAttribute("href", canonical);
     }
 
-    return () => {
-      document.title = document.title;
-    };
-  }, []);
+  }, [title, description, path, image]);
 };
 
 export default useSEO;

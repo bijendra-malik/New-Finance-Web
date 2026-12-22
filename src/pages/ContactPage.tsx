@@ -14,7 +14,7 @@ import {
   PHONE_LANDLINE_HREF,
   PHONE_MOBILE,
   PHONE_MOBILE_HREF,
-} from "../constants/contact";
+} from "../constants/companyContact";
 import { socialLinks } from "../constants/socialLinks";
 import useSEO from "../hooks/useSEO";
 

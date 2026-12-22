@@ -5,13 +5,13 @@ import {
   type CustomerStatusApplication,
   type CustomerStatusResponse,
 } from "../../api/statusTracking";
-import { formatTimestamp, formatPAN } from "../../utils/formatters";
+import { formatTimestamp, formatPAN, maskMobile } from "../../utils/formatters";
 import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "./OtpEntryPanel";
 import { formatInr, statusTone, titleCase } from "./statusFormat";
-import { maskMobile, useStatusOtpFlow, type StatusOtpErrors } from "./useStatusOtpFlow";
+import { useStatusOtpFlow, type StatusOtpErrors } from "./useStatusOtpFlow";
 import { Link } from "react-router-dom";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
 

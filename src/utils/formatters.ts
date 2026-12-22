@@ -48,6 +48,9 @@ export const formatPAN = (raw: string): string => {
 export const digitsOnly = (raw: string): string =>
   raw.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
 
+export const maskMobile = (mobile: string): string =>
+  mobile.length === 10 ? `${mobile.slice(0, 2)}******${mobile.slice(-2)}` : mobile;
+
 const WORDS_ONES = [
   "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",

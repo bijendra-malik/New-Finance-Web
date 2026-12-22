@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getApiErrorMessage } from "../../utils/apiError";
+import { maskMobile } from "../../utils/formatters";
 
 export type StatusOtpStage = "details" | "otp" | "result";
 
@@ -14,9 +15,6 @@ export interface StatusOtpSendResult {
 export interface StatusOtpVerifyResult<TResult> extends StatusOtpSendResult {
   data: TResult;
 }
-
-export const maskMobile = (mobile: string) =>
-  mobile.length === 10 ? `${mobile.slice(0, 2)}******${mobile.slice(-2)}` : mobile;
 
 interface StatusOtpFlowOptions<TResult> {
   send: (isResend: boolean) => Promise<StatusOtpSendResult>;
@@ -55,7 +53,7 @@ export const useStatusOtpFlow = <TResult,>({
 
   const clearError = (key: string) => setErrors((previous) => ({ ...previous, [key]: undefined }));
 
-  const requestOtp = async (isResend = false) => {
+  const requestOtp = async (isResend = false): Promise<boolean> => {
     const setPending = isResend ? setResending : setBusy;
     setPending(true);
     setApiError("");
@@ -64,15 +62,17 @@ export const useStatusOtpFlow = <TResult,>({
       const response = await send(isResend);
       if (!response.success) {
         setApiError(response.message || "We could not send the OTP for those details. Check them and try again.");
-        return;
+        return false;
       }
       if (!isResend) onSent?.();
       setMaskedMobile(response.mobileMasked?.trim() || maskMobile(maskSource()));
       setOtp("");
       setStage("otp");
       if (isResend) setNotice(response.message || "A new OTP has been sent.");
+      return true;
     } catch (error) {
       setApiError(getApiErrorMessage(error, sendErrorMessage));
+      return false;
     } finally {
       setPending(false);
     }

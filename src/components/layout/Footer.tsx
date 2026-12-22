@@ -18,7 +18,7 @@ import {
   PHONE_LANDLINE_HREF,
   PHONE_MOBILE,
   PHONE_MOBILE_HREF,
-} from "../../constants/contact";
+} from "../../constants/companyContact";
 import { useHeavyMediaAllowed } from "../../hooks/useHeavyMediaAllowed";
 
 const COMPANY_LINKS = [
