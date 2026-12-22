@@ -247,15 +247,6 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
-    heading: "Understand Your Financing Options with Indexia Finance",
-    blocks: [
-      { p: "Understanding your financial position and existing repayment obligations is an important part of responsible borrowing." },
-      { p: "Indexia Finance helps applicants explore suitable financing options through its lending partner network. Any new financing enquiry is subject to the applicant's financial position, existing liabilities, eligibility criteria and the respective lender's policies." },
-      { link: { before: "", label: "Explore Financing Options", to: "/contact", after: "| Contact Indexia Finance to discuss your requirement." } },
-    ],
-  },
-  {
     id: "near-me",
     heading: "Best NPA Near Me",
     blocks: [
