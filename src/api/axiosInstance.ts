@@ -8,14 +8,11 @@ import { emitAuthCleared } from "../utils/sessionSignals";
 import { purgeSessionCredentials } from "../utils/sessionCredentials";
 import { AUTH_TOKEN_KEY, AUTH_USER_KEY, readStorage } from "../utils/storage";
 import { rememberPendingCreditScoreDraft } from "../utils/applicationFlowState";
+import { API_BASE_URL, API_DEFAULT_HEADERS } from "./apiConfig";
 
 const axiosInstance = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL ||
-    "https://new-finance-back.onrender.com/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
+  baseURL: API_BASE_URL,
+  headers: { ...API_DEFAULT_HEADERS },
 });
 
 axiosInstance.interceptors.request.use(

@@ -1,12 +1,9 @@
 import axios from "axios";
+import { API_BASE_URL, API_DEFAULT_HEADERS } from "./apiConfig";
 
 const eligibilityHttp = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL ||
-    "https://new-finance-back.onrender.com/api",
-  headers: {
-    "Content-Type": "application/json",
-  },
+  baseURL: API_BASE_URL,
+  headers: { ...API_DEFAULT_HEADERS },
 });
 
 export default eligibilityHttp;
