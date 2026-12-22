@@ -101,13 +101,6 @@ interface FranchiseCustomerDetailsResponse {
   customer?: FranchiseCustomer;
 }
 
-interface FranchiseStatusResponse {
-  success: boolean;
-  message?: string;
-  status?: string;
-  franchiseStatus?: string;
-}
-
 /** The draft application a franchise is filing for one client. */
 export interface FranchiseCustomerDraft {
   draftId?: string;
@@ -422,29 +415,6 @@ export const fetchCustomerLoanStatus = async (
     return { ok: true, loan: first };
   } catch (err) {
     return { ok: false, message: franchisePortalError(err, "Could not load the loan status.") };
-  }
-};
-
-/**
- * This franchise's agreement status, straight from the backend.
- * GET /franchise/status
- */
-export const fetchFranchiseStatus = async (): Promise<
-  { ok: true; status: string } | { ok: false; message: string }
-> => {
-  try {
-    const res = await axiosInstance.get<FranchiseStatusResponse>("/franchise/status");
-    const body = res.data;
-    let status = body?.franchiseStatus;
-    if (body?.success && typeof status === "string" && status.trim()) {
-      if (status.trim().toLowerCase() === "none") {
-        status = "";
-      }
-      return { ok: true, status: status.trim() };
-    }
-    return { ok: false, message: body?.message || "The franchise status was not reported." };
-  } catch (err) {
-    return { ok: false, message: franchisePortalError(err, "Could not load your franchise status.") };
   }
 };
 

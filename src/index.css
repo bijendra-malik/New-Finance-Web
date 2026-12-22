@@ -169,29 +169,6 @@
   padding-inline: var(--container-pad);
 }
 
-.section-eyebrow {
-  font-size: var(--text-2xs);
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--brand-teal);
-}
-
-.section-title {
-  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-strong);
-}
-
-.section-lead {
-  max-width: 40rem;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
 /* ── Skip link ──────────────────────────────────────────────────────────── */
 .skip-link {
   position: fixed;
@@ -212,28 +189,6 @@
 .skip-link:focus-visible {
   transform: translateY(0);
   outline-color: #fff;
-}
-
-.auth-popup-card {
-  max-height: calc(100vh - 1.5rem);
-}
-
-@media (min-width: 640px) {
-  .auth-popup-card {
-    max-height: calc(100vh - 2rem);
-  }
-}
-
-@supports (height: 100dvh) {
-  .auth-popup-card {
-    max-height: calc(100dvh - 1.5rem);
-  }
-
-  @media (min-width: 640px) {
-    .auth-popup-card {
-      max-height: calc(100dvh - 2rem);
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -260,14 +215,12 @@
 /* Focus visibility */
 header a:focus-visible,
 header button:focus-visible,
-footer a:focus-visible,
-.ftr-link:focus-visible {
+footer a:focus-visible {
   outline: 2px solid var(--brand-teal);
   outline-offset: 3px;
 }
 
-footer a:focus-visible,
-.ftr-link:focus-visible {
+footer a:focus-visible {
   outline-color: var(--brand-yellow);
 }
 
