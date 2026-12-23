@@ -252,53 +252,6 @@ footer a:focus-visible {
   transform: scale(0.97);
 }
 
-/* 2. Apply Now — yellow primary with rotating highlight ring */
-.apply-now-wrap {
-  position: relative;
-  display: inline-block;
-  padding: 5px;
-  border-radius: 14px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.apply-now-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -150%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 250deg,
-    var(--brand-teal) 290deg,
-    var(--brand-teal) 320deg,
-    var(--brand-teal) 345deg,
-    transparent 360deg
-  );
-  animation: applyNowSpin 2.6s linear infinite;
-}
-
-@keyframes applyNowSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.apply-now-btn {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(135deg, #fbfb6b 0%, var(--brand-yellow) 55%, #baba0a 100%);
-  color: #0e1e3c;
-  border-color: rgba(255, 255, 255, 0.55);
-  font-weight: 800;
-  box-shadow: 0 6px 18px rgba(242, 242, 49, 0.35);
-}
-
-.apply-now-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(242, 242, 49, 0.5);
-}
-
 /* Product detail hero: sci-fi neon teal border around Apply Now. */
 .detail-apply-ring {
   --apply-ring-width: 2px;
@@ -451,15 +404,6 @@ footer a:focus-visible {
 @media (max-width: 640px) {
   .banner-btn {
     justify-content: center;
-  }
-
-  .apply-now-wrap {
-    width: 100%;
-    max-width: 264px;
-  }
-
-  .apply-now-btn {
-    width: 100%;
   }
 }
 
