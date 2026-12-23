@@ -83,7 +83,17 @@ const sections = buildSections([
     blocks: [
       { p: "Borrowers can move an existing personal loan to another lender, subject to eligibility and lender policies. Consider it when you find an offer with more suitable interest rates or repayment terms. Check the new interest rate and eligibility before you apply." },
       { p: "It may suit salaried or self-employed applicants with an active personal loan, a satisfactory repayment track record and income meeting the receiving lender's requirements." },
-      { p: "Factors lenders may evaluate include the outstanding amount, existing interest rate, number of EMIs already paid, remaining tenure, monthly income, existing obligations, credit score and repayment history." },
+      { p: "Factors lenders may evaluate:" },
+      {
+        bullets: [
+          "Outstanding personal loan amount.",
+          "Existing interest rate.",
+          "Number of EMIs already paid.",
+          "Remaining loan tenure.",
+          "Monthly income and existing obligations.",
+          "Credit score and repayment history.",
+        ],
+      },
       { p: "Complete your online request with Indexia Finance to explore suitable lender options." },
       { link: { before: "See our", label: "Personal Loan", to: "/personal-loan", after: "page for new personal loan options." } },
     ],

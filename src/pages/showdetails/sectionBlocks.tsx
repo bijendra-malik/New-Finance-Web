@@ -1,22 +1,74 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BadgePercent, Banknote, Calculator, Check, ClipboardCheck, Clock, FileCheck2, Gauge, Handshake, Info, Landmark, Percent, Search, TrendingUp, Wallet, } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BadgePercent,
+  Banknote,
+  Calculator,
+  Check,
+  ClipboardCheck,
+  Clock,
+  FileCheck2,
+  FileText,
+  Gauge,
+  GraduationCap,
+  Handshake,
+  Home,
+  Info,
+  Landmark,
+  Layers,
+  Package,
+  Percent,
+  Search,
+  TrendingUp,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import { TypeCardGrid } from "./TypeCardGrid";
 import { ActionCardBody, DetailCard, FaqAccordion, IconBadge, PlainCard, actionCardClass } from "./sectionPrimitives";
 import {
   SHORT_ITEM,
   SHORT_LABEL,
-  SHORT_SERVICE,
   detailIcon,
   isTuple,
   longestLabel,
 } from "./sectionHelpers";
 import type { LinkBlock, SectionBlock, SectionDefinition } from "./sectionTypes";
 
-const PAIRED_SECTION_IDS = new Set(["salaried", "self-employed"]);
+const PAIRED_SECTION_IDS = new Set([
+  "salaried",
+  "self-employed",
+  "home-loan-transfer",
+  "personal-loan-transfer",
+]);
 const STAT_ICONS = [Wallet, Banknote, Percent, Clock];
 const linkStyle = { color: "var(--brand-navy)" };
+
+const CARD_GRID = "flex flex-wrap justify-center gap-3.5 sm:gap-4";
+const CARD_WIDTH = {
+  2: "w-full sm:w-[calc(50%_-_0.5rem)]",
+  3: "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)]",
+  4: "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(25%_-_0.75rem)]",
+} as const;
+const ROW_CARD_WIDTH = "w-full md:w-[calc(33.333%_-_0.667rem)]";
+
+type CardGridColumns = keyof typeof CARD_WIDTH;
+
+const formulaVarIcon = (symbol: string): LucideIcon => {
+  const key = symbol.toLowerCase();
+  if (/fee|tuition|course/.test(key)) return GraduationCap;
+  if (/living|hostel|home/.test(key)) return Home;
+  if (/other|misc/.test(key)) return Layers;
+  if (/grant|scholar|award/.test(key)) return Award;
+  if (/stock|inventory/.test(key)) return Package;
+  if (/receiv|invoice|debtor/.test(key)) return FileText;
+  if (/margin|rate|interest|percent/.test(key)) return Percent;
+  if (/utili|used|amount/.test(key)) return Wallet;
+  if (/day|period|tenure/.test(key)) return Clock;
+  return Calculator;
+};
 
 const renderLinkSentence = ({ before, label, to, after }: LinkBlock): ReactNode => (
   <>
@@ -102,31 +154,37 @@ const renderBlock = (
 
     // Tuples with a title and detail → icon card grid.
     if (tuples.length > 0) {
-      const cardCols = block.row
-        ? "grid-cols-1 sm:gap-4 md:grid-cols-3"
-        : longestLabel(items.map((item) => (isTuple(item) ? `${item[0]} ${item[1]}` : item))) <= SHORT_ITEM
-          ? "grid-cols-2 sm:gap-4 lg:grid-cols-3"
-          : "grid-cols-1 sm:grid-cols-2 sm:gap-4";
+      const tupleCols: CardGridColumns = block.columns ?? (
+        block.row || longestLabel(items.map((item) => (isTuple(item) ? `${item[0]} ${item[1]}` : item))) <= SHORT_ITEM
+          ? 3
+          : 2
+      );
+      const itemWidth = block.columns
+        ? CARD_WIDTH[block.columns]
+        : block.row
+          ? ROW_CARD_WIDTH
+          : CARD_WIDTH[tupleCols];
       return (
-        <div className={`grid gap-3.5 ${cardCols}`}>
+        <div className={CARD_GRID}>
           {items.map((item, itemIndex) => {
             if (isTuple(item)) {
               return (
-                <DetailCard key={item[0]} icon={detailIcon(itemIndex)} title={item[0]} desc={item[1]} />
+                <div key={item[0]} className={itemWidth}>
+                  <DetailCard icon={detailIcon(itemIndex)} title={item[0]} desc={item[1]} />
+                </div>
               );
             }
             return (
-              <div
-                key={item}
-                className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
-              >
-                <Check
-                  size={18}
-                  strokeWidth={2.4}
-                  className="mt-0.5 shrink-0 text-(--brand-teal)"
-                  aria-hidden="true"
-                />
-                <span className="text-sm leading-relaxed text-slate-700">{item}</span>
+              <div key={item} className={itemWidth}>
+                <div className="flex h-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                  <Check
+                    size={18}
+                    strokeWidth={2.4}
+                    className="shrink-0 text-(--brand-teal)"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm leading-relaxed text-slate-700">{item}</span>
+                </div>
               </div>
             );
           })}
@@ -137,10 +195,10 @@ const renderBlock = (
     // Plain string items → checklist grid.
     const bulletCols = block.row
       ? "grid-cols-1 md:grid-cols-3"
-      : longestLabel(items as readonly string[]) <= SHORT_LABEL
-        ? "grid-cols-2 lg:grid-cols-3"
-        : compact
-          ? "grid-cols-1"
+      : compact
+        ? "grid-cols-1"
+        : longestLabel(items as readonly string[]) <= SHORT_LABEL
+          ? "grid-cols-2 lg:grid-cols-3"
           : "grid-cols-1 sm:grid-cols-2";
     return (
       <ul className={`grid gap-2.5 sm:gap-3 ${bulletCols}`}>
@@ -165,7 +223,7 @@ const renderBlock = (
         {block.steps.map(([title, desc], stepIndex) => (
           <li
             key={title}
-            className="group relative flex h-full gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
+            className="group relative flex h-full items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
           >
             <span
               className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-xs"
@@ -184,10 +242,12 @@ const renderBlock = (
   }
 
   if ("checklistGroups" in block) {
-    const groupCols = block.checklistGroups.length <= 1 ? "" : "md:grid-cols-2";
+    const groupCount = block.checklistGroups.length;
+    const groupCols =
+      groupCount >= 3 ? "grid-cols-1 lg:grid-cols-3" : groupCount === 2 ? "grid-cols-1 md:grid-cols-2" : "";
 
     return (
-      <div className={`grid grid-cols-1 gap-4 ${groupCols}`}>
+      <div className={`grid gap-4 ${groupCols}`}>
         {block.checklistGroups.map((group, groupIndex) => {
           const Icon = detailIcon(groupIndex);
 
@@ -196,13 +256,11 @@ const renderBlock = (
               key={group.title}
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]"
             >
-              <div className="flex items-center gap-3 border-b border-slate-200/70 bg-white/80 px-4 py-3.5 sm:px-5">
-                <IconBadge icon={Icon} size="sm" />
-                <h3 className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">
-                  {group.title}
-                </h3>
+              <div className="flex items-center gap-3 border-b border-slate-200/70 bg-slate-50/70 px-4 py-4 sm:px-5">
+                <IconBadge icon={Icon} size="md" />
+                <h3 className="text-base font-bold leading-snug text-slate-900">{group.title}</h3>
               </div>
-              <ul className="flex-1 space-y-2.5 px-4 py-4 sm:px-5">
+              <ul className="flex-1 space-y-3 px-4 py-4 sm:px-5 sm:py-5">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-(--brand-teal)/15 text-(--brand-teal-deep)">
@@ -213,7 +271,7 @@ const renderBlock = (
                 ))}
               </ul>
               {group.note ? (
-                <p className="border-t border-slate-200/70 px-4 py-3 text-xs leading-relaxed text-slate-500 sm:px-5">
+                <p className="mt-auto border-t border-amber-200/50 bg-amber-50/40 px-4 py-3 text-xs leading-relaxed text-amber-900/80 sm:px-5">
                   {group.note}
                 </p>
               ) : null}
@@ -229,17 +287,18 @@ const renderBlock = (
       return <TypeCardGrid cards={block.cards} details={details} renderDetail={renderBlocks} />;
     }
 
-    const cardCols = block.row
-      ? "grid-cols-1 md:grid-cols-3"
+    const cardCols: CardGridColumns = block.row
+      ? 3
       : longestLabel(block.cards.map(([title, desc]) => `${title} ${desc}`)) <= SHORT_ITEM
-        ? "grid-cols-2 lg:grid-cols-3"
-        : compact
-          ? "grid-cols-1"
-          : "grid-cols-1 sm:grid-cols-2";
+        ? 3
+        : 2;
+    const itemWidth = compact && !block.row ? "w-full" : block.row ? ROW_CARD_WIDTH : CARD_WIDTH[cardCols];
     return (
-      <div className={`grid gap-3.5 sm:gap-4 ${cardCols}`}>
+      <div className={CARD_GRID}>
         {block.cards.map(([title, desc], cardIndex) => (
-          <PlainCard key={title} icon={detailIcon(cardIndex)} title={title} desc={desc} />
+          <div key={title} className={itemWidth}>
+            <PlainCard icon={detailIcon(cardIndex)} title={title} desc={desc} />
+          </div>
         ))}
       </div>
     );
@@ -247,26 +306,22 @@ const renderBlock = (
 
   if ("serviceCards" in block) {
     const icons = [Search, ClipboardCheck, Landmark, BadgePercent, FileCheck2, Handshake];
-    const serviceCols =
-      longestLabel(block.serviceCards) <= SHORT_SERVICE
-        ? "grid-cols-2 sm:gap-4 lg:grid-cols-3"
-        : "grid-cols-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3";
+    const serviceWidth = "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)]";
 
     return (
-      <div className={`grid gap-3.5 ${serviceCols}`}>
+      <div className={CARD_GRID}>
         {block.serviceCards.map((title, cardIndex) => {
           const Icon = icons[cardIndex % icons.length];
 
           return (
-            <div
-              key={title}
-              className="group flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/8 text-(--brand-navy) transition-colors duration-300 group-hover:bg-(--brand-navy) group-hover:text-white">
-                <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold leading-relaxed text-slate-800">{title}</p>
+            <div key={title} className={serviceWidth}>
+              <div className="group flex h-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/8 text-(--brand-navy) transition-colors duration-300 group-hover:bg-(--brand-navy) group-hover:text-white">
+                  <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold leading-relaxed text-slate-800">{title}</p>
+                </div>
               </div>
             </div>
           );
@@ -281,9 +336,13 @@ const renderBlock = (
       <div className="overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
         <table className="w-full min-w-xl border-collapse text-left text-sm">
           <thead>
-            <tr className="bg-(--brand-navy) text-white">
+            <tr className="border-b border-slate-200 bg-slate-50/90">
               {headers.map((heading) => (
-                <th key={heading} scope="col" className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">
+                <th
+                  key={heading}
+                  scope="col"
+                  className="px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 first:pl-5 last:pr-5 md:px-5"
+                >
                   {heading}
                 </th>
               ))}
@@ -293,15 +352,22 @@ const renderBlock = (
             {rows.map((row, rowIndex) => (
               <tr
                 key={rowIndex}
-                className={`transition-colors hover:bg-sky-50/70 ${rowIndex % 2 === 1 ? "bg-sky-50/40" : "bg-white"}`}
+                className={`transition-colors hover:bg-sky-50/50 ${rowIndex % 2 === 1 ? "bg-slate-50/40" : "bg-white"}`}
               >
                 {row.map((cell, cellIndex) =>
                   cellIndex === 0 ? (
-                    <th key={cellIndex} scope="row" className="whitespace-nowrap px-4 py-3.5 align-top text-[13px] font-bold text-(--brand-navy)">
+                    <th
+                      key={cellIndex}
+                      scope="row"
+                      className="whitespace-nowrap px-4 py-4 align-top text-[13px] font-semibold text-(--brand-navy) first:pl-5 md:px-5"
+                    >
                       {cell}
                     </th>
                   ) : (
-                    <td key={cellIndex} className="px-4 py-3.5 align-top text-[13.5px] leading-relaxed text-slate-700">
+                    <td
+                      key={cellIndex}
+                      className="px-4 py-4 align-top text-[13.5px] leading-relaxed text-slate-600 last:pr-5 md:px-5"
+                    >
                       {cell}
                     </td>
                   ),
@@ -350,18 +416,25 @@ const renderBlock = (
             </code>
           </div>
           {vars && vars.length > 0 ? (
-            <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-              {vars.map(([symbol, meaning]) => (
-                <div
-                  key={symbol}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-2"
-                >
-                  <dt className="grid size-6 shrink-0 place-items-center rounded-md bg-(--brand-navy) font-mono text-[11px] font-extrabold text-white">
-                    {symbol}
-                  </dt>
-                  <dd className="text-xs leading-snug text-slate-600">{meaning}</dd>
-                </div>
-              ))}
+            <dl className="mt-4 flex flex-wrap gap-2.5">
+              {vars.map(([symbol, meaning]) => {
+                const VarIcon = formulaVarIcon(symbol);
+                return (
+                  <div
+                    key={symbol}
+                    className="flex min-w-48 flex-1 items-center gap-2.5 rounded-xl border border-slate-200/70 bg-slate-50/60 px-3 py-2.5"
+                  >
+                    <dt
+                      title={symbol}
+                      className="grid size-7 shrink-0 place-items-center rounded-lg bg-(--brand-teal)/12 text-(--brand-teal-deep)"
+                    >
+                      <VarIcon size={15} strokeWidth={2.1} aria-hidden="true" />
+                      <span className="sr-only">{symbol}</span>
+                    </dt>
+                    <dd className="min-w-0 text-xs leading-snug text-slate-600">{meaning}</dd>
+                  </div>
+                );
+              })}
             </dl>
           ) : null}
         </div>
@@ -377,21 +450,23 @@ const renderBlock = (
           <TrendingUp size={16} strokeWidth={2.2} className="shrink-0 text-(--brand-teal)" aria-hidden="true" />
           {title}
         </p>
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
           {items.map((item, statIndex) => {
             const Icon = STAT_ICONS[statIndex % STAT_ICONS.length];
             return (
               <div
                 key={item.label}
-                className="rounded-xl border border-slate-200/70 bg-slate-50/70 px-4 py-3.5"
+                className="w-full sm:w-[calc(50%-0.375rem)] lg:w-[calc(33.333%-0.5rem)]"
               >
-                <div className="flex items-center gap-2">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-md bg-(--brand-teal)/15 text-(--brand-teal-deep)">
-                    <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
-                  </span>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{item.label}</p>
+                <div className="flex h-full flex-col justify-center rounded-xl border border-slate-200/70 bg-slate-50/70 px-4 py-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-md bg-(--brand-teal)/15 text-(--brand-teal-deep)">
+                      <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
+                    </span>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{item.label}</p>
+                  </div>
+                  <p className="mt-2 text-lg font-extrabold tracking-tight text-slate-900 md:text-xl">{item.value}</p>
                 </div>
-                <p className="mt-2 text-lg font-extrabold tracking-tight text-slate-900 md:text-xl">{item.value}</p>
               </div>
             );
           })}

@@ -26,6 +26,9 @@ export const PRODUCT_SECTION_PAIRS: readonly (readonly [string, string])[] = [
   ["salaried", "self-employed"],
   ["residential", "commercial"],
 ];
+export const PRODUCT_SECTION_GROUPS: readonly (readonly string[])[] = [
+  ["property", "types", "how"],
+];
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10";
 
@@ -37,6 +40,7 @@ export const DETAIL_LAYOUT = {
   contentContainer: `${PAGE_CONTAINER} py-9 md:py-12`,
   sectionsWrapper: "space-y-5 md:space-y-6",
   pairRow: "grid gap-5 md:gap-6 lg:grid-cols-2",
+  groupRow: "grid gap-5 md:gap-6 lg:grid-cols-3",
   apply: {
     grid: "grid min-w-0 items-stretch gap-5 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_23rem]",
     contentCard: "flex h-full min-w-0 flex-col justify-center",

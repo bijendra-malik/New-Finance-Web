@@ -23,7 +23,7 @@ export const IconBadge = ({
 
 /** Shared surface for clickable action cards (apply, eligibility, tools). */
 export const actionCardClass =
-  "group relative flex min-h-36 h-full w-full cursor-pointer flex-col justify-center rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_16px_38px_-30px_rgba(6,43,70,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_22px_44px_-30px_rgba(6,43,70,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2";
+  "group relative flex min-h-36 h-full w-full cursor-pointer flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_16px_38px_-30px_rgba(6,43,70,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_22px_44px_-30px_rgba(6,43,70,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2";
 
 export const ActionCardBody = ({
   icon,
@@ -37,17 +37,19 @@ export const ActionCardBody = ({
   label: string;
 }) => (
   <>
-    <span className="mb-4 flex items-center justify-between">
+    <span className="flex w-full items-start justify-between gap-3">
       <IconBadge icon={icon} size="lg" />
       <ArrowUpRight
         size={20}
-        className="text-slate-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
+        className="shrink-0 text-slate-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-(--brand-navy)"
         aria-hidden="true"
       />
     </span>
-    <span className="block text-base font-bold leading-snug text-slate-900">{title}</span>
-    <span className="mt-1.5 block text-sm leading-relaxed text-slate-600">{description}</span>
-    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-(--brand-navy)">
+    <span className="block min-w-0">
+      <span className="block text-base font-bold leading-snug text-slate-900">{title}</span>
+      <span className="mt-1.5 block text-sm leading-relaxed text-slate-600">{description}</span>
+    </span>
+    <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-(--brand-navy)">
       {label}
       <ArrowUpRight size={13} strokeWidth={2.4} aria-hidden="true" />
     </span>
@@ -64,9 +66,9 @@ export const DetailCard = ({
   title: string;
   desc: string;
 }) => (
-  <div className="group flex h-full items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
+  <div className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
     <IconBadge icon={icon} />
-    <div className="min-w-0">
+    <div className="min-w-0 flex-1">
       <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
     </div>
@@ -83,10 +85,12 @@ export const PlainCard = ({
   title: string;
   desc: string;
 }) => (
-  <div className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)]">
+  <div className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
     <IconBadge icon={icon} size="sm" />
-    <p className="mt-3 text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
-    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
+    <div className="min-w-0 flex-1">
+      <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
+    </div>
   </div>
 );
 

@@ -180,6 +180,7 @@ const sections = buildSections([
       { p: "Lenders may consider both the property value and the applicant's financial profile when determining the maximum eligible financing amount." },
       { p: "For an indicative understanding, consider this illustrative example:" },
       {
+        columns: 4,
         bullets: [
           ["Commercial Property Value", "₹1 crore."],
           ["Assumed LTV", "70%."],

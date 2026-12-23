@@ -229,12 +229,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "salaried-self-employed",
-    heading: "For Salaried and Self-Employed Applicants",
-    blocks: [],
-  },
-  {
-    id: "salaried", parent: "salaried-self-employed", row: "applicants",
+    id: "salaried", parent: COMMON_SECTION_IDS.eligibility, row: "applicants",
     heading: "For Salaried Employees",
     blocks: [
       { p: "Salaried individuals may apply based on their monthly income, employment stability, credit history and repayment capacity." },
@@ -252,7 +247,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: "self-employed", parent: "salaried-self-employed", row: "applicants",
+    id: "self-employed", parent: COMMON_SECTION_IDS.eligibility, row: "applicants",
     heading: "For Self-Employed Applicants",
     blocks: [
       { p: "Self-employed individuals and business owners may explore vehicle financing based on their income, business stability and financial records." },

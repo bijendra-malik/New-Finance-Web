@@ -5,7 +5,7 @@ export type BulletItem = string | readonly [string, string];
 export type SectionBlock =
   | { p: string }
   | { link: { before: string; label: string; to: string; after?: string } }
-  | { bullets: readonly BulletItem[]; row?: boolean }
+  | { bullets: readonly BulletItem[]; row?: boolean; columns?: 2 | 3 | 4 }
   | { cards: readonly (readonly [string, string, string?])[]; row?: boolean }
   | { checklistGroups: readonly { title: string; items: readonly string[]; note?: string }[] }
   | { serviceCards: readonly string[] }

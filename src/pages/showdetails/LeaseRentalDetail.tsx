@@ -130,6 +130,7 @@ const LeaseRentalDetail = () => (
     docsHref="/requireddocument/lease-rental"
     applySlug="lease-rental"
     seoPath="/lease-rental/"
+    previewCount={4}
     sections={sections}
   />
 );

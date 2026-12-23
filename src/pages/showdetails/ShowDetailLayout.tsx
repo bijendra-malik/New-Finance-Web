@@ -9,6 +9,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, type FaqItem } from "./seoSchema
 import {
   COMMON_PREVIEW_COUNT,
   DETAIL_LAYOUT,
+  PRODUCT_SECTION_GROUPS,
   PRODUCT_SECTION_PAIRS,
 } from "./productPageConfig";
 import type { DetailSection } from "./sectionTypes";
@@ -64,14 +65,21 @@ const ShowDetailLayout = ({
   const visible = expanded ? sections : sections.slice(0, previewCount);
   const canToggleSections = sections.length > previewCount;
 
+  const rowGroups: readonly (readonly string[])[] = [...PRODUCT_SECTION_PAIRS, ...PRODUCT_SECTION_GROUPS];
   const rows: DetailSection[][] = [];
   for (let index = 0; index < visible.length; index += 1) {
     const first = visible[index];
-    const second = visible[index + 1];
+    const group = rowGroups.find(
+      (ids) => ids.length > 1 && ids.every((id, offset) => visible[index + offset]?.id === id),
+    );
 
-    if (first && second && PRODUCT_SECTION_PAIRS.some(([a, b]) => first.id === a && second.id === b)) {
-      rows.push([first, second]);
-      index += 1;
+    if (first && group) {
+      rows.push(
+        group
+          .map((_, offset) => visible[index + offset])
+          .filter((section): section is DetailSection => Boolean(section)),
+      );
+      index += group.length - 1;
     } else {
       rows.push([first]);
     }
@@ -133,6 +141,10 @@ const ShowDetailLayout = ({
               {rows.map((row) =>
                 row.length === 2 ? (
                   <div key={row[0].id} className={DETAIL_LAYOUT.pairRow}>
+                    {row.map((section) => renderSection(section, sectionIndex(section.id)))}
+                  </div>
+                ) : row.length === 3 ? (
+                  <div key={row.map((section) => section.id).join("-")} className={DETAIL_LAYOUT.groupRow}>
                     {row.map((section) => renderSection(section, sectionIndex(section.id)))}
                   </div>
                 ) : (
