@@ -1,11 +1,11 @@
 import type { DocumentPageContent } from "./types";
 
-import commercialBanner from "../../../assets/loan-images/commercial-banner.webp";
-import constructionBanner from "../../../assets/loan-images/construction-banner.webp";
-import educationBanner from "../../../assets/loan-images/Education-banner.webp";
-import loanAgainstPropertyBanner from "../../../assets/loan-images/AgainstProperty-banner.webp";
-import personalBanner from "../../../assets/loan-images/personal-banner.webp";
-import vehicleBanner from "../../../assets/loan-images/vehicle-banner.webp";
+import educationBanner from "../../../assets/product-pages/EducationLoan.webp";
+import fdiBanner from "../../../assets/product-pages/FDI.webp";
+import goldBanner from "../../../assets/product-pages/GoldLoan.webp";
+import loanAgainstShareBanner from "../../../assets/product-pages/LoanAgainstShare.webp";
+import npaBanner from "../../../assets/product-pages/NPA.webp";
+import vehicleBanner from "../../../assets/product-pages/VehicleLoan.webp";
 
 export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "vehicle-loan": {
@@ -62,7 +62,7 @@ export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "gold-loan": {
     loanName: "Gold Loan",
     breadcrumb: "Gold Loan · Required Documents",
-    bannerBg: personalBanner,
+    bannerBg: goldBanner,
     sections: [
       {
         id: "kyc",
@@ -102,7 +102,7 @@ export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "loan-against-shares": {
     loanName: "Loan Against Share",
     breadcrumb: "Loan Against Share · Required Documents",
-    bannerBg: loanAgainstPropertyBanner,
+    bannerBg: loanAgainstShareBanner,
     sections: [
       {
         id: "kyc",
@@ -144,7 +144,7 @@ export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "npa": {
     loanName: "NPA (Non-Performing Assets)",
     breadcrumb: "NPA · Required Documents",
-    bannerBg: commercialBanner,
+    bannerBg: npaBanner,
     sections: [
       {
         id: "kyc",
@@ -184,7 +184,7 @@ export const ASSET_AND_SPECIAL_PAGES: Record<string, DocumentPageContent> = {
   "fdi": {
     loanName: "Foreign Direct Investment (FDI)",
     breadcrumb: "FDI · Required Documents",
-    bannerBg: constructionBanner,
+    bannerBg: fdiBanner,
     sections: [
       {
         id: "kyc",

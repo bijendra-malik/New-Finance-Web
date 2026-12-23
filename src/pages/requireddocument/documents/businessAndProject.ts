@@ -1,9 +1,10 @@
 import type { DocumentPageContent } from "./types";
 
-import businessBanner from "../../../assets/loan-images/business-banner.webp";
-import filmBanner from "../../../assets/loan-images/Film-banner.webp";
-import projectBanner from "../../../assets/loan-images/project-banner.webp";
-import workingBanner from "../../../assets/loan-images/working-banner.webp";
+import businessBanner from "../../../assets/product-pages/BusinessLoan.webp";
+import filmBanner from "../../../assets/product-pages/FilmFunding.webp";
+import odccBanner from "../../../assets/product-pages/ODCCLimit.webp";
+import projectBanner from "../../../assets/product-pages/ProjectLoan.webp";
+import workingBanner from "../../../assets/product-pages/WorkingCapital.webp";
 
 export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
   "business-loan": {
@@ -88,7 +89,7 @@ export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
   "od-cc-limit": {
     loanName: "OD/CC Limit",
     breadcrumb: "OD/CC Limit · Required Documents",
-    bannerBg: businessBanner,
+    bannerBg: odccBanner,
     sections: [
       {
         id: "kyc",
