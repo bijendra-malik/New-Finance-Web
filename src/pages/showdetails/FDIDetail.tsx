@@ -1,7 +1,7 @@
 import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection } from "./sectionBuilders";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/construction-banner.webp";
+import bannerBg from "../../assets/product-pages/FDI.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is the full form of FDI?", "FDI stands for Foreign Direct Investment."],

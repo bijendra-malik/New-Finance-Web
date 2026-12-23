@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/working-banner.webp";
+import bannerBg from "../../assets/product-pages/WorkingCapital.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is working capital finance?", "It is a business financing facility used to meet short-term operational requirements such as inventory purchases, supplier payments, salaries and other eligible business expenses."],

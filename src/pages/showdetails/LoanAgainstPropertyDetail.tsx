@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/AgainstProperty-banner.webp";
+import bannerBg from "../../assets/product-pages/LoanAgainstProperty.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is LAP?", "It is a secured loan in which an eligible residential or commercial property is mortgaged to a bank or NBFC to obtain financing."],

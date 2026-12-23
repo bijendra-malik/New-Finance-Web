@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/Film-banner.webp";
+import bannerBg from "../../assets/product-pages/FilmFunding.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is a film loan?", "It is debt financing used to meet eligible expenses associated with film production or related activities. The borrower must repay the amount according to the agreed financing terms."],

@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/Education-banner.webp";
+import bannerBg from "../../assets/product-pages/EducationLoan.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["How can I apply for a loan online?", "You can submit an enquiry through Indexia Finance with your course, institution, country and estimated funding details. The receiving bank or NBFC may request additional documents and verification before processing the application."],

@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/commercial-banner.webp";
+import bannerBg from "../../assets/product-pages/CommercialPurchase.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is a commercial property purchase loan?", "It is a financing facility used to purchase eligible commercial properties such as offices, shops, showrooms, warehouses and other business premises."],

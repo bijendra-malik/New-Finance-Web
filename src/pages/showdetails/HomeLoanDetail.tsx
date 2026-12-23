@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/Home-banner.webp";
+import bannerBg from "../../assets/product-pages/HomeLoan.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["Who is eligible to apply?", "Salaried employees and self-employed individuals may apply, subject to the lender's age, income, credit history, property and repayment requirements."],

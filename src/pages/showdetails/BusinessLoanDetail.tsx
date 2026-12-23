@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/business-banner.webp";
+import bannerBg from "../../assets/product-pages/BusinessLoan.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is a business loan?", "It is a financial facility offered by banks and NBFCs to eligible businesses for working capital, operational expenses, machinery purchases, expansion and other business requirements."],

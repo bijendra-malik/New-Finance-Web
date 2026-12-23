@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/AgainstProperty-banner.webp";
+import bannerBg from "../../assets/product-pages/LoanAgainstShare.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is a loan against shares?", "It is a secured loan in which eligible shares are pledged as collateral to obtain funds from a bank or lending institution."],

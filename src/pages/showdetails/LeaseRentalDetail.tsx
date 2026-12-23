@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/LeaseRental-banner.webp";
+import bannerBg from "../../assets/product-pages/LeaseRentalDiscounting.webp";
 
 const sections = buildSections([
   {

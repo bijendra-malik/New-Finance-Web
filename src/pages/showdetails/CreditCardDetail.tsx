@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/CreditCards-banner.webp";
+import bannerBg from "../../assets/product-pages/CreditCard.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["How can I apply for a credit card online?", "You can submit an enquiry through Indexia Finance and share your basic details and card requirements. The selected issuer may require additional information, KYC verification and income documents before processing the application."],

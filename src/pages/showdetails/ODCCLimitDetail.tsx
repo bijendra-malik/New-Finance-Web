@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/business-banner.webp";
+import bannerBg from "../../assets/product-pages/ODCCLimit.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is the full form of OD and CC?", "OD stands for Overdraft, while CC stands for Cash Credit. Both are credit facilities that may provide access to funds within an approved limit."],

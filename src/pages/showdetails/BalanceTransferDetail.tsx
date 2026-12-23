@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/BlanceTransper-banner.webp";
+import bannerBg from "../../assets/product-pages/BalanceTransfer.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is a loan balance transfer?", "It is the process of shifting the outstanding amount of an existing loan from one lender to another, subject to the new lender's approval and terms."],

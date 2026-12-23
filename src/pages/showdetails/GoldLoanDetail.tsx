@@ -2,7 +2,7 @@ import ShowDetailLayout from "./ShowDetailLayout";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/personal-banner.webp";
+import bannerBg from "../../assets/product-pages/GoldLoan.webp";
 
 const faqs: readonly (readonly [string, string])[] = [
   ["What is the maximum amount available through a gold loan?", "The maximum amount depends on the eligible gold value, applicable LTV, lender policy and borrower assessment. There is no single maximum amount that applies to every lender."],
