@@ -52,7 +52,7 @@ const CARD_WIDTH = {
   3: "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)]",
   4: "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(25%_-_0.75rem)]",
 } as const;
-const ROW_CARD_WIDTH = "w-full md:w-[calc(33.333%_-_0.667rem)]";
+const ROW_CARD_WIDTH = "w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.333%_-_0.667rem)]";
 
 type CardGridColumns = keyof typeof CARD_WIDTH;
 
@@ -170,7 +170,7 @@ const renderBlock = (
             if (isTuple(item)) {
               return (
                 <div key={item[0]} className={itemWidth}>
-                  <DetailCard icon={detailIcon(itemIndex)} title={item[0]} desc={item[1]} />
+                  <DetailCard icon={detailIcon(itemIndex)} title={item[0]} desc={item[1]} dense={block.columns === 4} />
                 </div>
               );
             }
@@ -198,7 +198,7 @@ const renderBlock = (
       : compact
         ? "grid-cols-1"
         : longestLabel(items as readonly string[]) <= SHORT_LABEL
-          ? "grid-cols-2 lg:grid-cols-3"
+          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           : "grid-cols-1 sm:grid-cols-2";
     return (
       <ul className={`grid gap-2.5 sm:gap-3 ${bulletCols}`}>
@@ -218,12 +218,13 @@ const renderBlock = (
   }
 
   if ("steps" in block) {
+    const rowSteps = Boolean(block.row);
     return (
-      <ol className={`grid grid-cols-1 gap-3.5 sm:gap-4 ${block.row ? "md:grid-cols-3" : compact ? "" : "sm:grid-cols-2"}`}>
+      <ol className={rowSteps ? "flex flex-wrap justify-center gap-3.5 sm:gap-4" : `grid grid-cols-1 gap-3.5 sm:gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         {block.steps.map(([title, desc], stepIndex) => (
           <li
             key={title}
-            className="group relative flex h-full items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5"
+            className={`${rowSteps ? `${ROW_CARD_WIDTH} ` : ""}group relative flex h-full items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5`}
           >
             <span
               className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-xs"
@@ -393,7 +394,7 @@ const renderBlock = (
 
   if ("toolCards" in block) {
     return (
-      <div className={`grid gap-4 md:grid-cols-2 ${toolCardsWide && block.toolCards.length > 1 ? "lg:grid-cols-2" : "lg:grid-cols-1"}`}>
+      <div className={`grid gap-4 md:grid-cols-2 ${toolCardsWide && block.toolCards.length > 1 ? "lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-1"}`}>
         {block.toolCards.map((card) => {
           const Icon = card.icon === "eligibility" ? Gauge : Calculator;
 
@@ -490,7 +491,7 @@ const renderBlock = (
   if ("docCallout" in block) {
     const { text, covers, to, label } = block.docCallout;
     return (
-      <div className="flex flex-col gap-4 rounded-2xl border border-(--brand-navy)/12 bg-sky-50/60 p-4 sm:flex-row sm:items-center sm:p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-(--brand-navy)/12 bg-sky-50/60 p-4 sm:p-5 md:flex-row md:items-center">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/10 text-(--brand-navy)">
           <FileCheck2 size={22} strokeWidth={1.9} aria-hidden="true" />
         </span>

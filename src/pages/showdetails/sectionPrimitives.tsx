@@ -61,13 +61,15 @@ export const DetailCard = ({
   icon,
   title,
   desc,
+  dense = false,
 }: {
   icon: LucideIcon;
   title: string;
   desc: string;
+  dense?: boolean;
 }) => (
-  <div className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
-    <IconBadge icon={icon} />
+  <div className={`group flex h-full w-full items-center rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] ${dense ? "gap-3 p-4" : "gap-3.5 p-4 md:p-5"}`}>
+    <IconBadge icon={icon} size={dense ? "sm" : "md"} />
     <div className="min-w-0 flex-1">
       <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
@@ -113,11 +115,11 @@ export const FaqAccordion = ({ items }: { items: readonly (readonly [string, str
                 aria-expanded={open}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(open ? null : index)}
-                className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-sky-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-navy) sm:gap-4 sm:px-5 md:py-5"
+                className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-4 text-left transition-colors hover:bg-sky-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-navy) sm:gap-4 sm:px-5 md:py-5"
               >
                 <span
                   aria-hidden="true"
-                  className={`grid size-8 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold tabular-nums transition-colors duration-300 ${open ? "text-white" : "bg-slate-100 text-slate-500"}`}
+                  className={`grid size-7 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold tabular-nums transition-colors duration-300 sm:size-8 ${open ? "text-white" : "bg-slate-100 text-slate-500"}`}
                   style={open ? { background: "linear-gradient(135deg, var(--brand-navy), var(--brand-teal))" } : undefined}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -127,7 +129,7 @@ export const FaqAccordion = ({ items }: { items: readonly (readonly [string, str
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`grid size-7 shrink-0 place-items-center rounded-full transition-all duration-300 ${open ? "bg-(--brand-navy) text-white" : "bg-slate-100 text-slate-500"}`}
+                  className={`grid size-6 shrink-0 place-items-center rounded-full transition-all duration-300 sm:size-7 ${open ? "bg-(--brand-navy) text-white" : "bg-slate-100 text-slate-500"}`}
                 >
                   <ChevronDown
                     size={16}
@@ -146,8 +148,8 @@ export const FaqAccordion = ({ items }: { items: readonly (readonly [string, str
               className={`grid overflow-hidden transition-all duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 pb-5 sm:px-5 sm:pb-6 sm:pl-16">
-                  <div className="border-l-2 border-(--brand-teal)/40 pl-4">
+                <div className="px-3.5 pb-5 sm:px-5 sm:pb-6 sm:pl-16">
+                  <div className="border-l-2 border-(--brand-teal)/40 pl-3.5 sm:pl-4">
                     <p className="text-sm leading-relaxed text-slate-600 md:text-[15px]">{answer}</p>
                   </div>
                 </div>

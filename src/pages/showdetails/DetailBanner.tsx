@@ -99,7 +99,7 @@ export const DetailBanner = ({
         </div>
 
         {/* RIGHT — action panel */}
-        <div className="w-full rounded-2xl border border-white/15 bg-slate-950/30 p-3 shadow-[0_24px_60px_-32px_rgba(2,16,32,0.85)] backdrop-blur-md sm:max-w-md lg:w-72 lg:shrink-0 lg:p-4">
+        <div className="w-full rounded-2xl border border-white/15 bg-slate-950/30 p-3 shadow-[0_24px_60px_-32px_rgba(2,16,32,0.85)] backdrop-blur-md sm:max-w-md sm:self-center lg:w-72 lg:shrink-0 lg:self-auto lg:p-4">
           <div className="mb-3 hidden items-center justify-between px-1 lg:flex">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
               Get Started
