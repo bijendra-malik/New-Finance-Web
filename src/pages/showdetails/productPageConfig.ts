@@ -33,7 +33,7 @@ const PAGE_CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10";
 export const DETAIL_LAYOUT = {
   container: PAGE_CONTAINER,
   sectionCard:
-    "h-full min-w-0 scroll-mt-[calc(var(--header-h)+1.5rem)] rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_48px_-38px_rgba(6,43,70,0.45)] sm:p-6 md:p-8",
+    "detail-lazy-section h-full min-w-0 scroll-mt-[calc(var(--header-h)+1.5rem)] rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_48px_-38px_rgba(6,43,70,0.45)] sm:p-6 md:p-8",
   contentContainer: `${PAGE_CONTAINER} py-9 md:py-12`,
   sectionsWrapper: "space-y-5 md:space-y-6",
   pairRow: "grid gap-5 md:gap-6 lg:grid-cols-2",

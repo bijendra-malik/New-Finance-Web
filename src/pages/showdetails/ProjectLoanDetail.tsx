@@ -257,7 +257,6 @@ const sections = buildSections([
         },
       },
       { p: "Important: Meeting these indicative criteria does not guarantee approval. Each lender follows its own underwriting and risk assessment process." },
-      { cta: { label: "Apply Now", note: "Share your project cost and funding need to start your enquiry." } },
     ],
   },
   {

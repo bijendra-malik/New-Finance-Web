@@ -384,6 +384,34 @@ footer a:focus-visible {
   }
 }
 
+.detail-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.detail-section-reveal {
+  animation: detailSectionReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes detailSectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-section-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Narrow screens: the buttons stack, so give them one tidy width */
 @media (max-width: 640px) {
   .banner-btn {

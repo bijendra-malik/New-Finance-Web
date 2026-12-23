@@ -77,12 +77,22 @@ const ShowDetailLayout = ({
     }
   }
 
-  const renderSection = (section: DetailSection) => (
-    <section key={section.id} id={section.id} className={DETAIL_LAYOUT.sectionCard}>
-      <SectionHeading>{section.heading}</SectionHeading>
-      <div className="min-w-0">{section.content}</div>
-    </section>
-  );
+  const sectionIndex = (id: string) => sections.findIndex((section) => section.id === id);
+
+  const renderSection = (section: DetailSection, index: number) => {
+    const isRevealed = expanded && index >= previewCount;
+    return (
+      <section
+        key={section.id}
+        id={section.id}
+        className={`${DETAIL_LAYOUT.sectionCard}${isRevealed ? " detail-section-reveal" : ""}`}
+        style={isRevealed ? { animationDelay: `${Math.min(index - previewCount, 6) * 70}ms` } : undefined}
+      >
+        <SectionHeading>{section.heading}</SectionHeading>
+        <div className="min-w-0">{section.content}</div>
+      </section>
+    );
+  };
 
   return (
     <>
@@ -123,10 +133,10 @@ const ShowDetailLayout = ({
               {rows.map((row) =>
                 row.length === 2 ? (
                   <div key={row[0].id} className={DETAIL_LAYOUT.pairRow}>
-                    {row.map(renderSection)}
+                    {row.map((section) => renderSection(section, sectionIndex(section.id)))}
                   </div>
                 ) : (
-                  renderSection(row[0])
+                  renderSection(row[0], sectionIndex(row[0].id))
                 ),
               )}
             </div>
