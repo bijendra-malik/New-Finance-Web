@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/loan-images/vehicle-banner.webp";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
+import bannerBg from "../../assets/product-pages/VehicleLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a vehicle loan?", "It is a financing facility that helps individuals or businesses purchase eligible vehicles by borrowing a portion of the purchase cost and repaying it through EMIs."],
   ["Can I apply online?", "Yes. You can submit an enquiry online through Indexia Finance. The receiving lender may require additional documents and verification before making a decision."],
   ["What is the interest rate?", "The interest rate varies depending on the lender, applicant's credit profile, vehicle category, loan amount, tenure and other applicable factors."],
@@ -440,13 +441,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "All vehicle financing options are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, loan amounts, down payments, tenures and charges may vary. Loan approval and disbursement are not guaranteed by Indexia Finance." },
-    ],
-  },
+  disclaimerSection(
+    "All vehicle financing options are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, loan amounts, down payments, tenures and charges may vary. Loan approval and disbursement are not guaranteed by Indexia Finance.",
+  ),
 ]);
 
 const VehicleLoanDetail = () => (
