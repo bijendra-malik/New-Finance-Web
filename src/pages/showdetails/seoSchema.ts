@@ -1,4 +1,4 @@
-export const SITE_URL = "https://indexiafinance.com";
+import { SITE_URL } from "../../constants/site";
 
 export type FaqItem = readonly [string, string];
 

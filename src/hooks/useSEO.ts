@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-const SITE_URL = "https://indexiafinance.com";
+import { SITE_URL } from "../constants/site";
 
 interface SeoOptions {
   title: string;
