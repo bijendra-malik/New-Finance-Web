@@ -191,8 +191,6 @@ const sections = buildSections([
     blocks: [
       { p: "Whether you need financing against residential or commercial property for business use, working capital or a balance transfer, Indexia Finance can help you explore potential lending options." },
       { p: "Start by reviewing your eligibility, estimating your EMI and understanding the costs involved." },
-      { cta: { label: "Apply Now", note: "Begin your online application request today." } },
-      { link: { before: "For funding against shares, see our", label: "Loan Against Shares", to: "/loan-against-shares", after: "page." } },
     ],
   },
   {

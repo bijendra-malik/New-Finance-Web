@@ -269,7 +269,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: COMMON_SECTION_IDS.apply, applyOnline: true,
+    id: COMMON_SECTION_IDS.apply,
     heading: "Credit Card Application Process",
     blocks: [
       { p: "Applying for a credit card through Indexia Finance involves the following steps:" },

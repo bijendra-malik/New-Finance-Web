@@ -15,7 +15,6 @@ export type SectionBlock =
   | { formula: { label: string; expr: string; vars?: readonly (readonly [string, string])[] } }
   | { statCards: { title: string; items: readonly { label: string; value: string }[]; note?: string } }
   | { docCallout: { text: string; covers: string; to: string; label: string } }
-  | { cta: { label: string; note?: string } };
 
 export type SectionDefinition = {
   id: string;

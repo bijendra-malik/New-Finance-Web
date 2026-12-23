@@ -94,7 +94,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: COMMON_SECTION_IDS.apply, applyOnline: true,
+    id: COMMON_SECTION_IDS.apply,
     heading: "Apply for an LRD Loan",
     blocks: [
       {

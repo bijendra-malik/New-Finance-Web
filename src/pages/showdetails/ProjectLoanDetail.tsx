@@ -334,7 +334,6 @@ const sections = buildSections([
     blocks: [
       { p: "Have a project that requires funding? Submit your enquiry to explore potential funding options for construction, real estate, infrastructure, manufacturing, industrial development and business expansion." },
       { p: "Apply Now or discuss your project funding requirements with our team." },
-      { cta: { label: "Apply Now", note: "Submit your funding enquiry today." } },
     ],
   },
   {

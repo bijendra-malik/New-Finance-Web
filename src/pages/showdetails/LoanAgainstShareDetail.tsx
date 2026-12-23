@@ -228,7 +228,6 @@ const sections = buildSections([
           "The applicant must agree to the pledge and repayment conditions.",
         ],
       },
-      { cta: { label: "Apply Now", note: "Share your requirement to explore eligible options." } },
     ],
   },
   {
@@ -376,13 +375,6 @@ const sections = buildSections([
     blocks: [
       { p: "Need liquidity without immediately selling your investment portfolio? Indexia Finance helps eligible applicants explore loans against shares and other securities-backed financing options through participating lending partners." },
       { p: "Submit an enquiry to understand eligible securities, available loan structures, interest rates, LTV requirements and documentation." },
-      { cta: { label: "Enquire About Loan Against Shares", note: "Share your requirement to explore securities-backed financing options." } },
-      { link: { before: "For property-backed finance, see our", label: "Loan Against Property", to: "/loan-against-property", after: "page." } },
-      { link: { before: "For unsecured funding, see our", label: "Personal Loan", to: "/personal-loan", after: "page." } },
-      { link: { before: "For business funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
-      { link: { before: "For business cash-flow needs, see our", label: "OD/CC Limit", to: "/od-cc-limit", after: "page." } },
-      { link: { before: "For operational finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
-      { link: { before: "For funding against gold, see our", label: "Gold Loan", to: "/gold-loan", after: "page." } },
     ],
   },
   {

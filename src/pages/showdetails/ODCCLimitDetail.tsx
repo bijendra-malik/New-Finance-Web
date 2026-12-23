@@ -277,11 +277,7 @@ const sections = buildSections([
           ],
         },
       },
-      {
-        toolCards: [
-          { title: "EMI Calculator", description: "Estimate monthly repayments for term facilities.", to: "/emi-calculator", icon: "emi" },
-        ],
-      },
+      { link: { before: "Estimate monthly repayments for term facilities.", label: "EMI Calculator", to: "/emi-calculator" } },
     ],
   },
   {
@@ -364,10 +360,6 @@ const sections = buildSections([
     blocks: [
       { p: "Looking for working-capital finance for your business? Indexia Finance helps businesses explore OD and CC options through participating banks and lending institutions." },
       { p: "Submit an enquiry to discuss your business requirements, understand documentation and explore available financing options." },
-      { cta: { label: "Enquire About OD Facilities", note: "Share your business details to explore OD and CC options." } },
-      { link: { before: "For broader business finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
-      { link: { before: "For term funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
-      { link: { before: "For project finance, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
     ],
   },
   {

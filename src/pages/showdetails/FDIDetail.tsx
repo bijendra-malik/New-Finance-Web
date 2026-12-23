@@ -28,13 +28,12 @@ const faqs: readonly (readonly [string, string])[] = [
 
 const sections = buildSections([
   {
-    id: COMMON_SECTION_IDS.intro,
+    id: COMMON_SECTION_IDS.intro, applyOnline: true,
     heading: "Foreign Direct Investment (FDI) in India",
     blocks: [
       { p: "Foreign Direct Investment (FDI) plays an important role in bringing international capital, technology, expertise and business opportunities into India. It enables eligible foreign investors to invest in Indian companies and other permitted entities, subject to applicable investment policies and regulatory requirements." },
       { p: "Whether you are an overseas investor exploring the Indian market or an Indian business looking to raise foreign capital, understanding the framework is an important step before structuring an investment." },
       { p: "Indexia helps businesses and investors explore foreign investment opportunities and understand the broad requirements involved in the investment process." },
-      { link: { before: "Share your requirement on our", label: "contact page", to: "/contact", after: "to start a foreign investment enquiry." } },
     ],
   },
   {
@@ -293,15 +292,12 @@ const sections = buildSections([
     ],
   },
   {
-    id: "explore",
+    id: "explore", applyOnline: true,
     heading: "Explore Foreign Investment Opportunities with Indexia",
     blocks: [
       { p: "Are you an overseas investor exploring opportunities in India or an Indian business considering foreign investment?" },
       { p: "Connect with Indexia to discuss your proposed investment requirement and explore the broad options available." },
       { link: { before: "Reach us through our", label: "contact page", to: "/contact", after: "to make a foreign investment enquiry and understand the next steps." } },
-      { link: { before: "For business funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
-      { link: { before: "For project finance, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
-      { link: { before: "For operational finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
     ],
   },
   {

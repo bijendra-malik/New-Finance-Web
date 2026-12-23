@@ -355,7 +355,6 @@ const sections = buildSections([
     blocks: [
       { p: "Review your income, property requirements and long-term financial commitments before you choose a home loan." },
       { p: "Whether you are buying your first home, purchasing a residential flat, exploring a balance transfer or considering a top-up, Indexia Finance can help you explore available options through participating lending institutions." },
-      { cta: { label: "Apply Now", note: "Begin your online application request today." } },
     ],
   },
   {

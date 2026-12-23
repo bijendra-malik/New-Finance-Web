@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BadgePercent, Banknote, Calculator, Check, ClipboardCheck, Clock, FileCheck2, Gauge, Handshake, Info, Landmark, Percent, Search, TrendingUp, Wallet, } from "lucide-react";
-import { ApplyCta } from "../../components/common/ApplyCta";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import { TypeCardGrid } from "./TypeCardGrid";
 import { ActionCardBody, DetailCard, FaqAccordion, IconBadge, PlainCard, actionCardClass } from "./sectionPrimitives";
@@ -425,8 +424,6 @@ const renderBlock = (
       </div>
     );
   }
-
-  if ("cta" in block) return <ApplyCta label={block.cta.label} note={block.cta.note} />;
 
   return null;
 };

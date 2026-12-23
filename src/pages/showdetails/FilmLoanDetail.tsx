@@ -140,7 +140,6 @@ const sections = buildSections([
         ],
       },
       { p: "Meeting basic documentation requirements does not guarantee approval. The financing provider makes the final decision." },
-      { cta: { label: "Apply Now", note: "Share your project details to start your film financing enquiry." } },
     ],
   },
   {
@@ -209,7 +208,6 @@ const sections = buildSections([
       { p: "Have a film project planned and need to understand potential funding options? Submit your enquiry with the project budget, production details and funding requirement." },
       { p: "Indexia Finance can help you explore potential financing routes based on your submitted information and available partner options. Financing options may include loans, project finance or other arrangements offered by participating lenders." },
       { p: "Apply Now or discuss your film financing requirement with our team." },
-      { cta: { label: "Apply Now", note: "Submit your film project details to explore financing options." } },
     ],
   },
   {

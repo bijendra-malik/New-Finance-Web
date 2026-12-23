@@ -127,7 +127,6 @@ const sections = buildSections([
           "The applicant must satisfy applicable repayment and credit assessment requirements.",
         ],
       },
-      { cta: { label: "Apply Now", note: "Share your requirement to explore loan options." } },
     ],
   },
   {
@@ -306,11 +305,6 @@ const sections = buildSections([
     blocks: [
       { p: "Whether you are a salaried applicant, self-employed professional or business owner, Indexia Finance can help you explore gold loan options from participating banks and NBFCs." },
       { p: "Submit your enquiry to understand available products, eligibility requirements, interest rates and repayment structures." },
-      { cta: { label: "Apply Online to Explore Gold Loan Options", note: "Share your requirement to start your gold loan enquiry." } },
-      { link: { before: "For unsecured funding, see our", label: "Personal Loan", to: "/personal-loan", after: "page." } },
-      { link: { before: "For business funding, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
-      { link: { before: "For operational business finance, see our", label: "Working Capital", to: "/working-capital", after: "page." } },
-      { link: { before: "For property-backed finance, see our", label: "Loan Against Property", to: "/loan-against-property", after: "page." } },
     ],
   },
   {

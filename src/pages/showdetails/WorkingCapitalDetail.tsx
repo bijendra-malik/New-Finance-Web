@@ -313,7 +313,7 @@ const sections = buildSections([
     covers: "KYC, business and financial papers",
   }),
   {
-    id: COMMON_SECTION_IDS.apply, applyOnline: true,
+    id: COMMON_SECTION_IDS.apply,
     heading: "How to Apply Online",
     blocks: [
       { p: "Here is how the online application works on Indexia Finance:" },

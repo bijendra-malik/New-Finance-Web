@@ -435,7 +435,6 @@ const sections = buildSections([
       { p: "Submit your vehicle financing enquiry through Indexia Finance and explore available options from banks and NBFCs." },
       { p: "Check your estimated EMI, compare applicable interest rates, understand the documentation requirements and review the lender's terms before proceeding." },
       { p: "Apply online for vehicle finance with Indexia Finance." },
-      { cta: { label: "Apply Now", note: "Start your online enquiry today." } },
     ],
   },
   {

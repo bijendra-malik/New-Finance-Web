@@ -169,7 +169,7 @@ const sections = buildSections([
     ],
   },
   {
-    id: COMMON_SECTION_IDS.eligibility, applyOnline: true,
+    id: COMMON_SECTION_IDS.eligibility,
     heading: "Education Loan Eligibility",
     blocks: [
       { p: "Education loan eligibility varies depending on the bank or NBFC, course, institution, loan amount and whether the student plans to study in India or abroad." },
@@ -193,7 +193,6 @@ const sections = buildSections([
         },
       },
       { p: "Important: Meeting general eligibility conditions does not guarantee loan approval." },
-      { cta: { label: "Apply Now", note: "Share your course and co-applicant details to start your enquiry." } },
     ],
   },
   {

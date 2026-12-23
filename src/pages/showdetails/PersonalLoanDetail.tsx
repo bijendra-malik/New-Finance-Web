@@ -282,7 +282,6 @@ const sections = buildSections([
     blocks: [
       { p: "Your financial requirements deserve a borrowing solution that considers your income, repayment capacity and financial goals." },
       { p: "Start by reviewing your eligibility, estimating your EMI and exploring available options through Indexia Finance." },
-      { cta: { label: "Apply Now", note: "Begin your online loan application today." } },
     ],
   },
   {
