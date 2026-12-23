@@ -1,9 +1,10 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, disclaimerSection, documentsSection, faqSection } from "./sectionBuilders";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/FDI.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is the full form of FDI?", "FDI stands for Foreign Direct Investment."],
   ["What is Foreign Direct Investment in India?", "FDI is investment by a person resident outside India in eligible equity instruments of an Indian company or other permitted structures, subject to applicable foreign investment regulations."],
   ["What are the two investment routes in India?", "The two main routes are the Automatic Route and the Government Route. The applicable route depends on the sector, investment amount, ownership and regulatory conditions."],
@@ -308,14 +309,10 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is not a Government authority, investment regulator, law firm or authorised dealer bank. Information on this page is for general awareness and does not constitute legal, tax, financial or investment advice. Foreign investment is subject to FEMA, applicable rules and regulations, the prevailing FDI policy, sector-specific conditions and other applicable laws. Investment eligibility, approvals, reporting obligations and compliance requirements must be assessed for each transaction by qualified professionals and relevant authorities. Indexia does not guarantee investment approval, funding or completion of any foreign investment transaction." },
-      { p: "Last reviewed: December 2026. Foreign investment policy can change. Official references: RBI Master Direction on Foreign Investment in India, the Foreign Investment Facilitation Portal (fifp.gov.in) and Press Information Bureau releases." },
-    ],
-  },
+  disclaimerSection([
+    "Indexia Finance is not a Government authority, investment regulator, law firm or authorised dealer bank. Information on this page is for general awareness and does not constitute legal, tax, financial or investment advice. Foreign investment is subject to FEMA, applicable rules and regulations, the prevailing FDI policy, sector-specific conditions and other applicable laws. Investment eligibility, approvals, reporting obligations and compliance requirements must be assessed for each transaction by qualified professionals and relevant authorities. Indexia does not guarantee investment approval, funding or completion of any foreign investment transaction.",
+    "Last reviewed: December 2026. Foreign investment policy can change. Official references: RBI Master Direction on Foreign Investment in India, the Foreign Investment Facilitation Portal (fifp.gov.in) and Press Information Bureau releases.",
+  ]),
 ]);
 
 const FDIDetail = () => (

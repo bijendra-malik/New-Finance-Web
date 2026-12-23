@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/CreditCard.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["How can I apply for a credit card online?", "You can submit an enquiry through Indexia Finance and share your basic details and card requirements. The selected issuer may require additional information, KYC verification and income documents before processing the application."],
   ["What is the eligibility for a credit card?", "Eligibility depends on the card issuer and product. Common factors include age, income, employment or business profile, credit history, existing obligations and documentation."],
   ["Can I apply for a card without an existing card?", "Yes. First-time applicants may be eligible for certain entry-level or secured cards, depending on the issuer's requirements."],
@@ -422,13 +423,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Credit card applications are subject to the issuing bank's or financial institution's eligibility criteria, KYC verification, credit assessment and approval. Card features, interest rates, fees, credit limits, reward programmes and benefits vary by issuer and card variant. Indexia Finance does not guarantee card approval, a specific credit limit or any particular card benefit." },
-    ],
-  },
+  disclaimerSection(
+    "Credit card applications are subject to the issuing bank's or financial institution's eligibility criteria, KYC verification, credit assessment and approval. Card features, interest rates, fees, credit limits, reward programmes and benefits vary by issuer and card variant. Indexia Finance does not guarantee card approval, a specific credit limit or any particular card benefit.",
+  ),
 ]);
 
 const CreditCardDetail = () => (

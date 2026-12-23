@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
+import type { FaqList } from "./seoSchema";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/LoanAgainstProperty.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is LAP?", "It is a secured loan in which an eligible residential or commercial property is mortgaged to a bank or NBFC to obtain financing."],
   ["Can I get a loan against my residential property?", "Yes. Eligible homeowners may explore loans against residential houses, apartments and other acceptable residential properties, subject to lender policies."],
   ["Can I take a loan against commercial property?", "Yes. Eligible commercial properties such as shops, offices and other approved commercial premises may be considered as collateral."],

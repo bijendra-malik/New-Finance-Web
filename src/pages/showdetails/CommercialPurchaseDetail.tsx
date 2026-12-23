@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/CommercialPurchase.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a commercial property purchase loan?", "It is a financing facility used to purchase eligible commercial properties such as offices, shops, showrooms, warehouses and other business premises."],
   ["Who can apply for a commercial property purchase loan?", "Depending on lender policies, salaried individuals, self-employed professionals, business owners, proprietorship firms, partnerships, LLPs and companies may apply."],
   ["Can a salaried person purchase commercial property through a loan?", "Some lenders offer commercial property purchase financing to eligible salaried applicants. Approval depends on income, repayment capacity, credit profile, property eligibility and lender policy."],
@@ -215,13 +216,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a loan facilitation platform and is not a bank or NBFC. Loan availability, eligibility, interest rates, loan amount, tenure, LTV, security requirements, approval and disbursement are subject to the respective lender's policies, due diligence and final decision. Submission of an enquiry does not guarantee loan approval or funding." },
-    ],
-  },
+  disclaimerSection(
+    "Indexia Finance is a loan facilitation platform and is not a bank or NBFC. Loan availability, eligibility, interest rates, loan amount, tenure, LTV, security requirements, approval and disbursement are subject to the respective lender's policies, due diligence and final decision. Submission of an enquiry does not guarantee loan approval or funding.",
+  ),
 ]);
 
 const CommercialPurchaseDetail = () => (

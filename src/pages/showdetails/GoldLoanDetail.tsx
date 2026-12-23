@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/GoldLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is the maximum amount available through a gold loan?", "The maximum amount depends on the eligible gold value, applicable LTV, lender policy and borrower assessment. There is no single maximum amount that applies to every lender."],
   ["Can I apply for a gold loan online?", "Yes. You can submit an online enquiry to explore available options. Physical gold assessment, KYC and lender verification may still be required before sanction."],
   ["Can I get a gold loan quickly?", "Some lenders offer quick processing after completing valuation and verification. However, quick approval or disbursement is not guaranteed."],
@@ -315,14 +316,10 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All loan offers, interest rates, eligibility decisions, gold valuations, charges, repayment conditions and disbursements are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or disbursement. Pledging gold involves the risk of losing the pledged collateral if the borrower fails to meet repayment obligations." },
-      { p: "This page is for general information only. Gold loan terms vary by lender, gold purity, net gold weight, valuation, LTV limits and repayment structure. Confirm all terms with the selected lender before you pledge gold." },
-    ],
-  },
+  disclaimerSection([
+    "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All loan offers, interest rates, eligibility decisions, gold valuations, charges, repayment conditions and disbursements are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or disbursement. Pledging gold involves the risk of losing the pledged collateral if the borrower fails to meet repayment obligations.",
+    "This page is for general information only. Gold loan terms vary by lender, gold purity, net gold weight, valuation, LTV limits and repayment structure. Confirm all terms with the selected lender before you pledge gold.",
+  ]),
 ]);
 
 const GoldLoanDetail = () => (

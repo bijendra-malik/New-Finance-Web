@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/LoanAgainstShare.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a loan against shares?", "It is a secured loan in which eligible shares are pledged as collateral to obtain funds from a bank or lending institution."],
   ["Can I get a loan without selling my shares?", "Yes. Eligible shares can be pledged as collateral instead of being sold. They remain subject to the pledge until the loan obligations are discharged."],
   ["How much loan can I get against my shares?", "The loan amount depends on the eligible portfolio value, accepted securities, applicable LTV, lender policy and borrower assessment."],
@@ -385,13 +386,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All eligibility decisions, accepted securities, valuation, LTV, interest rates, charges, repayment conditions and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval. Securities pledged as collateral are exposed to market-value fluctuations, and the lender may enforce its security rights in accordance with the loan agreement and applicable law if the borrower fails to meet obligations." },
-    ],
-  },
+  disclaimerSection(
+    "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse loans. All eligibility decisions, accepted securities, valuation, LTV, interest rates, charges, repayment conditions and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval. Securities pledged as collateral are exposed to market-value fluctuations, and the lender may enforce its security rights in accordance with the loan agreement and applicable law if the borrower fails to meet obligations.",
+  ),
 ]);
 
 const LoanAgainstShareDetail = () => (

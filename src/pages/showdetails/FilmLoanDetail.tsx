@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/FilmFunding.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a film loan?", "It is debt financing used to meet eligible expenses associated with film production or related activities. The borrower must repay the amount according to the agreed financing terms."],
   ["How can I get funding in India?", "Prepare a detailed project proposal, production budget, funding plan and supporting documents. You can submit an enquiry to explore potential financing options. Approval depends on the financing provider's assessment."],
   ["Can I get a loan for film production?", "Film production financing may be available for eligible projects, depending on the lender's policies, producer's background, project budget, repayment arrangements and available security."],
@@ -218,13 +219,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a financing facilitation platform and does not independently sanction or disburse loans. It is not a lender. All financing options are subject to availability, lender policies, due diligence, eligibility criteria, documentation and final approval by the respective financing provider. Interest rates, fees, security requirements, repayment terms and funding amounts may vary. Submission of an enquiry does not guarantee financing or loan approval." },
-    ],
-  },
+  disclaimerSection(
+    "Indexia Finance is a financing facilitation platform and does not independently sanction or disburse loans. It is not a lender. All financing options are subject to availability, lender policies, due diligence, eligibility criteria, documentation and final approval by the respective financing provider. Interest rates, fees, security requirements, repayment terms and funding amounts may vary. Submission of an enquiry does not guarantee financing or loan approval.",
+  ),
 ]);
 
 const FilmLoanDetail = () => (

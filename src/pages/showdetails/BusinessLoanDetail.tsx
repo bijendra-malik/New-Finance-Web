@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
+import type { FaqList } from "./seoSchema";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/BusinessLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a business loan?", "It is a financial facility offered by banks and NBFCs to eligible businesses for working capital, operational expenses, machinery purchases, expansion and other business requirements."],
   ["Who can apply?", "Eligible proprietors, partnership firms, companies, LLPs, self-employed individuals and MSMEs may apply, depending on the lender's requirements and the selected financing product."],
   ["Can I get a loan without collateral?", "Yes, eligible applicants may explore unsecured options. Certain MSME lending provisions also provide collateral-free credit subject to applicable RBI directions and lender requirements."],

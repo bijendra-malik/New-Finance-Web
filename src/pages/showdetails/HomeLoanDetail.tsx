@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
+import type { FaqList } from "./seoSchema";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/HomeLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["Who is eligible to apply?", "Salaried employees and self-employed individuals may apply, subject to the lender's age, income, credit history, property and repayment requirements."],
   ["How much can I get on my salary?", "The eligible amount depends on your net monthly income, existing EMIs, credit profile, repayment tenure, interest rate and the lender's eligibility calculations."],
   ["Can self-employed individuals apply?", "Yes. Eligible self-employed individuals may apply by providing income tax returns, business financial statements, bank statements and other required documents."],

@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/BalanceTransfer.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is a loan balance transfer?", "It is the process of shifting the outstanding amount of an existing loan from one lender to another, subject to the new lender's approval and terms."],
   ["Can I transfer my existing home loan to another bank?", "Yes. Eligible borrowers can apply to transfer an existing home loan to another bank or financial institution. The receiving lender evaluates the applicant, property and outstanding loan before making a decision."],
   ["Can I transfer my personal loan to another lender?", "Yes. Some banks and NBFCs offer loan transfer facilities. Approval depends on the outstanding loan amount, repayment history, income, credit profile and lender policies."],
@@ -216,13 +217,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Loan transfer facilities are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, charges, tenure and repayment terms may vary. A transfer does not guarantee lower EMIs or savings. Borrowers should compare the total cost of the existing and proposed loans and check all applicable charges before proceeding." },
-    ],
-  },
+  disclaimerSection(
+    "Loan transfer facilities are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, charges, tenure and repayment terms may vary. A transfer does not guarantee lower EMIs or savings. Borrowers should compare the total cost of the existing and proposed loans and check all applicable charges before proceeding.",
+  ),
 ]);
 
 const BalanceTransferDetail = () => (

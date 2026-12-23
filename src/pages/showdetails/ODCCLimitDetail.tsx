@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/ODCCLimit.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is the full form of OD and CC?", "OD stands for Overdraft, while CC stands for Cash Credit. Both are credit facilities that may provide access to funds within an approved limit."],
   ["What is an OD limit?", "It is a sanctioned credit limit that allows eligible borrowers to withdraw funds for permitted purposes, subject to the facility's terms and available drawing power."],
   ["What is the difference between OD and CC?", "CC is generally linked to eligible current assets such as stock and receivables, with drawing power periodically assessed. An OD allows withdrawals beyond the available account balance up to an agreed limit and may be secured or unsecured."],
@@ -370,13 +371,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse OD or CC facilities. Credit limits, interest rates, eligibility, drawing power, security requirements, charges, renewal and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or sanction." },
-    ],
-  },
+  disclaimerSection(
+    "Indexia Finance is a loan facilitation platform and is not itself a bank or NBFC. It does not independently sanction or disburse OD or CC facilities. Credit limits, interest rates, eligibility, drawing power, security requirements, charges, renewal and disbursement are determined by the respective lending institution. Submission of an enquiry does not guarantee approval or sanction.",
+  ),
 ]);
 
 const ODCCLimitDetail = () => (

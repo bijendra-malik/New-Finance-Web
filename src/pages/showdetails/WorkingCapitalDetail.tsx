@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/WorkingCapital.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is working capital finance?", "It is a business financing facility used to meet short-term operational requirements such as inventory purchases, supplier payments, salaries and other eligible business expenses."],
   ["How can I apply for a loan online?", "You can submit your business details and funding requirements through Indexia Finance. Potential lending partners may be identified based on your profile and their lending criteria."],
   ["Who can apply for finance?", "Eligible proprietorships, partnership firms, LLPs, private limited companies, public limited companies, MSMEs, traders, manufacturers and other businesses may explore finance."],
@@ -354,13 +355,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "Indexia Finance is a loan facilitation platform and is not a bank or NBFC. Working capital finance availability, eligibility, interest rates, loan limits, tenure, security requirements, processing charges, approval and disbursement are subject to the respective lender's policies, due diligence and final decision. Submission of an enquiry does not guarantee loan approval or funding." },
-    ],
-  },
+  disclaimerSection(
+    "Indexia Finance is a loan facilitation platform and is not a bank or NBFC. Working capital finance availability, eligibility, interest rates, loan limits, tenure, security requirements, processing charges, approval and disbursement are subject to the respective lender's policies, due diligence and final decision. Submission of an enquiry does not guarantee loan approval or funding.",
+  ),
 ]);
 
 const WorkingCapitalDetail = () => (

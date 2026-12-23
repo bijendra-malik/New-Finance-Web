@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/EducationLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["How can I apply for a loan online?", "You can submit an enquiry through Indexia Finance with your course, institution, country and estimated funding details. The receiving bank or NBFC may request additional documents and verification before processing the application."],
   ["What is the eligibility?", "Eligibility depends on the student's academic record, admission status, institution, course, co-applicant's income and credit history, loan amount and lender-specific conditions."],
   ["Can I get a loan without collateral?", "Yes. Some banks and NBFCs offer collateral-free loans for eligible students, courses and institutions. Availability and funding limits depend on the lender and applicable scheme conditions."],
@@ -405,13 +406,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "All loan options are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, funding limits, collateral requirements, margin contributions, moratorium periods, repayment tenures and charges may vary. Indexia Finance does not guarantee loan approval or a specific loan amount." },
-    ],
-  },
+  disclaimerSection(
+    "All loan options are subject to the receiving bank's or NBFC's eligibility criteria, verification, internal policies and approval. Interest rates, funding limits, collateral requirements, margin contributions, moratorium periods, repayment tenures and charges may vary. Indexia Finance does not guarantee loan approval or a specific loan amount.",
+  ),
 ]);
 
 const EducationLoanDetail = () => (

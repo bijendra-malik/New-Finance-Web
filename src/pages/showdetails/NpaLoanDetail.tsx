@@ -1,9 +1,10 @@
 import ShowDetailLayout from "./ShowDetailLayout";
-import { buildSections, documentsSection, faqSection } from "./sectionBuilders";
+import type { FaqList } from "./seoSchema";
+import { buildSections, disclaimerSection, documentsSection, faqSection } from "./sectionBuilders";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/NPA.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is the full form of NPA?", "It stands for Non-Performing Asset, a loan or advance that is no longer generating expected income for the lender."],
   ["What is an NPA in banking?", "It is a loan or advance classified when repayment obligations have not been met under applicable regulatory guidelines."],
   ["When does a loan become an NPA?", "For a bank term loan, the account is generally classified as non-performing when principal or interest remains overdue for more than 90 days. Other facilities may have different classification conditions."],
@@ -255,13 +256,9 @@ const sections = buildSections([
     ],
   },
   faqSection(faqs),
-  {
-    id: COMMON_SECTION_IDS.disclaimer,
-    heading: COMMON_SECTION_HEADINGS.disclaimer,
-    blocks: [
-      { p: "This page is intended for general financial information and educational purposes. Classification, restructuring, settlement, recovery and security enforcement are governed by applicable regulatory directions, loan agreements and laws. Indexia Finance is a financing facilitation platform and does not independently classify loan accounts, approve OTS proposals, restructure loans, waive outstanding dues or provide legal representation. All decisions regarding loan accounts and resolution proposals rest with the respective lender or competent authority." },
-    ],
-  },
+  disclaimerSection(
+    "This page is intended for general financial information and educational purposes. Classification, restructuring, settlement, recovery and security enforcement are governed by applicable regulatory directions, loan agreements and laws. Indexia Finance is a financing facilitation platform and does not independently classify loan accounts, approve OTS proposals, restructure loans, waive outstanding dues or provide legal representation. All decisions regarding loan accounts and resolution proposals rest with the respective lender or competent authority.",
+  ),
 ]);
 
 const NpaLoanDetail = () => (

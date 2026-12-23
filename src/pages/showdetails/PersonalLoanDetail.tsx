@@ -1,10 +1,11 @@
 import ShowDetailLayout from "./ShowDetailLayout";
+import type { FaqList } from "./seoSchema";
 import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
 import { onlineApplicationSteps } from "./applicationSteps";
 import { COMMON_SECTION_IDS } from "./productPageConfig";
 import bannerBg from "../../assets/product-pages/PersonalLoan.webp";
 
-const faqs: readonly (readonly [string, string])[] = [
+const faqs: FaqList = [
   ["What is the minimum salary required to apply?", "The minimum salary requirement varies between banks and NBFCs. Lenders may consider monthly income, employment profile, existing EMIs and credit history while assessing eligibility."],
   ["Can I apply online for an instant loan?", "You can initiate an online application through available digital channels. However, approval and disbursement depend on the lender's verification and assessment process."],
   ["Can I apply with a low CIBIL score?", "Some lenders may consider applications with different credit profiles. However, a lower credit score may result in stricter eligibility requirements, a higher interest rate, a reduced loan amount or rejection."],
