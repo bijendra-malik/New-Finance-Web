@@ -53,4 +53,3 @@ export const longestLabel = (labels: readonly string[]): number =>
 
 export const SHORT_LABEL = 34;
 export const SHORT_ITEM = 80;
-export const SHORT_SERVICE = 42;
