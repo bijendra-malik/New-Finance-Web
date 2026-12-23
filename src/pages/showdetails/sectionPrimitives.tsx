@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { ArrowUpRight, ChevronDown, type LucideIcon } from "lucide-react";
+import type { TextPairList } from "./sectionTypes";
 
 export const IconBadge = ({
   icon: Icon,
@@ -56,20 +57,26 @@ export const ActionCardBody = ({
   </>
 );
 
-/** White detail card with an icon badge, a bold title and a short description. */
-export const DetailCard = ({
+/** Shared surface for white info, step and service cards. */
+export const infoCardClass =
+  "rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)]";
+
+/** White card with an icon badge, a bold title and a short description. */
+export const InfoCard = ({
   icon,
   title,
   desc,
+  size = "md",
   dense = false,
 }: {
   icon: LucideIcon;
   title: string;
   desc: string;
+  size?: "sm" | "md";
   dense?: boolean;
 }) => (
-  <div className={`group flex h-full w-full items-center rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] ${dense ? "gap-3 p-4" : "gap-3.5 p-4 md:p-5"}`}>
-    <IconBadge icon={icon} size={dense ? "sm" : "md"} />
+  <div className={`group flex h-full w-full items-center ${infoCardClass} ${dense ? "gap-3 p-4" : "gap-3.5 p-4 md:p-5"}`}>
+    <IconBadge icon={icon} size={dense ? "sm" : size} />
     <div className="min-w-0 flex-1">
       <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
@@ -77,26 +84,7 @@ export const DetailCard = ({
   </div>
 );
 
-/** Compact card used for the “cards” block (icons are assigned in order). */
-export const PlainCard = ({
-  icon,
-  title,
-  desc,
-}: {
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-}) => (
-  <div className="group flex h-full w-full items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-(--brand-navy)/25 hover:shadow-[0_20px_40px_-28px_rgba(6,43,70,0.45)] md:p-5">
-    <IconBadge icon={icon} size="sm" />
-    <div className="min-w-0 flex-1">
-      <p className="text-sm font-bold leading-snug text-slate-900 md:text-[15px]">{title}</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
-    </div>
-  </div>
-);
-
-export const FaqAccordion = ({ items }: { items: readonly (readonly [string, string])[] }) => {
+export const FaqAccordion = ({ items }: { items: TextPairList }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
 

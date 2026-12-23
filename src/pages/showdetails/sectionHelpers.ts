@@ -20,7 +20,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import type { BulletItem } from "./sectionTypes";
+import type { BulletItem, TextPair } from "./sectionTypes";
 
 const DETAIL_ICONS: readonly LucideIcon[] = [
   ShieldCheck,
@@ -46,7 +46,7 @@ const DETAIL_ICONS: readonly LucideIcon[] = [
 
 export const detailIcon = (index: number): LucideIcon => DETAIL_ICONS[index % DETAIL_ICONS.length];
 
-export const isTuple = (item: BulletItem): item is readonly [string, string] => typeof item !== "string";
+export const isTuple = (item: BulletItem): item is TextPair => typeof item !== "string";
 
 export const longestLabel = (labels: readonly string[]): number =>
   labels.reduce((max, label) => Math.max(max, label.trim().length), 0);

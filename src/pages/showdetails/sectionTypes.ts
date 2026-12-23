@@ -1,18 +1,24 @@
 import type { ReactNode } from "react";
 
-export type BulletItem = string | readonly [string, string];
+/** A readonly pair of related text values, such as a title and description. */
+export type TextPair = readonly [string, string];
+export type TextPairList = readonly TextPair[];
+export type CardItem = readonly [string, string, string?];
+export type CardList = readonly CardItem[];
+
+export type BulletItem = string | TextPair;
 
 export type SectionBlock =
   | { p: string }
   | { link: { before: string; label: string; to: string; after?: string } }
   | { bullets: readonly BulletItem[]; row?: boolean; columns?: 2 | 3 | 4 }
-  | { cards: readonly (readonly [string, string, string?])[]; row?: boolean }
+  | { cards: CardList; row?: boolean }
   | { checklistGroups: readonly { title: string; items: readonly string[]; note?: string }[] }
   | { serviceCards: readonly string[] }
-  | { steps: readonly (readonly [string, string])[]; row?: boolean }
+  | { steps: TextPairList; row?: boolean }
   | { toolCards: readonly { title: string; description: string; to: string; icon: "eligibility" | "emi" }[] }
   | { table: { headers: readonly string[]; rows: readonly (readonly string[])[] } }
-  | { formula: { label: string; expr: string; vars?: readonly (readonly [string, string])[] } }
+  | { formula: { label: string; expr: string; vars?: TextPairList } }
   | { statCards: { title: string; items: readonly { label: string; value: string }[]; note?: string } }
   | { docCallout: { text: string; covers: string; to: string; label: string } }
 

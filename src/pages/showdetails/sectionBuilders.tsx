@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ApplyActionCards } from "./ApplyActionCards";
 import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS, DETAIL_LAYOUT } from "./productPageConfig";
 import { renderBlockList, renderBlocks } from "./sectionBlocks";
-import type { DetailSection, SectionDefinition } from "./sectionTypes";
+import type { DetailSection, SectionDefinition, TextPairList } from "./sectionTypes";
 
 /** Standard short pointer to the product's dedicated required-documents page. */
 export const documentsSection = ({
@@ -33,10 +33,17 @@ export const documentsSection = ({
 });
 
 /** Standard FAQ section that renders the page's FAQ tuples as an accordion. */
-export const faqSection = (faqs: readonly (readonly [string, string])[]): SectionDefinition => ({
+export const faqSection = (faqs: TextPairList): SectionDefinition => ({
   id: COMMON_SECTION_IDS.faq,
   heading: COMMON_SECTION_HEADINGS.faq,
   blocks: [{ bullets: faqs }],
+});
+
+/** Standard disclaimer section shared by product pages. */
+export const disclaimerSection = (paragraphs: string | readonly string[]): SectionDefinition => ({
+  id: COMMON_SECTION_IDS.disclaimer,
+  heading: COMMON_SECTION_HEADINGS.disclaimer,
+  blocks: (typeof paragraphs === "string" ? [paragraphs] : paragraphs).map((p) => ({ p })),
 });
 
 export const EMI_TOOL_CARD = {
@@ -46,7 +53,7 @@ export const EMI_TOOL_CARD = {
   icon: "emi",
 } as const;
 
-export const eligibilityToolCard = (to: string) =>
+const eligibilityToolCard = (to: string) =>
   ({
     title: "Eligibility Calculator",
     description: "Check how much you may be eligible to borrow before you apply.",
@@ -147,7 +154,7 @@ export const buildSections = (sections: readonly SectionDefinition[]): DetailSec
 
       const isApplySection = Boolean(section.eligibilityTo || section.applyOnline);
       const bodyBlocks = isApplySection
-        ? section.blocks.filter((block) => !("cta" in block) && !("toolCards" in block))
+        ? section.blocks.filter((block) => !("toolCards" in block))
         : section.blocks;
 
       return {

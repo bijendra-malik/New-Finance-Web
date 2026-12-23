@@ -1,4 +1,4 @@
-type ApplicationStep = readonly [string, string];
+import type { TextPairList } from "./sectionTypes";
 
 const DEFAULT_ELIGIBILITY_RESULT =
   "If eligible, our team completes due diligence in 2 to 3 working days and contacts you. If not, the screen shows your reapply date.";
@@ -7,7 +7,7 @@ const DEFAULT_ELIGIBILITY_RESULT =
 export const onlineApplicationSteps = (
   applicationForm: string,
   eligibilityResult = DEFAULT_ELIGIBILITY_RESULT,
-): readonly ApplicationStep[] => [
+): TextPairList => [
     [
       "Register or Log In",
       "Open the application pop-up and select Register New Account. Enter your details and verify your email and mobile with OTPs. Complete the security check and click Continue. If your number is already registered, the pop-up switches to Log In.",

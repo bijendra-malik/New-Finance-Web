@@ -4,14 +4,9 @@ import ApplicationModal from "../../components/modals/ApplicationModal";
 import SectionHeading from "../../components/ui/SectionHeading";
 import useSEO from "../../hooks/useSEO";
 import { ApplyModalContext } from "../../context/applyModalContext";
-import { DetailBanner } from "./DetailBanner";
-import { buildBreadcrumbSchema, buildFaqSchema, type FaqItem } from "./seoSchema";
-import {
-  COMMON_PREVIEW_COUNT,
-  DETAIL_LAYOUT,
-  PRODUCT_SECTION_GROUPS,
-  PRODUCT_SECTION_PAIRS,
-} from "./productPageConfig";
+import { DetailBanner } from "../../components/common/DetailBanner";
+import { buildBreadcrumbSchema, buildFaqSchema, type FaqList } from "./seoSchema";
+import { COMMON_PREVIEW_COUNT, DETAIL_LAYOUT, groupDetailSections } from "./productPageConfig";
 import type { DetailSection } from "./sectionTypes";
 
 interface ShowDetailLayoutProps {
@@ -29,7 +24,7 @@ interface ShowDetailLayoutProps {
   seoPath?: string;
   heroTitle?: string;
   heroSubtitle?: string;
-  faqs?: readonly FaqItem[];
+  faqs?: FaqList;
   schemaBreadcrumbName?: string;
 }
 
@@ -65,25 +60,7 @@ const ShowDetailLayout = ({
   const visible = expanded ? sections : sections.slice(0, previewCount);
   const canToggleSections = sections.length > previewCount;
 
-  const rowGroups: readonly (readonly string[])[] = [...PRODUCT_SECTION_PAIRS, ...PRODUCT_SECTION_GROUPS];
-  const rows: DetailSection[][] = [];
-  for (let index = 0; index < visible.length; index += 1) {
-    const first = visible[index];
-    const group = rowGroups.find(
-      (ids) => ids.length > 1 && ids.every((id, offset) => visible[index + offset]?.id === id),
-    );
-
-    if (first && group) {
-      rows.push(
-        group
-          .map((_, offset) => visible[index + offset])
-          .filter((section): section is DetailSection => Boolean(section)),
-      );
-      index += group.length - 1;
-    } else {
-      rows.push([first]);
-    }
-  }
+  const rows = groupDetailSections(visible);
 
   const sectionIndex = (id: string) => sections.findIndex((section) => section.id === id);
 

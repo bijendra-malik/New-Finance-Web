@@ -1,8 +1,10 @@
 import { SITE_URL } from "../../constants/site";
+import type { TextPair } from "./sectionTypes";
 
-export type FaqItem = readonly [string, string];
+export type FaqItem = TextPair;
+export type FaqList = readonly FaqItem[];
 
-export const buildFaqSchema = (faqs: readonly FaqItem[]) => ({
+export const buildFaqSchema = (faqs: FaqList) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map(([question, answer]) => ({
