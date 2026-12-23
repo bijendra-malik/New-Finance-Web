@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import DocPageLayout from "./DocPageLayout";
-import { DOCUMENT_PAGES } from "./documentPages";
+import { DOCUMENT_PAGES, DOCUMENT_PAGE_OPTIONS } from "./documentPages";
 import NotFoundPage from "../NotFoundPage";
 
 const RequiredDocumentDetailPage = () => {
@@ -16,6 +16,8 @@ const RequiredDocumentDetailPage = () => {
       bannerBg={page.bannerBg}
       sections={page.sections}
       applySlug={slug}
+      currentSlug={slug}
+      productOptions={DOCUMENT_PAGE_OPTIONS}
     />
   );
 };
