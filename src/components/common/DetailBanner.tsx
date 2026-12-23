@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { FileText, Home, Zap } from "lucide-react";
-import { DETAIL_LAYOUT } from "./productPageConfig";
+
+const HERO_CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10";
 
 type DetailBannerProps = {
   loanName: string;
@@ -9,7 +11,7 @@ type DetailBannerProps = {
   bannerTagline: string;
   bannerBg: string;
   docsHref?: string;
-  heroTitle?: string;
+  heroTitle?: ReactNode;
   heroSubtitle?: string;
   onApply: () => void;
 };
@@ -52,7 +54,7 @@ export const DetailBanner = ({
       />
     </div>
 
-    <div className={`relative z-10 ${DETAIL_LAYOUT.container} py-9 md:py-12`}>
+    <div className={`relative z-10 ${HERO_CONTAINER} py-9 md:py-12`}>
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
