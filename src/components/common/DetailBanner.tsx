@@ -13,6 +13,7 @@ type DetailBannerProps = {
   docsHref?: string;
   heroTitle?: ReactNode;
   heroSubtitle?: string;
+  productSwitcher?: ReactNode;
   onApply: () => void;
 };
 
@@ -25,6 +26,7 @@ export const DetailBanner = ({
   docsHref,
   heroTitle,
   heroSubtitle,
+  productSwitcher,
   onApply,
 }: DetailBannerProps) => (
   <section className="relative mt-(--header-h) flex w-full items-center overflow-hidden bg-(--brand-navy)">
@@ -101,15 +103,25 @@ export const DetailBanner = ({
         </div>
 
         {/* RIGHT — action panel */}
-        <div className="w-full rounded-2xl border border-white/15 bg-slate-950/30 p-3 shadow-[0_24px_60px_-32px_rgba(2,16,32,0.85)] backdrop-blur-md sm:max-w-md sm:self-center lg:w-72 lg:shrink-0 lg:self-auto lg:p-4">
-          <div className="mb-3 hidden items-center justify-between px-1 lg:flex">
+        <div
+          className={`w-full rounded-2xl border border-white/15 bg-slate-950/30 shadow-[0_24px_60px_-32px_rgba(2,16,32,0.85)] backdrop-blur-md sm:max-w-md sm:self-center lg:w-72 lg:shrink-0 lg:self-auto ${
+            productSwitcher ? "p-4" : "p-3 lg:p-4"
+          }`}
+        >
+          <div
+            className={`mb-3 items-center justify-between px-1 ${
+              productSwitcher ? "flex" : "hidden lg:flex"
+            }`}
+          >
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
               Get Started
             </span>
             <span aria-hidden="true" className="h-px w-10 bg-linear-to-r from-(--brand-yellow) to-transparent" />
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          {productSwitcher && <div className="mb-3">{productSwitcher}</div>}
+
+          <div className={`grid gap-2 ${docsHref ? "sm:grid-cols-2 lg:grid-cols-1" : "grid-cols-1"}`}>
             <div className="detail-apply-ring">
               <button
                 type="button"
