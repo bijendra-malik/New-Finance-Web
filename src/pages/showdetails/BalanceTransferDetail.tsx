@@ -194,7 +194,8 @@ const sections = buildSections([
     id: COMMON_SECTION_IDS.apply, applyOnline: true,
     heading: "Apply Online",
     blocks: [
-      { p: "Considering transferring your existing home loan or personal loan? Share your loan details with Indexia Finance to explore available options. Review the applicable interest rates, charges, repayment terms and eligibility requirements before proceeding." },
+      { p: "Considering transferring your existing home loan or personal loan?" },
+      { p: "Share your loan details with Indexia Finance to explore available options. Review the applicable interest rates, charges, repayment terms and eligibility requirements before proceeding." },
       { cta: { label: "Apply Now", note: "Share your existing loan details to start your enquiry." } },
     ],
   },
