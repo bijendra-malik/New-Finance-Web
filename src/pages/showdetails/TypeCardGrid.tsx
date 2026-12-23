@@ -64,7 +64,7 @@ const DetailDialog = ({
     <div
       role="presentation"
       onClick={onClose}
-      className="fixed inset-0 z-80 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-5"
+      className="detail-dialog-backdrop fixed inset-0 z-80 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-5"
     >
       <div
         ref={dialogRef}
@@ -73,7 +73,7 @@ const DetailDialog = ({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_32px_80px_-24px_rgba(2,16,32,0.75)] outline-none sm:rounded-3xl"
+        className="detail-dialog-panel relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_32px_80px_-24px_rgba(2,16,32,0.75)] outline-none sm:rounded-3xl"
       >
         {/* Header */}
         <div

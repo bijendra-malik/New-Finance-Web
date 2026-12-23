@@ -333,8 +333,14 @@ const renderBlock = (
   if ("table" in block) {
     const { headers, rows } = block.table;
     return (
-      <div className="overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
-        <table className="w-full min-w-xl border-collapse text-left text-sm">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]">
+        <div
+          role="region"
+          aria-label={`${headers.join(" and ")} table`}
+          tabIndex={0}
+          className="overflow-x-auto overscroll-x-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-navy)"
+        >
+          <table className="w-full min-w-xl border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50/90">
               {headers.map((heading) => (
@@ -375,7 +381,12 @@ const renderBlock = (
               </tr>
             ))}
           </tbody>
-        </table>
+          </table>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-white via-white/70 to-transparent md:hidden"
+        />
       </div>
     );
   }

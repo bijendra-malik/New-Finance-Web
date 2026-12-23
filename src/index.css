@@ -412,6 +412,41 @@ footer a:focus-visible {
   }
 }
 
+.detail-dialog-backdrop {
+  animation: detailDialogBackdropIn 0.2s ease-out;
+}
+
+.detail-dialog-panel {
+  animation: detailDialogPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes detailDialogBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detailDialogPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-dialog-backdrop,
+  .detail-dialog-panel {
+    animation: none;
+  }
+}
+
 /* Narrow screens: the buttons stack, so give them one tidy width */
 @media (max-width: 640px) {
   .banner-btn {
