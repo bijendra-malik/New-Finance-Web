@@ -4,12 +4,13 @@ import { Icon } from "./emiCalculatorIcons";
 
 // ── Styled range slider ────────────────────────────────────────────────────────
 export function Slider({
-  value, min, max, step, onChange, color,
-}: { value: number; min: number; max: number; step: number; onChange: (n: number) => void; color: string }) {
+  value, min, max, step, onChange, color, ariaLabel,
+}: { value: number; min: number; max: number; step: number; onChange: (n: number) => void; color: string; ariaLabel: string }) {
   const pct = max === min ? 0 : Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
   return (
     <input
       type="range"
+      aria-label={ariaLabel}
       min={min} max={max} step={step} value={value}
       onChange={e => onChange(Number(e.target.value))}
       className="emi-slider w-full cursor-pointer"
@@ -103,7 +104,7 @@ export function LoanTypePicker({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Loan type: ${selected.full}`}
-        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2"
+        className="flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2"
         style={{
           borderColor: open ? T.emerald : T.line,
           boxShadow: open ? `0 0 0 3px ${T.emeraldSoft}` : "none",
@@ -113,7 +114,7 @@ export function LoanTypePicker({
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg [&>svg]:h-4.5 [&>svg]:w-4.5"
           style={{ background: T.cream, border: `1px solid ${T.line}`, color: T.navy }}
         >
-          <Icon id={selected.id} active={false} />
+          <Icon id={selected.id} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-bold leading-tight" style={{ color: T.ink }}>
@@ -140,7 +141,7 @@ export function LoanTypePicker({
           ref={listRef}
           role="listbox"
           aria-label="Loan type"
-          className="absolute inset-x-0 z-30 mt-2 max-h-80 overflow-y-auto rounded-2xl border bg-white p-1.5"
+          className="absolute inset-x-0 z-30 mt-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl border bg-white p-1.5"
           style={{ borderColor: T.line, boxShadow: "0 26px 50px -26px rgba(4,78,116,0.45)" }}
         >
           {loanTypes.map((type, index) => {
@@ -155,14 +156,14 @@ export function LoanTypePicker({
                 data-idx={index}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => choose(type.id)}
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors"
+                className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal)"
                 style={{ background: isActive ? T.cream : "transparent" }}
               >
                 <span
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg [&>svg]:h-4 [&>svg]:w-4"
                   style={{ background: isSelected ? T.emeraldSoft : T.cream, color: T.navy }}
                 >
-                  <Icon id={type.id} active={false} />
+                  <Icon id={type.id} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[12.5px] font-bold leading-tight" style={{ color: T.ink }}>

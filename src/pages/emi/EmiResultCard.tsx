@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { T, serif, fmt } from "./emiCalculatorData";
 import { useCountUp } from "../../hooks/useCountUp";
 import { formatTenureLabel, paymentShare, type EmiEstimate } from "./emiMath";
@@ -38,19 +39,19 @@ const EmiResultCard = ({
     >
       <div className="flex h-full flex-col gap-5 p-5 md:p-6">
         <div>
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.18em]" style={{ color: T.goldSoft }}>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <p className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: T.goldSoft }}>
               Estimated monthly EMI
             </p>
             <span
-              className="rounded-full px-2.5 py-1 text-[10px] font-bold leading-none"
+              className="max-w-full truncate rounded-full px-2.5 py-1 text-[10.5px] font-bold leading-none"
               style={{ background: "rgba(255,255,255,0.16)" }}
             >
               {applyLoanFull}
             </span>
           </div>
 
-          <p className="mt-3 text-[2.5rem] font-bold leading-none tabular-nums md:text-[2.9rem]" style={serif}>
+          <p className="mt-3 text-[2.25rem] font-bold leading-none tabular-nums sm:text-[2.5rem] md:text-[2.9rem]" style={serif}>
             {fmt(emiAnimated)}
           </p>
           <p className="mt-2 text-[12.5px]" style={{ color: T.onNavyMuted }}>
@@ -84,11 +85,11 @@ const EmiResultCard = ({
               />
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em]" style={{ color: T.onNavyMuted }}>
                 Interest
               </span>
               <span className="text-xl font-bold leading-tight tabular-nums">{interestShare.toFixed(0)}%</span>
-              <span className="text-[9px]" style={{ color: T.onNavyMuted }}>of total</span>
+              <span className="text-[10px]" style={{ color: T.onNavyMuted }}>of total</span>
             </div>
           </div>
 
@@ -101,7 +102,7 @@ const EmiResultCard = ({
                 </span>
                 <span className="text-[13px] font-bold tabular-nums">{fmt(estimate.amount)}</span>
               </div>
-              <p className="mt-0.5 pl-4 text-[10px]" style={{ color: T.onNavyMuted }}>
+              <p className="mt-0.5 pl-4 text-[10.5px]" style={{ color: T.onNavyMuted }}>
                 {principalShare.toFixed(0)}% of every payment
               </p>
             </div>
@@ -114,7 +115,7 @@ const EmiResultCard = ({
                 </span>
                 <span className="text-[13px] font-bold tabular-nums">{fmt(interestAnimated)}</span>
               </div>
-              <p className="mt-0.5 pl-4 text-[10px]" style={{ color: T.onNavyMuted }}>
+              <p className="mt-0.5 pl-4 text-[10.5px]" style={{ color: T.onNavyMuted }}>
                 {interestShare.toFixed(0)}% of every payment
               </p>
             </div>
@@ -123,12 +124,12 @@ const EmiResultCard = ({
               className="flex items-center justify-between gap-3 border-t px-1 pt-2"
               style={{ borderColor: "rgba(255,255,255,0.22)" }}
             >
-              <span className="text-[10.5px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
                 Total repayment
               </span>
               <span className="text-sm font-bold tabular-nums">{fmt(totalAnimated)}</span>
             </div>
-            <p className="px-1 text-[10px]" style={{ color: T.onNavyMuted }}>
+            <p className="px-1 text-[11px]" style={{ color: T.onNavyMuted }}>
               over {estimate.months} monthly payments
             </p>
           </div>
@@ -138,10 +139,11 @@ const EmiResultCard = ({
           <button
             type="button"
             onClick={onApply}
-            className="w-full cursor-pointer rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 active:scale-[0.98]"
+            className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition-all hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#044e74] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             style={{ background: T.gold, color: T.navyDeep }}
           >
-            Apply Now →
+            Apply Now
+            <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
           </button>
         </div>
       </div>

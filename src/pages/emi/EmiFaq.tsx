@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import Container from "../../components/common/Container";
-import { T, serif } from "./emiCalculatorData";
+import { EMI_CARD_STYLE, T, serif } from "./emiCalculatorData";
 
 const FAQS = [
   { q: "What is EMI?", a: "EMI (Equated Monthly Installment) is a fixed amount paid every month to repay your loan. It includes both the principal repayment and the interest charged." },
@@ -18,10 +18,10 @@ const EmiFaq = () => {
     <div style={{ background: T.cream, borderTop: `1px solid ${T.line}` }}>
       <Container>
         <div className="px-4 py-10 md:px-8 md:py-14">
-          <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
             <div className="lg:sticky lg:top-6">
               <span
-                className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"
+                className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]"
                 style={{ background: T.emeraldSoft, color: T.ink }}
               >
                 <HelpCircle size={13} strokeWidth={2.4} aria-hidden="true" />
@@ -33,8 +33,8 @@ const EmiFaq = () => {
             </div>
 
             <div
-              className="divide-y overflow-hidden rounded-2xl"
-              style={{ background: T.paper, border: `1px solid ${T.line}`, boxShadow: "0 18px 40px -32px rgba(6,43,70,0.45)" }}
+              className="divide-y divide-[#E2E8E7] overflow-hidden rounded-3xl"
+              style={EMI_CARD_STYLE}
             >
               {FAQS.map((faq, index) => {
                 const open = openIndex === index;
@@ -49,7 +49,7 @@ const EmiFaq = () => {
                         aria-expanded={open}
                         aria-controls={answerId}
                         onClick={() => setOpenIndex(open ? null : index)}
-                        className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors sm:gap-4 sm:px-5"
+                        className="flex w-full cursor-pointer items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-black/1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal) sm:gap-4 sm:px-5"
                       >
                         <span
                           aria-hidden="true"

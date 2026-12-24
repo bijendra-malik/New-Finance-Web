@@ -1,5 +1,4 @@
 export type EmiEstimate = {
-  loanId: string;
   applyLoanId: string;
   amount: number;
   rate: number;

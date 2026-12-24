@@ -1,0 +1,86 @@
+.emi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+  to right,
+  var(--track-color) 0%,
+  var(--track-color) var(--fill),
+  #e2e8e7 var(--fill),
+  #e2e8e7 100%
+  );
+  outline: none;
+}
+
+.emi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--track-color);
+  box-shadow: 0 2px 6px rgba(5, 66, 137, 0.25);
+  cursor: pointer;
+  margin-top: -7px;
+  transition: transform 0.15s ease;
+}
+
+.emi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.emi-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--track-color);
+  box-shadow: 0 2px 6px rgba(5, 66, 137, 0.25);
+  cursor: pointer;
+}
+
+.emi-slider::-moz-range-track {
+  background: transparent;
+}
+
+.emi-slider:focus-visible {
+  outline: 2px solid var(--track-color);
+  outline-offset: 6px;
+}
+
+.emi-control {
+  transition: box-shadow 0.18s ease;
+}
+
+.emi-control:focus-within {
+  box-shadow: 0 0 0 3px var(--ring-soft);
+}
+
+.emi-no-spin::-webkit-outer-spin-button,
+  .emi-no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.emi-no-spin {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.emi-schedule-row:nth-child(even) {
+  background: var(--emi-row-alt);
+}
+
+.emi-schedule-row:hover {
+  background: var(--emi-row-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi-slider::-webkit-slider-thumb,
+  .emi-control {
+    transition: none;
+  }
+}
