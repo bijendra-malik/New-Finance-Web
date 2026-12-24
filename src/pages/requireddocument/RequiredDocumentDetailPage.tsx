@@ -12,10 +12,9 @@ const RequiredDocumentDetailPage = () => {
   return (
     <DocPageLayout
       loanName={page.loanName}
-      breadcrumb={page.breadcrumb}
+      breadcrumb={page.breadcrumb ?? `${page.loanName} / Required Documents`}
       bannerBg={page.bannerBg}
       sections={page.sections}
-      applySlug={slug}
       currentSlug={slug}
       productOptions={DOCUMENT_PAGE_OPTIONS}
     />
