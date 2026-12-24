@@ -1,0 +1,37 @@
+import type { DocumentPageContent } from "./types";
+import commercialBanner from "../../../assets/product-pages/CommercialPurchase.webp";
+
+export const COMMERCIAL_PURCHASE_PAGE: DocumentPageContent = {
+  loanName: "Commercial Purchase",
+  bannerBg: commercialBanner,
+  sections: [
+    {
+      id: "individual",
+      title: "Individual Applicant",
+      docs: [
+        { name: "Application Form" },
+        { name: "Passport Copy / PAN Card / Ration Card" },
+        { name: "Passport-sized Photographs", note: "All applicants & co-applicants" },
+        { name: "Latest Form 16 & 3 Months Salary Statement" },
+        { name: "Latest 6 Months Bank Statement" },
+        { name: "Repayment Track Record", note: "If any" },
+      ],
+    },
+    {
+      id: "business",
+      title: "Sole Proprietor / Partnership / Pvt. Ltd. Company",
+      docs: [
+        { name: "Application Form" },
+        { name: "Passport Copy / PAN Card / Ration Card" },
+        { name: "Office Address Proof" },
+        { name: "Passport-sized Photographs", note: "All applicants & co-applicants" },
+        { name: "Certified Copies of MOA / AOA / Partnership Deed" },
+        { name: "Repayment Track Record" },
+        { name: "2 Years Audited Financials" },
+        { name: "2 Years ITR of Directors / Partners" },
+        { name: "6 Months Bank Statement", note: "Main operating account" },
+        { name: "Professional Qualification Certificate", note: "For Doctors / CA / Lawyers / Architects" },
+      ],
+    },
+  ],
+};
