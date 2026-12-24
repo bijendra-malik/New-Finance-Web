@@ -29,7 +29,7 @@ const faqs: FaqList = [
 
 const sections = buildSections([
   {
-    id: COMMON_SECTION_IDS.intro, applyOnline: true,
+    id: COMMON_SECTION_IDS.intro,
     heading: "Foreign Direct Investment (FDI) in India",
     blocks: [
       { p: "Foreign Direct Investment (FDI) plays an important role in bringing international capital, technology, expertise and business opportunities into India. It enables eligible foreign investors to invest in Indian companies and other permitted entities, subject to applicable investment policies and regulatory requirements." },
