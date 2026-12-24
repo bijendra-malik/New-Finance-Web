@@ -1,0 +1,170 @@
+/* Styles for the site loading screen. */
+@keyframes site-loader-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.site-loader {
+  animation: site-loader-fade-in 250ms ease-out both;
+}
+
+.site-loader-earth {
+  flex: 0 0 auto;
+  margin-bottom: clamp(32px, 5vh, 56px);
+  animation: site-loader-float 3.2s ease-in-out infinite;
+}
+
+.site-loader-ring {
+  inset: -10px;
+  border: 2px solid rgba(66, 219, 208, 0.48);
+  animation: site-loader-ring 2.4s ease-out infinite;
+}
+
+.site-loader-brand {
+  position: relative;
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+  padding-bottom: clamp(22px, 3vh, 30px);
+  min-width: 0;
+  text-shadow: 0 2px 16px rgba(3, 48, 82, 0.18);
+}
+
+.site-loader-title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(1.125rem, 5vw, 2rem);
+  letter-spacing: 0.18em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-loader-company {
+  position: absolute;
+  top: calc(clamp(1.125rem, 5vw, 2rem) + clamp(10px, 1.8vh, 14px));
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  min-width: 0;
+}
+
+.site-loader-company-line {
+  width: 100%;
+  height: clamp(5px, 0.55vw, 7px);
+  border-radius: 999px;
+  background: #63e5cf;
+  box-shadow: 0 0 12px rgba(99, 229, 207, 0.2);
+}
+
+.site-loader-company-name {
+  font-size: clamp(0.625rem, 2.15vw, 1.15rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.site-loader-dots {
+  gap: clamp(8px, 1.5vw, 12px);
+  margin-top: clamp(44px, 7vh, 68px);
+}
+
+@media (max-height: 600px) {
+  .site-loader-earth img {
+    width: min(42vw, 22vh, 180px) !important;
+  }
+
+  .site-loader-earth {
+    margin-bottom: 22px;
+  }
+
+  .site-loader-dots {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-loader-brand {
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  .site-loader-title {
+    font-size: 1.125rem;
+    letter-spacing: 0.14em;
+  }
+
+  .site-loader-company-name {
+    font-size: 0.625rem;
+  }
+}
+
+@keyframes site-loader-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes site-loader-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.site-loader-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--brand-yellow);
+  box-shadow: 0 0 14px rgba(242, 242, 49, 0.6);
+  animation: site-loader-dot 1.2s ease-in-out infinite;
+}
+
+.site-loader-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.site-loader-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes site-loader-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-earth,
+  .site-loader-ring {
+    animation: none;
+  }
+
+  .site-loader-ring {
+    opacity: 0;
+  }
+
+  .site-loader-dot {
+    animation: none;
+    opacity: 0.85;
+  }
+}

@@ -12,6 +12,7 @@ import { FAQ_GROUPS } from "../../constants/faqs";
 import applyOnlineImg from "../../assets/How-We-Work/applyOnline.webp";
 import getVerifiedImg from "../../assets/How-We-Work/getVerified.webp";
 import fundsDisbursementImg from "../../assets/How-We-Work/fundsDisbursement.webp";
+import "./HowWeWork.css";
 
 const STEPS = [
   {

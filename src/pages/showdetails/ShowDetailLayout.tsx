@@ -8,6 +8,7 @@ import { DetailBanner } from "../../components/common/DetailBanner";
 import { buildBreadcrumbSchema, buildFaqSchema, type FaqList } from "./seoSchema";
 import { COMMON_PREVIEW_COUNT, DETAIL_LAYOUT, groupDetailSections } from "./productPageConfig";
 import type { DetailSection } from "./sections/sectionTypes";
+import "./showdetails.css";
 
 interface ShowDetailLayoutProps {
   loanName: string;

@@ -1,0 +1,63 @@
+/* Styles shared by the product detail pages. */
+.detail-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.detail-section-reveal {
+  animation: detailSectionReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes detailSectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-section-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.detail-dialog-backdrop {
+  animation: detailDialogBackdropIn 0.2s ease-out;
+}
+
+.detail-dialog-panel {
+  animation: detailDialogPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes detailDialogBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detailDialogPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-dialog-backdrop,
+  .detail-dialog-panel {
+    animation: none;
+  }
+}
