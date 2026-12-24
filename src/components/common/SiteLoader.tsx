@@ -51,11 +51,11 @@ const SiteLoader = () => {
       role="status"
       aria-live="polite"
       aria-label="Loading Indexia Finance"
-      className="site-loader fixed inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center"
+      className="site-loader fixed inset-0 flex flex-col items-center justify-center px-6 text-center"
       style={{
         zIndex: 9999,
         background:
-          "radial-gradient(circle at 50% 35%, rgba(38, 174, 144, 0.35) 0%, transparent 55%), linear-gradient(150deg, var(--brand-navy-deep, #04395e) 0%, var(--brand-navy, #066a9c) 55%, var(--brand-teal-deep, #0f7f7a) 100%)",
+          "radial-gradient(circle at 50% 35%, rgba(0, 154, 191, 0.18) 0%, transparent 46%), linear-gradient(135deg, #07528f 0%, #007fa7 54%, #008c96 100%)",
       }}
     >
       <div className="site-loader-earth relative flex items-center justify-center">
@@ -67,27 +67,26 @@ const SiteLoader = () => {
           src={siteLoaderEarth}
           alt=""
           aria-hidden="true"
-          className="relative h-auto w-[min(48vw,26vh,180px)] select-none drop-shadow-[0_12px_28px_rgba(4,40,58,0.45)]"
+          className="relative h-auto w-[min(58vw,26vh,220px)] select-none drop-shadow-[0_12px_28px_rgba(4,40,58,0.45)]"
           draggable={false}
         />
       </div>
 
-      <div className="mt-2 flex flex-col items-center gap-2">
-        <p className="text-xl font-bold tracking-[0.22em] text-(--brand-yellow) uppercase sm:text-2xl">
+      <div className="site-loader-brand flex flex-col items-center">
+        <p className="site-loader-title font-bold uppercase text-(--brand-yellow)">
           Indexia Finance
         </p>
-        <span
-          aria-hidden="true"
-          className="block h-1 w-16 rounded-full bg-(--brand-teal)"
-        />
-        <p className="mt-3 font-semibold uppercase tracking-[0.2em] text-white/85">
-          An Indexia Group Company
-        </p>
+        <div className="site-loader-company">
+          <span aria-hidden="true" className="site-loader-company-line" />
+          <p className="site-loader-company-name font-bold text-white">
+            An Indexia Group Company
+          </p>
+        </div>
       </div>
 
       <div
         aria-hidden="true"
-        className="mt-2 flex items-center gap-2.5"
+        className="site-loader-dots flex items-center"
       >
         <span className="site-loader-dot" />
         <span className="site-loader-dot" />

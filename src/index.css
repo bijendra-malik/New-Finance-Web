@@ -421,12 +421,97 @@ footer a:focus-visible {
 }
 
 .site-loader-earth {
+  flex: 0 0 auto;
   animation: site-loader-float 3.2s ease-in-out infinite;
 }
 
 .site-loader-ring {
-  border: 2px solid rgba(242, 242, 49, 0.45);
+  inset: -10px;
+  border: 2px solid rgba(66, 219, 208, 0.48);
   animation: site-loader-ring 2.4s ease-out infinite;
+}
+
+.site-loader-brand {
+  position: relative;
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+  margin-top: clamp(8px, 2vh, 16px);
+  padding-bottom: clamp(22px, 3vh, 30px);
+  min-width: 0;
+  text-shadow: 0 2px 16px rgba(3, 48, 82, 0.18);
+}
+
+.site-loader-title {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(1.125rem, 5vw, 2rem);
+  letter-spacing: 0.18em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-loader-company {
+  position: absolute;
+  top: calc(clamp(1.125rem, 5vw, 2rem) + clamp(10px, 1.8vh, 14px));
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  min-width: 0;
+}
+
+.site-loader-company-line {
+  width: 100%;
+  height: clamp(5px, 0.55vw, 7px);
+  border-radius: 999px;
+  background: #63e5cf;
+  box-shadow: 0 0 12px rgba(99, 229, 207, 0.2);
+}
+
+.site-loader-company-name {
+  font-size: clamp(0.625rem, 2.15vw, 1.15rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.site-loader-dots {
+  gap: clamp(8px, 1.5vw, 12px);
+  margin-top: clamp(24px, 5vh, 40px);
+}
+
+@media (max-height: 600px) {
+  .site-loader-earth img {
+    width: min(42vw, 22vh, 180px) !important;
+  }
+
+  .site-loader-brand {
+    margin-top: 6px;
+  }
+
+  .site-loader-company {
+    margin-top: 8px;
+  }
+
+  .site-loader-dots {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-loader-brand {
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  .site-loader-title {
+    font-size: 1.125rem;
+    letter-spacing: 0.14em;
+  }
+
+  .site-loader-company-name {
+    font-size: 0.625rem;
+  }
 }
 
 @keyframes site-loader-float {
@@ -451,8 +536,8 @@ footer a:focus-visible {
 }
 
 .site-loader-dot {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
   background: var(--brand-yellow);
   box-shadow: 0 0 14px rgba(242, 242, 49, 0.6);
