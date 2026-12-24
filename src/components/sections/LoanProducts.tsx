@@ -16,20 +16,11 @@ interface LoanItem {
 // ── Data ──────────────────────────────────────────────────────────────────────
 import { products } from "./productDetailsData";
 
-const loans: LoanItem[] = (() => {
-  const catalogue = products.slice(0, 18);
-  const npa = catalogue.find((product) => product.id === "npaLoan");
-  const orderedProducts = catalogue.filter((product) => product.id !== "npaLoan");
-  const loanAgainstPropertyIndex = orderedProducts.findIndex((product) => product.id === "lap");
-
-  if (npa) orderedProducts.splice(loanAgainstPropertyIndex + 1, 0, npa);
-
-  return orderedProducts.map((product) => ({
-    id: product.id,
-    label: product.id === "npaLoan" ? "NPA" : product.label,
-    ringColors: ["#e74c3c", "#f1c40f", "#2ecc71", "#3498db"],
-  }));
-})();
+const loans: LoanItem[] = products.slice(0, 18).map((product) => ({
+  id: product.id,
+  label: product.id === "npaLoan" ? "NPA" : product.label,
+  ringColors: ["#e74c3c", "#f1c40f", "#2ecc71", "#3498db"],
+}));
 
 import { ColoredRing, GlobeWireframe } from "./LoanGlobes";
 import loanGlobe from "../../assets/loanGlobe.webp";

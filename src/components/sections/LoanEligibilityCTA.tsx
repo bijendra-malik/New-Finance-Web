@@ -3,24 +3,29 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown, Clock, FileText, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { THEME } from "../../constants/theme";
+import { LOAN_MENU } from "../../constants/loanRoutes";
 import { DEFAULT_ELIGIBILITY_PATH, eligibilityPathForLoanKey } from "../../pages/eligibility/routes";
 import eligibilityImage from "../../assets/LoanEligibility.webp";
 
-const ELIGIBILITY_PRODUCTS = [
-  ["personal", "Personal Loan"],
-  ["business", "Business Loan"],
-  ["home", "Home Loan"],
-  ["lap", "Loan Against Property"],
-  ["vehicleLoan", "Vehicle Loan"],
-  ["educationLoan", "Education Loan"],
-  ["projectLoan", "Project Loan"],
-  ["commercialPurchase", "Commercial Purchase"],
-  ["workingCapital", "Working Capital"],
-  ["leaseRentalDiscounting", "Lease Rental Discounting"],
-  ["odCcLimit", "OD/CC Limit"],
-  ["goldLoan", "Gold Loan"],
-  ["loanAgainstShare", "Loan Against Share"],
-] as const;
+const ELIGIBILITY_KEYS = new Set<string>([
+  "personal",
+  "business",
+  "home",
+  "lap",
+  "projectLoan",
+  "vehicleLoan",
+  "educationLoan",
+  "commercialPurchase",
+  "workingCapital",
+  "leaseRentalDiscounting",
+  "odCcLimit",
+  "loanAgainstShare",
+  "goldLoan",
+]);
+
+const ELIGIBILITY_PRODUCTS = LOAN_MENU.filter((item) => ELIGIBILITY_KEYS.has(item.key)).map(
+  (item) => [item.key, item.label] as const,
+);
 
 const LoanEligibilityCTA = () => {
   const navigate = useNavigate();

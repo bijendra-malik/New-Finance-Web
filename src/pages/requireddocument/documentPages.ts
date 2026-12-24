@@ -1,3 +1,4 @@
+import { LOAN_MENU } from "../../constants/loanRoutes";
 import type { DocumentPageContent } from "./documents/types";
 import { ASSET_AND_SPECIAL_PAGES } from "./documents/assetAndSpecial";
 import { BUSINESS_AND_PROJECT_PAGES } from "./documents/businessAndProject";
@@ -11,6 +12,8 @@ export const DOCUMENT_PAGES: Record<string, DocumentPageContent> = {
   ...ASSET_AND_SPECIAL_PAGES,
 };
 
-export const DOCUMENT_PAGE_OPTIONS = Object.entries(DOCUMENT_PAGES)
-  .map(([slug, page]) => ({ slug, label: page.loanName }))
-  .sort((a, b) => a.label.localeCompare(b.label));
+export const DOCUMENT_PAGE_OPTIONS = LOAN_MENU.flatMap((item) => {
+  const slug = item.documents.replace("/requireddocument/", "");
+  const page = DOCUMENT_PAGES[slug];
+  return page ? [{ slug, label: page.loanName }] : [];
+});

@@ -1,4 +1,5 @@
 import { PRODUCTS as ELIGIBILITY_PRODUCTS } from "../../pages/eligibility/models/config";
+import { LOAN_MENU_ORDER } from "../../constants/loanRoutes";
 import { ArrowLeftRight, BadgeCheck, Banknote, Building2, CalendarRange, Car, Clock, FileText, Gift, Globe, Landmark, Layers, Lock, Percent, PiggyBank, Receipt, RefreshCw, Scale, ShieldCheck, SlidersHorizontal, TrendingUp, Users, Wallet, Zap } from "lucide-react";
 export interface Feature {
   icon: React.ReactNode;
@@ -248,6 +249,8 @@ export const products: Product[] = [
   },
 ];
 
+const menuOrder: readonly string[] = LOAN_MENU_ORDER;
+products.sort((a, b) => menuOrder.indexOf(a.id) - menuOrder.indexOf(b.id));
 
 export const VISIBLE_COUNT = 5;
 

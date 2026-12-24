@@ -120,6 +120,29 @@ export const LOAN_ROUTES: Readonly<Record<LoanKey, LoanRouteEntry>> = {
   },
 };
 
+export const LOAN_MENU_ORDER: LoanKey[] = [
+  "personal",
+  "business",
+  "home",
+  "lap",
+  "balanceTransfer",
+  "projectLoan",
+  "vehicleLoan",
+  "educationLoan",
+  "creditCard",
+  "commercialPurchase",
+  "workingCapital",
+  "leaseRentalDiscounting",
+  "odCcLimit",
+  "loanAgainstShare",
+  "filmFunding",
+  "npaLoan",
+  "goldLoan",
+  "fdiLoan",
+];
+
+export const LOAN_MENU = LOAN_MENU_ORDER.map((key) => ({ key, ...LOAN_ROUTES[key] }));
+
 const KEY_BY_SLUG = Object.fromEntries(
   Object.entries(LOAN_SLUGS).map(([key, slug]) => [slug, key]),
 ) as Readonly<Record<string, LoanKey>>;

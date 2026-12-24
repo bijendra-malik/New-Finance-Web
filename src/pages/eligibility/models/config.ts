@@ -1,3 +1,5 @@
+import { LOAN_MENU_ORDER } from "../../../constants/loanRoutes";
+
 export type ModelFamily =
   | "term"
   | "gold"
@@ -46,7 +48,7 @@ export const PROJECT_MIN_CONTRIBUTION = 0.2;
 
 // ── Products: advertised rate, maximum tenure and asset LTVs ──────────────────
 
-export const PRODUCTS: readonly ProductSpec[] = [
+const PRODUCT_DEFS: readonly ProductSpec[] = [
   { key: "personal", label: "Personal Loan", family: "term", roi: 12, maxTenureMonths: 60 },
   { key: "business", label: "Business Loan", family: "term", roi: 14, maxTenureMonths: 60 },
   {
@@ -81,3 +83,9 @@ export const PRODUCTS: readonly ProductSpec[] = [
   { key: "goldLoan", label: "Gold Loan", family: "gold", roi: 9, maxTenureMonths: GOLD_MAX_TENURE_MONTHS },
   { key: "loanAgainstShare", label: "Loan Against Shares", family: "share", roi: 11, maxTenureMonths: 120 },
 ];
+
+const MENU_ORDER: readonly string[] = LOAN_MENU_ORDER;
+
+export const PRODUCTS: readonly ProductSpec[] = [...PRODUCT_DEFS].sort(
+  (a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key),
+);

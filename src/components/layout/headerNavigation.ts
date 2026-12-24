@@ -1,34 +1,10 @@
-import { LOAN_ROUTES } from "../../constants/loanRoutes";
-import type { LoanKey } from "../../constants/loanSlugs";
+import { LOAN_MENU } from "../../constants/loanRoutes";
 import { DEFAULT_ELIGIBILITY_PATH } from "../../pages/eligibility/routes";
 import { PRODUCTS, productPath } from "../../pages/eligibility/models";
 
 export type NavItem = { label: string; href: string; dropdown?: string; match?: string };
 
 export type MenuItem = { key: string; label: string; to: string };
-
-const LOAN_MENU_ORDER: LoanKey[] = [
-  "personal",
-  "business",
-  "home",
-  "lap",
-  "balanceTransfer",
-  "projectLoan",
-  "vehicleLoan",
-  "educationLoan",
-  "creditCard",
-  "commercialPurchase",
-  "workingCapital",
-  "leaseRentalDiscounting",
-  "odCcLimit",
-  "loanAgainstShare",
-  "filmFunding",
-  "npaLoan",
-  "goldLoan",
-  "fdiLoan",
-];
-
-export const LOAN_MENU = LOAN_MENU_ORDER.map((key) => ({ key, ...LOAN_ROUTES[key] }));
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },

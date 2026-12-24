@@ -280,8 +280,8 @@ const ContactPage = () => {
                       placeholder: "Select A Topic",
                       options: [
                         "Personal Loan", "Business Loan", "Home Loan", "Loan Against Property",
-                        "Balance Transfer", "Vehicle Loan", "Education Loan", "Credit Card",
-                        "Project Loan", "Commercial Purchase", "Working Capital", "Lease Rental Discounting",
+                        "Balance Transfer", "Project Loan", "Vehicle Loan", "Education Loan",
+                        "Credit Card", "Commercial Purchase", "Working Capital", "Lease Rental Discounting",
                         "OD/CC Limit", "Loan Against Share", "Film Funding", "NPA", "Gold Loan", "FDI",
                         "Franchisee", "Other",
                       ],

@@ -7,7 +7,8 @@ import { useNavigate } from "react-router-dom";
 import ApplicationModal from "../../components/modals/ApplicationModal";
 import useSEO from "../../hooks/useSEO";
 import defaultBannerBg from "../../assets/bg.webp";
-import processBg from "../../assets/personal-loan/step-image.webp"
+import processBg from "../../assets/personal-loan/step-image.webp";
+import { LOAN_MENU } from "../../constants/loanRoutes";
 
 export interface DocSection {
   id: string;
