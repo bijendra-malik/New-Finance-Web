@@ -61,8 +61,10 @@ export const useEmailOtp = ({ email, fullName }: { email: string; fullName: stri
   };
 
   /** Checks the typed code against the challenge issued for this address. */
-  const verify = async (onVerified?: () => void) => {
-    const digits = code.replace(/\D/g, "");
+  const verify = async (codeOrOnVerified?: string | (() => void), onVerifiedArg?: () => void) => {
+    const codeOverride = typeof codeOrOnVerified === "string" ? codeOrOnVerified : undefined;
+    const onVerified = typeof codeOrOnVerified === "function" ? codeOrOnVerified : onVerifiedArg;
+    const digits = (codeOverride ?? code).replace(/\D/g, "");
     if (!challenge || challenge.email !== cleanEmail) {
       setError("Request a new OTP for this email address.");
       return;

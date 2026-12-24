@@ -142,7 +142,7 @@ const EligibilityVerificationGate = ({
   }, [mobileVerified, emailOtp.verified, token, mobile, cleanEmail, fullName, dob, onVerified]);
 
   const verifiedBadge = (
-    <span className="inline-flex h-[42px] shrink-0 items-center gap-1.5 text-xs font-bold text-(--brand-teal-deep)">
+    <span className="inline-flex h-10.5 shrink-0 items-center gap-1.5 text-xs font-bold text-(--brand-teal-deep)">
       <CheckCircle2 className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
       Verified
     </span>
@@ -326,7 +326,11 @@ const EligibilityVerificationGate = ({
                     emailOtp.setCode(next);
                     emailOtp.setError("");
                   }}
-                  onComplete={() => void emailOtp.verify()}
+                  onComplete={(next) => {
+                    emailOtp.setCode(next);
+                    emailOtp.setError("");
+                    void emailOtp.verify(next);
+                  }}
                   error={emailOtp.error}
                   disabled={emailOtp.busy === "verify"}
                 />
