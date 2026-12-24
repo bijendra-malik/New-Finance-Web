@@ -74,14 +74,29 @@ export const DetailBanner = ({
         <span aria-hidden="true" className="text-white/35">
           /
         </span>
-        {breadcrumbHref ? (
-          <Link
-            to={breadcrumbHref}
-            className="rounded-full font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            {breadcrumb}
-          </Link>
-        ) : (
+        {breadcrumbHref ? (() => {
+          const separator = [" · ", " / "]
+            .map((sep) => breadcrumb.indexOf(sep))
+            .filter((index) => index !== -1)
+            .sort((a, b) => a - b)[0];
+          const linked = separator === undefined ? breadcrumb : breadcrumb.slice(0, separator);
+          const rest = separator === undefined ? "" : breadcrumb.slice(separator);
+          return (
+            <>
+              <Link
+                to={breadcrumbHref}
+                className="rounded-full font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {linked}
+              </Link>
+              {rest && (
+                <span aria-current="page" className="font-semibold text-white/90">
+                  {rest}
+                </span>
+              )}
+            </>
+          );
+        })() : (
           <span aria-current="page" className="font-semibold text-white/90">
             {breadcrumb}
           </span>
