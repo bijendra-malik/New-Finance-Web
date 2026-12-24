@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/HomeLoan.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/HomeLoan.webp";
 
 const faqs: FaqList = [
   ["Who is eligible to apply?", "Salaried employees and self-employed individuals may apply, subject to the lender's age, income, credit history, property and repayment requirements."],

@@ -11,7 +11,7 @@ import {
   Landmark,
   Search,
 } from "lucide-react";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
 import { TypeCardGrid } from "./TypeCardGrid";
 import { FaqAccordion, IconBadge, InfoCard, infoCardClass } from "./sectionPrimitives";
 import {

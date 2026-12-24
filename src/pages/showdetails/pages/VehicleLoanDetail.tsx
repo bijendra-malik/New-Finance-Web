@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/VehicleLoan.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/VehicleLoan.webp";
 
 const faqs: FaqList = [
   ["What is a vehicle loan?", "It is a financing facility that helps individuals or businesses purchase eligible vehicles by borrowing a portion of the purchase cost and repaying it through EMIs."],

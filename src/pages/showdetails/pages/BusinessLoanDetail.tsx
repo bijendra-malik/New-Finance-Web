@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, documentsSection, faqSection, loanToolCards } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/BusinessLoan.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/BusinessLoan.webp";
 
 const faqs: FaqList = [
   ["What is a business loan?", "It is a financial facility offered by banks and NBFCs to eligible businesses for working capital, operational expenses, machinery purchases, expansion and other business requirements."],

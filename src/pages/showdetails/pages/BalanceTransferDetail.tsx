@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/BalanceTransfer.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/BalanceTransfer.webp";
 
 const faqs: FaqList = [
   ["What is a loan balance transfer?", "It is the process of shifting the outstanding amount of an existing loan from one lender to another, subject to the new lender's approval and terms."],

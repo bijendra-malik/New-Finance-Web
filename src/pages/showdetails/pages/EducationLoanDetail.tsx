@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/EducationLoan.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/EducationLoan.webp";
 
 const faqs: FaqList = [
   ["How can I apply for a loan online?", "You can submit an enquiry through Indexia Finance with your course, institution, country and estimated funding details. The receiving bank or NBFC may request additional documents and verification before processing the application."],

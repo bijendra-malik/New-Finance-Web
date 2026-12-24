@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Lightbulb, X } from "lucide-react";
-import Button from "../../components/ui/Button";
+import Button from "../../../components/ui/Button";
 import type { SectionDefinition } from "./sectionTypes";
 
 export const DetailDialog = ({

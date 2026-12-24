@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/WorkingCapital.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, documentsSection, faqSection, loanToolCards, disclaimerSection } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/WorkingCapital.webp";
 
 const faqs: FaqList = [
   ["What is working capital finance?", "It is a business financing facility used to meet short-term operational requirements such as inventory purchases, supplier payments, salaries and other eligible business expenses."],

@@ -1,9 +1,9 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "./sectionBuilders";
-import { onlineApplicationSteps } from "./applicationSteps";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/FilmFunding.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, EMI_TOOL_CARD, documentsSection, faqSection, disclaimerSection } from "../sections/sectionBuilders";
+import { onlineApplicationSteps } from "../sections/applicationSteps";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/FilmFunding.webp";
 
 const faqs: FaqList = [
   ["What is a film loan?", "It is debt financing used to meet eligible expenses associated with film production or related activities. The borrower must repay the amount according to the agreed financing terms."],

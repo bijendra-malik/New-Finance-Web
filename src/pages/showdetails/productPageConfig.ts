@@ -1,4 +1,4 @@
-import type { DetailSection } from "./sectionTypes";
+import type { DetailSection } from "./sections/sectionTypes";
 
 /** Standard section IDs used across product pages. */
 export const COMMON_SECTION_IDS = {

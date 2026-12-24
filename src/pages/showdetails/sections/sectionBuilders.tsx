@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ApplyActionCards } from "./ApplyActionCards";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS, DETAIL_LAYOUT } from "./productPageConfig";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS, DETAIL_LAYOUT } from "../productPageConfig";
 import { renderBlockList, renderBlocks } from "./sectionBlocks";
 import type { DetailSection, SectionDefinition, TextPairList } from "./sectionTypes";
 

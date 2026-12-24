@@ -1,5 +1,5 @@
 import { SITE_URL } from "../../constants/site";
-import type { TextPair } from "./sectionTypes";
+import type { TextPair } from "./sections/sectionTypes";
 
 export type FaqItem = TextPair;
 export type FaqList = readonly FaqItem[];

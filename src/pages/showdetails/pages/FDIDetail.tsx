@@ -1,8 +1,8 @@
-import ShowDetailLayout from "./ShowDetailLayout";
-import type { FaqList } from "./seoSchema";
-import { buildSections, disclaimerSection, documentsSection, faqSection } from "./sectionBuilders";
-import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "./productPageConfig";
-import bannerBg from "../../assets/product-pages/FDI.webp";
+import ShowDetailLayout from "../ShowDetailLayout";
+import type { FaqList } from "../seoSchema";
+import { buildSections, disclaimerSection, documentsSection, faqSection } from "../sections/sectionBuilders";
+import { COMMON_SECTION_HEADINGS, COMMON_SECTION_IDS } from "../productPageConfig";
+import bannerBg from "../../../assets/product-pages/FDI.webp";
 
 const faqs: FaqList = [
   ["What is the full form of FDI?", "FDI stands for Foreign Direct Investment."],

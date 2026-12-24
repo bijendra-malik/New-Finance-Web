@@ -7,7 +7,7 @@ import { ApplyModalContext } from "../../context/applyModalContext";
 import { DetailBanner } from "../../components/common/DetailBanner";
 import { buildBreadcrumbSchema, buildFaqSchema, type FaqList } from "./seoSchema";
 import { COMMON_PREVIEW_COUNT, DETAIL_LAYOUT, groupDetailSections } from "./productPageConfig";
-import type { DetailSection } from "./sectionTypes";
+import type { DetailSection } from "./sections/sectionTypes";
 
 interface ShowDetailLayoutProps {
   loanName: string;

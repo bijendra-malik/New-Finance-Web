@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { ClipboardCheck, Gauge } from "lucide-react";
-import { ApplyModalContext } from "../../context/applyModalContext";
+import { ApplyModalContext } from "../../../context/applyModalContext";
 import { ActionCardBody, actionCardClass } from "./sectionPrimitives";
 
 export const ApplyActionCards = ({ to }: { to?: string }) => {
