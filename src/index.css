@@ -422,6 +422,7 @@ footer a:focus-visible {
 
 .site-loader-earth {
   flex: 0 0 auto;
+  margin-bottom: clamp(32px, 5vh, 56px);
   animation: site-loader-float 3.2s ease-in-out infinite;
 }
 
@@ -435,7 +436,6 @@ footer a:focus-visible {
   position: relative;
   width: max-content;
   max-width: calc(100vw - 3rem);
-  margin-top: clamp(8px, 2vh, 16px);
   padding-bottom: clamp(22px, 3vh, 30px);
   min-width: 0;
   text-shadow: 0 2px 16px rgba(3, 48, 82, 0.18);
@@ -478,7 +478,7 @@ footer a:focus-visible {
 
 .site-loader-dots {
   gap: clamp(8px, 1.5vw, 12px);
-  margin-top: clamp(24px, 5vh, 40px);
+  margin-top: clamp(44px, 7vh, 68px);
 }
 
 @media (max-height: 600px) {
@@ -486,16 +486,12 @@ footer a:focus-visible {
     width: min(42vw, 22vh, 180px) !important;
   }
 
-  .site-loader-brand {
-    margin-top: 6px;
-  }
-
-  .site-loader-company {
-    margin-top: 8px;
+  .site-loader-earth {
+    margin-bottom: 22px;
   }
 
   .site-loader-dots {
-    margin-top: 18px;
+    margin-top: 28px;
   }
 }
 
