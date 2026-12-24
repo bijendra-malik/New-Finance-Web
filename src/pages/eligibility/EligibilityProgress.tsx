@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 
-const STEPS = ["Verify details", "Loan details", "Your estimate"] as const;
+const STEPS = ["Verify Details", "Loan Details", "Your Estimate"] as const;
 
 const EligibilityProgress = ({ currentStep }: { currentStep: number }) => {
   const safeStep = Math.min(Math.max(currentStep, 0), STEPS.length - 1);
@@ -8,7 +8,7 @@ const EligibilityProgress = ({ currentStep }: { currentStep: number }) => {
   return (
     <nav aria-label="Eligibility check progress" className="w-full">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
           Step {safeStep + 1} of {STEPS.length}
         </p>
         <p className="text-xs font-bold text-(--brand-navy)">{STEPS[safeStep]}</p>
