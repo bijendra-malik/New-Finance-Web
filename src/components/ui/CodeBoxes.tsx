@@ -90,6 +90,7 @@ const CodeBoxes = ({
     event.preventDefault();
     onChange(pasted);
     focusBox(pasted.length);
+    if (pasted.length === digits) onComplete?.(pasted);
   };
 
   return (
