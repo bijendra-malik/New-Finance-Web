@@ -46,6 +46,7 @@ export const checkEligibility = async (
     const response = await eligibilityHttp.post<EligibilityApiResult>(
       `/eligibility/calculator/${slug}`,
       payload,
+      { headers: { Authorization: `Bearer ${token}` } },
     );
     return response.data;
   }

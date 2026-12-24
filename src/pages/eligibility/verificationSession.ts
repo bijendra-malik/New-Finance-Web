@@ -51,6 +51,12 @@ export const saveEligibilityContact = (
       sessionKey ? scopedKey(STORAGE_KEY, sessionKey) : STORAGE_KEY,
       JSON.stringify(value),
     );
+    if (token) {
+      window.sessionStorage.setItem(
+        sessionKey ? scopedKey(TOKEN_STORAGE_KEY, sessionKey) : TOKEN_STORAGE_KEY,
+        JSON.stringify({ token }),
+      );
+    }
   } catch {
     // Private browsing can block storage; the gate still holds the contact in memory.
   }
