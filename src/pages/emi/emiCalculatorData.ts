@@ -1,6 +1,6 @@
 import { LOAN_AMOUNT_RANGES } from "../../constants/masters";
 import { LOAN_MENU_ORDER } from "../../constants/routes";
-import { EMI_ROI, type EmiRoiKey } from "../../constants/productRoi";
+import { PRODUCT_ROI, type EmiRoiKey } from "../../constants/productRoi";
 import { formatINRRounded } from "../../utils/formatters";
 
 export const T = {
@@ -69,7 +69,7 @@ const menuRank = (id: string) =>
 export const loanTypes = [...loanTypeDefs]
   .map((type) => ({
     ...type,
-    rate: type.id === "custom" ? 0 : EMI_ROI[applyProductKeys[type.id]],
+    rate: type.id === "custom" ? 0 : PRODUCT_ROI[applyProductKeys[type.id]],
   }))
   .sort((a, b) => menuRank(a.id) - menuRank(b.id));
 

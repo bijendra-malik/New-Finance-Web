@@ -1,5 +1,5 @@
 import { LOAN_MENU_ORDER } from "../../../constants/routes";
-import { ELIGIBILITY_ROI, type EligibilityRoiKey } from "../../../constants/productRoi";
+import { PRODUCT_ROI, type EligibilityRoiKey } from "../../../constants/productRoi";
 
 export type ModelFamily =
   | "term"
@@ -39,7 +39,7 @@ export const CREDIT_SCORE_FLOOR = 650;
 export const SECURED_LTV = 0.9;
 export const MIN_ASSET_LTV = 0.3;
 export const GOLD_MAX_TENURE_MONTHS = 12;
-export const LRD_ROI = ELIGIBILITY_ROI.leaseRentalDiscounting;
+export const LRD_ROI = PRODUCT_ROI.leaseRentalDiscounting;
 export const LRD_TENURE_YEARS = 10;
 /** Part of the rent that counts as income. */
 export const RENTAL_HAIRCUT = 0.75;
@@ -90,5 +90,5 @@ const PRODUCT_DEFS: readonly ProductDef[] = [
 const MENU_ORDER: readonly string[] = LOAN_MENU_ORDER;
 
 export const PRODUCTS: readonly ProductSpec[] = PRODUCT_DEFS
-  .map((product) => ({ ...product, roi: ELIGIBILITY_ROI[product.key] }))
+  .map((product) => ({ ...product, roi: PRODUCT_ROI[product.key] }))
   .sort((a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key));
