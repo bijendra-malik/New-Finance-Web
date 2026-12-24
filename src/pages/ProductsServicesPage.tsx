@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { LOAN_ROUTES } from "../constants/loanRoutes";
-import type { LoanKey } from "../constants/loanSlugs";
+import { LOAN_MENU_ORDER, LOAN_ROUTES } from "../constants/loanRoutes";
 
 /**
  * Product & Services — a landing page for the full funding range, with the
@@ -63,24 +62,9 @@ const HIGHLIGHTS: Highlight[] = [
   },
 ];
 
-const OTHER_PRODUCTS: LoanKey[] = [
-  "personal",
-  "business",
-  "home",
-  "lap",
-  "balanceTransfer",
-  "projectLoan",
-  "vehicleLoan",
-  "educationLoan",
-  "creditCard",
-  "commercialPurchase",
-  "workingCapital",
-  "leaseRentalDiscounting",
-  "odCcLimit",
-  "loanAgainstShare",
-  "filmFunding",
-  "goldLoan",
-];
+const OTHER_PRODUCTS = LOAN_MENU_ORDER.filter(
+  (key) => key !== "fdiLoan" && key !== "npaLoan",
+);
 
 const ProductsServicesPage = () => {
   useSEO({

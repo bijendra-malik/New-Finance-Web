@@ -16,7 +16,10 @@ import {
   PHONE_MOBILE_HREF,
 } from "../constants/companyContact";
 import { socialLinks } from "../constants/socialLinks";
+import { LOAN_MENU } from "../constants/loanRoutes";
 import useSEO from "../hooks/useSEO";
+
+const TOPIC_OPTIONS = [...LOAN_MENU.map((item) => item.label), "Franchisee", "Other"];
 
 const PHONE_LINES = [
   { label: "Landline", number: PHONE_LANDLINE, href: PHONE_LANDLINE_HREF },
@@ -278,13 +281,7 @@ const ContactPage = () => {
                       type: "select",
                       required: true,
                       placeholder: "Select A Topic",
-                      options: [
-                        "Personal Loan", "Business Loan", "Home Loan", "Loan Against Property",
-                        "Balance Transfer", "Project Loan", "Vehicle Loan", "Education Loan",
-                        "Credit Card", "Commercial Purchase", "Working Capital", "Lease Rental Discounting",
-                        "OD/CC Limit", "Loan Against Share", "Film Funding", "NPA", "Gold Loan", "FDI",
-                        "Franchisee", "Other",
-                      ],
+                      options: TOPIC_OPTIONS,
                     },
                     {
                       name: "message",

@@ -1,4 +1,5 @@
 import { LOAN_AMOUNT_RANGES } from "../../constants/masters";
+import { LOAN_MENU_ORDER } from "../../constants/loanRoutes";
 import type { LoanKey } from "../../constants/loanSlugs";
 import { formatINRRounded } from "../../utils/formatters";
 
@@ -25,7 +26,7 @@ export const T = {
 export const serif = { fontFamily: "'Fraunces', Georgia, serif" };
 
 // ── Loan type config ──────────────────────────────────────────────────────────
-export const loanTypes = [
+const loanTypeDefs = [
   { id: "personal",  label: "Personal",   full: "Personal Loan",        rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.personal.min,            maxAmt: 5_000_000,   minTenure: 1, maxTenure: 7  },
   { id: "business",  label: "Business",   full: "Business Loan",        rate: 14.0, minAmt: LOAN_AMOUNT_RANGES.business.min,            maxAmt: 10_000_000,  minTenure: 1, maxTenure: 5  },
   { id: "home",      label: "Home",       full: "Home Loan",            rate: 8.0,  minAmt: LOAN_AMOUNT_RANGES.home.min,                maxAmt: 100_000_000, minTenure: 5, maxTenure: 30 },
@@ -60,6 +61,12 @@ export const applyProductKeys: Readonly<Record<string, LoanKey>> = {
   gold: "goldLoan",
   shares: "loanAgainstShare",
 };
+
+const menuOrder: readonly string[] = LOAN_MENU_ORDER;
+const menuRank = (id: string) =>
+  id === "custom" ? menuOrder.length : menuOrder.indexOf(applyProductKeys[id]);
+
+export const loanTypes = [...loanTypeDefs].sort((a, b) => menuRank(a.id) - menuRank(b.id));
 
 type BankRates = Record<string, number>;
 
