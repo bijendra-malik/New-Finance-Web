@@ -12,6 +12,7 @@ import type { DetailSection } from "./sectionTypes";
 interface ShowDetailLayoutProps {
   loanName: string;
   breadcrumb: string;
+  breadcrumbHref?: string;
   bannerTitle: string;
   bannerTagline?: string;
   bannerBg: string;
@@ -31,6 +32,7 @@ interface ShowDetailLayoutProps {
 const ShowDetailLayout = ({
   loanName,
   breadcrumb,
+  breadcrumbHref = "/products-services",
   bannerTitle,
   bannerTagline = "Now, Right Bank will come to your doorstep",
   bannerBg,
@@ -101,6 +103,7 @@ const ShowDetailLayout = ({
       <DetailBanner
         loanName={loanName}
         breadcrumb={breadcrumb}
+        breadcrumbHref={breadcrumbHref}
         bannerTitle={bannerTitle}
         bannerTagline={bannerTagline}
         bannerBg={bannerBg}
