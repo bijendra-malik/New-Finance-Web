@@ -1,10 +1,22 @@
-/**
- * Shared layout used by all Required Document pages.
- * Each loan page just passes its own sections + loanName + applySlug.
- */
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  BadgeCheck,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  FileCheck2,
+  FolderOpen,
+  Landmark,
+  Layers,
+  ListChecks,
+  Search,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import ApplicationModal from "../../components/modals/ApplicationModal";
+import { DetailBanner } from "../../components/common/DetailBanner";
+import Button from "../../components/ui/Button";
 import useSEO from "../../hooks/useSEO";
 import defaultBannerBg from "../../assets/bg.webp";
 import processBg from "../../assets/personal-loan/step-image.webp";
@@ -19,53 +31,116 @@ export interface DocSection {
 interface Props {
   loanName: string;
   breadcrumb: string;
-  bannerBg?: string;  // each doc page passes its own image
+  bannerBg?: string;
   sections: DocSection[];
   applySlug: string;
+  currentSlug: string;
+  productOptions: readonly { slug: string; label: string }[];
 }
 
-const steps = [
+const steps: { num: string; title: string; desc: string; icon: LucideIcon }[] = [
   {
     num: "01",
     title: "Fill Application Form",
     desc: "Fill out our quick online form with your basic details and loan requirement.",
-    icon: "📝",
-    color: "#06b6d4",
+    icon: ClipboardCheck,
   },
   {
     num: "02",
     title: "Document Collection",
     desc: "Upload or submit the required documents listed below for your loan type.",
-    icon: "📁",
-    color: "#3b82f6",
+    icon: FolderOpen,
   },
   {
     num: "03",
     title: "Verification",
     desc: "Our team verifies your application and documents within 24 hours.",
-    icon: "🔍",
-    color: "#8b5cf6",
+    icon: Search,
   },
   {
     num: "04",
     title: "Approval",
     desc: "Get instant confirmation once your application clears verification.",
-    icon: "✅",
-    color: "#10b981",
+    icon: BadgeCheck,
   },
   {
     num: "05",
     title: "Loan Disbursement",
     desc: "Approved amount is credited directly to your bank account.",
-    icon: "🏦",
-    color: "#f59e0b",
+    icon: Landmark,
   },
 ];
 
-const DocPageLayout = ({ loanName, breadcrumb, bannerBg, sections, applySlug }: Props) => {
+const PAGE_CONTAINER = "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-10";
+
+const ChecklistCard = ({ section, index }: { section: DocSection; index: number }) => {
+  const dense = section.docs.length > 4;
+
+  return (
+    <article
+      id={`doc-${section.id}`}
+      aria-labelledby={`doc-${section.id}-title`}
+      className="scroll-mt-[calc(var(--header-h)+1.5rem)] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)]"
+    >
+      <header className="flex items-center gap-2.5 border-b border-slate-200/70 bg-slate-50/70 px-3 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
+        <span
+          aria-hidden="true"
+          className="grid size-8 shrink-0 place-items-center rounded-xl bg-(--brand-navy)/8 text-[11px] font-extrabold tracking-wide text-(--brand-navy) sm:size-9 sm:text-xs"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3
+          id={`doc-${section.id}-title`}
+          className="min-w-0 flex-1 text-sm font-bold leading-snug text-slate-900 sm:text-base"
+        >
+          {section.title}
+        </h3>
+        <span className="shrink-0 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 sm:px-2.5 sm:py-1 sm:text-[11px]">
+          {section.docs.length} {section.docs.length === 1 ? "doc" : "docs"}
+        </span>
+      </header>
+
+      <ul className={`grid gap-1 px-2 py-2 sm:px-3 sm:py-3 ${dense ? "xl:grid-cols-2 xl:gap-x-3" : ""}`}>
+        {section.docs.map((doc, docIndex) => (
+          <li
+            key={`${doc.name}-${docIndex}`}
+            className="flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-slate-50/80"
+          >
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-(--brand-teal)/15 text-(--brand-teal-deep)"
+            >
+              <Check size={13} strokeWidth={3} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold leading-relaxed text-slate-800">{doc.name}</p>
+              {doc.note ? (
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{doc.note}</p>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+};
+
+const DocPageLayout = ({
+  loanName,
+  breadcrumb,
+  bannerBg,
+  sections,
+  applySlug,
+  currentSlug,
+  productOptions,
+}: Props) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const navigate = useNavigate();
   const bg = bannerBg ?? defaultBannerBg;
+  const totalDocs = sections.reduce((total, section) => total + section.docs.length, 0);
+  const breadcrumbHref = LOAN_MENU.find(
+    (item) => item.documents === `/requireddocument/${currentSlug}`,
+  )?.detail;
 
   useSEO({
     title: `Required Documents for ${loanName}`,
@@ -73,359 +148,214 @@ const DocPageLayout = ({ loanName, breadcrumb, bannerBg, sections, applySlug }: 
     path: `/requireddocument/${applySlug}`,
   });
 
+  const productSwitcher = (
+    <div className="text-left">
+      <label
+        htmlFor="doc-product-select"
+        className="flex items-center gap-1.5 px-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-sky-100/80"
+      >
+        <Layers size={12} strokeWidth={2.4} aria-hidden="true" className="text-(--brand-teal)" />
+        Change product
+      </label>
+      <div className="group relative mt-1.5">
+        <select
+          id="doc-product-select"
+          value={currentSlug}
+          onChange={(event) => navigate(`/requireddocument/${event.target.value}`)}
+          className="min-h-11 w-full cursor-pointer appearance-none rounded-xl border border-white/20 bg-white/10 py-2.5 pl-3 pr-9 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-200 hover:border-(--brand-teal)/70 hover:bg-white/15 focus:border-(--brand-teal) focus:bg-slate-900/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:pl-3.5 sm:pr-10 sm:text-sm"
+        >
+          {productOptions.map((option) => (
+            <option key={option.slug} value={option.slug} className="bg-slate-900 text-white">
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          size={16}
+          strokeWidth={2.6}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-(--brand-yellow) transition-transform duration-200 group-focus-within:rotate-180 sm:right-3.5"
+        />
+      </div>
+    </div>
+  );
+
   return (
     <>
-      {/* BANNER */}
+      <DetailBanner
+        loanName={loanName}
+        breadcrumb={breadcrumb}
+        breadcrumbHref={breadcrumbHref}
+        bannerTitle="Document Checklist"
+        bannerTagline="Now, Right Bank will come at your doorstep"
+        bannerBg={bg}
+        heroTitle={
+          <>
+            Required Documents For <span className="text-(--brand-yellow)">{loanName}</span>
+          </>
+        }
+        productSwitcher={productSwitcher}
+        onApply={() => setIsModalOpen(true)}
+      />
+
+      {/* CONTENT */}
       <section
-        className="relative w-full min-h-75 md:min-h-90 flex items-center overflow-hidden mt-(--header-h)"
-        style={{
-          backgroundImage: `url(${bg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        aria-labelledby="doc-checklist-heading"
+        className="bg-linear-to-b from-slate-50 via-white to-white py-8 sm:py-10 md:py-14"
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(14,30,60,0.92) 0%, rgba(27,108,168,0.80) 55%, rgba(30,144,255,0.55) 100%)",
-          }}
-        />
-
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 py-12">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-white/50 mb-7">
-            <button
-              onClick={() => navigate("/")}
-              className="hover:text-white transition-colors cursor-pointer"
+        <div className={PAGE_CONTAINER}>
+          <div className="mb-6 max-w-3xl sm:mb-8">
+            <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-navy) sm:text-xs">
+              <ListChecks size={16} strokeWidth={2.2} aria-hidden="true" />
+              Document Checklist
+            </p>
+            <h2
+              id="doc-checklist-heading"
+              className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-(--text-strong) max-[359px]:text-[1.35rem] sm:text-3xl"
             >
-              Home
-            </button>
-            <span>›</span>
-            <span className="text-white/85 font-medium">{breadcrumb}</span>
-          </nav>
+              Required Documents For <span className="text-(--brand-teal-deep)">{loanName}</span>
+            </h2>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs">
+                <FolderOpen size={14} strokeWidth={2.2} className="text-(--brand-teal-deep)" aria-hidden="true" />
+                {sections.length} sections
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs">
+                <FileCheck2 size={14} strokeWidth={2.2} className="text-(--brand-teal-deep)" aria-hidden="true" />
+                {totalDocs} documents
+              </span>
+            </div>
+          </div>
 
-          {/* Split */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            {/* LEFT */}
-            <div className="flex-1 max-w-xl">
-              <h1 className="text-2xl md:text-4xl font-extrabold text-white leading-tight mb-4">
-                Required Documents For{" "}
-                <span style={{ color: "var(--brand-yellow)" }}>{loanName}</span>
-              </h1>
-              <p className="text-lg md:text-xl font-semibold italic" style={{ color: "var(--brand-yellow)" }}>
-                Now, Right Bank will come at your doorstep
-              </p>
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+            <div className="min-w-0 space-y-4 sm:space-y-5">
+              {sections.map((section, sectionIndex) => (
+                <ChecklistCard key={section.id} section={section} index={sectionIndex} />
+              ))}
             </div>
 
-            {/* RIGHT — Apply button only */}
-            <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-              {/* Animated spinning border button */}
-              <div className="apply-now-wrap">
-                <button
-                  onClick={() => setIsModalOpen(true)}
-                  className="banner-btn apply-now-btn"
-                >
-                  <span className="banner-btn-icon">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M13 2L4.5 13.2h5.9L10 22l8.5-11.2h-5.9L13 2z" />
-                    </svg>
+            <aside className="hidden lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:block">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_14px_34px_-28px_rgba(6,43,70,0.45)] overscroll-contain sm:p-5 lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:overflow-y-auto">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--brand-teal)/15 text-(--brand-teal-deep)"
+                  >
+                    <ListChecks size={16} strokeWidth={2.2} />
                   </span>
-                  Apply Now
-                </button>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-slate-900">Checklist overview</p>
+                    <p className="text-xs text-slate-500">
+                      {sections.length} sections · {totalDocs} documents
+                    </p>
+                  </div>
+                </div>
+
+                <nav aria-label="Document sections" className="mt-4 flex flex-col gap-1">
+                  {sections.map((section) => (
+                    <a
+                      key={section.id}
+                      href={`#doc-${section.id}`}
+                      title={section.title}
+                      className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-(--brand-navy)"
+                    >
+                      <span className="min-w-0 flex-1 truncate">{section.title}</span>
+                      <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500">
+                        {section.docs.length}
+                      </span>
+                    </a>
+                  ))}
+                </nav>
+
+                <div className="mt-5 border-t border-slate-200/80 pt-4">
+                  <Button type="button" variant="teal" fullWidth onClick={() => setIsModalOpen(true)}>
+                    <Zap size={16} strokeWidth={2.4} aria-hidden="true" />
+                    Apply Now
+                  </Button>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
-      {/* CONTENT */}
-      <div className="bg-white">
-
-        {/* Document list */}
-        <div className="w-full max-w-4xl mx-auto px-6 md:px-8 py-10">
-
-          {/* Page heading */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-2">
-              <span
-                className="w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg,#27ae90,var(--brand-navy))", boxShadow: "0 0 7px rgba(39,174,144,0.65)" }}
-              />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-navy)">
-                Document Checklist
-              </span>
-              <span
-                className="w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg,var(--brand-navy),#27ae90)", boxShadow: "0 0 7px rgba(6,106,156,0.65)" }}
-              />
-            </div>
-            <div className="inline-block">
-              <h2 className="text-xl md:text-2xl font-bold text-gray-800">
-                Required Documents For{" "}
-                <span style={{ color: "#27ae90" }}>{loanName}</span>
-              </h2>
-              <div
-                className="mt-1.5 h-0.75 w-full rounded-full"
-                style={{ background: "linear-gradient(90deg,#27ae90 0%,var(--brand-navy) 55%,transparent 100%)" }}
-              />
-            </div>
+      {/* HOW IT WORKS */}
+      <section
+        aria-labelledby="how-it-works-heading"
+        className="relative w-full border-t border-slate-200/70 py-10 sm:py-12 md:py-16"
+        style={{
+          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url(${processBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className={PAGE_CONTAINER}>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-100 backdrop-blur-sm sm:text-xs">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-(--brand-teal)" />
+              How It Works
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-(--brand-teal)" />
+            </p>
+            <h2
+              id="how-it-works-heading"
+              className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+            >
+              5 Simple Steps to Your Loan
+            </h2>
+            <span
+              aria-hidden="true"
+              className="mx-auto mt-4 block h-1 w-20 rounded-full shadow-[0_2px_8px_rgba(38,174,144,0.35)]"
+              style={{ background: "linear-gradient(90deg, var(--brand-teal), var(--brand-yellow), var(--brand-navy))" }}
+            />
           </div>
 
-          <div className="space-y-6">
-            {sections.map((section, sIdx) => (
-              <div
-                key={section.id}
-                className="rounded-2xl overflow-hidden"
-                style={{
-                  border: "1px solid rgba(6,106,156,0.12)",
-                  boxShadow: "0 2px 12px rgba(6,106,156,0.06)",
-                }}
-              >
-                {/* Section heading bar */}
-                <div
-                  className="flex items-center gap-3 px-5 py-3"
-                  style={{
-                    background: "linear-gradient(90deg,rgba(6,106,156,0.07) 0%,rgba(39,174,144,0.05) 100%)",
-                    borderBottom: "1px solid rgba(6,106,156,0.10)",
-                  }}
-                >
-                  {/* step number */}
-                  <div
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black text-white shrink-0"
-                    style={{ background: "linear-gradient(135deg,#27ae90,var(--brand-navy))", boxShadow: "0 0 8px rgba(39,174,144,0.4)" }}
-                  >
-                    {sIdx + 1}
-                  </div>
-
-                  <div className="inline-block">
-                    <h3
-                      className="text-[11px] font-extrabold uppercase tracking-[0.18em]"
-                      style={{ color: "var(--brand-navy)" }}
-                    >
-                      {section.title}
-                    </h3>
-                    <div
-                      className="mt-0.5 h-0.5 w-full rounded-full"
-                      style={{ background: "linear-gradient(90deg,#27ae90 0%,var(--brand-navy) 60%,transparent 100%)" }}
-                    />
-                  </div>
-
-                  {/* doc count badge */}
-                  <span
-                    className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full"
-                    style={{ background: "rgba(39,174,144,0.12)", color: "#27ae90", border: "1px solid rgba(39,174,144,0.25)" }}
-                  >
-                    {section.docs.length} doc{section.docs.length > 1 ? "s" : ""}
-                  </span>
-                </div>
-
-                {/* Doc items */}
-                <ul className="divide-y divide-gray-50">
-                  {section.docs.map((doc, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 px-5 py-3 transition-colors duration-150 hover:bg-[#f0faf7] group"
-                    >
-                      {/* tick icon */}
-                      <div
-                        className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-110"
-                        style={{
-                          background: "linear-gradient(135deg,#27ae90,var(--brand-navy))",
-                          boxShadow: "0 2px 6px rgba(39,174,144,0.30)",
-                        }}
-                      >
-                        <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                          <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <span className="font-semibold text-gray-800 text-sm group-hover:text-(--brand-navy) transition-colors duration-150">
-                          {doc.name}
+          <ol className="mt-8 flex flex-col gap-4 sm:mt-9 lg:flex-row lg:items-stretch lg:gap-0">
+            {steps.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <Fragment key={step.num}>
+                  <li className="flex min-w-0 flex-1">
+                    <article className="flex h-full w-full min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_18px_40px_-26px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-(--brand-teal)/40 sm:p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-sky-100/90">
+                          Step {step.num}
                         </span>
-                        {doc.note && (
-                          <span className="block text-xs text-gray-400 mt-0.5 leading-relaxed">
-                            {doc.note}
-                          </span>
-                        )}
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-linear-to-br from-(--brand-teal)/30 via-white/5 to-white/10 text-white">
+                          <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+                        </span>
                       </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+                      <h3 className="mt-4 text-[15px] font-bold leading-snug text-white sm:text-base">{step.title}</h3>
+                      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-sky-100/70 sm:text-sm">{step.desc}</p>
+                      <span
+                        aria-hidden="true"
+                        className="mt-4 block h-1 w-full rounded-full bg-linear-to-r from-(--brand-teal) via-(--brand-teal) to-(--brand-yellow)"
+                      />
+                    </article>
+                  </li>
 
-        {/* How it works */}
-       <div
-            className="w-full border-t border-gray-100 py-8 pb-10"
-            style={{
-              backgroundImage: `
-                linear-gradient(
-                  rgba(15, 23, 42, 0.85),
-                  rgba(15, 23, 42, 0.85)
-                ),
-                url(${processBg})
-              `,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          >
-          <div className="max-w-6xl mx-auto px-6 md:px-12">
-            {/* How it works heading */}
-            <div className="flex flex-col items-center mb-6">
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ background: "linear-gradient(135deg,#27ae90,#22d3ee)", boxShadow: "0 0 7px rgba(34,211,238,0.7)" }}
-                />
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.18em]" style={{ color: "#22d3ee" }}>
-                  How It Works
-                </span>
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ background: "linear-gradient(135deg,#22d3ee,#27ae90)", boxShadow: "0 0 7px rgba(34,211,238,0.7)" }}
-                />
-              </div>
-              <div className="inline-block text-center">
-                <h2 className="text-xl md:text-2xl font-bold text-white">
-                  5 Simple Steps to Your Loan
-                </h2>
-                <div
-                  className="mt-1.5 h-0.75 w-full rounded-full"
-                  style={{ background: "linear-gradient(90deg,transparent 0%,#22d3ee 30%,#27ae90 70%,transparent 100%)" }}
-                />
-              </div>
-            </div>
-
-            {/* flex row on desktop — cards + arrow separators inline */}
-            <div className="flex flex-col lg:flex-row items-stretch gap-0">
-              {steps.map((step, idx) => (
-                <div key={idx} className="flex items-center flex-1 min-w-0">
-
-                  {/* STEP CARD */}
-                  <div className="step-card flex-1 min-w-0">
-                    {/* Step number pill */}
-                    <div className="flex items-center justify-between w-full mb-4">
-                      {/* Left - Step Number */}
-                      <div
-                        className="step-num-pill"
-                        // style={{ background: step.color }}
-                      >
-                        {step.num}
-                      </div>
-
-                      {/* Right - Icon */}
-                      <div
-                        className="step-icon-wrap"
-                        // style={{ background: `${step.color}22` }}
-                      >
-                        <span className="text-2xl">{step.icon}</span>
-                      </div>
-                    </div>
-
-                    <h4 className="step-title">{step.title}</h4>
-                    <p className="step-desc">{step.desc}</p>
-
-                    {/* Bottom accent bar — always visible, no hover */}
-                    <div className="step-accent-bar" style={{ background: step.color }} />
-                  </div>
-
-                  {/* ARROW BETWEEN CARDS */}
                   {idx < steps.length - 1 && (
-                    <div className="step-arrow">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <li
+                      aria-hidden="true"
+                      className="hidden w-8 shrink-0 items-center justify-center lg:flex xl:w-9"
+                    >
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path
                           d="M9 5l7 7-7 7"
-                          stroke="rgba(255,255,255,0.45)"
+                          stroke="rgba(255,255,255,0.5)"
                           strokeWidth="2.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
                       </svg>
-                    </div>
+                    </li>
                   )}
-
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <style>{`
-            .step-card {
-              background: rgba(255,255,255,0.05);
-              backdrop-filter: blur(8px);
-              border: 1px solid rgba(255,255,255,0.10);
-              border-radius: 16px;
-              padding: 15px 14px 20px;
-              overflow: hidden;
-              display: flex;
-              flex-direction: column;
-              gap: 0px;
-              position: relative;
-            }
-            /* Arrow separator */
-            .step-arrow {
-              flex-shrink: 0;
-              display: none;
-              align-items: center;
-              justify-content: center;
-              width: 36px;
-              padding: 0 4px;
-            }
-            @media (min-width: 1024px) {
-              .step-arrow {
-                display: flex;
-              }
-            }
-            .step-num-pill {
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              width: 32px;
-              height: 22px;
-              border-radius: 20px;
-              font-size: 11px;
-              font-weight: 800;
-              color: #fff;
-              letter-spacing: 0.5px;
-            }
-            .step-icon-wrap {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              width: 35px;
-              height: 35px;
-              border-radius: 12px;
-            }
-            .step-title {
-              font-size: 13px;
-              font-weight: 700;
-              color: #ffffff;
-              line-height: 1.35;
-            }
-            .step-desc {
-              font-size: 12px;
-              color: rgba(255,255,255,0.55);
-              line-height: 1.55;
-              flex: 1;
-            }
-            /* Bottom colored accent bar — always visible */
-            .step-accent-bar {
-              position: absolute;
-              bottom: 0;
-              left: 0;
-              right: 0;
-              height: 3px;
-              border-radius: 0 0 16px 16px;
-            }
-          `}</style>
+                </Fragment>
+              );
+            })}
+          </ol>
         </div>
-
-      </div>
+      </section>
 
       <ApplicationModal
         isOpen={isModalOpen}
