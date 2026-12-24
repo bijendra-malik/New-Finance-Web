@@ -9,7 +9,6 @@ import workingBanner from "../../../assets/product-pages/WorkingCapital.webp";
 export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
   "business-loan": {
     loanName: "Business Loan",
-    breadcrumb: "Business Loan · Required Documents",
     bannerBg: businessBanner,
     sections: [
       {
@@ -49,7 +48,6 @@ export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
 
   "working-capital": {
     loanName: "Working Capital",
-    breadcrumb: "Working Capital · Required Documents",
     bannerBg: workingBanner,
     sections: [
       {
@@ -88,7 +86,6 @@ export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
 
   "od-cc-limit": {
     loanName: "OD/CC Limit",
-    breadcrumb: "OD/CC Limit · Required Documents",
     bannerBg: odccBanner,
     sections: [
       {
@@ -125,7 +122,6 @@ export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
 
   "project-loan": {
     loanName: "Project Loan",
-    breadcrumb: "Project Loan · Required Documents",
     bannerBg: projectBanner,
     sections: [
       {
@@ -172,7 +168,6 @@ export const BUSINESS_AND_PROJECT_PAGES: Record<string, DocumentPageContent> = {
 
   "film-funding": {
     loanName: "Film Funding",
-    breadcrumb: "Film Funding · Required Documents",
     bannerBg: filmBanner,
     sections: [
       {
