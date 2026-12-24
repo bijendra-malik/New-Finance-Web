@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, CircleAlert, Landmark, LoaderCircle, UserRound } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import NotFoundPage from "../NotFoundPage";
 import PageBanner from "../../components/common/PageBanner";
@@ -26,7 +27,8 @@ import {
   type FormState,
 } from "./formState";
 import { fieldClass } from "../../utils/formatters";
-import { Card, FieldError, FieldLabel, PlainField } from "./fieldControls";
+import { Card, FieldError, FieldLabel, PlainField, primaryButtonClass } from "./fieldControls";
+import EligibilityProgress from "./EligibilityProgress";
 import EligibilityProductFields from "./productFields";
 import EligibilityResultPanel from "./EligibilityResultPanel";
 import { validateEligibility, type EligibilityInput } from "./eligibilityValidation";
@@ -232,7 +234,7 @@ const EligibilityCalculatorPage = () => {
   const resultView = result ? buildApiResult(result, product) : null;
 
   return (
-    <div className="min-h-screen bg-(--surface-muted)">
+    <div className="bg-(--surface-muted)">
       <PageBanner
         breadcrumb={`Loan Eligibility / ${product.label.replace(/\s*\/\s*/g, " ")}`}
         titleParts={[
@@ -245,7 +247,8 @@ const EligibilityCalculatorPage = () => {
       />
 
       <Container>
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 py-8 md:py-10">
+        <div className="mx-auto flex max-w-3xl flex-col gap-5 py-8 md:py-10">
+          <EligibilityProgress currentStep={!contact ? 0 : result ? 2 : 1} />
 
           {!contact && (
             <EligibilityVerificationGate
@@ -265,9 +268,9 @@ const EligibilityCalculatorPage = () => {
             />
           )}
 
-          {/* ── Form — steps 1 and 2, shown after the OTP check ───────────── */}
+          {/* ── Form — shown after the OTP check ─────────────────────────── */}
           {contact && (
-            <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="order-1 scroll-mt-28">
+            <form id="eligibility-form" onSubmit={handleSubmit} noValidate className="scroll-mt-28">
               <div className="grid gap-5">
 
                 {/* Card 1 — the loan-specific numbers */}
@@ -275,7 +278,7 @@ const EligibilityCalculatorPage = () => {
                   title="Loan Details"
                   note="Tell us the numbers behind the loan you have in mind."
                   badge={product.label}
-                  step={1}
+                  icon={Landmark}
                 >
                   <EligibilityProductFields
                     product={product}
@@ -301,30 +304,41 @@ const EligibilityCalculatorPage = () => {
                         : "Your Details"
                   }
                   note="We use these only to get back to you about this estimate."
-                  step={2}
+                  icon={UserRound}
                   footer={
                     <>
                       {submitError && (
-                        <p
+                        <div
                           role="alert"
-                          className="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-5 text-red-700"
+                          className="mb-3.5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium leading-5 text-red-800"
                         >
-                          {submitError}
-                        </p>
+                          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600" strokeWidth={2} aria-hidden="true" />
+                          <p>{submitError}</p>
+                        </div>
                       )}
                       <button
                         type="submit"
                         disabled={submitting}
                         aria-busy={submitting}
-                        className="w-full cursor-pointer rounded-xl bg-(--brand-navy) px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        className={primaryButtonClass}
                       >
-                        {submitting ? "Checking..." : "Check My Loan Eligibility"}
+                        {submitting ? (
+                          <>
+                            <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" strokeWidth={2.4} aria-hidden="true" />
+                            Checking...
+                          </>
+                        ) : (
+                          <>
+                            Check My Loan Eligibility
+                            <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                          </>
+                        )}
                       </button>
 
-                      <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11.5px] text-slate-500">
+                      <ul className="mt-3.5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-xs font-medium text-slate-600">
                         {["Free & instant", "No documents needed", "Indicative estimate"].map((item) => (
                           <li key={item} className="flex items-center gap-1.5">
-                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-(--brand-teal)" />
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-(--brand-teal-deep)" strokeWidth={2.2} aria-hidden="true" />
                             {item}
                           </li>
                         ))}
@@ -354,7 +368,10 @@ const EligibilityCalculatorPage = () => {
                           value={contact.mobile}
                           className={`${fieldClass(undefined, "bg-slate-50", "text-slate-600")} cursor-not-allowed`}
                         />
-                        <p className="mt-1 text-[11px] font-medium leading-4 text-(--brand-navy)">Verified by OTP</p>
+                        <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold leading-4 text-(--brand-teal-deep)">
+                          <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+                          Verified via OTP
+                        </p>
                       </div>
                       <div>
                         <FieldLabel htmlFor="elig-email" required>Email address</FieldLabel>
@@ -366,11 +383,14 @@ const EligibilityCalculatorPage = () => {
                           value={contact.email}
                           className={`${fieldClass(undefined, "bg-slate-50", "text-slate-600")} cursor-not-allowed`}
                         />
-                        <p className="mt-1 text-[11px] font-medium leading-4 text-(--brand-navy)">Verified by OTP</p>
+                        <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold leading-4 text-(--brand-teal-deep)">
+                          <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+                          Verified via OTP
+                        </p>
                       </div>
                     </div>
 
-                    <div className="grid items-start gap-4 sm:grid-cols-2">
+                    <div className="grid items-start gap-5 sm:grid-cols-2">
                       <div>
                         <FieldLabel htmlFor="elig-dob" required>Date of birth</FieldLabel>
                         <DateOfBirthPicker
@@ -383,7 +403,7 @@ const EligibilityCalculatorPage = () => {
                           variant="page"
                         />
                         {!errors.dob && age >= 0 && (
-                          <p className="mt-1 text-[11px] leading-4 text-slate-400">You are {age} years old.</p>
+                          <p className="mt-1.5 text-xs leading-4 text-slate-500">You are {age} years old.</p>
                         )}
                       </div>
 
@@ -395,36 +415,38 @@ const EligibilityCalculatorPage = () => {
                           inputMode="numeric"
                           maxLength={3}
                           autoComplete="off"
-                          placeholder="Your Latest Credit Score — 300 To 900"
+                          placeholder="300 to 900"
+                          aria-invalid={errors.creditScore ? true : undefined}
                           value={form.creditScore}
                           onChange={(event) => set("creditScore", event.target.value.replace(/\D/g, ""))}
-                          className={`${fieldClass(errors.creditScore)} placeholder:text-[12px]`}
+                          className={fieldClass(errors.creditScore)}
                         />
                         <FieldError>{errors.creditScore}</FieldError>
                         <Link
                           to="/know-your-score"
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
                         >
-                          Don't know your score? Check it here →
+                          Don't know your score? Check it here
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                         </Link>
                       </div>
                     </div>
 
                     {/* Consent */}
-                    <div className="rounded-xl border border-(--border-subtle) bg-(--surface-muted) p-3.5 transition-colors focus-within:border-(--brand-teal-44)">
+                    <div className={`rounded-xl border p-4 transition-colors focus-within:border-(--brand-teal-44) ${errors.authorized ? "border-red-300 bg-red-50/40" : "border-(--border-subtle) bg-(--surface-muted)"}`}>
                       <label className="flex cursor-pointer items-start gap-3">
                         <input
                           type="checkbox"
                           checked={form.authorized}
                           onChange={(event) => set("authorized", event.target.checked)}
                           aria-required="true"
-                          className="mt-0.5 h-4 w-4 shrink-0"
-                          style={{ accentColor: "var(--brand-navy)" }}
+                          aria-invalid={errors.authorized ? true : undefined}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-(--brand-navy)"
                         />
-                        <span className="text-[12px] leading-5 text-slate-500">
+                        <span className="text-xs leading-5 text-slate-600">
                           I authorise the website and its partner providers to call or SMS me about this application, and agree to
                           the{" "}
-                          <Link to="/terms-of-use" className="font-semibold text-(--brand-navy) underline">
+                          <Link to="/terms-of-use" className="font-semibold text-(--brand-navy) underline underline-offset-2">
                             Terms of Use
                           </Link>
                           .<span aria-hidden="true" className="ml-0.5 text-red-500">*</span>

@@ -30,24 +30,24 @@ const CoApplicantFields = ({
   errors,
 }: Props) => {
   return (
-  <fieldset className="rounded-xl border border-(--border-subtle) bg-white p-3.5 shadow-(--shadow-xs) sm:p-4">
+  <fieldset className="rounded-2xl border border-(--border-subtle) bg-white p-4 sm:p-5">
     <legend className="sr-only">{title} details</legend>
 
-    <div className="mb-3.5 flex items-start gap-2.5">
+    <div className="mb-4 flex items-start gap-3">
       <span
         aria-hidden="true"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-(--surface-tint) text-(--brand-teal-deep) ring-1 ring-(--brand-teal-26)"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--surface-tint) text-(--brand-teal-deep) ring-1 ring-inset ring-(--brand-teal-26)"
       >
-        <UserPlus className="h-3.5 w-3.5" strokeWidth={2} />
+        <UserPlus className="h-4 w-4" strokeWidth={1.9} />
       </span>
       <div className="min-w-0">
-        <p className="text-[12.5px] font-bold leading-5 text-(--text-strong)">
+        <p className="text-[13px] font-bold leading-5 text-(--text-strong)">
           {title}
           <span className="ml-1 text-red-600" aria-hidden="true">
             *
           </span>
         </p>
-        <p className="text-[11.5px] leading-4 text-slate-500">
+        <p className="mt-0.5 text-xs leading-4 text-slate-500">
           Required — add the {title.toLowerCase()}'s income and existing EMIs.
         </p>
       </div>

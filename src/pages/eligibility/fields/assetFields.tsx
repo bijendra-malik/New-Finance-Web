@@ -1,6 +1,6 @@
 import type { FormState } from "../formState";
 import { type ProductSpec } from "../models";
-import { AmountField, FieldLabel, FieldError } from "../fieldControls";
+import { AmountField, FieldLabel, FieldError, OptionPills } from "../fieldControls";
 import { CARATS, OCCUPATIONS, incomeCopyFor, incomeIsAnnual } from "../formState";
 import { fieldClass } from "../../../utils/formatters";
 import OccupationFilter from "./OccupationFilter";
@@ -17,26 +17,12 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
   <>
     {product.family === "gold" && (
       <div className="space-y-5">
-        <div>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-(--brand-navy)">Gold purity</p>
-          <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-100 p-1">
-            {CARATS.map((carat) => {
-              const active = carat === form.goldCarat;
-              return (
-                <button
-                  key={carat}
-                  type="button"
-                  onClick={() => set("goldCarat", carat)}
-                  aria-pressed={active}
-                  className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${active ? "bg-white text-(--brand-navy) shadow-sm" : "text-slate-500 hover:text-slate-700"
-                    }`}
-                >
-                  {carat}K
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <OptionPills
+          label="Gold purity"
+          value={form.goldCarat}
+          options={CARATS.map((carat) => ({ value: carat, label: `${carat}K` }))}
+          onChange={(next) => set("goldCarat", next)}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <FieldLabel htmlFor="elig-gold-weight" required>Gold weight (grams)</FieldLabel>
