@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown, Clock, FileText, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import { THEME } from "../../constants/theme";
-import { LOAN_MENU } from "../../constants/loanRoutes";
+import { LOAN_MENU } from "../../constants/routes";
 import { DEFAULT_ELIGIBILITY_PATH, eligibilityPathForLoanKey } from "../../pages/eligibility/routes";
 import eligibilityImage from "../../assets/LoanEligibility.webp";
 

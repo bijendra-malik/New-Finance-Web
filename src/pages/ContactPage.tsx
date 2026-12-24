@@ -16,7 +16,7 @@ import {
   PHONE_MOBILE_HREF,
 } from "../constants/companyContact";
 import { socialLinks } from "../constants/socialLinks";
-import { LOAN_MENU } from "../constants/loanRoutes";
+import { LOAN_MENU } from "../constants/routes";
 import useSEO from "../hooks/useSEO";
 
 const TOPIC_OPTIONS = [...LOAN_MENU.map((item) => item.label), "Franchisee", "Other"];

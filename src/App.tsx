@@ -7,6 +7,8 @@ import { useAuth } from "./context/authContext";
 import ApplicantPrefillProvider from "./context/ApplicantPrefillProvider";
 import Home from "./pages/Home";
 import NotFoundPage from "./pages/NotFoundPage";
+import { LOAN_MENU_ORDER, LOAN_ROUTES, ROUTES } from "./constants/routes";
+import type { LoanKey } from "./constants/loanSlugs";
 
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const AdvertiseWithUsPage = lazy(() => import("./pages/AdvertiseWithUsPage"));
@@ -79,7 +81,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isLoggedIn } = useAuth();
 
   if (!isLoggedIn) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={ROUTES.home} replace />;
   }
 
   return <>{children}</>;
@@ -90,7 +92,7 @@ function FranchisePortalRedirect() {
   const section = searchParams.get("section");
   return (
     <Navigate
-      to={section ? `/franchisor-dashboard?section=${encodeURIComponent(section)}` : "/franchisor-dashboard"}
+      to={section ? `${ROUTES.franchisorDashboard}?section=${encodeURIComponent(section)}` : ROUTES.franchisorDashboard}
       replace
     />
   );
@@ -109,47 +111,57 @@ function RouteFallback() {
 }
 
 // ── Route table ───────────────────────────────────────────────────────────────
-const dashboardRoutes: [string, React.ReactNode][] = [
-  ["/dashboard/personalloan", <PersonalLoanDashboard />],
-  ["/dashboard/businessloan", <BusinessLoanDashboard />],
-  ["/dashboard/homeloan", <HomeLoanDashboard />],
-  ["/dashboard/loanagainstproperty", <LoanAgainstPropertyDashboard />],
-  ["/dashboard/balancetransfer", <BalanceTransferDashboard />],
-  ["/dashboard/projectloan", <ProjectLoanDashboard />],
-  ["/dashboard/vehicleloan", <VehicleLoanDashboard />],
-  ["/dashboard/educationloan", <EducationLoanDashboard />],
-  ["/dashboard/creditcard", <CreditCardDashboard />],
-  ["/dashboard/workingcapital", <WorkingCapitalDashboard />],
-  ["/dashboard/commercialpurchase", <CommercialPurchaseDashboard />],
-  ["/dashboard/leaserental", <LeaseRentalDiscountingDashboard />],
-  ["/dashboard/odcclimit", <ODCCLimitDashboard />],
-  ["/dashboard/loanagainstshare", <LoanAgainstShareDashboard />],
-  ["/dashboard/filmfunding", <FilmLoanDashboard />],
-  ["/dashboard/npa", <NPADashboard />],
-  ["/dashboard/goldloan", <GoldLoanDashboard />],
-  ["/dashboard/fdi", <FDIDashboard />],
-];
+const dashboardPages: Record<LoanKey, React.ReactNode> = {
+  personal: <PersonalLoanDashboard />,
+  business: <BusinessLoanDashboard />,
+  home: <HomeLoanDashboard />,
+  lap: <LoanAgainstPropertyDashboard />,
+  balanceTransfer: <BalanceTransferDashboard />,
+  projectLoan: <ProjectLoanDashboard />,
+  vehicleLoan: <VehicleLoanDashboard />,
+  educationLoan: <EducationLoanDashboard />,
+  creditCard: <CreditCardDashboard />,
+  workingCapital: <WorkingCapitalDashboard />,
+  commercialPurchase: <CommercialPurchaseDashboard />,
+  leaseRentalDiscounting: <LeaseRentalDiscountingDashboard />,
+  odCcLimit: <ODCCLimitDashboard />,
+  loanAgainstShare: <LoanAgainstShareDashboard />,
+  filmFunding: <FilmLoanDashboard />,
+  npaLoan: <NPADashboard />,
+  goldLoan: <GoldLoanDashboard />,
+  fdiLoan: <FDIDashboard />,
+};
 
-const detailRoutes: [string, React.ReactNode][] = [
-  ["/personal-loan", <PersonalLoanDetail />],
-  ["/business-loan", <BusinessLoanDetail />],
-  ["/home-loan", <HomeLoanDetail />],
-  ["/loan-against-property", <LoanAgainstPropertyDetail />],
-  ["/balance-transfer", <BalanceTransferDetail />],
-  ["/vehicle-loan", <VehicleLoanDetail />],
-  ["/credit-card", <CreditCardDetail />],
-  ["/education-loan", <EducationLoanDetail />],
-  ["/project-loan", <ProjectLoanDetail />],
-  ["/commercial-purchase", <CommercialPurchaseDetail />],
-  ["/working-capital", <WorkingCapitalDetail />],
-  ["/film-loan", <FilmLoanDetail />],
-  ["/lease-rental", <LeaseRentalDetail />],
-  ["/non-performing-assets", <NpaLoanDetail />],
-  ["/gold-loan", <GoldLoanDetail />],
-  ["/od-cc-limit", <ODCCLimitDetail />],
-  ["/loan-against-shares", <LoanAgainstShareDetail />],
-  ["/fdi", <FDIDetail />],
-];
+const detailPages: Record<LoanKey, React.ReactNode> = {
+  personal: <PersonalLoanDetail />,
+  business: <BusinessLoanDetail />,
+  home: <HomeLoanDetail />,
+  lap: <LoanAgainstPropertyDetail />,
+  balanceTransfer: <BalanceTransferDetail />,
+  projectLoan: <ProjectLoanDetail />,
+  vehicleLoan: <VehicleLoanDetail />,
+  educationLoan: <EducationLoanDetail />,
+  creditCard: <CreditCardDetail />,
+  commercialPurchase: <CommercialPurchaseDetail />,
+  workingCapital: <WorkingCapitalDetail />,
+  leaseRentalDiscounting: <LeaseRentalDetail />,
+  odCcLimit: <ODCCLimitDetail />,
+  loanAgainstShare: <LoanAgainstShareDetail />,
+  filmFunding: <FilmLoanDetail />,
+  npaLoan: <NpaLoanDetail />,
+  goldLoan: <GoldLoanDetail />,
+  fdiLoan: <FDIDetail />,
+};
+
+const dashboardRoutes: [string, React.ReactNode][] = LOAN_MENU_ORDER.map((key) => [
+  LOAN_ROUTES[key].dashboard,
+  dashboardPages[key],
+]);
+
+const detailRoutes: [string, React.ReactNode][] = LOAN_MENU_ORDER.map((key) => [
+  LOAN_ROUTES[key].detail,
+  detailPages[key],
+]);
 
 function App() {
   return (
@@ -160,43 +172,43 @@ function App() {
         <WebsiteLayout>
           <Suspense fallback={<RouteFallback />}>
               <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path={ROUTES.home} element={<Home />} />
 
-              <Route path="/login" element={<Navigate to="/" replace />} />
+              <Route path={ROUTES.login} element={<Navigate to={ROUTES.home} replace />} />
 
-              <Route path="/requireddocument/:slug" element={<RequiredDocumentDetailPage />} />
+              <Route path={`${ROUTES.requiredDocuments}/:slug`} element={<RequiredDocumentDetailPage />} />
 
               {detailRoutes.map(([path, element]) => (
                 <Route key={path} path={path} element={element} />
               ))}
 
-              <Route path="/franchise" element={<BeAFranchisorPage />} />
-              <Route path="/be-a-franchisor" element={<Navigate to="/franchise" replace />} />
-              <Route path="/franchise-login" element={<FranchiseLoginPage />} />
-              <Route path="/franchisor-dashboard" element={<FranchisorDashboardPage />} />
-              <Route path="/franchisor-dashboard/apply/:productKey" element={<FranchiseFilingDashboard />} />
-              <Route path="/franchise/loan-forms" element={<FranchisePortalRedirect />} />
-              <Route path="/applications" element={<ProtectedRoute><MyApplicationsPage /></ProtectedRoute>} />
-              <Route path="/application-status" element={<ApplicationStatusPage />} />
-              <Route path="/franchise-application-status" element={<Navigate to="/application-status#franchise-application-status" replace />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/advertise-with-us" element={<AdvertiseWithUsPage />} />
-              <Route path="/products-services" element={<ProductsServicesPage />} />
-              <Route path="/terms-of-use" element={<TermsOfUsePage />} />
-              <Route path="/terms-conditions" element={<TermsConditionsPage />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="/global-research" element={<GlobalResearchPage />} />
-              <Route path="/emi-calculator" element={<EMICalculatorPage />} />
-              <Route path="/eligibility-calculator" element={<Navigate to="/eligibility-calculator/personal-loan" replace />} />
-              <Route path="/eligibility-calculator/:productSlug" element={<EligibilityCalculatorPage />} />
-              <Route path="/eligibility/calculator" element={<Navigate to="/eligibility/calculator/personal-loan" replace />} />
-              <Route path="/eligibility/calculator/:productSlug" element={<EligibilityCalculatorPage />} />
-              <Route path="/credit-score" element={<CreditScorePage />} />
-              <Route path="/know-your-score" element={<KnowYourScorePage />} />
-              <Route path="/how-to-improve-credit-score" element={<ImproveCreditScorePage />} />
-              <Route path="/faqs" element={<FAQPage />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/careers/apply" element={<CareersApplyPage />} />
+              <Route path={ROUTES.franchise} element={<BeAFranchisorPage />} />
+              <Route path={ROUTES.beAFranchisor} element={<Navigate to={ROUTES.franchise} replace />} />
+              <Route path={ROUTES.franchiseLogin} element={<FranchiseLoginPage />} />
+              <Route path={ROUTES.franchisorDashboard} element={<FranchisorDashboardPage />} />
+              <Route path={ROUTES.franchiseFiling} element={<FranchiseFilingDashboard />} />
+              <Route path={ROUTES.franchiseLoanForms} element={<FranchisePortalRedirect />} />
+              <Route path={ROUTES.applications} element={<ProtectedRoute><MyApplicationsPage /></ProtectedRoute>} />
+              <Route path={ROUTES.applicationStatus} element={<ApplicationStatusPage />} />
+              <Route path={ROUTES.franchiseApplicationStatus} element={<Navigate to={`${ROUTES.applicationStatus}#franchise-application-status`} replace />} />
+              <Route path={ROUTES.contact} element={<ContactPage />} />
+              <Route path={ROUTES.advertiseWithUs} element={<AdvertiseWithUsPage />} />
+              <Route path={ROUTES.productsServices} element={<ProductsServicesPage />} />
+              <Route path={ROUTES.termsOfUse} element={<TermsOfUsePage />} />
+              <Route path={ROUTES.termsConditions} element={<TermsConditionsPage />} />
+              <Route path={ROUTES.privacyPolicy} element={<PrivacyPolicyPage />} />
+              <Route path={ROUTES.globalResearch} element={<GlobalResearchPage />} />
+              <Route path={ROUTES.emiCalculator} element={<EMICalculatorPage />} />
+              <Route path={ROUTES.eligibilityCalculator} element={<Navigate to={`${ROUTES.eligibilityCalculator}/personal-loan`} replace />} />
+              <Route path={`${ROUTES.eligibilityCalculator}/:productSlug`} element={<EligibilityCalculatorPage />} />
+              <Route path={ROUTES.eligibilityCalculatorLegacy} element={<Navigate to={`${ROUTES.eligibilityCalculatorLegacy}/personal-loan`} replace />} />
+              <Route path={`${ROUTES.eligibilityCalculatorLegacy}/:productSlug`} element={<EligibilityCalculatorPage />} />
+              <Route path={ROUTES.creditScore} element={<CreditScorePage />} />
+              <Route path={ROUTES.knowYourScore} element={<KnowYourScorePage />} />
+              <Route path={ROUTES.improveCreditScore} element={<ImproveCreditScorePage />} />
+              <Route path={ROUTES.faqs} element={<FAQPage />} />
+              <Route path={ROUTES.careers} element={<CareersPage />} />
+              <Route path={ROUTES.careersApply} element={<CareersApplyPage />} />
 
               {dashboardRoutes.map(([path, element]) => (
                 <Route
@@ -206,7 +218,7 @@ function App() {
                 />
               ))}
 
-                <Route path="*" element={<NotFoundPage />} />
+                <Route path={ROUTES.notFound} element={<NotFoundPage />} />
               </Routes>
           </Suspense>
         </WebsiteLayout>

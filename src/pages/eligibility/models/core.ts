@@ -1,3 +1,4 @@
+import { ROUTES } from "../../../constants/routes";
 import { MIN_ASSET_LTV, PRODUCTS, type ProductSpec } from "./config";
 
 // ── Product lookup and routes ─────────────────────────────────────────────────
@@ -12,7 +13,7 @@ export const productBySlug = (slug: string | undefined): ProductSpec | null =>
   slug ? (PRODUCTS.find((product) => productSlug(product) === slug) ?? null) : null;
 
 export const productPath = (key: string): string =>
-  `/eligibility-calculator/${productSlug(productByKey(key))}`;
+  `${ROUTES.eligibilityCalculator}/${productSlug(productByKey(key))}`;
 
 // ── Result types, as the result panel reads them ──────────────────────────────
 

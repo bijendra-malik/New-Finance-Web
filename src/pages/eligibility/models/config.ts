@@ -1,4 +1,5 @@
-import { LOAN_MENU_ORDER } from "../../../constants/loanRoutes";
+import { LOAN_MENU_ORDER } from "../../../constants/routes";
+import { ELIGIBILITY_ROI, type EligibilityRoiKey } from "../../../constants/productRoi";
 
 export type ModelFamily =
   | "term"
@@ -38,7 +39,7 @@ export const CREDIT_SCORE_FLOOR = 650;
 export const SECURED_LTV = 0.9;
 export const MIN_ASSET_LTV = 0.3;
 export const GOLD_MAX_TENURE_MONTHS = 12;
-export const LRD_ROI = 10.5;
+export const LRD_ROI = ELIGIBILITY_ROI.leaseRentalDiscounting;
 export const LRD_TENURE_YEARS = 10;
 /** Part of the rent that counts as income. */
 export const RENTAL_HAIRCUT = 0.75;
@@ -48,11 +49,13 @@ export const PROJECT_MIN_CONTRIBUTION = 0.2;
 
 // ── Products: advertised rate, maximum tenure and asset LTVs ──────────────────
 
-const PRODUCT_DEFS: readonly ProductSpec[] = [
-  { key: "personal", label: "Personal Loan", family: "term", roi: 12, maxTenureMonths: 60 },
-  { key: "business", label: "Business Loan", family: "term", roi: 14, maxTenureMonths: 60 },
+type ProductDef = Omit<ProductSpec, "roi"> & { key: EligibilityRoiKey };
+
+const PRODUCT_DEFS: readonly ProductDef[] = [
+  { key: "personal", label: "Personal Loan", family: "term", maxTenureMonths: 60 },
+  { key: "business", label: "Business Loan", family: "term", maxTenureMonths: 60 },
   {
-    key: "home", label: "Home Loan", family: "term", roi: 8, maxTenureMonths: 360,
+    key: "home", label: "Home Loan", family: "term", maxTenureMonths: 360,
     asset: {
       field: "propertyValue",
       label: "Property Current Market Value",
@@ -60,7 +63,7 @@ const PRODUCT_DEFS: readonly ProductSpec[] = [
     },
   },
   {
-    key: "lap", label: "Loan Against Property", family: "term", roi: 10.5, maxTenureMonths: 120,
+    key: "lap", label: "Loan Against Property", family: "term", maxTenureMonths: 120,
     asset: {
       field: "propertyValue",
       label: "Property Current Market Value",
@@ -71,21 +74,21 @@ const PRODUCT_DEFS: readonly ProductSpec[] = [
     },
   },
   {
-    key: "vehicleLoan", label: "Vehicle Loan", family: "term", roi: 8.5, maxTenureMonths: 60,
+    key: "vehicleLoan", label: "Vehicle Loan", family: "term", maxTenureMonths: 60,
     asset: { field: "vehiclePrice", label: "On-Road Vehicle Price", ltv: SECURED_LTV },
   },
-  { key: "educationLoan", label: "Education Loan", family: "education", roi: 6, maxTenureMonths: 120 },
-  { key: "projectLoan", label: "Project Loan", family: "project", roi: 10.5, maxTenureMonths: 60 },
-  { key: "commercialPurchase", label: "Commercial Purchase", family: "commercial", roi: 12, maxTenureMonths: 120 },
-  { key: "workingCapital", label: "Working Capital", family: "turnover", roi: 12.5, maxTenureMonths: 12 },
-  { key: "leaseRentalDiscounting", label: "Lease Rental Discounting", family: "lrd", roi: LRD_ROI, maxTenureMonths: LRD_TENURE_YEARS * 12 },
-  { key: "odCcLimit", label: "OD / CC Limit", family: "wc", roi: 10, maxTenureMonths: 12 },
-  { key: "goldLoan", label: "Gold Loan", family: "gold", roi: 9, maxTenureMonths: GOLD_MAX_TENURE_MONTHS },
-  { key: "loanAgainstShare", label: "Loan Against Shares", family: "share", roi: 11, maxTenureMonths: 120 },
+  { key: "educationLoan", label: "Education Loan", family: "education", maxTenureMonths: 120 },
+  { key: "projectLoan", label: "Project Loan", family: "project", maxTenureMonths: 60 },
+  { key: "commercialPurchase", label: "Commercial Purchase", family: "commercial", maxTenureMonths: 120 },
+  { key: "workingCapital", label: "Working Capital", family: "turnover", maxTenureMonths: 12 },
+  { key: "leaseRentalDiscounting", label: "Lease Rental Discounting", family: "lrd", maxTenureMonths: LRD_TENURE_YEARS * 12 },
+  { key: "odCcLimit", label: "OD / CC Limit", family: "wc", maxTenureMonths: 12 },
+  { key: "goldLoan", label: "Gold Loan", family: "gold", maxTenureMonths: GOLD_MAX_TENURE_MONTHS },
+  { key: "loanAgainstShare", label: "Loan Against Shares", family: "share", maxTenureMonths: 120 },
 ];
 
 const MENU_ORDER: readonly string[] = LOAN_MENU_ORDER;
 
-export const PRODUCTS: readonly ProductSpec[] = [...PRODUCT_DEFS].sort(
-  (a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key),
-);
+export const PRODUCTS: readonly ProductSpec[] = PRODUCT_DEFS
+  .map((product) => ({ ...product, roi: ELIGIBILITY_ROI[product.key] }))
+  .sort((a, b) => MENU_ORDER.indexOf(a.key) - MENU_ORDER.indexOf(b.key));

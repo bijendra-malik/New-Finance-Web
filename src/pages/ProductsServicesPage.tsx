@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { LOAN_MENU_ORDER, LOAN_ROUTES } from "../constants/loanRoutes";
+import { LOAN_MENU_ORDER, LOAN_ROUTES } from "../constants/routes";
 
 /**
  * Product & Services — a landing page for the full funding range, with the

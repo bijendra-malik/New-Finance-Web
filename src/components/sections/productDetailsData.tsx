@@ -1,5 +1,5 @@
 import { PRODUCTS as ELIGIBILITY_PRODUCTS } from "../../pages/eligibility/models/config";
-import { LOAN_MENU_ORDER } from "../../constants/loanRoutes";
+import { LOAN_MENU_ORDER } from "../../constants/routes";
 import { ArrowLeftRight, BadgeCheck, Banknote, Building2, CalendarRange, Car, Clock, FileText, Gift, Globe, Landmark, Layers, Lock, Percent, PiggyBank, Receipt, RefreshCw, Scale, ShieldCheck, SlidersHorizontal, TrendingUp, Users, Wallet, Zap } from "lucide-react";
 export interface Feature {
   icon: React.ReactNode;
@@ -254,6 +254,7 @@ products.sort((a, b) => menuOrder.indexOf(a.id) - menuOrder.indexOf(b.id));
 
 export const VISIBLE_COUNT = 5;
 
+// Display label for cards that do not use the eligibility ROI below.
 const STATIC_PRODUCT_META: Record<string, string> = {
   personal: "Start With 10.5% P.A.",
   business: "Start With 11.5% P.A.",

@@ -1,6 +1,6 @@
 import { LOAN_AMOUNT_RANGES } from "../../constants/masters";
-import { LOAN_MENU_ORDER } from "../../constants/loanRoutes";
-import type { LoanKey } from "../../constants/loanSlugs";
+import { LOAN_MENU_ORDER } from "../../constants/routes";
+import { EMI_ROI, type EmiRoiKey } from "../../constants/productRoi";
 import { formatINRRounded } from "../../utils/formatters";
 
 export const T = {
@@ -27,25 +27,25 @@ export const serif = { fontFamily: "'Fraunces', Georgia, serif" };
 
 // ── Loan type config ──────────────────────────────────────────────────────────
 const loanTypeDefs = [
-  { id: "personal",  label: "Personal",   full: "Personal Loan",        rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.personal.min,            maxAmt: 5_000_000,   minTenure: 1, maxTenure: 7  },
-  { id: "business",  label: "Business",   full: "Business Loan",        rate: 14.0, minAmt: LOAN_AMOUNT_RANGES.business.min,            maxAmt: 10_000_000,  minTenure: 1, maxTenure: 5  },
-  { id: "home",      label: "Home",       full: "Home Loan",            rate: 8.0,  minAmt: LOAN_AMOUNT_RANGES.home.min,                maxAmt: 100_000_000, minTenure: 5, maxTenure: 30 },
-  { id: "lap",       label: "Property",   full: "Loan Against Property",rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.loanAgainstProperty.min, maxAmt: 100_000_000, minTenure: 5, maxTenure: 20 },
-  { id: "balance",   label: "Transfer",   full: "Balance Transfer",     rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.balanceTransfer.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 30 },
-  { id: "project",   label: "Project",    full: "Project Loan",         rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.project.min,             maxAmt: 500_000_000, minTenure: 1, maxTenure: 7  },
-  { id: "vehicle",   label: "Vehicle",    full: "Vehicle Loan",         rate: 8.5,  minAmt: LOAN_AMOUNT_RANGES.vehicle.min,             maxAmt: 20_000_000,  minTenure: 1, maxTenure: 7  },
-  { id: "education", label: "Education",  full: "Education Loan",       rate: 6.0,  minAmt: LOAN_AMOUNT_RANGES.education.min,           maxAmt: 30_000_000,  minTenure: 1, maxTenure: 15 },
-  { id: "credit",    label: "Credit Card",full: "Credit Card",          rate: 18.0, minAmt: 10000,   maxAmt: 500000,   minTenure: 1, maxTenure: 3  },
-  { id: "commercial",label: "Commercial", full: "Commercial Purchase",  rate: 12.0, minAmt: LOAN_AMOUNT_RANGES.commercialPurchase.min,    maxAmt: 100_000_000, minTenure: 1, maxTenure: 10 },
-  { id: "working",   label: "Working Cap",full: "Working Capital",      rate: 12.5, minAmt: LOAN_AMOUNT_RANGES.workingCapital.min,       maxAmt: 50_000_000,  minTenure: 1, maxTenure: 5  },
-  { id: "lrd",       label: "Lease Rent", full: "Lease Rental Discounting", rate: 10.5, minAmt: LOAN_AMOUNT_RANGES.leaseRental.min,        maxAmt: 250_000_000, minTenure: 1, maxTenure: 10 },
-  { id: "shares",    label: "Shares",     full: "Loan Against Shares",  rate: 11.0, minAmt: LOAN_AMOUNT_RANGES.loanAgainstShare.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 10 },
-  { id: "gold",      label: "Gold",       full: "Gold Loan",            rate: 9.0,  minAmt: LOAN_AMOUNT_RANGES.gold.min,                maxAmt: 5_000_000,   minTenure: 1, maxTenure: 3  },
-  { id: "custom",    label: "Custom",     full: "Custom",               rate: 0,    minAmt: 0,       maxAmt: 100_000_000, minTenure: 1, maxTenure: 30 },
+  { id: "personal",  label: "Personal",   full: "Personal Loan",        minAmt: LOAN_AMOUNT_RANGES.personal.min,            maxAmt: 5_000_000,   minTenure: 1, maxTenure: 7  },
+  { id: "business",  label: "Business",   full: "Business Loan",        minAmt: LOAN_AMOUNT_RANGES.business.min,            maxAmt: 10_000_000,  minTenure: 1, maxTenure: 5  },
+  { id: "home",      label: "Home",       full: "Home Loan",            minAmt: LOAN_AMOUNT_RANGES.home.min,                maxAmt: 100_000_000, minTenure: 5, maxTenure: 30 },
+  { id: "lap",       label: "Property",   full: "Loan Against Property",minAmt: LOAN_AMOUNT_RANGES.loanAgainstProperty.min, maxAmt: 100_000_000, minTenure: 5, maxTenure: 20 },
+  { id: "balance",   label: "Transfer",   full: "Balance Transfer",     minAmt: LOAN_AMOUNT_RANGES.balanceTransfer.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 30 },
+  { id: "project",   label: "Project",    full: "Project Loan",         minAmt: LOAN_AMOUNT_RANGES.project.min,             maxAmt: 500_000_000, minTenure: 1, maxTenure: 7  },
+  { id: "vehicle",   label: "Vehicle",    full: "Vehicle Loan",         minAmt: LOAN_AMOUNT_RANGES.vehicle.min,             maxAmt: 20_000_000,  minTenure: 1, maxTenure: 7  },
+  { id: "education", label: "Education",  full: "Education Loan",       minAmt: LOAN_AMOUNT_RANGES.education.min,           maxAmt: 30_000_000,  minTenure: 1, maxTenure: 15 },
+  { id: "credit",    label: "Credit Card",full: "Credit Card",          minAmt: 10000,   maxAmt: 500000,   minTenure: 1, maxTenure: 3  },
+  { id: "commercial",label: "Commercial", full: "Commercial Purchase",  minAmt: LOAN_AMOUNT_RANGES.commercialPurchase.min,    maxAmt: 100_000_000, minTenure: 1, maxTenure: 10 },
+  { id: "working",   label: "Working Cap",full: "Working Capital",      minAmt: LOAN_AMOUNT_RANGES.workingCapital.min,       maxAmt: 50_000_000,  minTenure: 1, maxTenure: 5  },
+  { id: "lrd",       label: "Lease Rent", full: "Lease Rental Discounting", minAmt: LOAN_AMOUNT_RANGES.leaseRental.min,        maxAmt: 250_000_000, minTenure: 1, maxTenure: 10 },
+  { id: "shares",    label: "Shares",     full: "Loan Against Shares",  minAmt: LOAN_AMOUNT_RANGES.loanAgainstShare.min,     maxAmt: 50_000_000,  minTenure: 1, maxTenure: 10 },
+  { id: "gold",      label: "Gold",       full: "Gold Loan",            minAmt: LOAN_AMOUNT_RANGES.gold.min,                maxAmt: 5_000_000,   minTenure: 1, maxTenure: 3  },
+  { id: "custom",    label: "Custom",     full: "Custom",               minAmt: 0,       maxAmt: 100_000_000, minTenure: 1, maxTenure: 30 },
 ];
 
 // EMI calculator loan types → canonical product keys the application form expects.
-export const applyProductKeys: Readonly<Record<string, LoanKey>> = {
+export const applyProductKeys: Readonly<Record<string, EmiRoiKey>> = {
   personal: "personal",
   home: "home",
   vehicle: "vehicleLoan",
@@ -66,7 +66,12 @@ const menuOrder: readonly string[] = LOAN_MENU_ORDER;
 const menuRank = (id: string) =>
   id === "custom" ? menuOrder.length : menuOrder.indexOf(applyProductKeys[id]);
 
-export const loanTypes = [...loanTypeDefs].sort((a, b) => menuRank(a.id) - menuRank(b.id));
+export const loanTypes = [...loanTypeDefs]
+  .map((type) => ({
+    ...type,
+    rate: type.id === "custom" ? 0 : EMI_ROI[applyProductKeys[type.id]],
+  }))
+  .sort((a, b) => menuRank(a.id) - menuRank(b.id));
 
 type BankRates = Record<string, number>;
 

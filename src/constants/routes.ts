@@ -1,13 +1,47 @@
 import { LOAN_SLUGS, loanKeyFor } from "./loanSlugs";
 import type { LoanKey } from "./loanSlugs";
 
-interface LoanRouteEntry {
+/** Site routes that are not tied to one loan product. */
+export const ROUTES = {
+  home: "/",
+  login: "/login",
+  requiredDocuments: "/requireddocument",
+  productsServices: "/products-services",
+  contact: "/contact",
+  advertiseWithUs: "/advertise-with-us",
+  termsOfUse: "/terms-of-use",
+  termsConditions: "/terms-conditions",
+  privacyPolicy: "/privacy-policy",
+  globalResearch: "/global-research",
+  emiCalculator: "/emi-calculator",
+  eligibilityCalculator: "/eligibility-calculator",
+  eligibilityCalculatorLegacy: "/eligibility/calculator",
+  creditScore: "/credit-score",
+  knowYourScore: "/know-your-score",
+  improveCreditScore: "/how-to-improve-credit-score",
+  faqs: "/faqs",
+  careers: "/careers",
+  careersApply: "/careers/apply",
+  franchise: "/franchise",
+  beAFranchisor: "/be-a-franchisor",
+  franchiseLogin: "/franchise-login",
+  franchisorDashboard: "/franchisor-dashboard",
+  franchiseFiling: "/franchisor-dashboard/apply/:productKey",
+  franchiseLoanForms: "/franchise/loan-forms",
+  applications: "/applications",
+  applicationStatus: "/application-status",
+  franchiseApplicationStatus: "/franchise-application-status",
+  notFound: "*",
+} as const;
+
+export interface LoanRouteEntry {
   label: string;
   detail: string;
   dashboard: string;
   documents: string;
 }
 
+/** Routes for each loan product: detail page, dashboard and required documents. */
 export const LOAN_ROUTES: Readonly<Record<LoanKey, LoanRouteEntry>> = {
   personal: {
     label: "Personal Loan",
@@ -111,7 +145,6 @@ export const LOAN_ROUTES: Readonly<Record<LoanKey, LoanRouteEntry>> = {
     dashboard: "/dashboard/fdi",
     documents: "/requireddocument/fdi",
   },
-
   npaLoan: {
     label: "NPA",
     detail: "/non-performing-assets",
@@ -120,6 +153,7 @@ export const LOAN_ROUTES: Readonly<Record<LoanKey, LoanRouteEntry>> = {
   },
 };
 
+/** Canonical product order, shared by the Loan Product menu and every product list. */
 export const LOAN_MENU_ORDER: LoanKey[] = [
   "personal",
   "business",

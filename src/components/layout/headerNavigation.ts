@@ -1,4 +1,4 @@
-import { LOAN_MENU } from "../../constants/loanRoutes";
+import { LOAN_MENU } from "../../constants/routes";
 import { DEFAULT_ELIGIBILITY_PATH } from "../../pages/eligibility/routes";
 import { PRODUCTS, productPath } from "../../pages/eligibility/models";
 

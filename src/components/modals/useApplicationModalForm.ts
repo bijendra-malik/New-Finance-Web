@@ -17,7 +17,7 @@ import { useEmailOtp } from "../../hooks/useEmailOtp";
 import { useLocationMasters } from "../../hooks/useLocationMasters";
 import { getApiErrorMessage } from "../../utils/apiError";
 import { loanKeyFor } from "../../constants/loanSlugs";
-import { loanLabelFor, loanRouteFor } from "../../constants/loanRoutes";
+import { loanLabelFor, loanRouteFor } from "../../constants/routes";
 import { markApplySessionPending } from "../../utils/applySession";
 import {
   clearPendingCreditScoreDraft,

@@ -4,7 +4,7 @@ import bgImage from "../../assets/listOfDoc.webp";
 import ApplicationModal from "../modals/LazyApplicationModal";
 
 import { products, PRODUCT_META, VISIBLE_COUNT } from "./productDetailsData";
-import { loanRouteFor } from "../../constants/loanRoutes";
+import { loanRouteFor } from "../../constants/routes";
 import type { Feature } from "./productDetailsData";
 
 const detailRouteFor = (id: string): string =>
