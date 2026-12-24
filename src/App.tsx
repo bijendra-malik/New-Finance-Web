@@ -58,24 +58,24 @@ const FDIDashboard = lazy(() => import("./pages/dashboard/loans/FDI/FDIDashboard
 const RequiredDocumentDetailPage = lazy(() => import("./pages/requireddocument/RequiredDocumentDetailPage"));
 
 // ── Loan detail pages ─────────────────────────────────────────────────────────
-const PersonalLoanDetail = lazy(() => import("./pages/showdetails/PersonalLoanDetail"));
-const BusinessLoanDetail = lazy(() => import("./pages/showdetails/BusinessLoanDetail"));
-const HomeLoanDetail = lazy(() => import("./pages/showdetails/HomeLoanDetail"));
-const LoanAgainstPropertyDetail = lazy(() => import("./pages/showdetails/LoanAgainstPropertyDetail"));
-const BalanceTransferDetail = lazy(() => import("./pages/showdetails/BalanceTransferDetail"));
-const VehicleLoanDetail = lazy(() => import("./pages/showdetails/VehicleLoanDetail"));
-const CreditCardDetail = lazy(() => import("./pages/showdetails/CreditCardDetail"));
-const EducationLoanDetail = lazy(() => import("./pages/showdetails/EducationLoanDetail"));
-const ProjectLoanDetail = lazy(() => import("./pages/showdetails/ProjectLoanDetail"));
-const CommercialPurchaseDetail = lazy(() => import("./pages/showdetails/CommercialPurchaseDetail"));
-const LeaseRentalDetail = lazy(() => import("./pages/showdetails/LeaseRentalDetail"));
-const WorkingCapitalDetail = lazy(() => import("./pages/showdetails/WorkingCapitalDetail"));
-const FilmLoanDetail = lazy(() => import("./pages/showdetails/FilmLoanDetail"));
-const ODCCLimitDetail = lazy(() => import("./pages/showdetails/ODCCLimitDetail"));
-const LoanAgainstShareDetail = lazy(() => import("./pages/showdetails/LoanAgainstShareDetail"));
-const NpaLoanDetail = lazy(() => import("./pages/showdetails/NpaLoanDetail"));
-const GoldLoanDetail = lazy(() => import("./pages/showdetails/GoldLoanDetail"));
-const FDIDetail = lazy(() => import("./pages/showdetails/FDIDetail"));
+const PersonalLoanDetail = lazy(() => import("./pages/showdetails/pages/PersonalLoanDetail"));
+const BusinessLoanDetail = lazy(() => import("./pages/showdetails/pages/BusinessLoanDetail"));
+const HomeLoanDetail = lazy(() => import("./pages/showdetails/pages/HomeLoanDetail"));
+const LoanAgainstPropertyDetail = lazy(() => import("./pages/showdetails/pages/LoanAgainstPropertyDetail"));
+const BalanceTransferDetail = lazy(() => import("./pages/showdetails/pages/BalanceTransferDetail"));
+const VehicleLoanDetail = lazy(() => import("./pages/showdetails/pages/VehicleLoanDetail"));
+const CreditCardDetail = lazy(() => import("./pages/showdetails/pages/CreditCardDetail"));
+const EducationLoanDetail = lazy(() => import("./pages/showdetails/pages/EducationLoanDetail"));
+const ProjectLoanDetail = lazy(() => import("./pages/showdetails/pages/ProjectLoanDetail"));
+const CommercialPurchaseDetail = lazy(() => import("./pages/showdetails/pages/CommercialPurchaseDetail"));
+const LeaseRentalDetail = lazy(() => import("./pages/showdetails/pages/LeaseRentalDetail"));
+const WorkingCapitalDetail = lazy(() => import("./pages/showdetails/pages/WorkingCapitalDetail"));
+const FilmLoanDetail = lazy(() => import("./pages/showdetails/pages/FilmLoanDetail"));
+const ODCCLimitDetail = lazy(() => import("./pages/showdetails/pages/ODCCLimitDetail"));
+const LoanAgainstShareDetail = lazy(() => import("./pages/showdetails/pages/LoanAgainstShareDetail"));
+const NpaLoanDetail = lazy(() => import("./pages/showdetails/pages/NpaLoanDetail"));
+const GoldLoanDetail = lazy(() => import("./pages/showdetails/pages/GoldLoanDetail"));
+const FDIDetail = lazy(() => import("./pages/showdetails/pages/FDIDetail"));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isLoggedIn } = useAuth();
