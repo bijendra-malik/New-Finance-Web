@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Button from "../ui/Button";
-import Modal from "../ui/Modal";
-import { Link } from "react-router-dom";
+import Spinner from "../ui/Spinner";
 import { useMasters } from "../../hooks/useMasters";
 import { verifyPincode } from "../../api/masters";
 import { useLocationMasters } from "../../hooks/useLocationMasters";
@@ -12,20 +11,16 @@ import { registerFranchise, verifyFranchiseOTP } from "../../api/franchise";
 import type { FranchiseEntryPayload } from "../../api/franchise";
 import { useFranchisePlans } from "../../hooks/useFranchisePlans";
 import type { FranchisePlan } from "./franchiseData";
-import {
-  buildFranchiseEnquiryLink,
-  buildFranchiseErrors,
-  buildFranchisePayload,
-} from "./franchiseFormActions";
+import { buildFranchiseErrors, buildFranchisePayload } from "./franchiseFormActions";
 import { PlanSummary } from "./PlanSelector";
-import { Field } from "../ui/FieldRenderer";
-import { EnquiryReadyPanel, OtpStagePanel, SubmittedPanel } from "./FranchiseFormPanels";
+import { OtpStagePanel, SubmittedPanel } from "./FranchiseFormPanels";
 import CaptchaField from "../ui/CaptchaField";
 import { useCaptcha } from "../../hooks/useCaptcha";
 import { FranchiseFields } from "./franchiseFormFields";
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseMessageModal from "./FranchiseMessageModal";
+import FranchiseFormStepper from "./FranchiseFormStepper";
 import { cx } from "../ui/cx";
-import { TILE_GRADIENT } from "./franchiseStyles";
+import { CARD, PRIMARY_BUTTON_BG } from "./franchiseStyles";
 
 import {
   API_FIELD_TO_FORM,
@@ -33,30 +28,21 @@ import {
   FRANCHISEE_FIELD_ORDER,
   FRANCHISEE_STEPS,
   PINCODE_DEBOUNCE_MS,
-  inputClass,
   type FieldKey,
   type FranchiseFormProps,
   type FranchiseFormValues,
   type VerifiedLocation,
 } from "./franchiseFormConfig";
 
-export type { FranchiseFormValues, FranchiseFormPresentation } from "./franchiseFormConfig";
-
-const CARD_PANEL = "rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5";
-const PRIMARY_BG = { background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-teal) 100%)" };
-
 const FranchiseForm = ({
-  variant,
   packageId: packageIdProp,
   onPackageChange,
-  presentation = "stacked",
+  presentation = "stepped",
 }: FranchiseFormProps) => {
-  const isFranchisee = variant === "franchisee";
   const captcha = useCaptcha();
   const { masters, loadCities } = useMasters();
-  const franchisorLoginEnabled = true;
 
-  const fid = (name: string) => `${isFranchisee ? "ff" : "fx"}-${name}`;
+  const fid = (name: string) => `ff-${name}`;
 
   const {
     plans,
@@ -75,7 +61,6 @@ const FranchiseForm = ({
   const [agreed, setAgreed] = useState(false);
   const [consentError, setConsentError] = useState("");
   const [popup, setPopup] = useState<{ tone: "success" | "error"; message: string } | null>(null);
-  const [mailtoHref, setMailtoHref] = useState("");
   const [step, setStep] = useState(0);
   const [verifiedLocation, setVerifiedLocation] = useState<VerifiedLocation | null>(null);
   const [pincodeStatus, setPincodeStatus] = useState<"idle" | "verifying" | "notFound" | "error">("idle");
@@ -114,7 +99,6 @@ const FranchiseForm = ({
   };
 
   useEffect(() => {
-    if (!isFranchisee) return;
     const pincode = values.pincode;
     if (!PINCODE_REGEX.test(pincode)) return;
     let cancelled = false;
@@ -145,22 +129,14 @@ const FranchiseForm = ({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [values.pincode, isFranchisee]);
+  }, [values.pincode]);
 
-  const buildErrors = (vals: FranchiseFormValues) =>
-    buildFranchiseErrors(vals, { isFranchisee, packageId });
+  const buildErrors = (vals: FranchiseFormValues) => buildFranchiseErrors(vals, packageId);
 
   const validateStep = (vals: FranchiseFormValues, index: number) => {
     const e = buildErrors(vals);
     setErrors(e);
     return !FRANCHISEE_STEPS[index].fields.some((key) => e[key]);
-  };
-
-  const submitEnquiry = (vals: FranchiseFormValues) => {
-    const href = buildFranchiseEnquiryLink(vals);
-    setMailtoHref(href);
-    window.location.href = href;
-    setSubmitted(true);
   };
 
   const submitApplication = async (vals: FranchiseFormValues) => {
@@ -195,7 +171,7 @@ const FranchiseForm = ({
       );
       if (Object.keys(fromApi).length > 0) {
         setErrors(fromApi);
-        if (isFranchisee && presentation === "stepped") {
+        if (presentation === "stepped") {
           const index = FRANCHISEE_STEPS.findIndex((s) => s.fields.some((key) => fromApi[key]));
           if (index >= 0) setStep(index);
         }
@@ -208,19 +184,19 @@ const FranchiseForm = ({
       setSubmitting(false);
     }
   };
+
   const handleSubmit = async (ev: React.SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     ev.preventDefault();
 
     if (!agreed) {
       setConsentError("Please accept the declaration above to continue.");
-      if (isFranchisee && presentation === "stepped") setStep(FRANCHISEE_STEPS.length - 1);
+      if (presentation === "stepped") setStep(FRANCHISEE_STEPS.length - 1);
       return;
     }
     setConsentError("");
 
     let current = values;
     if (
-      isFranchisee &&
       verifiedLocation &&
       (values.state !== verifiedLocation.state || values.city !== verifiedLocation.city)
     ) {
@@ -231,17 +207,13 @@ const FranchiseForm = ({
     const e = buildErrors(current);
     setErrors(e);
     if (Object.keys(e).length > 0) {
-      if (isFranchisee && presentation === "stepped") {
+      if (presentation === "stepped") {
         const index = FRANCHISEE_STEPS.findIndex((s) => s.fields.some((key) => e[key]));
         if (index >= 0) setStep(index);
       }
       return;
     }
 
-    if (!isFranchisee) {
-      submitEnquiry(current);
-      return;
-    }
     const captchaProblem = await captcha.verify();
     if (captchaProblem) {
       setPopup({ tone: "error", message: captchaProblem });
@@ -304,85 +276,22 @@ const FranchiseForm = ({
   };
 
   const popupNode = (
-    <Modal open={!!popup} onClose={() => setPopup(null)} labelledBy="franchise-api-message" maxWidth="max-w-md">
-      <div className="flex items-start gap-3 px-5 pt-5">
-        <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${popup?.tone === "error" ? "bg-red-500" : "bg-emerald-500"
-            }`}
-        >
-          {popup?.tone === "error" ? (
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          )}
-        </span>
-        <div className="min-w-0">
-          <h2 id="franchise-api-message" className="text-[15px] font-extrabold text-slate-800">
-            {popup?.tone === "error" ? "Application not submitted" : "Application submitted"}
-          </h2>
-          <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{popup?.message}</p>
-        </div>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 px-5 py-4">
-        {popup?.tone === "success" && (
-          franchisorLoginEnabled ? (
-            <Link
-              to="/franchise-login"
-              onClick={() => setPopup(null)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:shadow-lg"
-              style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
-            >
-              Go to Franchisee Login →
-            </Link>
-          ) : (
-            <span
-              aria-disabled="true"
-              title="Sign in to access the Franchisee portal"
-              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white/60"
-              style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))", opacity: 0.6 }}
-            >
-              Go to Franchisee Login →
-            </span>
-          )
-        )}
-        <Button variant="outline" size="md" onClick={() => setPopup(null)}>
-          Close
-        </Button>
-      </div>
-    </Modal>
+    <FranchiseMessageModal
+      tone={popup?.tone}
+      message={popup?.message}
+      onClose={() => setPopup(null)}
+    />
   );
 
   // ── Success — application received, credentials to follow ────────────────────
-  if (submitted && isFranchisee) {
-    return (
-      <SubmittedPanel
-        values={values}
-        selectedPlan={selectedPlan}
-        franchisorLoginEnabled={franchisorLoginEnabled}
-        popup={popupNode}
-      />
-    );
-  }
-
   if (submitted) {
     return (
-      <EnquiryReadyPanel
-        values={values}
-        mailtoHref={mailtoHref}
-        onSubmitAnother={() => {
-          setSubmitted(false);
-          setValues(EMPTY);
-        }}
-      />
+      <SubmittedPanel values={values} selectedPlan={selectedPlan} popup={popupNode} />
     );
   }
 
   // ── OTP stage — shown after the entry call accepts the application ──────
-  if (isFranchisee && otpStage) {
+  if (otpStage) {
     return (
       <OtpStagePanel
         maskedMobile={maskedMobile}
@@ -409,9 +318,7 @@ const FranchiseForm = ({
 
   const gridClass = isHorizontal
     ? "grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3"
-    : isStepped
-      ? "grid grid-cols-1 gap-4"
-      : "grid grid-cols-1 gap-5 sm:grid-cols-2";
+    : "grid grid-cols-1 gap-4";
 
   const handleLocationSet = (key: "state" | "city", v: string) => {
     if (key === "state") {
@@ -428,7 +335,6 @@ const FranchiseForm = ({
     errors,
     set,
     fid,
-    isFranchisee,
     presentation,
     businessTypeOptions,
     stateOptions,
@@ -464,10 +370,7 @@ const FranchiseForm = ({
     >
       {plansLoading ? (
         <div className="flex items-center gap-2.5 text-[13px] font-semibold text-(--brand-navy)">
-          <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-          </svg>
+          <Spinner size={16} />
           Loading plan details…
         </div>
       ) : selectedPlan ? (
@@ -478,105 +381,25 @@ const FranchiseForm = ({
 
   const consentText = isHorizontal
     ? "All details must match your PAN card and official documents. Submitting an application does not guarantee allotment. By submitting, you consent to being contacted regarding the franchise programme."
-    : isFranchisee
-      ? "All details must match your PAN card and other official documents. Submitting this form constitutes an application and does not guarantee franchise allotment. By submitting, you consent to being contacted by Indexia Finance regarding the franchise programme."
-      : "All details must match your official documents. Our team reviews every enquiry before getting in touch. By submitting this form, you consent to being contacted by Indexia Finance regarding the franchise programme.";
+    : "All details must match your PAN card and other official documents. Submitting this form constitutes an application and does not guarantee franchise allotment. By submitting, you consent to being contacted by Indexia Finance regarding the franchise programme.";
 
   return (
     <>
       <form onSubmit={handleSubmit} onKeyDown={advanceOnEnter} noValidate className="space-y-4">
         {/* Stepped layout — progress + which step is on screen */}
-        {isStepped && (
-          <div
-            className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
-            aria-hidden="true"
-          >
-            <ol className="flex items-center gap-2">
-              {FRANCHISEE_STEPS.map((s, i) => {
-                const done = i < step;
-                const active = i === step;
-                return (
-                  <li
-                    key={s.id}
-                    className={cx("flex min-w-0 flex-1 items-center gap-2", i === lastStep && "flex-none")}
-                  >
-                    <span
-                      className={cx(
-                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors",
-                        done
-                          ? "text-white"
-                          : active
-                            ? "bg-(--brand-teal-14) text-(--brand-navy) ring-2 ring-(--brand-teal)"
-                            : "bg-slate-100 text-slate-400",
-                      )}
-                      style={done ? TILE_GRADIENT : undefined}
-                    >
-                      {done ? <FranchiseIcon name="check" className="h-3.5 w-3.5" strokeWidth={2.8} /> : i + 1}
-                    </span>
-                    <span
-                      className={cx(
-                        "hidden truncate text-[11px] font-bold uppercase tracking-wider sm:block",
-                        active ? "text-(--brand-navy)" : "text-slate-400",
-                      )}
-                    >
-                      {s.label}
-                    </span>
-                    {i < lastStep && (
-                      <span
-                        className="h-1 min-w-3 flex-1 rounded-full transition-colors"
-                        style={{ background: done ? "var(--brand-teal)" : "#e2e8f0" }}
-                      />
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-dashed border-slate-200 pt-3">
-              <span className="text-[12px] font-extrabold uppercase tracking-wider text-(--brand-navy)">
-                Step {step + 1} of {FRANCHISEE_STEPS.length} · {FRANCHISEE_STEPS[step].label}
-              </span>
-              <span className="text-[11.5px] text-slate-500">{FRANCHISEE_STEPS[step].hint}</span>
-            </div>
-          </div>
-        )}
+        {isStepped && <FranchiseFormStepper step={step} />}
 
         {/* Plan summary sits with the plan step in the stepped layout, under the grid otherwise. */}
-        {isFranchisee && isStepped && FRANCHISEE_STEPS[step].id === "plan" && planSummaryBlock}
+        {isStepped && FRANCHISEE_STEPS[step].id === "plan" && planSummaryBlock}
 
-        <div className={CARD_PANEL}>
+        <div className={cx(CARD, "p-4 sm:p-5")}>
           <div className={gridClass}>
-            {isFranchisee ? (
-              <FranchiseFields keys={isStepped ? FRANCHISEE_STEPS[step].fields : FRANCHISEE_FIELD_ORDER} {...fieldProps} />
-            ) : (
-              <>
-                <FranchiseFields keys={["fullName", "mobile", "email", "pan"]} {...fieldProps} />
-                <Field id={fid("state")} label="State" required error={errors.state}>
-                  <input
-                    id={fid("state")}
-                    className={inputClass(!!errors.state)}
-                    value={values.state}
-                    onChange={(e) => set("state", e.target.value)}
-                    placeholder="Your State"
-                    autoComplete="address-level1"
-                  />
-                </Field>
-                <Field id={fid("city")} label="City" required error={errors.city}>
-                  <input
-                    id={fid("city")}
-                    className={inputClass(!!errors.city)}
-                    value={values.city}
-                    onChange={(e) => set("city", e.target.value)}
-                    placeholder="Your City"
-                    autoComplete="address-level2"
-                  />
-                </Field>
-              </>
-            )}
+            <FranchiseFields keys={isStepped ? FRANCHISEE_STEPS[step].fields : FRANCHISEE_FIELD_ORDER} {...fieldProps} />
           </div>
         </div>
 
-        {/* Selected plan summary — Franchisee only, rendered from the shared PlanSummary module. */}
-        {isFranchisee && !isStepped && planSummaryBlock}
+        {/* Selected plan summary — rendered from the shared PlanSummary module. */}
+        {!isStepped && planSummaryBlock}
 
         {/* Consent declaration — a required checkbox, shown with the submit control. */}
         {(!isStepped || step === lastStep) && (
@@ -617,12 +440,12 @@ const FranchiseForm = ({
         )}
 
         {/* Security check — the tick sits in the form; the question opens in a popup. */}
-        {isFranchisee && (!isStepped || step === lastStep) && (
+        {(!isStepped || step === lastStep) && (
           <CaptchaField captcha={captcha} idPrefix="franchise-apply-captcha" />
         )}
 
-        {/* Footer — stepped pages with Continue, everyone else submits from here. */}
-        {isFranchisee && isStepped ? (
+        {/* Footer — stepped pages with Continue, the horizontal layout submits from here. */}
+        {isStepped ? (
           <div className="flex items-center gap-3">
             {step > 0 && (
               <Button variant="outline" size="lg" onClick={() => setStep((s) => Math.max(s - 1, 0))}>
@@ -635,7 +458,7 @@ const FranchiseForm = ({
                 size="lg"
                 fullWidth
                 className="shadow-lg"
-                style={PRIMARY_BG}
+                style={PRIMARY_BUTTON_BG}
                 onClick={() => {
                   if (validateStep(values, step)) setStep((s) => Math.min(s + 1, lastStep));
                 }}
@@ -649,7 +472,7 @@ const FranchiseForm = ({
                 fullWidth
                 loading={submitting}
                 className="shadow-lg"
-                style={PRIMARY_BG}
+                style={PRIMARY_BUTTON_BG}
               >
                 {submitting ? "Submitting…" : "Apply for Franchise"}
               </Button>
@@ -660,11 +483,11 @@ const FranchiseForm = ({
             type="submit"
             size="lg"
             fullWidth
-            loading={isFranchisee && submitting}
+            loading={submitting}
             className="shadow-lg"
-            style={PRIMARY_BG}
+            style={PRIMARY_BUTTON_BG}
           >
-            {isFranchisee ? (submitting ? "Submitting…" : "Apply for Franchise") : "Submit Details"}
+            {submitting ? "Submitting…" : "Apply for Franchise"}
           </Button>
         )}
       </form>

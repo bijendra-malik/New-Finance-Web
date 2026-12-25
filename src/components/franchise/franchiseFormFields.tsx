@@ -5,18 +5,11 @@ import { PackageSelector } from "./PlanSelector";
 import { LocationFields } from "../form/LocationFields";
 import { DateOfBirthPicker } from "../form/FormControls";
 import { Field } from "../ui/FieldRenderer";
+import Spinner from "../ui/Spinner";
 import type { Continent, Country } from "../../api/masters";
 import type { FranchisePlan } from "./franchiseData";
 import type { FieldKey, FranchiseFormPresentation, FranchiseFormValues, VerifiedLocation } from "./franchiseFormConfig";
 import { inputClass } from "./franchiseFormConfig";
-
-/**
- * The franchise application form’s field grid.
- *
- * Renders one control per form key and collapses pincode/state/city into the
- * shared LocationFields block. It is presentational: all state and side effects
- * stay in FranchiseForm, which passes them in through props.
- */
 
 type PincodeStatus = "idle" | "verifying" | "notFound" | "error";
 
@@ -27,8 +20,6 @@ interface FranchiseFieldsProps {
   errors: Partial<Record<FieldKey, string>>;
   set: (key: FieldKey, value: string) => void;
   fid: (name: string) => string;
-  /** True for the Franchisee application, which words a few fields differently. */
-  isFranchisee: boolean;
   presentation: FranchiseFormPresentation;
   businessTypeOptions: readonly string[];
   stateOptions: readonly string[];
@@ -55,7 +46,6 @@ export const FranchiseFields = ({
   errors,
   set,
   fid,
-  isFranchisee,
   presentation,
   businessTypeOptions,
   stateOptions,
@@ -77,19 +67,13 @@ export const FranchiseFields = ({
 }: FranchiseFieldsProps) => {
   const isHorizontal = presentation === "horizontal";
   // Full-width spans only make sense where the grid actually has the extra columns.
-  const spanFull = isHorizontal ? "sm:col-span-2 lg:col-span-3" : presentation === "stepped" ? "" : "sm:col-span-2";
+  const spanFull = isHorizontal ? "sm:col-span-2 lg:col-span-3" : "";
 
   const renderField = (key: FieldKey): ReactNode => {
     switch (key) {
       case "fullName":
         return (
-          <Field
-            id={fid("name")}
-            label={isFranchisee ? "Full Name / Applicant Name" : "Full Name"}
-            required
-            error={errors.fullName}
-            full={isFranchisee && presentation === "stacked"}
-          >
+          <Field id={fid("name")} label="Full Name / Applicant Name" required error={errors.fullName}>
             <input
               id={fid("name")}
               className={inputClass(!!errors.fullName)}
@@ -313,10 +297,7 @@ export const FranchiseFields = ({
             <div className={spanFull}>
               <Field id={fid("package")} label="Package Duration">
                 <div className="flex items-center gap-3 text-[13px] font-semibold text-(--brand-navy)">
-                  <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                  </svg>
+                  <Spinner size={16} />
                   Loading packages…
                 </div>
               </Field>

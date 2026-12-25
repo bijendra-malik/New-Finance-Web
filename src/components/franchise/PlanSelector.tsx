@@ -64,7 +64,6 @@ interface PackageSelectorProps {
   onChange: (planId: string) => void;
   error?: string;
   required?: boolean;
-  full?: boolean;
   id?: string;
   plans: FranchisePlan[];
   disabled?: boolean;
@@ -75,7 +74,6 @@ export const PackageSelector = ({
   onChange,
   error,
   required,
-  full,
   id = "package",
   plans,
   disabled = false,
@@ -84,13 +82,7 @@ export const PackageSelector = ({
     [error ? `${id}-error` : "", disabled ? `${id}-hint` : ""].filter(Boolean).join(" ") || undefined;
 
   return (
-    <Field
-      id={id}
-      label="Interested Package Duration"
-      required={required}
-      error={error}
-      full={full}
-    >
+    <Field id={id} label="Interested Package Duration" required={required} error={error}>
       <select
         id={id}
         value={value}
@@ -115,5 +107,3 @@ export const PackageSelector = ({
     </Field>
   );
 };
-
-export default PackageSelector;

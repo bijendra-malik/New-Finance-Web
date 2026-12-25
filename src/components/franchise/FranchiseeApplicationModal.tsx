@@ -82,7 +82,6 @@ const FranchiseeApplicationModal = ({
         style={{ background: "linear-gradient(180deg,#f8fbfd 0%,#eef6fa 100%)" }}
       >
         <FranchiseForm
-          variant="franchisee"
           presentation={isWide ? "horizontal" : "stepped"}
           packageId={packageId ?? undefined}
           onPackageChange={onPackageChange}

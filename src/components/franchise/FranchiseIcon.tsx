@@ -1,13 +1,6 @@
-/**
- * Line-icon set for the Franchise Opportunity page. One component, selected by name,
- * so content modules stay free of JSX and the react-refresh rule stays satisfied.
- */
-
 export type FranchiseIconName =
-  | "network" | "products" | "share" | "plans" | "opportunity" | "support" | "digital" | "scale"
-  | "join" | "lead" | "process"
-  | "unsecured" | "secured"
-  | "check" | "shield" | "rupee" | "clock" | "doc" | "lock" | "mail" | "phone" | "user" | "handshake" | "search" | "user-plus" | "layers" | "pen-line" | "bell";
+  | "network" | "products" | "share" | "plans" | "opportunity" | "support" | "digital" | "scale" | "join" | "unsecured" | "secured"
+| "check" | "clock" | "doc" | "lock" | "mail" | "user" | "handshake" | "search" | "user-plus" | "layers" | "pen-line" | "bell";
 
 const PATHS: Record<FranchiseIconName, React.ReactNode> = {
   network: (
@@ -72,20 +65,6 @@ const PATHS: Record<FranchiseIconName, React.ReactNode> = {
       <path d="M15 18l2 2 4-4" />
     </>
   ),
-  lead: (
-    <>
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3 20c1-4 3.2-5.6 6-5.6s5 1.6 6 5.6" />
-      <path d="M18 6v6M15 9h6" />
-    </>
-  ),
-  process: (
-    <>
-      <path d="M4 7h9M4 12h16M4 17h9" />
-      <circle cx="17" cy="7" r="2" />
-      <circle cx="17" cy="17" r="2" />
-    </>
-  ),
   unsecured: (
     <>
       <path d="M6 3h9l4 4v14H6z" />
@@ -100,19 +79,6 @@ const PATHS: Record<FranchiseIconName, React.ReactNode> = {
     </>
   ),
   check: <path d="M5 13l4 4L19 7" strokeWidth="2.6" />,
-  shield: (
-    <>
-      <path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z" />
-      <path d="M12 9v4M12 16v.01" />
-    </>
-  ),
-  rupee: (
-    <>
-      <path d="M7 5h10M7 9h10" />
-      <path d="M14 5c0 4-2.6 4-6 4l5.5 10" />
-      <path d="M8 9s3 0 5 1" />
-    </>
-  ),
   clock: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -135,11 +101,6 @@ const PATHS: Record<FranchiseIconName, React.ReactNode> = {
     <>
       <rect x="3" y="5.5" width="18" height="13" rx="2" />
       <path d="M3.5 7l8.5 6 8.5-6" />
-    </>
-  ),
-  phone: (
-    <>
-      <path d="M6 3.5h3l1.5 4-2 1.4a11 11 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 5.7 2 2 0 0 1 6 3.5z" />
     </>
   ),
   user: (

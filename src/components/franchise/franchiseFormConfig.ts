@@ -36,7 +36,6 @@ export const EMPTY: FranchiseFormValues = {
 };
 
 export type FieldKey = keyof FranchiseFormValues;
-type Variant = "franchisee" | "franchisor";
 
 /** Shared styling for a text input, tinted red when the field has an error. */
 export const inputClass = (hasError: boolean) =>
@@ -47,7 +46,7 @@ export const inputClass = (hasError: boolean) =>
       : "border-slate-200 hover:border-slate-300 focus:border-(--brand-teal) focus:ring-(--brand-teal-33)",
   ].join(" ");
 
-export type FranchiseFormPresentation = "stacked" | "horizontal" | "stepped";
+export type FranchiseFormPresentation = "horizontal" | "stepped";
 
 interface FranchiseeStep {
   id: string;
@@ -92,7 +91,6 @@ export interface VerifiedLocation {
 export const PINCODE_DEBOUNCE_MS = 500;
 
 export interface FranchiseFormProps {
-  variant: Variant;
   packageId?: string;
   onPackageChange?: (planId: string) => void;
   presentation?: FranchiseFormPresentation;

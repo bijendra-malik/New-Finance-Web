@@ -76,10 +76,8 @@ export const JOURNEY_STEPS: JourneyStep[] = [
 export interface FranchisePlan {
   id: string;
   name: string;
-  shortName: string;
   duration: string;
   fee: string;
-  feeShort: string;
   renewal: string;
   months: number;
   recommended?: boolean;

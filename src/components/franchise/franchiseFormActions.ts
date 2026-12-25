@@ -1,6 +1,5 @@
 import type { FranchiseEntryPayload } from "../../api/franchise";
 import { OTHER_OPTION } from "../../constants/masters";
-import { buildMailtoUrl } from "../../utils/mailto";
 import {
   COMPANY_NAME_REGEX,
   EMAIL_REGEX,
@@ -9,13 +8,12 @@ import {
   PAN_REGEX,
   isAtLeastAge,
 } from "../../utils/validation";
-import { FRANCHISE_EMAIL } from "./franchiseData";
 import type { FieldKey, FranchiseFormValues } from "./franchiseFormConfig";
 
-/** Field errors for the franchise enquiry and franchisee application forms. */
+/** Field errors for the franchisee application form. */
 export const buildFranchiseErrors = (
   vals: FranchiseFormValues,
-  { isFranchisee, packageId }: { isFranchisee: boolean; packageId: string },
+  packageId: string,
 ): Partial<Record<FieldKey, string>> => {
   const e: Partial<Record<FieldKey, string>> = {};
 
@@ -54,35 +52,11 @@ export const buildFranchiseErrors = (
   if (vals.gstNumber.trim() && !GSTIN_REGEX.test(vals.gstNumber.trim().toUpperCase()))
     e.gstNumber = "Enter a valid GST number (15-character GSTIN)";
 
-  if (isFranchisee) {
-    if (!vals.continent) e.continent = "Continent is required";
-    if (!vals.country) e.country = "Country is required";
-    if (!packageId) e.packageId = "Select the plan you are interested in";
-  } else {
-    if (!vals.state.trim()) e.state = "State is required";
-    if (!vals.city.trim()) e.city = "City is required";
-  }
+  if (!vals.continent) e.continent = "Continent is required";
+  if (!vals.country) e.country = "Country is required";
+  if (!packageId) e.packageId = "Select the plan you are interested in";
 
   return e;
-};
-
-/** Mailto link used by the franchisor enquiry path. */
-export const buildFranchiseEnquiryLink = (vals: FranchiseFormValues): string => {
-  const rows = [
-    { label: "Full Name", value: vals.fullName },
-    { label: "Mobile Number", value: vals.mobile },
-    { label: "Email Address", value: vals.email },
-    { label: "Date of Birth", value: vals.dob },
-    { label: "PAN Number", value: vals.pan },
-    { label: "GST Number", value: vals.gstNumber },
-    { label: "Years in Business", value: vals.yearsInBusiness },
-    { label: "Business Name", value: vals.businessName },
-    { label: "Business Type", value: vals.businessType === OTHER_OPTION ? vals.businessTypeOther : vals.businessType },
-    { label: "Business Office Address", value: vals.address },
-    { label: "Continent", value: vals.continent },
-    { label: "Country", value: vals.country },
-  ];
-  return buildMailtoUrl(FRANCHISE_EMAIL, `Franchise Enquiry — ${vals.fullName}`, rows);
 };
 
 /** Request payload for the franchisee application endpoint. */

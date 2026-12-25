@@ -14,3 +14,7 @@ export const TILE_GRADIENT: CSSProperties = {
 export const TILE_GRADIENT_NAVY: CSSProperties = {
   background: "linear-gradient(135deg,var(--brand-navy),var(--brand-navy-deep))",
 };
+
+export const PRIMARY_BUTTON_BG: CSSProperties = {
+  background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-teal) 100%)",
+};

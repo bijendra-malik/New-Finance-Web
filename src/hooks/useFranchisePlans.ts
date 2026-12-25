@@ -12,14 +12,6 @@ const currencySymbol = (currency?: string) =>
 export const formatPlanFee = (amount: number, currency?: string) =>
   `${currencySymbol(currency)}${INR.format(amount)}`;
 
-const formatPlanFeeCompact = (amount: number, currency?: string) => {
-  const symbol = currencySymbol(currency);
-  if (amount >= 10000000) return `${symbol}${+(amount / 10000000).toFixed(2)}Cr`;
-  if (amount >= 100000) return `${symbol}${+(amount / 100000).toFixed(2)}L`;
-  if (amount >= 1000) return `${symbol}${+(amount / 1000).toFixed(0)}K`;
-  return `${symbol}${INR.format(amount)}`;
-};
-
 const toFranchisePlan = (plan: ApiFranchisePlan): FranchisePlan => {
   const months = plan.durationMonths ?? 0;
   const gstSuffix = (plan.gstPercent ?? 0) > 0 ? " + GST" : "";
@@ -30,11 +22,8 @@ const toFranchisePlan = (plan: ApiFranchisePlan): FranchisePlan => {
   return {
     id: plan.code?.trim() || plan._id?.trim() || "",
     name: plan.name?.trim() || duration || "Franchise Plan",
-    shortName: plan.name?.trim() || duration || "Plan",
     duration,
     fee: plan.fee != null ? `${formatPlanFee(plan.fee, plan.currency)}${gstSuffix}` : "On request",
-    feeShort:
-      plan.fee != null ? `${formatPlanFeeCompact(plan.fee, plan.currency)}${gstSuffix}` : "On request",
     renewal:
       plan.renewalFee != null
         ? `${formatPlanFee(plan.renewalFee, plan.currency)}${gstSuffix}`
@@ -72,14 +61,12 @@ interface UseFranchisePlansResult {
   plans: FranchisePlan[];
   loading: boolean;
   error: string;
-  bestValueCode: string;
   selectedPlanCode: string;
   reload: () => void;
 }
 
 export const useFranchisePlans = (): UseFranchisePlansResult => {
   const [plans, setPlans] = useState<FranchisePlan[]>([]);
-  const [bestValueCode, setBestValueCode] = useState("");
   const [selectedPlanCode, setSelectedPlanCode] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -94,7 +81,6 @@ export const useFranchisePlans = (): UseFranchisePlansResult => {
 
         if (!response?.success) {
           setPlans([]);
-          setBestValueCode("");
           setSelectedPlanCode("");
           setError(response?.message || "Franchise plans could not be loaded. Please try again.");
           return;
@@ -113,7 +99,6 @@ export const useFranchisePlans = (): UseFranchisePlansResult => {
         const bestValue = mapped.find((plan) => plan.recommended)?.id || usable(response.bestValueCode) || "";
 
         setPlans(mapped);
-        setBestValueCode(bestValue);
         setSelectedPlanCode(
           bestValue || usable(response.selectedPlanCode) || mapped[0]?.id || "",
         );
@@ -126,7 +111,6 @@ export const useFranchisePlans = (): UseFranchisePlansResult => {
       .catch((err: unknown) => {
         if (!active) return;
         setPlans([]);
-        setBestValueCode("");
         setSelectedPlanCode("");
         setError(getApiErrorMessage(err, "Franchise plans could not be loaded. Please try again."));
       })
@@ -145,7 +129,7 @@ export const useFranchisePlans = (): UseFranchisePlansResult => {
     setAttempt((n) => n + 1);
   }, []);
 
-  return { plans, loading, error, bestValueCode, selectedPlanCode, reload };
+  return { plans, loading, error, selectedPlanCode, reload };
 };
 
 export default useFranchisePlans;
