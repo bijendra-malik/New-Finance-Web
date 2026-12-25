@@ -1,5 +1,5 @@
 import { Building2 } from "lucide-react";
-import type { FormState } from "../formState";
+import type { ProductFieldProps } from "./types";
 import { RENTAL_HAIRCUT, type ProductSpec } from "../models";
 import { AmountField, PlainField, SelectField } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
@@ -7,11 +7,7 @@ import OccupationFilter from "./OccupationFilter";
 import { LAP_CITIES, LAP_PROPERTY_TYPES, LAP_USAGES } from "../formState";
 import { SALARIED } from "../../../constants/masters";
 
-interface Props {
-  product: ProductSpec;
-  form: FormState;
-  errors: Record<string, string>;
-  set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
+interface Props extends ProductFieldProps {
   occupation: string;
   occupationOptions: readonly string[];
   incomeLabel: string;

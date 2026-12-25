@@ -7,13 +7,11 @@ import {
   verifyEligibilityOtp,
   type EligibilityContact,
 } from "../../api/eligibilityVerification";
-import {
-  Card, FieldError, FieldLabel, compactPrimaryButtonClass, secondaryButtonClass,
-} from "./fieldControls";
+import { Card, FieldError, FieldLabel } from "./fieldControls";
+import VerificationChannel from "./VerificationChannel";
 import { fieldClass } from "../../utils/formatters";
 import { DateOfBirthPicker } from "../../components/form/FormControls";
 import { useEmailOtp } from "../../hooks/useEmailOtp";
-import CodeBoxes from "../../components/ui/CodeBoxes";
 
 const OTP_LENGTH = 6;
 
@@ -141,13 +139,6 @@ const EligibilityVerificationGate = ({
     );
   }, [mobileVerified, emailOtp.verified, token, mobile, cleanEmail, fullName, dob, onVerified]);
 
-  const verifiedBadge = (
-    <span className="inline-flex h-10.5 shrink-0 items-center gap-1.5 text-xs font-bold text-(--brand-teal-deep)">
-      <CheckCircle2 className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
-      Verified
-    </span>
-  );
-
   return (
     <Card
       title="Verify Your Details"
@@ -221,132 +212,70 @@ const EligibilityVerificationGate = ({
 
         {/* Mobile and email, each with its own send button */}
         <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <FieldLabel htmlFor="elig-verified-mobile" required>
-              Mobile number
-            </FieldLabel>
-            <div className="flex items-start gap-2">
-              <input
-                id="elig-verified-mobile"
-                type="text"
-                inputMode="tel"
-                autoComplete="tel-national"
-                maxLength={10}
-                placeholder="10-Digit Mobile Number"
-                value={mobile}
-                disabled={mobileVerified}
-                aria-invalid={errors.mobile ? true : undefined}
-                onChange={(event) => {
-                  setMobile(event.target.value.replace(/\D/g, "").slice(0, 10));
-                  clearError("mobile");
-                }}
-                className={`${fieldClass(errors.mobile)} min-w-0 flex-1 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500`}
-              />
-              {mobileVerified ? (
-                verifiedBadge
-              ) : (
-                <button type="button" onClick={() => void sendMobileOtp()} disabled={busy} className={secondaryButtonClass}>
-                  {sendingMobile ? "Sending..." : mobileSent ? "Resend" : "Send OTP"}
-                </button>
-              )}
-            </div>
-            <FieldError>{errors.mobile}</FieldError>
+          <VerificationChannel
+            inputId="elig-verified-mobile"
+            otpIdPrefix="elig-mobile-otp"
+            label="Mobile number"
+            type="text"
+            inputMode="tel"
+            autoComplete="tel-national"
+            maxLength={10}
+            placeholder="10-Digit Mobile Number"
+            value={mobile}
+            onChange={(next) => {
+              setMobile(next.replace(/\D/g, "").slice(0, 10));
+              clearError("mobile");
+            }}
+            error={errors.mobile}
+            verified={mobileVerified}
+            sent={mobileSent}
+            sending={sendingMobile}
+            verifying={verifyingMobile}
+            busy={busy}
+            notice={mobileNotice || `Enter the ${OTP_LENGTH}-digit code sent to ${mobile}.`}
+            otpLabel="Mobile OTP"
+            otpCode={mobileCode}
+            onOtpChange={(next) => {
+              setMobileCode(next);
+              setMobileError("");
+            }}
+            otpError={mobileError}
+            verifyLabel="Verify mobile number"
+            onSend={() => void sendMobileOtp()}
+            onVerify={(code) => void verifyMobileCode(code)}
+          />
 
-            {mobileSent && !mobileVerified && (
-              <div className="mt-3">
-                <p className="mb-2 text-xs leading-4 text-(--text-muted)" aria-live="polite">
-                  {mobileNotice || `Enter the ${OTP_LENGTH}-digit code sent to ${mobile}.`}
-                </p>
-                <CodeBoxes
-                  idPrefix="elig-mobile-otp"
-                  label="Mobile OTP"
-                  value={mobileCode}
-                  onChange={(next) => {
-                    setMobileCode(next);
-                    setMobileError("");
-                  }}
-                  onComplete={(code) => void verifyMobileCode(code)}
-                  error={mobileError}
-                  disabled={verifyingMobile}
-                />
-                <div className="mt-2.5">
-                  <button
-                    type="button"
-                    onClick={() => void verifyMobileCode()}
-                    disabled={verifyingMobile}
-                    className={compactPrimaryButtonClass}
-                  >
-                    {verifyingMobile ? "Verifying..." : "Verify mobile number"}
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div>
-            <FieldLabel htmlFor="elig-verified-email" required>
-              Email address
-            </FieldLabel>
-            <div className="flex items-start gap-2">
-              <input
-                id="elig-verified-email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                value={email}
-                disabled={emailOtp.verified}
-                aria-invalid={errors.email ? true : undefined}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  clearError("email");
-                }}
-                className={`${fieldClass(errors.email)} min-w-0 flex-1 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500`}
-              />
-              {emailOtp.verified ? (
-                verifiedBadge
-              ) : (
-                <button type="button" onClick={() => void sendEmailOtp()} disabled={busy} className={secondaryButtonClass}>
-                  {emailOtp.busy === "send" ? "Sending..." : emailOtp.sent ? "Resend" : "Send OTP"}
-                </button>
-              )}
-            </div>
-            <FieldError>{errors.email}</FieldError>
-
-            {emailOtp.sent && !emailOtp.verified && (
-              <div className="mt-3">
-                <p className="mb-2 text-xs leading-4 text-(--text-muted)" aria-live="polite">
-                  {emailOtp.notice || `Enter the ${OTP_LENGTH}-digit code sent to ${cleanEmail}.`}
-                </p>
-                <CodeBoxes
-                  idPrefix="elig-email-otp"
-                  label="Email OTP"
-                  value={emailOtp.code}
-                  onChange={(next) => {
-                    emailOtp.setCode(next);
-                    emailOtp.setError("");
-                  }}
-                  onComplete={(next) => {
-                    emailOtp.setCode(next);
-                    emailOtp.setError("");
-                    void emailOtp.verify(next);
-                  }}
-                  error={emailOtp.error}
-                  disabled={emailOtp.busy === "verify"}
-                />
-                <div className="mt-2.5">
-                  <button
-                    type="button"
-                    onClick={() => void emailOtp.verify()}
-                    disabled={emailBusy}
-                    className={compactPrimaryButtonClass}
-                  >
-                    {emailOtp.busy === "verify" ? "Verifying..." : "Verify email address"}
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          <VerificationChannel
+            inputId="elig-verified-email"
+            otpIdPrefix="elig-email-otp"
+            label="Email address"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(next) => {
+              setEmail(next);
+              clearError("email");
+            }}
+            error={errors.email}
+            verified={emailOtp.verified}
+            sent={emailOtp.sent}
+            sending={emailOtp.busy === "send"}
+            verifying={emailOtp.busy === "verify"}
+            busy={busy}
+            notice={emailOtp.notice || `Enter the ${OTP_LENGTH}-digit code sent to ${cleanEmail}.`}
+            otpLabel="Email OTP"
+            otpCode={emailOtp.code}
+            onOtpChange={(next) => {
+              emailOtp.setCode(next);
+              emailOtp.setError("");
+            }}
+            otpError={emailOtp.error}
+            verifyLabel="Verify email address"
+            onSend={() => void sendEmailOtp()}
+            onVerify={(code) => void emailOtp.verify(code)}
+          />
         </div>
       </form>
     </Card>

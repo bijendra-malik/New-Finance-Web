@@ -1,5 +1,4 @@
-import type { FormState } from "../formState";
-import { type ProductSpec } from "../models";
+import type { ProductFieldProps } from "./types";
 import { OCCUPATIONS, incomeCopyFor, incomeIsAnnual } from "../formState";
 import {
   DSCR_MIN,
@@ -10,13 +9,6 @@ import { AmountField, InfoTooltip } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
 import OccupationFilter from "./OccupationFilter";
 
-interface Props {
-  product: ProductSpec;
-  form: FormState;
-  errors: Record<string, string>;
-  set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
-}
-
 const DscrTooltip = () => (
   <InfoTooltip label="What is DSCR?">
     DSCR (Debt Service Coverage Ratio) is the projected cash flow divided by the loan's EMI, so it shows how many
@@ -25,7 +17,7 @@ const DscrTooltip = () => (
   </InfoTooltip>
 );
 
-const BusinessFields = ({ product, form, errors, set }: Props) => (
+const BusinessFields = ({ product, form, errors, set }: ProductFieldProps) => (
   <>
     {product.family === "wc" && (
       <div className="space-y-4">

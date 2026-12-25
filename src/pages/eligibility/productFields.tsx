@@ -1,16 +1,12 @@
 import type { ProductSpec } from "./models";
-import type { FormState } from "./formState";
+import type { ProductFieldProps } from "./fields/types";
 import TermFields from "./fields/termFields";
 import AssetFields from "./fields/assetFields";
 import EducationFields from "./fields/educationFields";
 import BusinessFields from "./fields/businessFields";
 import LrdFields from "./fields/lrdFields";
 
-interface EligibilityProductFieldsProps {
-  product: ProductSpec;
-  form: FormState;
-  errors: Record<string, string>;
-  set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
+interface EligibilityProductFieldsProps extends ProductFieldProps {
   occupation: string;
   occupationOptions: readonly string[];
   incomeLabel: string;

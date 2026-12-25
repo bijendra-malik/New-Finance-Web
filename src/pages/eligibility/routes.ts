@@ -1,24 +1,8 @@
-import { productPath } from "./models";
-
-const PRODUCT_BY_LOAN_KEY: Readonly<Record<string, string>> = {
-  personal: "personal",
-  business: "business",
-  home: "home",
-  lap: "lap",
-  vehicleLoan: "vehicleLoan",
-  educationLoan: "educationLoan",
-  projectLoan: "projectLoan",
-  commercialPurchase: "commercialPurchase",
-  workingCapital: "workingCapital",
-  leaseRentalDiscounting: "leaseRentalDiscounting",
-  odCcLimit: "odCcLimit",
-  goldLoan: "goldLoan",
-  loanAgainstShare: "loanAgainstShare",
-};
+import { PRODUCTS, productPath } from "./models";
 
 export const eligibilityPathForLoanKey = (key: string | null | undefined): string | null => {
-  const product = key ? PRODUCT_BY_LOAN_KEY[key] : undefined;
-  return product ? productPath(product) : null;
+  const product = key ? PRODUCTS.find((item) => item.key === key) : undefined;
+  return product ? productPath(product.key) : null;
 };
 
 export const DEFAULT_ELIGIBILITY_PATH = productPath("personal");

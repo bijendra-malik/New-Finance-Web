@@ -95,6 +95,8 @@ export interface FormState {
   authorized: boolean;
 }
 
+export type FormSetter = <K extends keyof FormState>(key: K, value: FormState[K]) => void;
+
 export const INITIAL_FORM: FormState = {
   occupation: "Salaried",
   dob: "",

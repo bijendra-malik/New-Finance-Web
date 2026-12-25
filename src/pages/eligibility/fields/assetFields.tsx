@@ -1,19 +1,63 @@
-import type { FormState } from "../formState";
-import { type ProductSpec } from "../models";
+import type { ProductFieldProps } from "./types";
 import { AmountField, FieldLabel, FieldError, OptionPills } from "../fieldControls";
 import { CARATS, OCCUPATIONS, incomeCopyFor, incomeIsAnnual } from "../formState";
 import { fieldClass } from "../../../utils/formatters";
 import OccupationFilter from "./OccupationFilter";
 import CoApplicantFields from "./coApplicantFields";
 
-interface Props {
-  product: ProductSpec;
-  form: FormState;
-  errors: Record<string, string>;
-  set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
-}
+const AssetIncomeFields = ({
+  idPrefix,
+  salariedIncomePlaceholder,
+  form,
+  errors,
+  set,
+}: Pick<ProductFieldProps, "form" | "errors" | "set"> & { idPrefix: string; salariedIncomePlaceholder: string }) => (
+  <>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <OccupationFilter
+          value={form.occupation}
+          options={OCCUPATIONS}
+          onChange={(next) => set("occupation", next)}
+        />
+      </div>
+      <AmountField
+        id={`${idPrefix}-income`}
+        label={incomeCopyFor(form.occupation).label}
+        value={form.monthlyIncome}
+        onChange={(next) => set("monthlyIncome", next)}
+        error={errors.monthlyIncome}
+        placeholder={incomeIsAnnual(form.occupation) ? "e.g. 12,00,000" : salariedIncomePlaceholder}
+        hint={incomeCopyFor(form.occupation).hint}
+        required
+      />
+      <AmountField
+        id={`${idPrefix}-emi`}
+        label="Total Existing Monthly EMI"
+        value={form.existingEmi}
+        onChange={(next) => set("existingEmi", next)}
+        error={errors.existingEmi}
+        placeholder="e.g. 8,000"
+        hint="Enter 0 If You Have No EMI"
+        required
+      />
+    </div>
 
-const AssetFields = ({ product, form, errors, set }: Props) => (
+    <CoApplicantFields
+      form={form}
+      set={set}
+      incomeField="coApplicantIncome"
+      id={`${idPrefix}-coapplicant`}
+      incomeLabel="Monthly Net Income"
+      incomeHint="Net Income After Tax Deductions"
+      emiLabel="Total Existing Monthly EMI"
+      emiHint="Counted At Credit Assessment"
+      errors={errors}
+    />
+  </>
+);
+
+const AssetFields = ({ product, form, errors, set }: ProductFieldProps) => (
   <>
     {product.family === "gold" && (
       <div className="space-y-5">
@@ -34,7 +78,7 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
               value={form.goldGrams}
               placeholder="Net Weight, No Stones Or Thread"
               onChange={(event) => set("goldGrams", event.target.value)}
-              className={`${fieldClass(errors.goldGrams)} placeholder:text-[12px]`}
+              className={`${fieldClass(errors.goldGrams)} placeholder:text-[12.5px]`}
             />
             <FieldError>{errors.goldGrams}</FieldError>
           </div>
@@ -51,46 +95,12 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <OccupationFilter
-              value={form.occupation}
-              options={OCCUPATIONS}
-              onChange={(next) => set("occupation", next)}
-            />
-          </div>
-          <AmountField
-            id="elig-gold-income"
-            label={incomeCopyFor(form.occupation).label}
-            value={form.monthlyIncome}
-            onChange={(next) => set("monthlyIncome", next)}
-            error={errors.monthlyIncome}
-            placeholder={incomeIsAnnual(form.occupation) ? "e.g. 12,00,000" : "e.g. 60,000"}
-            hint={incomeCopyFor(form.occupation).hint}
-            required
-          />
-          <AmountField
-            id="elig-gold-emi"
-            label="Total Existing Monthly EMI"
-            value={form.existingEmi}
-            onChange={(next) => set("existingEmi", next)}
-            error={errors.existingEmi}
-            placeholder="e.g. 8,000"
-            hint="Enter 0 If You Have No EMI"
-            required
-          />
-        </div>
-
-        <CoApplicantFields
+        <AssetIncomeFields
+          idPrefix="elig-gold"
+          salariedIncomePlaceholder="e.g. 60,000"
           form={form}
-          set={set}
-          incomeField="coApplicantIncome"
-          id="elig-gold-coapplicant"
-          incomeLabel="Monthly Net Income"
-          incomeHint="Net Income After Tax Deductions"
-          emiLabel="Total Existing Monthly EMI"
-          emiHint="Counted At Credit Assessment"
           errors={errors}
+          set={set}
         />
       </div>
     )}
@@ -117,50 +127,16 @@ const AssetFields = ({ product, form, errors, set }: Props) => (
             hint="Deducted From The Limit"
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <OccupationFilter
-              value={form.occupation}
-              options={OCCUPATIONS}
-              onChange={(next) => set("occupation", next)}
-            />
-          </div>
-          <AmountField
-            id="elig-share-income"
-            label={incomeCopyFor(form.occupation).label}
-            value={form.monthlyIncome}
-            onChange={(next) => set("monthlyIncome", next)}
-            error={errors.monthlyIncome}
-            placeholder={incomeIsAnnual(form.occupation) ? "e.g. 12,00,000" : "e.g. 1,00,000"}
-            hint={incomeCopyFor(form.occupation).hint}
-            required
-          />
-          <AmountField
-            id="elig-share-emi"
-            label="Total Existing Monthly EMI"
-            value={form.existingEmi}
-            onChange={(next) => set("existingEmi", next)}
-            error={errors.existingEmi}
-            placeholder="e.g. 8,000"
-            hint="Enter 0 If You Have No EMI"
-            required
-          />
-        </div>
 
-        <CoApplicantFields
+        <AssetIncomeFields
+          idPrefix="elig-share"
+          salariedIncomePlaceholder="e.g. 1,00,000"
           form={form}
-          set={set}
-          incomeField="coApplicantIncome"
-          id="elig-share-coapplicant"
-          incomeLabel="Monthly Net Income"
-          incomeHint="Net Income After Tax Deductions"
-          emiLabel="Total Existing Monthly EMI"
-          emiHint="Counted At Credit Assessment"
           errors={errors}
+          set={set}
         />
       </div>
     )}
-
   </>
 );
 

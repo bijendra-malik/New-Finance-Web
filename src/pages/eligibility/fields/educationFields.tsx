@@ -1,16 +1,8 @@
-import type { FormState } from "../formState";
-import { type ProductSpec } from "../models";
+import type { ProductFieldProps } from "./types";
 import { AmountField } from "../fieldControls";
 import CoApplicantFields from "./coApplicantFields";
 
-interface Props {
-  product: ProductSpec;
-  form: FormState;
-  errors: Record<string, string>;
-  set: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
-}
-
-const EducationFields = ({ product, form, errors, set }: Props) => (
+const EducationFields = ({ product, form, errors, set }: ProductFieldProps) => (
   <>
     {product.family === "education" && (
       <div className="space-y-5">
