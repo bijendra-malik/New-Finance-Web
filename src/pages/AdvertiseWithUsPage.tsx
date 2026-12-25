@@ -1,6 +1,7 @@
 import { GalleryHorizontal, Type } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import LeadForm from "../components/form/LeadForm";
+import { LEAD_IDENTITY_FIELDS } from "../components/form/leadFormConfig";
 import useSEO from "../hooks/useSEO";
 import { submitContactEnquiry } from "../api/contact";
 import startingImage from "../assets/advertise-with-us/starting-img.webp";
@@ -260,9 +261,7 @@ const AdvertiseWithUsPage = () => {
                   return response.message;
                 }}
                 fields={[
-                  { name: "name", label: "Full Name", required: true, placeholder: "Your Full Name" },
-                  { name: "phone", label: "Mobile Number", type: "tel", required: true, placeholder: "10-Digit Mobile Number" },
-                  { name: "email", label: "Email Address", type: "email", required: true, placeholder: "your@email.com" },
+                  ...LEAD_IDENTITY_FIELDS,
                   { name: "company", label: "Company / Brand", placeholder: "Your Company Or Brand Name" },
                   {
                     name: "message",
