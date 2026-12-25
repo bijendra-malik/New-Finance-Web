@@ -76,3 +76,18 @@ export const readEligibilityToken = (
     return undefined;
   }
 };
+
+export const clearEligibilityVerification = (): void => {
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const key = window.sessionStorage.key(i);
+      if (key && (key.startsWith(STORAGE_KEY) || key.startsWith(TOKEN_STORAGE_KEY))) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((key) => window.sessionStorage.removeItem(key));
+  } catch {
+    // ignore storage errors in restricted browsing contexts
+  }
+};

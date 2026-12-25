@@ -4,6 +4,7 @@ import { ageOn } from "../../utils/validation";
 import { useApplyGate } from "../../hooks/useApplyGate";
 import { useSetApplicantPrefill } from "../../context/applicantPrefillContext";
 import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
+import { onAuthCleared } from "../../utils/sessionSignals";
 import type { EligibilityContact } from "../../api/eligibilityVerification";
 import {
   CREDIT_SCORE_FLOOR,
@@ -127,6 +128,18 @@ export const useEligibilityCalculator = (product: ProductSpec, sessionKey: strin
     prevProductKey.current = product.key;
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [product.key]);
+
+  useEffect(
+    () =>
+      onAuthCleared(() => {
+        setContact(null);
+        setForm({ ...INITIAL_FORM });
+        setErrors({});
+        setResult(null);
+        setSubmitError("");
+      }),
+    [],
+  );
 
   const asset = product.asset;
   const lapAssetType =

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   requestCustomerStatusOtp,
   verifyCustomerStatusOtp,
@@ -8,6 +8,7 @@ import { useStatusOtpFlow, type StatusOtpErrors } from "../components/status/use
 import { useAuth } from "../context/authContext";
 import { accountFieldDefaults } from "../utils/accountProfile";
 import { maskMobile } from "../utils/formatters";
+import { onAuthCleared } from "../utils/sessionSignals";
 import { MOBILE_REGEX, PAN_REGEX } from "../utils/validation";
 
 export const useCustomerStatusCheck = () => {
@@ -84,6 +85,17 @@ export const useCustomerStatusCheck = () => {
   );
   const needsManualEntry = missing.customerId || missing.panNumber || missing.mobile;
   const stage = flowStage === "details" ? "verify" : flowStage;
+
+  useEffect(
+    () =>
+      onAuthCleared(() => {
+        setCustomerId("");
+        setPanNumber("");
+        setMobile("");
+        checkAgain();
+      }),
+    [checkAgain],
+  );
 
   return {
     customerId, panNumber, mobile, setCustomerId, setPanNumber, setMobile, maskedMobile, missing, needsManualEntry, stage, otp, setOtp, otpMaskedMobile, errors, clearError, apiError, notice, busy, resending, result, requestOtp, verifyOtp, editDetails, checkAgain,

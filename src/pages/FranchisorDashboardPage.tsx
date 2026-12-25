@@ -34,6 +34,7 @@ import {
   isFranchiseSignedIn,
 } from "../utils/franchiseSession";
 import { useAuth } from "../context/authContext";
+import { onAuthCleared } from "../utils/sessionSignals";
 import type { FranchiseSession } from "../utils/franchiseSession";
 
 // ── Sections ─────────────────────────────────────────────────────────────────
@@ -163,6 +164,19 @@ const FranchisorDashboardPage = () => {
       active = false;
     };
   }, [sessionId, hasToken, isLoggedIn, refreshAll]);
+
+  useEffect(
+    () =>
+      onAuthCleared(() => {
+        setSession(null);
+        setHasToken(false);
+        setProfile(null);
+        setCustomers([]);
+        setLoans([]);
+        setApplyForCustomer(null);
+      }),
+    [],
+  );
 
   const handleSignOut = () => {
     setSession(null);

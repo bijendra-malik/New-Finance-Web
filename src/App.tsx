@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import WebsiteLayout from "./components/layout/WebsiteLayout";
 import ScrollToTop from "./components/common/ScrollToTop";
+import AutoLogoutGuard from "./components/common/AutoLogoutGuard";
 import { AuthProvider } from "./context/AuthProvider";
 import { useAuth } from "./context/authContext";
 import ApplicantPrefillProvider from "./context/ApplicantPrefillProvider";
@@ -169,6 +170,7 @@ function App() {
       <ScrollToTop />
       <AuthProvider>
         <ApplicantPrefillProvider>
+        <AutoLogoutGuard />
         <WebsiteLayout>
           <Suspense fallback={<RouteFallback />}>
               <Routes>

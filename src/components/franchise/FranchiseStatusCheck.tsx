@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   requestFranchiseStatusOtp,
@@ -8,6 +8,7 @@ import {
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
 import { formatTimestamp, formatPAN, maskMobile } from "../../utils/formatters";
 import { advanceOnEnter } from "../../utils/enterToNext";
+import { onAuthCleared } from "../../utils/sessionSignals";
 import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
@@ -72,6 +73,16 @@ const FranchiseStatusCheck = () => {
     setPanNumber("");
     resetFlow();
   };
+
+  useEffect(
+    () =>
+      onAuthCleared(() => {
+        setMobile("");
+        setPanNumber("");
+        resetFlow();
+      }),
+    [resetFlow],
+  );
 
   const tone = statusTone(result?.franchiseStatus);
   const franchiseId = result?.franchise?.franchiseId?.trim() || result?.franchise?.franchiseeCode?.trim();

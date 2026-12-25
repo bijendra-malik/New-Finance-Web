@@ -23,6 +23,7 @@ import {
   readPendingCreditScoreDraft,
   remainingCreditScoreWindow,
 } from "../../../utils/applicationFlowState";
+import { onAuthCleared } from "../../../utils/sessionSignals";
 import useSEO from "../../../hooks/useSEO";
 import { asText } from "../../../utils/objects";
 import ClientPickerPanel from "./ClientPickerPanel";
@@ -111,6 +112,20 @@ const FranchiseFilingDashboard = () => {
   }, []);
 
   useEffect(() => onPendingCreditScoreDraftChange(() => setDraftTick((tick) => tick + 1)), []);
+
+  useEffect(
+    () =>
+      onAuthCleared(() => {
+        setProfile(null);
+        setCustomers([]);
+        setPickedCustomer(null);
+        setView(null);
+        setProceededHere(false);
+        setFinalized(false);
+        setDraftView(null);
+      }),
+    [],
+  );
 
   const customer = useMemo(() => {
     if (pickedCustomer) return pickedCustomer;
