@@ -3,6 +3,7 @@
 import type { FranchisePlan } from "./franchiseData";
 import { AGREEMENT_FEE } from "./franchiseData";
 import { Field } from "../ui/FieldRenderer";
+import { inputClass } from "./franchiseFormConfig";
 
 interface PlanSummaryProps {
   /** Currently selected plan, or undefined when nothing is chosen. */
@@ -97,9 +98,7 @@ export const PackageSelector = ({
         disabled={disabled}
         aria-describedby={describedBy}
         aria-invalid={!!error}
-        className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-(--brand-navy) ${
-          error ? "border-red-400 bg-red-50/40" : "border-slate-300"
-        } ${disabled ? "opacity-60 cursor-not-allowed" : ""}`}
+        className={`${inputClass(!!error)} ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
       >
         <option value="">Select a package duration</option>
         {plans.map((plan) => (
@@ -113,7 +112,6 @@ export const PackageSelector = ({
           Packages could not be loaded — retry to see the current plans.
         </p>
       )}
-      {error && <p id={`${id}-error`} role="alert" className="mt-1.5 text-[11px] text-red-500">{error}</p>}
     </Field>
   );
 };

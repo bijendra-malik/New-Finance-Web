@@ -23,6 +23,9 @@ import { EnquiryReadyPanel, OtpStagePanel, SubmittedPanel } from "./FranchiseFor
 import CaptchaField from "../ui/CaptchaField";
 import { useCaptcha } from "../../hooks/useCaptcha";
 import { FranchiseFields } from "./franchiseFormFields";
+import FranchiseIcon from "./FranchiseIcon";
+import { cx } from "../ui/cx";
+import { TILE_GRADIENT } from "./franchiseStyles";
 
 import {
   API_FIELD_TO_FORM,
@@ -38,6 +41,9 @@ import {
 } from "./franchiseFormConfig";
 
 export type { FranchiseFormValues, FranchiseFormPresentation } from "./franchiseFormConfig";
+
+const CARD_PANEL = "rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5";
+const PRIMARY_BG = { background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-teal) 100%)" };
 
 const FranchiseForm = ({
   variant,
@@ -301,9 +307,8 @@ const FranchiseForm = ({
     <Modal open={!!popup} onClose={() => setPopup(null)} labelledBy="franchise-api-message" maxWidth="max-w-md">
       <div className="flex items-start gap-3 px-5 pt-5">
         <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${
-            popup?.tone === "error" ? "bg-red-500" : "bg-emerald-500"
-          }`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${popup?.tone === "error" ? "bg-red-500" : "bg-emerald-500"
+            }`}
         >
           {popup?.tone === "error" ? (
             <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -325,23 +330,23 @@ const FranchiseForm = ({
       <div className="mt-5 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 px-5 py-4">
         {popup?.tone === "success" && (
           franchisorLoginEnabled ? (
-          <Link
-            to="/franchise-login"
-            onClick={() => setPopup(null)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:shadow-lg"
-            style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
-          >
-            Go to Franchisee Login →
-          </Link>
+            <Link
+              to="/franchise-login"
+              onClick={() => setPopup(null)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:shadow-lg"
+              style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
+            >
+              Go to Franchisee Login →
+            </Link>
           ) : (
-          <span
-            aria-disabled="true"
-            title="Sign in to access the Franchisee portal"
-            className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white/60"
-            style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))", opacity: 0.6 }}
-          >
-            Go to Franchisee Login →
-          </span>
+            <span
+              aria-disabled="true"
+              title="Sign in to access the Franchisee portal"
+              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white/60"
+              style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))", opacity: 0.6 }}
+            >
+              Go to Franchisee Login →
+            </span>
           )
         )}
         <Button variant="outline" size="md" onClick={() => setPopup(null)}>
@@ -403,7 +408,7 @@ const FranchiseForm = ({
   const lastStep = FRANCHISEE_STEPS.length - 1;
 
   const gridClass = isHorizontal
-    ? "grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3"
+    ? "grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3"
     : isStepped
       ? "grid grid-cols-1 gap-4"
       : "grid grid-cols-1 gap-5 sm:grid-cols-2";
@@ -450,16 +455,18 @@ const FranchiseForm = ({
   };
   const planSummaryBlock = (
     <div
-      className={isHorizontal ? "rounded-xl px-4 py-2.5" : "rounded-2xl p-4"}
-      style={{ background: "var(--brand-navy-14)", border: "1px dashed var(--brand-navy-44)" }}
+      className={cx(
+        "rounded-2xl border border-dashed border-(--brand-navy-44) bg-(--brand-navy-14)",
+        isHorizontal ? "px-4 py-3" : "p-4",
+      )}
       role="region"
       aria-label="Selected plan summary"
     >
       {plansLoading ? (
-        <div className="flex items-center gap-3 text-sm text-slate-400">
+        <div className="flex items-center gap-2.5 text-[13px] font-semibold text-(--brand-navy)">
           <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
           </svg>
           Loading plan details…
         </div>
@@ -477,150 +484,191 @@ const FranchiseForm = ({
 
   return (
     <>
-    <form onSubmit={handleSubmit} onKeyDown={advanceOnEnter} noValidate className={isHorizontal ? "space-y-4" : "space-y-5"}>
-      {/* Stepped layout — progress + which step is on screen */}
-      {isStepped && (
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            {FRANCHISEE_STEPS.map((s, i) => (
-              <span
-                key={s.id}
-                className="h-1.5 flex-1 rounded-full transition-colors"
-                style={{ background: i <= step ? "var(--brand-teal)" : "#e2e8f0" }}
-              />
-            ))}
-          </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <span className="text-[12px] font-extrabold uppercase tracking-wider text-(--brand-navy)">
-              Step {step + 1} of {FRANCHISEE_STEPS.length} · {FRANCHISEE_STEPS[step].label}
-            </span>
-            <span className="text-[11.5px] text-slate-500">{FRANCHISEE_STEPS[step].hint}</span>
-          </div>
-        </div>
-      )}
-
-      {/* Plan summary sits with the plan step in the stepped layout, under the grid otherwise. */}
-      {isFranchisee && isStepped && FRANCHISEE_STEPS[step].id === "plan" && planSummaryBlock}
-
-      <div className={gridClass}>
-        {isFranchisee ? (
-          <FranchiseFields keys={isStepped ? FRANCHISEE_STEPS[step].fields : FRANCHISEE_FIELD_ORDER} {...fieldProps} />
-        ) : (
-          <>
-            <FranchiseFields keys={["fullName", "mobile", "email", "pan"]} {...fieldProps} />
-            <Field id={fid("state")} label="State" required error={errors.state}>
-              <input
-                id={fid("state")}
-                className={inputClass(!!errors.state)}
-                value={values.state}
-                onChange={(e) => set("state", e.target.value)}
-                placeholder="Your State"
-                autoComplete="address-level1"
-              />
-            </Field>
-            <Field id={fid("city")} label="City" required error={errors.city}>
-              <input
-                id={fid("city")}
-                className={inputClass(!!errors.city)}
-                value={values.city}
-                onChange={(e) => set("city", e.target.value)}
-                placeholder="Your City"
-                autoComplete="address-level2"
-              />
-            </Field>
-          </>
-        )}
-      </div>
-
-      {/* Selected plan summary — Franchisee only, rendered from the shared PlanSummary module. */}
-      {isFranchisee && !isStepped && planSummaryBlock}
-
-      {/* Consent declaration — a required checkbox, shown with the submit control. */}
-      {(!isStepped || step === lastStep) && (
-        <div>
-          <label
-            className={`flex cursor-pointer select-none items-start gap-2.5 rounded-xl border px-3.5 py-3 transition-colors ${
-              consentError
-                ? "border-red-300 bg-red-50"
-                : "border-(--brand-navy-14) bg-(--brand-navy-14)"
-            }`}
+      <form onSubmit={handleSubmit} onKeyDown={advanceOnEnter} noValidate className="space-y-4">
+        {/* Stepped layout — progress + which step is on screen */}
+        {isStepped && (
+          <div
+            className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+            aria-hidden="true"
           >
-            <input
-              id={fid("consent")}
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => {
-                setAgreed(e.target.checked);
-                if (e.target.checked) setConsentError("");
-              }}
-              aria-required="true"
-              aria-invalid={!!consentError}
-              aria-describedby={consentError ? fid("consent-error") : undefined}
-              className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded"
-              style={{ accentColor: "var(--brand-teal)" }}
-            />
-            <span className="text-[11.5px] leading-relaxed text-slate-600">
-              {consentText}
-              <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>
-            </span>
-          </label>
-          {consentError && (
-            <p id={fid("consent-error")} role="alert" className="mt-1.5 text-[11.5px] font-medium text-red-500">
-              {consentError}
-            </p>
-          )}
-        </div>
-      )}
+            <ol className="flex items-center gap-2">
+              {FRANCHISEE_STEPS.map((s, i) => {
+                const done = i < step;
+                const active = i === step;
+                return (
+                  <li
+                    key={s.id}
+                    className={cx("flex min-w-0 flex-1 items-center gap-2", i === lastStep && "flex-none")}
+                  >
+                    <span
+                      className={cx(
+                        "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold transition-colors",
+                        done
+                          ? "text-white"
+                          : active
+                            ? "bg-(--brand-teal-14) text-(--brand-navy) ring-2 ring-(--brand-teal)"
+                            : "bg-slate-100 text-slate-400",
+                      )}
+                      style={done ? TILE_GRADIENT : undefined}
+                    >
+                      {done ? <FranchiseIcon name="check" className="h-3.5 w-3.5" strokeWidth={2.8} /> : i + 1}
+                    </span>
+                    <span
+                      className={cx(
+                        "hidden truncate text-[11px] font-bold uppercase tracking-wider sm:block",
+                        active ? "text-(--brand-navy)" : "text-slate-400",
+                      )}
+                    >
+                      {s.label}
+                    </span>
+                    {i < lastStep && (
+                      <span
+                        className="h-1 min-w-3 flex-1 rounded-full transition-colors"
+                        style={{ background: done ? "var(--brand-teal)" : "#e2e8f0" }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-dashed border-slate-200 pt-3">
+              <span className="text-[12px] font-extrabold uppercase tracking-wider text-(--brand-navy)">
+                Step {step + 1} of {FRANCHISEE_STEPS.length} · {FRANCHISEE_STEPS[step].label}
+              </span>
+              <span className="text-[11.5px] text-slate-500">{FRANCHISEE_STEPS[step].hint}</span>
+            </div>
+          </div>
+        )}
 
-      {/* Security check — the tick sits in the form; the question opens in a popup. */}
-      {isFranchisee && (!isStepped || step === lastStep) && (
-        <CaptchaField captcha={captcha} idPrefix="franchise-apply-captcha" />
-      )}
+        {/* Plan summary sits with the plan step in the stepped layout, under the grid otherwise. */}
+        {isFranchisee && isStepped && FRANCHISEE_STEPS[step].id === "plan" && planSummaryBlock}
 
-      {/* Footer — stepped pages with Continue, everyone else submits from here. */}
-      {isFranchisee && isStepped ? (
-        <div className="flex items-center gap-3">
-          {step > 0 && (
-            <Button variant="outline" size="lg" onClick={() => setStep((s) => Math.max(s - 1, 0))}>
-              Back
-            </Button>
-          )}
-          {step < lastStep ? (
-            <Button
-              data-enter-next
-              size="lg"
-              fullWidth
-              onClick={() => {
-                if (validateStep(values, step)) setStep((s) => Math.min(s + 1, lastStep));
-              }}
-            >
-              Continue
-            </Button>
-          ) : (
-            <Button
-              type="submit"
-              size="lg"
-              fullWidth
-              loading={submitting}
-              style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-teal) 100%)" }}
-            >
-              {submitting ? "Submitting…" : "Apply for Franchise"}
-            </Button>
-          )}
+        <div className={CARD_PANEL}>
+          <div className={gridClass}>
+            {isFranchisee ? (
+              <FranchiseFields keys={isStepped ? FRANCHISEE_STEPS[step].fields : FRANCHISEE_FIELD_ORDER} {...fieldProps} />
+            ) : (
+              <>
+                <FranchiseFields keys={["fullName", "mobile", "email", "pan"]} {...fieldProps} />
+                <Field id={fid("state")} label="State" required error={errors.state}>
+                  <input
+                    id={fid("state")}
+                    className={inputClass(!!errors.state)}
+                    value={values.state}
+                    onChange={(e) => set("state", e.target.value)}
+                    placeholder="Your State"
+                    autoComplete="address-level1"
+                  />
+                </Field>
+                <Field id={fid("city")} label="City" required error={errors.city}>
+                  <input
+                    id={fid("city")}
+                    className={inputClass(!!errors.city)}
+                    value={values.city}
+                    onChange={(e) => set("city", e.target.value)}
+                    placeholder="Your City"
+                    autoComplete="address-level2"
+                  />
+                </Field>
+              </>
+            )}
+          </div>
         </div>
-      ) : (
-        <Button
-          type="submit"
-          size="lg"
-          fullWidth
-          loading={isFranchisee && submitting}
-          style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-teal) 100%)" }}
-        >
-          {isFranchisee ? (submitting ? "Submitting…" : "Apply for Franchise") : "Submit Details"}
-        </Button>
-      )}
-    </form>
-    {popupNode}
+
+        {/* Selected plan summary — Franchisee only, rendered from the shared PlanSummary module. */}
+        {isFranchisee && !isStepped && planSummaryBlock}
+
+        {/* Consent declaration — a required checkbox, shown with the submit control. */}
+        {(!isStepped || step === lastStep) && (
+          <div>
+            <label
+              className={cx(
+                "flex cursor-pointer select-none items-start gap-3 rounded-2xl px-4 py-3.5 transition-colors",
+                consentError
+                  ? "bg-red-50 ring-1 ring-red-200"
+                  : "bg-white ring-1 ring-slate-200/80 hover:ring-(--brand-teal-33)",
+              )}
+            >
+              <input
+                id={fid("consent")}
+                type="checkbox"
+                checked={agreed}
+                onChange={(e) => {
+                  setAgreed(e.target.checked);
+                  if (e.target.checked) setConsentError("");
+                }}
+                aria-required="true"
+                aria-invalid={!!consentError}
+                aria-describedby={consentError ? fid("consent-error") : undefined}
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded"
+                style={{ accentColor: "var(--brand-teal)" }}
+              />
+              <span className="text-[12px] leading-relaxed text-slate-600">
+                {consentText}
+                <span aria-hidden="true" className="ml-0.5 text-red-500">*</span>
+              </span>
+            </label>
+            {consentError && (
+              <p id={fid("consent-error")} role="alert" className="mt-2 text-xs font-semibold text-red-500">
+                {consentError}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Security check — the tick sits in the form; the question opens in a popup. */}
+        {isFranchisee && (!isStepped || step === lastStep) && (
+          <CaptchaField captcha={captcha} idPrefix="franchise-apply-captcha" />
+        )}
+
+        {/* Footer — stepped pages with Continue, everyone else submits from here. */}
+        {isFranchisee && isStepped ? (
+          <div className="flex items-center gap-3">
+            {step > 0 && (
+              <Button variant="outline" size="lg" onClick={() => setStep((s) => Math.max(s - 1, 0))}>
+                Back
+              </Button>
+            )}
+            {step < lastStep ? (
+              <Button
+                data-enter-next
+                size="lg"
+                fullWidth
+                className="shadow-lg"
+                style={PRIMARY_BG}
+                onClick={() => {
+                  if (validateStep(values, step)) setStep((s) => Math.min(s + 1, lastStep));
+                }}
+              >
+                Continue
+              </Button>
+            ) : (
+              <Button
+                type="submit"
+                size="lg"
+                fullWidth
+                loading={submitting}
+                className="shadow-lg"
+                style={PRIMARY_BG}
+              >
+                {submitting ? "Submitting…" : "Apply for Franchise"}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <Button
+            type="submit"
+            size="lg"
+            fullWidth
+            loading={isFranchisee && submitting}
+            className="shadow-lg"
+            style={PRIMARY_BG}
+          >
+            {isFranchisee ? (submitting ? "Submitting…" : "Apply for Franchise") : "Submit Details"}
+          </Button>
+        )}
+      </form>
+      {popupNode}
     </>
   );
 };

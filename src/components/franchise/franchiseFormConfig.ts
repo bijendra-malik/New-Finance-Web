@@ -41,10 +41,10 @@ type Variant = "franchisee" | "franchisor";
 /** Shared styling for a text input, tinted red when the field has an error. */
 export const inputClass = (hasError: boolean) =>
   [
-    "w-full rounded-xl border px-3 py-2.5 text-sm text-slate-800 transition placeholder:text-slate-400",
+    "w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition duration-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500",
     hasError
-      ? "border-red-300 bg-red-50 focus:border-red-500 focus:ring-2 focus:ring-red-100"
-      : "border-slate-200 bg-white focus:border-(--brand-navy) focus:ring-2 focus:ring-(--brand-navy)/10",
+      ? "border-red-300 bg-red-50/60 focus:border-red-400 focus:ring-red-100"
+      : "border-slate-200 hover:border-slate-300 focus:border-(--brand-teal) focus:ring-(--brand-teal-33)",
   ].join(" ");
 
 export type FranchiseFormPresentation = "stacked" | "horizontal" | "stepped";
