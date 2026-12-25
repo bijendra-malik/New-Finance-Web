@@ -151,6 +151,22 @@
     outline-offset: 2px;
   }
 
+  /* ── Baseline button interaction states ─────────────────────────────── */
+  :where(button, [role="button"]) {
+    cursor: pointer;
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(0.98);
+  }
+
+  :where(button:disabled, button[aria-disabled="true"], [role="button"][aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
   /* ── Custom scrollbar ───────────────────────────────────────────────── */
   @supports not selector(::-webkit-scrollbar) {
     * {
