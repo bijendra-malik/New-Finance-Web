@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import Button from "../../components/ui/Button";
-import FranchiseIcon from "../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../components/ui/FranchiseIcon";
 import { formatDate } from "./franchiseFormat";
 import { formatPlanFee, useFranchisePlans } from "../../hooks/useFranchisePlans";
 import { isCurrentCataloguePlan, isPlanOver, planWindow, remainingLabel } from "./planTime";

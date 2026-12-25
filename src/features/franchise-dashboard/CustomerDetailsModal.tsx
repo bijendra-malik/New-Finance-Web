@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import Modal from "../../components/ui/Modal";
 import Button from "../../components/ui/Button";
 import { DetailItem } from "../../components/ui/DetailItem";
-import FranchiseIcon from "../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../components/ui/FranchiseIcon";
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import {
   formatDate,

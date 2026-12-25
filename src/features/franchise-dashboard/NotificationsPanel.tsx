@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Button from "../../components/ui/Button";
-import FranchiseIcon from "../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../components/ui/FranchiseIcon";
 import {
   NOTIFICATION_ICON,
   NOTIFICATION_TONE,

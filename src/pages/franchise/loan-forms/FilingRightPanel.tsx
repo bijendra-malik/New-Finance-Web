@@ -1,4 +1,4 @@
-import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../../components/ui/FranchiseIcon";
 import { fullNameInitials } from "../../../features/franchise-dashboard/franchiseFormat";
 import type { FranchiseCustomer, FranchiseCustomerDraft } from "../../../api/franchiseCustomers";
 import type { LoanProduct } from "./loanCatalogue";

@@ -1,6 +1,6 @@
 import Modal from "../ui/Modal";
 import FranchiseForm from "./FranchiseForm";
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 import useMediaQuery from "../../hooks/useMediaQuery";
 
 interface FranchiseeApplicationModalProps {

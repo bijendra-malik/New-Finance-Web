@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import Button from "../components/ui/Button";
-import FranchiseIcon from "../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../components/ui/FranchiseIcon";
 import CustomerRegistry from "../features/franchise-dashboard/CustomerRegistry";
 import AllLoansSection from "../features/franchise-dashboard/AllLoansSection";
 import PlanPanel from "../features/franchise-dashboard/PlanPanel";

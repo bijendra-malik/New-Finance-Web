@@ -3,7 +3,7 @@ import { formatDate } from "./franchiseFormat";
 import { readStorage, writeStorage } from "../../utils/storage";
 import { LOAN_PRODUCTS } from "../../pages/franchise/loan-forms/loanCatalogue";
 import type { FranchiseNotificationOutcome } from "../../api/franchiseNotifications";
-import type { FranchiseIconName } from "../../components/franchise/FranchiseIcon";
+import type { FranchiseIconName } from "../../components/ui/FranchiseIcon";
 
 export type NotificationTarget = "loans" | "customers";
 

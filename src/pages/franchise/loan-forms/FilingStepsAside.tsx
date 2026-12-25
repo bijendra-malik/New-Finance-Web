@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../../components/ui/FranchiseIcon";
 import { fullNameInitials } from "../../../features/franchise-dashboard/franchiseFormat";
 import type { StepKey, StepMeta } from "./filingDashboardParts";
 

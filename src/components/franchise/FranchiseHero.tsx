@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Button from "../ui/Button";
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 
 interface FranchiseHeroProps {
   /** Opens the Franchisee application popup. */

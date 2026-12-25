@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import FranchiseIcon from "../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../components/ui/FranchiseIcon";
 import {
   NOTIFICATION_ICON,
   NOTIFICATION_TONE,

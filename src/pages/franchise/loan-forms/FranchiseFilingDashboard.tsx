@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import ApplicantPrefillProvider from "../../../context/ApplicantPrefillProvider";
 import type { ApplicantPrefill } from "../../../context/applicantPrefillContext";
 import { useAuth } from "../../../context/authContext";
-import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../../components/ui/FranchiseIcon";
 import CreditScoreGate from "../../../components/loan-eligibility/CreditScoreGate";
 import { agreementTone } from "../../../features/franchise-dashboard/agreementTone";
 import { beginFranchiseFiling, endFranchiseFiling } from "../../../api/franchiseFiling";

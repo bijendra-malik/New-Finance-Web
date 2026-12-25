@@ -1,7 +1,7 @@
 /** The two small presentational cards the overview panel is built from. */
 
-import FranchiseIcon from "../../components/franchise/FranchiseIcon";
-import type { FranchiseIconName } from "../../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../../components/ui/FranchiseIcon";
+import type { FranchiseIconName } from "../../components/ui/FranchiseIcon";
 
 export const StatCard = ({
   label,

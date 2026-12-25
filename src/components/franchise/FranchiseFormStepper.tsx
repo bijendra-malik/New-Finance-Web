@@ -1,4 +1,4 @@
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 import { cx } from "../ui/cx";
 import { TILE_GRADIENT } from "./franchiseStyles";
 import { FRANCHISEE_STEPS } from "./franchiseFormConfig";

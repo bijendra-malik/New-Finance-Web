@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 
 interface FranchiseCTAProps {
   onApply: () => void;

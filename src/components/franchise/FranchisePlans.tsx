@@ -1,4 +1,4 @@
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 import SectionShell from "./SectionShell";
 import { cx } from "../ui/cx";
 import { ICON_TILE, TILE_GRADIENT_NAVY } from "./franchiseStyles";

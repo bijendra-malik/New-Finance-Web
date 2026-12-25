@@ -1,5 +1,5 @@
 import { EMAIL_CONTACT } from "../../constants/companyContact";
-import type { FranchiseIconName } from "./FranchiseIcon";
+import type { FranchiseIconName } from "../ui/FranchiseIcon";
 
 export const FRANCHISE_EMAIL = EMAIL_CONTACT;
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import OtpEntryPanel from "../status/OtpEntryPanel";
-import FranchiseIcon from "./FranchiseIcon";
+import FranchiseIcon from "../ui/FranchiseIcon";
 import { CARD, PRIMARY_BUTTON_BG, TILE_GRADIENT } from "./franchiseStyles";
 import type { FranchisePlan } from "./franchiseData";
 import type { FranchiseFormValues } from "./franchiseFormConfig";
