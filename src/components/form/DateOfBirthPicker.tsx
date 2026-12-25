@@ -232,7 +232,7 @@ export const DateOfBirthPicker = memo(({
           onClick={openCalendar}
           disabled={disabled}
           aria-label="Choose date of birth from the calendar"
-          className="ml-auto mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) disabled:cursor-not-allowed disabled:opacity-50"
+          className="ml-auto mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 transition-all duration-250 hover:bg-slate-100 hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) disabled:cursor-not-allowed disabled:opacity-50"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15" rx="2" />
