@@ -47,7 +47,7 @@ export const useApplicationModalForm = ({
   const { login, isLoggedIn, user } = useAuth();
   const captcha = useCaptcha();
 
-  const openedAsLogin = productName.trim().toLowerCase() === "log in";
+  const openedAsLogin = productName.trim().toLowerCase() === "log In";
   const [mode, setMode] = useState<"signup" | "signin">(openedAsLogin ? "signin" : "signup");
 
   const [fullName, setFullName] = useState("");

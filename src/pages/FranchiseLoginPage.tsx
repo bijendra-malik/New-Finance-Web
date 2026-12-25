@@ -253,7 +253,7 @@ const FranchiseLoginPage = () => {
                     loading={submitting}
                     style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-dark) 100%)" }}
                   >
-                    {submitting ? "Verifying…" : "Log in →"}
+                    {submitting ? "Verifying…" : "Log In →"}
                   </Button>
                 </form>
 
