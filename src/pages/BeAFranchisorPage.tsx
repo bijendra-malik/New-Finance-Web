@@ -43,8 +43,6 @@ const BeAFranchisorPage = () => {
     <div className="bg-white">
       <FranchiseHero onApply={openApplication} />
       <FranchiseSubNav />
-      <FranchiseJourney />
-      <FranchisePayout />
       <FranchisePlans
         plans={plans}
         loading={plansLoading}
@@ -56,7 +54,9 @@ const BeAFranchisorPage = () => {
           setApplicationOpen(true);
         }}
       />
+      <FranchisePayout />
       <FranchiseBenefits />
+      <FranchiseJourney />
       <FranchiseFAQ />
       <FranchiseCTA onApply={openApplication} />
 

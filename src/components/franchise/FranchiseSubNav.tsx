@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 /** The franchise page's sections, in document order. */
 const FRANCHISE_SECTIONS = [
-  { id: "how-it-works", label: "How it works" },
-  { id: "payouts", label: "Payouts" },
-  { id: "plans", label: "Plans & fees" },
-  { id: "benefits", label: "Why partner" },
+  { id: "plans", label: "Franchise Investment" },
+  { id: "payouts", label: "Payout Potential" },
+  { id: "benefits", label: "Why Indexia" },
+  { id: "how-it-works", label: "The Model" },
   { id: "faqs", label: "FAQs" },
 ] as const;
 
