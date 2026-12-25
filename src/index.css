@@ -189,7 +189,7 @@
 }
 
 .franchise-anchor {
-  scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 0.75rem);
+  scroll-margin-top: calc(var(--subnav-h) - 1rem);
 }
 
 [id$="-datepicker-portal"] {
