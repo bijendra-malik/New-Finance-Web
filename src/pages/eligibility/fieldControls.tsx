@@ -8,7 +8,7 @@ export const primaryButtonClass =
   "inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-16px_rgba(6,106,156,0.9)] transition-all duration-250 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-(--brand-navy) motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 export const secondaryButtonClass =
-  "inline-flex h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--brand-navy-1a) bg-white px-3.5 text-xs font-bold text-(--brand-navy) shadow-[0_2px_8px_rgba(15,23,42,0.1)] transition-all duration-250 hover:translate-y-[-2px] hover:shadow-[0_4px_16px_rgba(15,23,42,0.3)] hover:border-(--brand-navy) hover:bg-(--brand-navy) hover:text-white disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-(--brand-navy-1a) disabled:hover:bg-white active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "inline-flex h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-(--brand-navy) bg-(--brand-navy) px-3.5 text-xs font-bold text-white shadow-[0_2px_8px_rgba(15,23,42,0.1)] transition-all duration-250 hover:translate-y-[-2px] hover:shadow-[0_4px_16px_rgba(15,23,42,0.3)] hover:border-(--brand-navy-deep) hover:bg-(--brand-navy-deep) hover:text-white disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-(--brand-navy) disabled:hover:bg-(--brand-navy) disabled:hover:text-white active:translate-y-0 active:border-(--brand-teal-deep) active:bg-(--brand-teal-deep) active:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 export const compactPrimaryButtonClass =
   "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-(--brand-navy) px-4 text-xs font-bold text-white transition-all duration-250 hover:bg-(--brand-navy-deep)  disabled:cursor-not-allowed disabled:opacity-60";
@@ -262,7 +262,7 @@ export const Card = ({
               {title}
             </h2>
             {badge && (
-              <span className="inline-flex max-w-full items-center rounded-full bg-(--surface-tint) px-2.5 py-1 text-[10px] font-bold uppercase leading-tight tracking-widest text-(--brand-navy) ring-1 ring-inset ring-(--brand-navy-1a)">
+              <span className="inline-flex max-w-full items-center rounded-full bg-(--brand-navy) px-2.5 py-1 text-[10px] font-bold uppercase leading-tight tracking-widest text-white ring-1 ring-inset ring-(--brand-navy)">
                 {badge}
               </span>
             )}
