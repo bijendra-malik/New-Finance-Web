@@ -3,7 +3,7 @@ import { formatINRRounded } from "../../utils/formatters";
 import type { Cap, EligibilityOutcome, ProductSpec } from "./models";
 
 /** One figure in the result panel's summary grid. */
-export interface ResultStat {
+interface ResultStat {
   label: string;
   value: string;
 }
