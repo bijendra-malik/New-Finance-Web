@@ -79,7 +79,7 @@ const SectionShell = ({
   return (
     <section
       id={id}
-      className={cx("franchise-anchor relative w-full px-6 py-12 md:px-8 md:py-16", TONES[tone])}
+      className={cx("franchise-anchor relative w-full px-6 py-10 md:px-8", TONES[tone])}
       style={tone === "tint" ? TINT_STYLE : onNavy ? NAVY_STYLE : undefined}
     >
       {tone === "tint" && (
