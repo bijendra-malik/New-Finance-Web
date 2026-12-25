@@ -1,7 +1,7 @@
 import { LOAN_MENU_ORDER } from "../../../constants/routes";
 import { PRODUCT_ROI, type EligibilityRoiKey } from "../../../constants/productRoi";
 
-export type ModelFamily =
+type ModelFamily =
   | "term"
   | "gold"
   | "wc"
@@ -12,7 +12,7 @@ export type ModelFamily =
   | "commercial"
   | "turnover";
 
-export type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
+type AssetField = "propertyValue" | "turnover" | "vehiclePrice";
 
 export interface ProductSpec {
   key: string;
@@ -36,11 +36,10 @@ export const CREDIT_SCORE_FLOOR = 650;
 // ── Limits the form shows in its hints ───────────────────────────────────────
 
 /** Property, vehicle and commercial loans. */
-export const SECURED_LTV = 0.9;
+const SECURED_LTV = 0.9;
 export const MIN_ASSET_LTV = 0.3;
-export const GOLD_MAX_TENURE_MONTHS = 12;
-export const LRD_ROI = PRODUCT_ROI.leaseRentalDiscounting;
-export const LRD_TENURE_YEARS = 10;
+const GOLD_MAX_TENURE_MONTHS = 12;
+const LRD_TENURE_YEARS = 10;
 /** Part of the rent that counts as income. */
 export const RENTAL_HAIRCUT = 0.75;
 /** Debt service cover the project form asks for. */
