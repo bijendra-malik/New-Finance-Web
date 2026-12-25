@@ -6,8 +6,9 @@ interface SectionShellProps {
   eyebrow: string;
   title: ReactNode;
   subtitle?: ReactNode;
-  /** Page rhythm: plain white, soft brand tint, or a deep navy band. */
   tone?: "white" | "tint" | "navy";
+  split?: boolean;
+  headerExtra?: ReactNode;
   children: ReactNode;
 }
 
@@ -17,53 +18,86 @@ const TONES = {
   navy: "text-white",
 } as const;
 
-const TINT_STYLE = { background: "linear-gradient(180deg,#f7fbfc 0%,#eef6fa 100%)" } as const;
+const TINT_STYLE = { background: "linear-gradient(180deg,#f8fbfd 0%,#eef6fa 100%)" } as const;
 const NAVY_STYLE = { background: "linear-gradient(115deg,#0e1e3c 0%,#1b6ca8 100%)" } as const;
 
-/** Consistent section frame: accent bar, eyebrow, title, optional subtitle, then content. */
-const SectionShell = ({ id, eyebrow, title, subtitle, tone = "white", children }: SectionShellProps) => {
+const SectionShell = ({
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  tone = "white",
+  split = false,
+  headerExtra,
+  children,
+}: SectionShellProps) => {
   const onNavy = tone === "navy";
+
+  const header = (
+    <header
+      className={"lg:sticky lg:top-[calc(var(--header-h)+var(--subnav-h)+1.5rem)]"}
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          className={cx("h-1.5 w-1.5 rounded-full", onNavy ? "bg-(--brand-yellow)" : "bg-(--brand-teal)")}
+        />
+        <span
+          className={cx(
+            "text-[11px] font-extrabold uppercase tracking-[0.2em]",
+            onNavy ? "text-(--brand-yellow)" : "text-(--brand-navy)",
+          )}
+        >
+          {eyebrow}
+        </span>
+      </div>
+
+      <h2
+        className={cx(
+          "mt-3 text-[26px] font-extrabold leading-[1.14] tracking-tight md:text-[34px]",
+          onNavy ? "text-white" : "text-slate-900",
+        )}
+      >
+        {title}
+      </h2>
+
+      {subtitle && (
+        <p
+          className={cx(
+            "mt-3.5 text-[15px] leading-relaxed",
+            onNavy ? "text-white/75" : "text-slate-600",
+          )}
+        >
+          {subtitle}
+        </p>
+      )}
+
+      {headerExtra && <div className="mt-7">{headerExtra}</div>}
+    </header>
+  );
 
   return (
     <section
       id={id}
-      className={cx("franchise-anchor relative w-full px-6 py-10 md:px-8 md:py-14", TONES[tone])}
+      className={cx("franchise-anchor relative w-full px-6 py-12 md:px-8 md:py-16", TONES[tone])}
       style={tone === "tint" ? TINT_STYLE : onNavy ? NAVY_STYLE : undefined}
     >
       {tone === "tint" && (
         <div className="absolute inset-x-0 top-0 h-px" style={{ background: "var(--brand-navy-14)" }} />
       )}
 
-      <div className="relative mx-auto max-w-6xl">
-        <header className="mb-7 max-w-3xl">
-          <span
-            className={cx(
-              "text-[11px] font-extrabold uppercase tracking-[0.18em]",
-              onNavy ? "text-(--brand-yellow)" : "text-(--brand-navy)",
-            )}
-          >
-            {eyebrow}
-          </span>
-          <h2
-            className={cx(
-              "mt-2 text-2xl font-extrabold leading-tight md:text-3xl",
-              onNavy ? "text-white" : "text-slate-800",
-            )}
-          >
-            {title}
-          </h2>
-          <div
-            className="mt-3 h-0.75 w-32 rounded-full"
-            style={{ background: "linear-gradient(90deg,#27ae90 0%,var(--brand-navy) 55%,transparent 100%)" }}
-          />
-          {subtitle && (
-            <p className={cx("mt-3 text-sm leading-relaxed md:text-[15px]", onNavy ? "text-white/75" : "text-slate-500")}>
-              {subtitle}
-            </p>
-          )}
-        </header>
-
-        {children}
+      <div className="relative mx-auto max-w-7xl">
+        {split ? (
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
+            {header}
+            <div className="min-w-0">{children}</div>
+          </div>
+        ) : (
+          <>
+            <div className="mb-9">{header}</div>
+            {children}
+          </>
+        )}
       </div>
     </section>
   );

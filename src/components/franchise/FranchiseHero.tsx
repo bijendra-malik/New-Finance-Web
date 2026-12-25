@@ -10,7 +10,7 @@ interface FranchiseHeroProps {
 const FranchiseHero = ({ onApply }: FranchiseHeroProps) => {
   return (
     <section
-      className="franchise-hero relative mt-(--header-h) flex w-full items-center overflow-hidden px-6 py-9 md:px-8 md:py-11"
+      className="franchise-hero relative mt-(--header-h) flex w-full items-center overflow-hidden px-6 py-12 md:px-8 md:py-20"
       style={{ background: "linear-gradient(125deg,#0b1730 0%,#123f6b 46%,#0f7ba8 78%,#17a08a 100%)" }}
     >
       {/* Decorative rings + glow */}
@@ -21,31 +21,31 @@ const FranchiseHero = ({ onApply }: FranchiseHeroProps) => {
         style={{ background: "linear-gradient(90deg,transparent,rgba(242,242,49,0.55),transparent)" }}
       />
 
-      <div className="relative mx-auto w-full max-w-6xl">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:items-center lg:gap-12">
+      <div className="relative mx-auto w-full max-w-7xl">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-14">
           {/* Copy — left */}
           <div>
             <span
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em]"
+              className="mx-auto flex w-fit items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] lg:inline-flex lg:items-center"
               style={{ background: "rgba(38,174,144,0.18)", color: "#7fe3cb", border: "1px solid rgba(38,174,144,0.35)" }}
             >
               <FranchiseIcon name="handshake" className="h-3.5 w-3.5" />
               Franchise Opportunity
             </span>
 
-            <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white md:text-[42px]">
+            <h1 className="mt-5 text-[28px] font-extrabold leading-[1.1] tracking-tight text-white md:text-[48px] text-center lg:text-left">
               Build Your Own Financial Service Business with{" "}
               <span style={{ color: "var(--brand-yellow)" }}>Indexia Finance</span>
             </h1>
 
-            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/70 md:text-[15px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 text-center md:mx-auto md:text-base lg:mx-0 lg:text-left">
               Earn among the highest payouts on secured and unsecured loans, investment products and FDI — with
               partner banks and NBFCs behind every case.
             </p>
           </div>
 
           {/* Actions — right */}
-          <div className="flex flex-col gap-3 lg:items-stretch">
+          <div className="flex flex-col gap-3 lg:items-stretch md:flex-row lg:flex-col">
             <Button
               size="lg"
               onClick={onApply}
@@ -56,11 +56,10 @@ const FranchiseHero = ({ onApply }: FranchiseHeroProps) => {
             </Button>
             <Link
               to="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/35 px-6 py-3 text-[15px] font-bold text-white transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/40"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/5 px-6 py-3 text-[15px] font-bold text-white transition-colors hover:border-white/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2"
             >
               Talk to Our Team
             </Link>
-
           </div>
         </div>
       </div>

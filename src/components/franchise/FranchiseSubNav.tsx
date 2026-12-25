@@ -73,7 +73,7 @@ const FranchiseSubNav = () => {
   return (
     <div
       ref={barRef}
-      className="sticky top-(--header-h) z-40 w-full border-b transition-[box-shadow,background-color] duration-300"
+      className="sticky top-(--header-h) z-35 w-full border-b transition-[box-shadow,background-color] duration-300"
       style={{
         background: stuck ? "rgba(255,255,255,0.94)" : "rgba(255,255,255,0.8)",
         backdropFilter: "blur(14px) saturate(1.4)",
@@ -82,7 +82,7 @@ const FranchiseSubNav = () => {
         boxShadow: stuck ? "0 10px 30px -22px rgba(15,23,42,0.55)" : "none",
       }}
     >
-      <div className="mx-auto flex h-(--subnav-h) max-w-6xl items-center gap-3 px-6 md:px-8">
+      <div className="mx-auto flex h-(--subnav-h) max-w-7xl items-center gap-3 px-6 md:px-8">
         <span className="hidden shrink-0 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-slate-400 sm:block">
           On this page
         </span>

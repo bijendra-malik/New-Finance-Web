@@ -61,19 +61,12 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   {
     id: "05",
     icon: "search",
-    title: "Lender Decision",
-    desc: "The bank or NBFC will conduct due diligence on the customer's application and make the final approval or rejection decision.",
+    title: "Lender Decision & Loan Disbursement",
+    desc: "The bank or NBFC will conduct due diligence on the customer's application and make the final approval or rejection decision. Once the loan is approved, the loan disbursement process will be completed.",
     external: true,
   },
   {
     id: "06",
-    icon: "rupee",
-    title: "Loan Disbursement",
-    desc: "Once the loan is approved, the loan disbursement process will be completed.",
-    external: true,
-  },
-  {
-    id: "07",
     icon: "share",
     title: "Payout to the Franchisee",
     desc: "Following successful loan disbursement, the payout will be credited to the Franchisee by the 10th of every month, as per the applicable payout terms.",
