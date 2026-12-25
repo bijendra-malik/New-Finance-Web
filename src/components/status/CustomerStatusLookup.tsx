@@ -15,6 +15,9 @@ import { useStatusOtpFlow, type StatusOtpErrors } from "./useStatusOtpFlow";
 import { Link } from "react-router-dom";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
 
+const PRIMARY_BUTTON =
+  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
+
 const applicationName = (application: CustomerStatusApplication) =>
   application.loanType?.trim() ||
   application.productName?.trim() ||
@@ -107,37 +110,37 @@ const CustomerStatusLookup = () => {
     const shownCustomerId = customer?.customerId || customerId.toUpperCase();
 
     return (
-      <section aria-live="polite" className="mt-6 space-y-4">
-        <div className="rounded-xl border border-(--brand-teal)/25 bg-(--brand-teal)/5 p-4 sm:p-5">
+      <section aria-live="polite" className="space-y-4">
+        <div className="rounded-2xl border border-(--brand-teal)/25 bg-(--brand-teal-14) p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Customer status</p>
-              <h3 className="mt-1 text-xl font-extrabold text-(--brand-navy)">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Customer status</p>
+              <h3 className="mt-1 text-xl font-extrabold tracking-tight text-(--brand-navy)">
                 {customer?.name?.trim() || "Verified customer"}
               </h3>
             </div>
             <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone.className}`}>{tone.label}</span>
           </div>
 
-          <dl className="mt-4 grid gap-x-6 gap-y-2 border-t border-slate-200/70 pt-3 text-sm sm:grid-cols-2">
-            <div className="flex justify-between gap-4 sm:block">
-              <dt className="text-slate-500">Customer ID</dt>
-              <dd className="font-semibold text-slate-700">{customer?.customerId || customerId.toUpperCase()}</dd>
+          <dl className="mt-4 grid gap-2.5 border-t border-slate-200/70 pt-4 text-sm sm:grid-cols-2">
+            <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
+              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Customer ID</dt>
+              <dd className="mt-0.5 font-semibold text-slate-800">{customer?.customerId || customerId.toUpperCase()}</dd>
             </div>
-            <div className="flex justify-between gap-4 sm:block">
-              <dt className="text-slate-500">Registered mobile</dt>
-              <dd className="font-semibold text-slate-700">{customer?.mobileMasked || maskedMobile || maskMobile(mobile)}</dd>
+            <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
+              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Registered mobile</dt>
+              <dd className="mt-0.5 font-semibold text-slate-800">{customer?.mobileMasked || maskedMobile || maskMobile(mobile)}</dd>
             </div>
             {formatTimestamp(result.appliedAt) && (
-              <div className="flex justify-between gap-4 sm:block">
-                <dt className="text-slate-500">First applied</dt>
-                <dd className="font-semibold text-slate-700">{formatTimestamp(result.appliedAt)}</dd>
+              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">First applied</dt>
+                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.appliedAt)}</dd>
               </div>
             )}
             {formatTimestamp(result.updatedAt) && (
-              <div className="flex justify-between gap-4 sm:block">
-                <dt className="text-slate-500">Last updated</dt>
-                <dd className="font-semibold text-slate-700">{formatTimestamp(result.updatedAt)}</dd>
+              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Last updated</dt>
+                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.updatedAt)}</dd>
               </div>
             )}
           </dl>
@@ -145,9 +148,9 @@ const CustomerStatusLookup = () => {
           {result.message && <p className="mt-3 text-sm leading-6 text-slate-600">{result.message}</p>}
 
           {/* The headline number of this screen: how many applications we found. */}
-          <div className="mt-4 flex items-center justify-between gap-4 rounded-lg bg-white/80 px-4 py-3 ring-1 ring-slate-200/80">
+          <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-white px-4 py-3.5 ring-1 ring-slate-200/80">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Applications found</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Applications found</p>
               <p className="mt-0.5 text-xs text-slate-500">
                 {applications.length === 0
                   ? "Nothing submitted under this customer ID yet"
@@ -155,7 +158,7 @@ const CustomerStatusLookup = () => {
               </p>
             </div>
             <span
-              className="text-2xl font-extrabold leading-none text-(--brand-navy)"
+              className="text-3xl font-extrabold leading-none text-(--brand-navy)"
               aria-label={`${applications.length} application${applications.length === 1 ? "" : "s"} found`}
             >
               {applications.length}
@@ -165,15 +168,15 @@ const CustomerStatusLookup = () => {
 
         {applications.length > 0 ? (
           <div>
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Submitted applications</h4>
-            <ul className="mt-2 space-y-2.5">
+            <h4 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Submitted applications</h4>
+            <ul className="mt-2.5 space-y-2.5">
               {applications.map((application, index) => {
                 const applicationTone = statusTone(application.status);
                 const amount = formatInr(application.loanAmount);
                 return (
                   <li
                     key={application._id || applicationNumber(application) || index}
-                    className="rounded-xl border border-slate-200 bg-white p-3.5"
+                    className="rounded-xl border border-(--border-subtle) bg-white p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <p className="text-sm font-bold text-slate-800">{applicationName(application)}</p>
@@ -181,7 +184,7 @@ const CustomerStatusLookup = () => {
                         {applicationTone.label}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-slate-500">
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                       {applicationNumber(application) && (
                         <span>
                           App no. <strong className="font-semibold text-slate-700">{applicationNumber(application)}</strong>
@@ -209,8 +212,7 @@ const CustomerStatusLookup = () => {
             </p>
             <Link
               to="/"
-              className="mt-3 inline-flex rounded-lg px-4 py-2 text-xs font-bold text-white transition hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-(--brand-teal-44)"
-              style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-navy))" }}
+              className="mt-3 inline-flex rounded-lg bg-[linear-gradient(135deg,var(--brand-teal),var(--brand-navy))] px-4 py-2 text-xs font-bold text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-44)"
             >
               Apply for a loan →
             </Link>
@@ -240,82 +242,79 @@ const CustomerStatusLookup = () => {
   };
 
   return (
-    <section
-      id="application-status"
-      aria-labelledby="customer-status-title"
-      className="mt-6 scroll-mt-28 rounded-2xl p-6 md:p-8"
-      style={{ border: "1px solid rgba(6,106,156,0.12)", boxShadow: "0 2px 16px rgba(6,106,156,0.08)" }}
-    >
-      <div className="flex items-center gap-3">
+    <section id="application-status" aria-labelledby="customer-status-title" className="scroll-mt-28">
+      <div className="flex items-start gap-3.5">
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
           style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-navy))" }}
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
         </span>
-        <div>
-          <h2 id="customer-status-title" className="text-xl font-bold text-slate-800">
+        <div className="min-w-0">
+          <h2 id="customer-status-title" className="text-lg font-extrabold leading-tight tracking-tight text-slate-900 md:text-xl">
             Check Application Status
           </h2>
-          <p className="text-[12.5px] text-slate-500">
-            Verify your mobile number, then see the latest update on every application.
+          <p className="mt-1 text-[13px] leading-6 text-slate-500">
+            Enter your details and we will send a one-time password to your registered mobile.
           </p>
         </div>
       </div>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-6">
         {stage === "details" ? (
-          <form onSubmit={handleDetailsSubmit} noValidate className="mt-5 space-y-4">
-            <Field id="customer-id" label="Customer ID" required error={errors.customerId}>
-              <TextField
-                id="customer-id"
-                value={customerId}
-                onChange={(value) => {
-                  setCustomerId(value.toUpperCase());
-                  clearError("customerId");
-                }}
-                placeholder="Your Customer ID"
-                error={errors.customerId}
-                autoComplete="organization"
-              />
-            </Field>
+          <form onSubmit={handleDetailsSubmit} noValidate className="space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id="customer-id" label="Customer ID" required error={errors.customerId} full>
+                <TextField
+                  id="customer-id"
+                  value={customerId}
+                  onChange={(value) => {
+                    setCustomerId(value.toUpperCase());
+                    clearError("customerId");
+                  }}
+                  placeholder="IFCDN000001"
+                  error={errors.customerId}
+                  autoComplete="organization"
+                />
+              </Field>
 
-            <Field id="pan" label="PAN number" required error={errors.panNumber}>
-              <TextField
-                id="pan"
-                value={panNumber}
-                onChange={(value) => {
-                  setPanNumber(formatPAN(value));
-                  clearError("panNumber");
-                }}
-                placeholder="ABCDE1234F"
-                error={errors.panNumber}
-                maxLength={10}
-                extraCls="uppercase tracking-wider"
-              />
-            </Field>
+              <Field id="pan" label="PAN number" required error={errors.panNumber}>
+                <TextField
+                  id="pan"
+                  value={panNumber}
+                  onChange={(value) => {
+                    setPanNumber(formatPAN(value));
+                    clearError("panNumber");
+                  }}
+                  placeholder="ABCDE1234F"
+                  error={errors.panNumber}
+                  maxLength={10}
+                  extraCls="uppercase tracking-wider"
+                />
+              </Field>
 
-            <Field id="mobile" label="Registered mobile number" required error={errors.mobile}>
-              <TextField
-                id="mobile"
-                value={mobile}
-                onChange={setMobileState}
-                placeholder="10-Digit Mobile Number"
-                error={errors.mobile}
-                maxLength={10}
-                inputMode="tel"
-              />
-            </Field>
+              <Field id="mobile" label="Registered mobile number" required error={errors.mobile}>
+                <TextField
+                  id="mobile"
+                  value={mobile}
+                  onChange={setMobileState}
+                  placeholder="10-Digit Mobile Number"
+                  error={errors.mobile}
+                  maxLength={10}
+                  inputMode="tel"
+                />
+              </Field>
+            </div>
 
             {apiError && (
-              <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700">
+              <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">
                 {apiError}
               </p>
             )}
 
-            <Button type="submit" size="lg" fullWidth loading={busy}>
+            <Button type="submit" size="lg" fullWidth loading={busy} className={PRIMARY_BUTTON}>
               {busy ? "Sending OTP…" : "Send OTP"}
             </Button>
           </form>

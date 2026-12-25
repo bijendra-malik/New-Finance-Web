@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import Modal from "../components/ui/Modal";
 import Button from "../components/ui/Button";
-import FranchiseIcon from "../components/franchise/FranchiseIcon";
+import FranchiseIcon from "../components/ui/FranchiseIcon";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";
 import { loginFranchise } from "../api/franchiseLogin";
 import {
@@ -22,6 +22,25 @@ const PORTAL_POINTS = [
   "Track leads submitted under your Franchisee agreement",
   "Review payout statements for successfully disbursed cases",
 ];
+
+const PRIMARY_BUTTON =
+  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
+
+const INPUT_BASE =
+  "w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-(--brand-navy)";
+
+const ArrowIcon = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+  </svg>
+);
 
 const FranchiseLoginPage = () => {
   useSEO({
@@ -130,6 +149,73 @@ const FranchiseLoginPage = () => {
     }
   };
 
+  const noticeTone =
+    notice?.tone === "error"
+      ? { box: "border-red-200 bg-red-50", dot: "bg-red-500" }
+      : notice?.tone === "warn"
+        ? { box: "border-amber-200 bg-amber-50", dot: "bg-amber-500" }
+        : { box: "border-(--brand-navy)/15 bg-(--brand-navy-14)", dot: "bg-(--brand-navy)" };
+
+  const noticeBox = (extra: string) =>
+    notice ? (
+      <div
+        role="status"
+        className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 ${noticeTone.box} ${extra}`}
+      >
+        <span aria-hidden="true" className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${noticeTone.dot}`} />
+        <div className="min-w-0">
+          <p className="text-[13px] font-bold text-slate-800">{notice.title}</p>
+          <p className="mt-1 text-[13px] leading-6 text-slate-600">{notice.body}</p>
+          {notice.tone !== "info" && (
+            <a
+              href={`mailto:${FRANCHISE_EMAIL}?subject=${encodeURIComponent("Franchisee portal access request")}`}
+              className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-bold text-(--brand-navy) underline-offset-4 hover:underline"
+            >
+              <FranchiseIcon name="mail" className="h-3.5 w-3.5" />
+              {FRANCHISE_EMAIL}
+            </a>
+          )}
+        </div>
+      </div>
+    ) : null;
+
+  const quickLinks = (
+    <>
+      <Link
+        to="/franchise"
+        className="group flex items-center justify-between gap-4 rounded-xl border border-(--border-subtle) bg-white px-4 py-3.5 transition hover:border-(--brand-teal)/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
+      >
+        <span className="min-w-0">
+          <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            Looking to apply for a Franchisee instead?
+          </span>
+          <span className="mt-0.5 block text-[13px] font-bold text-(--brand-navy) group-hover:underline">
+            Go to the Be A Franchisee Application
+          </span>
+        </span>
+        <span className="text-(--brand-navy)">
+          <ArrowIcon />
+        </span>
+      </Link>
+      <Link
+        to="/franchise-application-status"
+        className="group flex items-center justify-between gap-4 rounded-xl border border-(--border-subtle) bg-white px-4 py-3.5 transition hover:border-(--brand-teal)/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
+      >
+        <span className="min-w-0">
+          <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            Waiting for approval?
+          </span>
+          <span className="mt-0.5 block text-[13px] font-bold text-(--brand-navy) group-hover:underline">
+            Check your Franchisee application status
+          </span>
+        </span>
+        <span className="text-(--brand-navy)">
+          <ArrowIcon />
+        </span>
+      </Link>
+    </>
+  );
+
   return (
     <>
       <PageBanner
@@ -139,71 +225,67 @@ const FranchiseLoginPage = () => {
         tagline="Partner portal access for Registered Franchisees"
       />
 
-      <div className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-12 md:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:items-start">
-            {/* Left — an overview of the Franchisee portal */}
-            <div className="lg:col-span-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-navy)">
-                Franchisee Portal
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-slate-800">One desk for your franchise business</h2>
-              <div
-                className="mt-3 h-0.75 w-32 rounded-full"
-                style={{ background: "linear-gradient(90deg,#27ae90 0%,var(--brand-navy) 55%,transparent 100%)" }}
-              />
-
-              <ul className="mt-8 space-y-4">
-                {PORTAL_POINTS.map((point) => (
-                  <li key={point} className="flex gap-3.5">
-                    <span
-                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
-                      style={{ background: "linear-gradient(135deg,#26ae90,var(--brand-navy))" }}
-                    >
-                      <FranchiseIcon name="check" filled className="h-3.5 w-3.5" />
-                    </span>
-                    <p className="text-[13px] leading-relaxed text-slate-600">{point}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 rounded-2xl p-5" style={{ background: "var(--brand-navy-14)" }}>
-                <h3 className="text-[13px] font-extrabold uppercase tracking-wider text-(--brand-navy)">
-                  Not a Franchisee yet?
-                </h3>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
-                  Review the Franchisee business model, plan fees and the 80:20 payout structure, then apply.
+      <div className="relative overflow-hidden bg-(--surface-muted)">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-96"
+          style={{
+            background:
+              "radial-gradient(55% 100% at 50% 0%, rgba(38,174,144,0.12) 0%, transparent 72%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-lg px-5 py-10 sm:px-6 md:py-14 xl:max-w-7xl">
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,464px)_minmax(0,1fr)] xl:items-start xl:gap-8">
+            <aside className="hidden xl:block xl:w-full xl:max-w-xs xl:justify-self-center xl:space-y-4">
+              <div className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_2px_10px_rgba(6,106,156,0.06)]">
+                <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-teal-deep)">
+                  <span aria-hidden="true" className="h-1 w-5 rounded-full bg-(--brand-teal)" />
+                  Portal benefits
                 </p>
-                <Link
-                  to="/franchise"
-                  className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold text-(--brand-navy) hover:underline"
-                >
-                  View the Franchisee opportunity →
-                </Link>
+                <h2 className="mt-2.5 text-base font-extrabold leading-snug tracking-tight text-slate-900">
+                  One desk for your franchise business
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {PORTAL_POINTS.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white"
+                        style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-navy))" }}
+                      >
+                        <FranchiseIcon name="check" filled className="h-3 w-3" />
+                      </span>
+                      <p className="text-[13px] leading-6 text-slate-600">{point}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+              {notice?.tone === "info" && noticeBox("")}
+            </aside>
 
-            {/* Right — login card */}
-            <div className="lg:col-span-3">
-              <div
-                className="rounded-2xl p-6 md:p-8"
-                style={{ border: "1px solid rgba(6,106,156,0.12)", boxShadow: "0 2px 16px rgba(6,106,156,0.08)" }}
-              >
-                <div className="flex items-center gap-3">
+            <div>
+              <div className="rounded-2xl border border-(--border-subtle) bg-white p-6 shadow-[0_18px_44px_-26px_rgba(6,106,156,0.38)] sm:p-8 md:p-9">
+                <div className="flex flex-col items-center text-center">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
                     style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
                   >
                     <FranchiseIcon name="lock" filled className="h-5 w-5" />
                   </span>
-                  <div>
-                    <h2 className="text-xl font-bold text-slate-800">For Registered Franchisee Partners Only</h2>
-                  </div>
+                  <p className="mt-4 inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-(--brand-teal-deep)">
+                    <span aria-hidden="true" className="h-1 w-5 rounded-full bg-(--brand-teal)" />
+                    Franchisee Portal
+                  </p>
+                  <h2 className="mt-2 text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl">
+                    For Registered Franchisee Partners Only
+                  </h2>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                    Access your Franchisee dashboard with your registered details.
+                  </p>
                 </div>
 
-                <form onSubmit={handleSubmit} onKeyDown={advanceOnEnter} noValidate className="mt-6 space-y-5">
+                <form onSubmit={handleSubmit} onKeyDown={advanceOnEnter} noValidate className="mt-7 space-y-5">
                   <div>
-                    <label htmlFor="franchise-id" className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">
+                    <label htmlFor="franchise-id" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
                       Franchisee ID <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -215,15 +297,20 @@ const FranchiseLoginPage = () => {
                       }}
                       placeholder="IFFDN0001"
                       autoComplete="username"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-(--brand-navy) ${
-                        errors.franchiseId ? "border-red-400 bg-red-50/40" : "border-slate-300"
-                      }`}
+                      aria-invalid={errors.franchiseId ? true : undefined}
+                      aria-describedby={errors.franchiseId ? "franchise-id-error" : undefined}
+                      className={`${INPUT_BASE} ${errors.franchiseId ? "border-red-400 bg-red-50/40" : "border-slate-300"
+                        }`}
                     />
-                    {errors.franchiseId && <p className="mt-1 text-[11.5px] font-medium text-red-500">{errors.franchiseId}</p>}
+                    {errors.franchiseId && (
+                      <p id="franchise-id-error" role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+                        {errors.franchiseId}
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label htmlFor="franchise-pan" className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">
+                    <label htmlFor="franchise-pan" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-700">
                       PAN number (your password) <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -235,72 +322,56 @@ const FranchiseLoginPage = () => {
                       }}
                       placeholder="ABCDE1234F"
                       autoComplete="off"
-                      aria-describedby="franchise-pan-hint"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-sm uppercase tracking-wider text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-(--brand-navy) ${
-                        errors.panNumber ? "border-red-400 bg-red-50/40" : "border-slate-300"
-                      }`}
+                      aria-invalid={errors.panNumber ? true : undefined}
+                      aria-describedby={
+                        errors.panNumber ? "franchise-pan-error franchise-pan-hint" : "franchise-pan-hint"
+                      }
+                      className={`${INPUT_BASE} uppercase tracking-wider ${errors.panNumber ? "border-red-400 bg-red-50/40" : "border-slate-300"
+                        }`}
                     />
-                    {errors.panNumber && <p className="mt-1 text-[11.5px] font-medium text-red-500">{errors.panNumber}</p>}
-                    <p id="franchise-pan-hint" className="mt-1 text-[11px] text-slate-400">
+                    {errors.panNumber && (
+                      <p id="franchise-pan-error" role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+                        {errors.panNumber}
+                      </p>
+                    )}
+                    <p id="franchise-pan-hint" className="mt-1.5 text-xs leading-5 text-slate-500">
                       Your password is the PAN number used in your Franchisee application.
                     </p>
                   </div>
 
-                  <Button
-                    type="submit"
-                    size="lg"
-                    fullWidth
-                    loading={submitting}
-                    style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-dark) 100%)" }}
-                  >
-                    {submitting ? "Verifying…" : "Log In →"}
+                  <Button type="submit" size="lg" fullWidth loading={submitting} className={PRIMARY_BUTTON}>
+                    {submitting ? "Verifying…" : "Log in →"}
                   </Button>
                 </form>
 
-                {/* Portal status — shown below the sign-in action */}
-                {notice && (
-                  <div
-                    role="status"
-                    className="mt-5 rounded-xl border px-4 py-3.5"
-                    style={
-                      notice.tone === "error"
-                        ? { background: "#fef2f2", borderColor: "#fecaca" }
-                        : notice.tone === "warn"
-                          ? { background: "#fff8e6", borderColor: "rgba(224,168,0,0.45)" }
-                          : { background: "var(--brand-navy-14)", borderColor: "var(--brand-navy-44)" }
-                    }
-                  >
-                    <p className="text-[12.5px] font-bold text-slate-700">{notice.title}</p>
-                    <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{notice.body}</p>
-                    {notice.tone !== "info" && (
-                      <a
-                        href={`mailto:${FRANCHISE_EMAIL}?subject=${encodeURIComponent("Franchisee portal access request")}`}
-                        className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-bold text-(--brand-navy) hover:underline"
-                      >
-                        <FranchiseIcon name="mail" className="h-3.5 w-3.5" />
-                        {FRANCHISE_EMAIL}
-                      </a>
-                    )}
-                  </div>
-                )}
+                {notice && (notice.tone === "info" ? noticeBox("mt-5 xl:hidden") : noticeBox("mt-5"))}
               </div>
 
-              <p className="mt-4 text-center text-[11.5px] leading-relaxed text-slate-400">
-                Looking to apply for a Franchisee instead?{" "}
-                <Link to="/franchise" className="font-semibold text-(--brand-navy) hover:underline">
-                  Go to the Be A Franchisee Application
-                </Link>
-                . <br />
-                Waiting for approval?{" "}
-                <Link
-                  to="/franchise-application-status"
-                  className="font-semibold text-(--brand-navy) hover:underline"
-                >
-                  Check your Franchisee application status
-                </Link>
-                .
-              </p>
+              <div className="mt-4 space-y-2.5 xl:hidden">{quickLinks}</div>
             </div>
+
+            <aside className="hidden xl:block xl:w-full xl:max-w-xs xl:justify-self-center xl:space-y-4">
+              <div className="space-y-2.5">{quickLinks}</div>
+
+              <div className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_2px_10px_rgba(6,106,156,0.06)]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-(--brand-navy-14) text-(--brand-navy)">
+                  <FranchiseIcon name="mail" className="h-4.5 w-4.5" />
+                </span>
+                <h2 className="mt-3 text-base font-extrabold leading-snug tracking-tight text-slate-900">
+                  Need help signing in?
+                </h2>
+                <p className="mt-1.5 text-[13px] leading-6 text-slate-600">
+                  Write to the franchise team if your credentials need to be re-issued.
+                </p>
+                <a
+                  href={`mailto:${FRANCHISE_EMAIL}`}
+                  className="group mt-3 inline-flex items-center gap-1.5 rounded text-[13px] font-bold text-(--brand-navy) underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
+                >
+                  {FRANCHISE_EMAIL}
+                  <ArrowIcon />
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -312,27 +383,27 @@ const FranchiseLoginPage = () => {
         labelledBy="franchise-login-success"
         maxWidth="max-w-md"
       >
-        <div className="flex items-start gap-3 px-5 pt-5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+        <div className="flex items-start gap-3.5 px-6 pt-6">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200">
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </span>
           <div className="min-w-0">
-            <h2 id="franchise-login-success" className="text-[15px] font-extrabold text-slate-800">
+            <h2 id="franchise-login-success" className="text-base font-extrabold text-slate-900">
               Signed in successfully
             </h2>
-            <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+            <p className="mt-1 text-sm leading-6 text-slate-600">
               {welcome?.name ? `Welcome back, ${welcome.name}. ` : "Welcome back. "}
               Your Franchisee dashboard is opening now — you can also continue to it right away.
             </p>
           </div>
         </div>
-        <div className="mt-5 flex justify-end border-t border-slate-100 px-5 py-4">
+        <div className="mt-5 flex justify-end border-t border-slate-100 px-6 py-4">
           <Button
             size="md"
             onClick={() => navigate("/franchisor-dashboard")}
-            style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
+            className={PRIMARY_BUTTON}
           >
             Go to dashboard →
           </Button>
