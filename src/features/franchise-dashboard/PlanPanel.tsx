@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import Button from "../../ui/Button";
-import FranchiseIcon from "../FranchiseIcon";
+import Button from "../../components/ui/Button";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
 import { formatDate } from "./franchiseFormat";
-import { formatPlanFee, useFranchisePlans } from "../../../hooks/useFranchisePlans";
+import { formatPlanFee, useFranchisePlans } from "../../hooks/useFranchisePlans";
 import { isCurrentCataloguePlan, isPlanOver, planWindow, remainingLabel } from "./planTime";
-import type { FranchiseAccount } from "../../../api/franchise";
+import type { FranchiseAccount } from "../../api/franchiseProfile";
 
 type Profile = FranchiseAccount | null;
 

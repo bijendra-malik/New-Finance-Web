@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Button from "../../ui/Button";
-import FranchiseIcon from "../FranchiseIcon";
+import Button from "../../components/ui/Button";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
 import {
   NOTIFICATION_ICON,
   NOTIFICATION_TONE,
@@ -16,7 +16,7 @@ import {
   fetchFranchiseNotifications,
   fetchFranchiseNotificationsForMonth,
   type FranchiseNotificationItem,
-} from "../../../api/franchiseNotifications";
+} from "../../api/franchiseNotifications";
 import { useNotificationActions } from "./useNotificationActions";
 
 interface NotificationsPanelProps {

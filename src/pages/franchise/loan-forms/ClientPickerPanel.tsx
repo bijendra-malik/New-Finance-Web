@@ -1,29 +1,19 @@
 import { useMemo, useState } from "react";
 import Button from "../../../components/ui/Button";
-import { fullNameInitials } from "../../../components/franchise/dashboard/franchiseFormat";
+import { fullNameInitials } from "../../../features/franchise-dashboard/franchiseFormat";
 import type { FranchiseCustomer } from "../../../api/franchiseCustomers";
 import CustomerRegisterModal from "./CustomerRegisterModal";
 
 interface ClientPickerProps {
-  /** Every client registered under this franchise. */
   customers: FranchiseCustomer[];
   loading: boolean;
   error: string | null;
-  /** Reloads the registry after a registration. */
   onReload: () => void;
-  /** The product this filing is for, named in the panel's copy. */
   productName: string;
-  /** The client already chosen, marked in the list. */
   selectedId?: string;
   onPick: (customer: FranchiseCustomer) => void;
 }
 
-/**
- * Step one of filing: choose which registered client the application is for, or
- * register a new one on the spot. Presented as a panel inside the filing
- * dashboard rather than a dialog, so the client and the form live in the same
- * workspace.
- */
 const ClientPickerPanel = ({
   customers,
   loading,
@@ -41,10 +31,10 @@ const ClientPickerPanel = ({
     () =>
       needle
         ? customers.filter((customer) =>
-            [customer.fullName, customer.mobile, customer.email, customer.panNumber]
-              .filter(Boolean)
-              .some((field) => String(field).toLowerCase().includes(needle)),
-          )
+          [customer.fullName, customer.mobile, customer.email, customer.panNumber]
+            .filter(Boolean)
+            .some((field) => String(field).toLowerCase().includes(needle)),
+        )
         : customers,
     [customers, needle],
   );

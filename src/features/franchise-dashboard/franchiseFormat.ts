@@ -1,7 +1,7 @@
-import type { FranchiseCustomerLoan } from "../../../api/franchiseCustomers";
-import { LOAN_PRODUCTS } from "../../../pages/franchise/loan-forms/loanCatalogue";
-import { formatMoney } from "../../../utils/formatters";
-import { asRecord, pickString } from "../../../utils/objects";
+import type { FranchiseCustomerLoan } from "../../api/franchiseCustomers";
+import { LOAN_PRODUCTS } from "../../pages/franchise/loan-forms/loanCatalogue";
+import { formatMoney } from "../../utils/formatters";
+import { asRecord, pickString } from "../../utils/objects";
 
 type Row = Record<string, unknown>;
 

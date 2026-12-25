@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   markAllFranchiseNotificationsRead,
   markFranchiseNotificationsRead,
-} from "../../../api/franchiseNotifications";
+} from "../../api/franchiseNotifications";
 
 interface NotificationActionHandlers {
   onMarkRead: (id: string) => void;

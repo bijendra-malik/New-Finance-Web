@@ -5,7 +5,7 @@ import Modal from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import FranchiseIcon from "../components/franchise/FranchiseIcon";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";
-import { loginFranchise } from "../api/franchise";
+import { loginFranchise } from "../api/franchiseLogin";
 import {
   saveFranchiseSession,
 } from "../utils/franchiseSession";

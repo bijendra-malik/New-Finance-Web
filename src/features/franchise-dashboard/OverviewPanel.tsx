@@ -1,9 +1,9 @@
 /** The dashboard's Overview section: KPIs, quick actions, and the two "recent" lists. */
 
-import Button from "../../ui/Button";
+import Button from "../../components/ui/Button";
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import { StatCard, QuickAction } from "./franchiseCards";
-import type { FranchiseCustomer, FranchiseCustomerLoan } from "../../../api/franchiseCustomers";
+import type { FranchiseCustomer, FranchiseCustomerLoan } from "../../api/franchiseCustomers";
 import {
   dateValue,
   formatDate,

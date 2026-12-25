@@ -1,7 +1,7 @@
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import { formatDate, fullNameInitials } from "./franchiseFormat";
-import type { FranchiseAccount } from "../../../api/franchise";
-import type { FranchiseSession } from "../../../utils/franchiseSession";
+import type { FranchiseAccount } from "../../api/franchiseProfile";
+import type { FranchiseSession } from "../../utils/franchiseSession";
 
 interface ProfilePanelProps {
   profile: FranchiseAccount | null;
@@ -23,11 +23,6 @@ const locationLabel = (profile: FranchiseAccount | null): string | undefined => 
   return location || undefined;
 };
 
-/**
- * My Details section: the Franchisee's own profile and the key facts of the
- * franchise account. The live profile wins; the stored session covers the
- * fields the service has not reported yet.
- */
 const ProfilePanel = ({ profile, session }: ProfilePanelProps) => {
   const name = profile?.name?.trim() || session.name?.trim() || "Franchise partner";
   const email = profile?.email ?? session.email;

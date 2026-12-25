@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import FranchiseIcon from "../FranchiseIcon";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
 import {
   NOTIFICATION_ICON,
   NOTIFICATION_TONE,
@@ -13,7 +13,7 @@ import { useNotificationActions } from "./useNotificationActions";
 import {
   fetchFranchiseNotificationBell,
   type FranchiseNotificationSummary,
-} from "../../../api/franchiseNotifications";
+} from "../../api/franchiseNotifications";
 
 const PREVIEW_COUNT = 10;
 

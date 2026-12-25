@@ -12,11 +12,11 @@ import { onAuthCleared } from "../../utils/sessionSignals";
 import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
-import OtpEntryPanel from "../status/OtpEntryPanel";
-import { statusTone } from "../status/statusFormat";
-import { useStatusOtpFlow } from "../status/useStatusOtpFlow";
-import FranchiseIcon from "./FranchiseIcon";
-import { FRANCHISE_EMAIL } from "./franchiseData";
+import OtpEntryPanel from "./OtpEntryPanel";
+import { statusTone } from "./statusFormat";
+import { useStatusOtpFlow } from "./useStatusOtpFlow";
+import FranchiseIcon from "../franchise/FranchiseIcon";
+import { EMAIL_CONTACT } from "../../constants/companyContact";
 
 const FranchiseStatusCheck = () => {
   const [stored] = useState(() => readCredentials("franchise-status"));
@@ -162,8 +162,8 @@ const FranchiseStatusCheck = () => {
             <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
               Portal sign-in opens once your application is approved. If your details need a correction,
               write to{" "}
-              <a href={`mailto:${FRANCHISE_EMAIL}`} className="font-semibold text-(--brand-navy) hover:underline">
-                {FRANCHISE_EMAIL}
+              <a href={`mailto:${EMAIL_CONTACT}`} className="font-semibold text-(--brand-navy) hover:underline">
+                {EMAIL_CONTACT}
               </a>
               .
             </p>

@@ -5,7 +5,7 @@
 // so the window is derived from the agreement start plus the plan term, with
 // the day clamped for short months (e.g. 31 Jan + 1 month → 28/29 Feb).
 
-import type { FranchiseAccount } from "../../../api/franchise";
+import type { FranchiseAccount } from "../../api/franchiseProfile";
 
 type Profile = FranchiseAccount | null;
 

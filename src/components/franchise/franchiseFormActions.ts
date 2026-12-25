@@ -1,4 +1,4 @@
-import type { FranchiseEntryPayload } from "../../api/franchise";
+import type { FranchiseEntryPayload } from "../../api/franchiseEntry";
 import { OTHER_OPTION } from "../../constants/masters";
 import {
   COMPANY_NAME_REGEX,

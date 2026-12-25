@@ -3,17 +3,17 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import Button from "../components/ui/Button";
 import FranchiseIcon from "../components/franchise/FranchiseIcon";
-import CustomerRegistry from "../components/franchise/dashboard/CustomerRegistry";
-import AllLoansSection from "../components/franchise/dashboard/AllLoansSection";
-import PlanPanel from "../components/franchise/dashboard/PlanPanel";
-import NotificationBell from "../components/franchise/dashboard/NotificationBell";
-import NotificationsPanel from "../components/franchise/dashboard/NotificationsPanel";
-import { useNotificationReadState } from "../components/franchise/dashboard/notificationUi";
-import ProfilePanel from "../components/franchise/dashboard/ProfilePanel";
+import CustomerRegistry from "../features/franchise-dashboard/CustomerRegistry";
+import AllLoansSection from "../features/franchise-dashboard/AllLoansSection";
+import PlanPanel from "../features/franchise-dashboard/PlanPanel";
+import NotificationBell from "../features/franchise-dashboard/NotificationBell";
+import NotificationsPanel from "../features/franchise-dashboard/NotificationsPanel";
+import { useNotificationReadState } from "../features/franchise-dashboard/notificationUi";
+import ProfilePanel from "../features/franchise-dashboard/ProfilePanel";
 import LoanFormsMenu from "./franchise/loan-forms/LoanFormsMenu";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";
-import { fetchFranchiseProfile } from "../api/franchise";
-import type { FranchiseProfileResponse } from "../api/franchise";
+import { fetchFranchiseProfile } from "../api/franchiseProfile";
+import type { FranchiseProfileResponse } from "../api/franchiseProfile";
 import {
   fetchFranchiseCustomers,
   fetchFranchiseLoans,
@@ -23,10 +23,10 @@ import {
 import {
   formatDate,
   fullNameInitials,
-} from "../components/franchise/dashboard/franchiseFormat";
-import { SECTIONS, resolveSection, type Section } from "../components/franchise/dashboard/franchiseSections";
-import { agreementTone } from "../components/franchise/dashboard/agreementTone";
-import OverviewPanel from "../components/franchise/dashboard/OverviewPanel";
+} from "../features/franchise-dashboard/franchiseFormat";
+import { SECTIONS, resolveSection, type Section } from "../features/franchise-dashboard/franchiseSections";
+import { agreementTone } from "../features/franchise-dashboard/agreementTone";
+import OverviewPanel from "../features/franchise-dashboard/OverviewPanel";
 import useSEO from "../hooks/useSEO";
 import {
   mergeFranchiseProfile,
@@ -265,249 +265,249 @@ const FranchisorDashboardPage = () => {
   return (
     <div style={{ background: "var(--form-page-bg)", marginTop: "var(--header-h)", minHeight: "calc(100vh - var(--header-h))" }}>
       <div className="lg:flex lg:items-stretch">
-          {/* Left panel — identity and section navigation */}
-          <aside
-            className="text-white lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100vh-var(--header-h))] lg:w-66 lg:shrink-0 lg:flex-col lg:overflow-y-auto"
-            style={{ background: "linear-gradient(165deg,var(--brand-navy-deep) 0%,var(--brand-navy) 58%,var(--brand-navy-light) 100%)" }}
-          >
-            <div className="flex items-center gap-3 px-4 pt-4 pb-3 lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:pt-5">
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold lg:h-12 lg:w-12 lg:text-base"
-                style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-yellow))", color: "var(--brand-navy-deep)" }}
-                aria-hidden="true"
-              >
-                {initials}
-              </span>
+        {/* Left panel — identity and section navigation */}
+        <aside
+          className="text-white lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100vh-var(--header-h))] lg:w-66 lg:shrink-0 lg:flex-col lg:overflow-y-auto"
+          style={{ background: "linear-gradient(165deg,var(--brand-navy-deep) 0%,var(--brand-navy) 58%,var(--brand-navy-light) 100%)" }}
+        >
+          <div className="flex items-center gap-3 px-4 pt-4 pb-3 lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:pt-5">
+            <span
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold lg:h-12 lg:w-12 lg:text-base"
+              style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-yellow))", color: "var(--brand-navy-deep)" }}
+              aria-hidden="true"
+            >
+              {initials}
+            </span>
 
-              <div className="min-w-0 flex-1 lg:w-full lg:flex-none">
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em]" style={{ color: "var(--brand-yellow)" }}>
-                  Franchisee
-                </p>
-                <p className="truncate text-[15px] font-bold leading-tight text-white">{name}</p>
-                <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-white/60">
-                  <span>ID {session.franchiseId}</span>
-                  {profile?.isVerified && (
-                    <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: "rgba(38,174,144,0.28)", color: "#d6fff5" }}>
-                      ✓ Verified
+            <div className="min-w-0 flex-1 lg:w-full lg:flex-none">
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em]" style={{ color: "var(--brand-yellow)" }}>
+                Franchisee
+              </p>
+              <p className="truncate text-[15px] font-bold leading-tight text-white">{name}</p>
+              <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-white/60">
+                <span>ID {session.franchiseId}</span>
+                {profile?.isVerified && (
+                  <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: "rgba(38,174,144,0.28)", color: "#d6fff5" }}>
+                    ✓ Verified
+                  </span>
+                )}
+              </p>
+              {partnerMeta && (
+                <p className="mt-1 hidden text-[11px] text-white/45 lg:block">{partnerMeta}</p>
+              )}
+            </div>
+
+            <span
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold whitespace-nowrap"
+              style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.text }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.text }} aria-hidden="true" />
+              {status.label}
+            </span>
+          </div>
+
+          <p className="hidden px-5 pb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/35 lg:block">
+            Workspace
+          </p>
+
+          <nav
+            aria-label="Dashboard sections"
+            className="grid grid-cols-2 gap-1 px-2.5 pb-2.5 lg:flex lg:flex-col lg:gap-0.5 lg:px-2.5 lg:pb-2"
+          >
+            {SECTIONS.map((item) => {
+              const isActive = item.id === section;
+              const count =
+                item.id === "customers" ? customers.length : item.id === "loans" ? loans.length : null;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => goToSection(item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[12.5px] font-bold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:w-full"
+                  style={
+                    isActive
+                      ? { background: "rgba(255,255,255,0.16)", color: "#fff" }
+                      : { color: "rgba(255,255,255,0.7)" }
+                  }
+                >
+                  <FranchiseIcon name={item.icon} className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                  {count !== null && (
+                    <span
+                      className="ml-auto rounded-full px-1.5 py-0.5 text-[10px] font-extrabold"
+                      style={
+                        isActive
+                          ? { background: "rgba(255,255,255,0.22)", color: "#fff" }
+                          : { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }
+                      }
+                    >
+                      {count}
                     </span>
                   )}
-                </p>
-                {partnerMeta && (
-                  <p className="mt-1 hidden text-[11px] text-white/45 lg:block">{partnerMeta}</p>
-                )}
-              </div>
+                </button>
+              );
+            })}
+          </nav>
 
-              <span
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold whitespace-nowrap"
-                style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.text }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.text }} aria-hidden="true" />
-                {status.label}
-              </span>
-            </div>
-
-            <p className="hidden px-5 pb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/35 lg:block">
-              Workspace
-            </p>
-
-            <nav
-              aria-label="Dashboard sections"
-              className="grid grid-cols-2 gap-1 px-2.5 pb-2.5 lg:flex lg:flex-col lg:gap-0.5 lg:px-2.5 lg:pb-2"
+          <div className="flex items-center gap-2 border-t border-white/10 px-3 py-2.5 lg:mt-auto lg:flex-col lg:items-stretch">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void refreshAll()}
+              loading={refreshing}
+              className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
             >
-              {SECTIONS.map((item) => {
-                const isActive = item.id === section;
-                const count =
-                  item.id === "customers" ? customers.length : item.id === "loans" ? loans.length : null;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => goToSection(item.id)}
-                    aria-current={isActive ? "page" : undefined}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[12.5px] font-bold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:w-full"
-                    style={
-                      isActive
-                        ? { background: "rgba(255,255,255,0.16)", color: "#fff" }
-                        : { color: "rgba(255,255,255,0.7)" }
-                    }
-                  >
-                    <FranchiseIcon name={item.icon} className="h-4 w-4 shrink-0" />
-                    <span className="truncate">{item.label}</span>
-                    {count !== null && (
-                      <span
-                        className="ml-auto rounded-full px-1.5 py-0.5 text-[10px] font-extrabold"
-                        style={
-                          isActive
-                            ? { background: "rgba(255,255,255,0.22)", color: "#fff" }
-                            : { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }
-                        }
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+              Refresh
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleSignOut}
+              className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
+            >
+              Sign out
+            </Button>
+          </div>
+        </aside>
 
-            <div className="flex items-center gap-2 border-t border-white/10 px-3 py-2.5 lg:mt-auto lg:flex-col lg:items-stretch">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => void refreshAll()}
-                loading={refreshing}
-                className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
-              >
-                Refresh
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleSignOut}
-                className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
-              >
-                Sign out
-              </Button>
+        {/* Right panel — section content (the layout already owns the page's main landmark) */}
+        <div className="mt-5 min-w-0 px-4 py-6 md:px-6 md:py-7 lg:mt-0 lg:flex-1">
+          <header className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
+                Franchisee dashboard
+              </p>
+              <h1 id="franchise-panel-heading" className="mt-1 text-xl font-extrabold text-slate-800 md:text-[22px]">
+                {activeSection.label}
+              </h1>
+              <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-slate-500">
+                {activeSection.description}
+              </p>
             </div>
-          </aside>
 
-          {/* Right panel — section content (the layout already owns the page's main landmark) */}
-          <div className="mt-5 min-w-0 px-4 py-6 md:px-6 md:py-7 lg:mt-0 lg:flex-1">
-            <header className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4">
-              <div className="min-w-0 flex-1">
-                <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-slate-400">
-                  Franchisee dashboard
-                </p>
-                <h1 id="franchise-panel-heading" className="mt-1 text-xl font-extrabold text-slate-800 md:text-[22px]">
-                  {activeSection.label}
-                </h1>
-                <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-slate-500">
-                  {activeSection.description}
-                </p>
+            <NotificationBell
+              readState={readState}
+              onMarkRead={markRead}
+              onMarkAllRead={markAllRead}
+              onOpenSection={goToSection}
+              onViewAll={() => goToSection("notifications")}
+            />
+          </header>
+
+          {/* Feedback */}
+          <div aria-live="polite" className="mt-3 space-y-2">
+            {notice && (
+              <p
+                role="status"
+                className="rounded-xl px-4 py-2.5 text-[12.5px] font-semibold"
+                style={{ background: "#ecfdf5", border: "1px solid #b6e4c9", color: "#0f7a5f" }}
+              >
+                {notice}
+              </p>
+            )}
+            {profileError && (
+              <div className="rounded-xl px-4 py-3" style={{ background: "var(--form-error-bg)", border: "1px solid var(--form-error-border)" }}>
+                <p className="text-[12.5px] font-bold" style={{ color: "var(--form-error-text)" }}>Live Profile Unavailable</p>
+                <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{profileError}</p>
+                <a
+                  href={`mailto:${FRANCHISE_EMAIL}?subject=${encodeURIComponent(`Franchisee portal — account ${session.franchiseId}`)}`}
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-bold text-(--brand-navy) hover:underline"
+                >
+                  <FranchiseIcon name="mail" className="h-3.5 w-3.5" />
+                  {FRANCHISE_EMAIL}
+                </a>
               </div>
+            )}
+          </div>
 
-              <NotificationBell
+          {/* Panels */}
+          <section
+            id={`franchise-panel-${section}`}
+            aria-labelledby="franchise-panel-heading"
+            className="mt-5 focus:outline-none"
+          >
+            {section === "overview" && (
+              <OverviewPanel
+                customers={customers}
+                customersError={customersError}
+                loadingCustomers={loadingCustomers}
+                loans={loans}
+                loansError={loansError}
+                loadingLoans={loadingLoans}
+                goToSection={goToSection}
+                onReloadCustomers={() => void loadCustomers()}
+                onReloadLoans={() => void loadLoans()}
+              />
+            )}
+
+            {section === "customers" && (
+              <CustomerRegistry
+                customers={customers}
+                loading={loadingCustomers}
+                error={customersError}
+                onReload={() => void loadCustomers()}
+                onNotice={setNotice}
+                onApplyLoan={(customer) => {
+                  setNotice(null);
+                  setSearchParams({ section: "apply" }, { replace: true });
+                  setApplyForCustomer(customer);
+                }}
+              />
+            )}
+
+            {section === "loans" && (
+              <AllLoansSection
+                loans={loans}
+                loading={loadingLoans}
+                error={loansError}
+                onReload={() => void loadLoans()}
+              />
+            )}
+
+            {section === "notifications" && (
+              <NotificationsPanel
                 readState={readState}
                 onMarkRead={markRead}
                 onMarkAllRead={markAllRead}
                 onOpenSection={goToSection}
-                onViewAll={() => goToSection("notifications")}
               />
-            </header>
+            )}
 
-            {/* Feedback */}
-            <div aria-live="polite" className="mt-3 space-y-2">
-              {notice && (
-                <p
-                  role="status"
-                  className="rounded-xl px-4 py-2.5 text-[12.5px] font-semibold"
-                  style={{ background: "#ecfdf5", border: "1px solid #b6e4c9", color: "#0f7a5f" }}
-                >
-                  {notice}
-                </p>
-              )}
-              {profileError && (
-                <div className="rounded-xl px-4 py-3" style={{ background: "var(--form-error-bg)", border: "1px solid var(--form-error-border)" }}>
-                  <p className="text-[12.5px] font-bold" style={{ color: "var(--form-error-text)" }}>Live Profile Unavailable</p>
-                  <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{profileError}</p>
-                  <a
-                    href={`mailto:${FRANCHISE_EMAIL}?subject=${encodeURIComponent(`Franchisee portal — account ${session.franchiseId}`)}`}
-                    className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-bold text-(--brand-navy) hover:underline"
-                  >
-                    <FranchiseIcon name="mail" className="h-3.5 w-3.5" />
-                    {FRANCHISE_EMAIL}
-                  </a>
-                </div>
-              )}
-            </div>
+            {section === "profile" && <ProfilePanel profile={profile} session={session} />}
 
-            {/* Panels */}
-            <section
-              id={`franchise-panel-${section}`}
-              aria-labelledby="franchise-panel-heading"
-              className="mt-5 focus:outline-none"
-            >
-              {section === "overview" && (
-                <OverviewPanel
-                  customers={customers}
-                  customersError={customersError}
-                  loadingCustomers={loadingCustomers}
-                  loans={loans}
-                  loansError={loansError}
-                  loadingLoans={loadingLoans}
-                  goToSection={goToSection}
-                  onReloadCustomers={() => void loadCustomers()}
-                  onReloadLoans={() => void loadLoans()}
-                />
-              )}
+            {section === "plan" && <PlanPanel profile={profile} />}
 
-              {section === "customers" && (
-                <CustomerRegistry
-                  customers={customers}
-                  loading={loadingCustomers}
-                  error={customersError}
-                  onReload={() => void loadCustomers()}
-                  onNotice={setNotice}
-                  onApplyLoan={(customer) => {
-                    setNotice(null);
-                    setSearchParams({ section: "apply" }, { replace: true });
-                    setApplyForCustomer(customer);
-                  }}
-                />
-              )}
-
-              {section === "loans" && (
-                <AllLoansSection
-                  loans={loans}
-                  loading={loadingLoans}
-                  error={loansError}
-                  onReload={() => void loadLoans()}
-                />
-              )}
-
-              {section === "notifications" && (
-                <NotificationsPanel
-                  readState={readState}
-                  onMarkRead={markRead}
-                  onMarkAllRead={markAllRead}
-                  onOpenSection={goToSection}
-                />
-              )}
-
-              {section === "profile" && <ProfilePanel profile={profile} session={session} />}
-
-              {section === "plan" && <PlanPanel profile={profile} />}
-
-              {section === "apply" && (
-                <div className="space-y-4">
-                  {!canSubmit && (
-                    <p className="rounded-xl px-4 py-3 text-[12.5px] font-semibold" style={{ background: "#fff8e6", border: "1px solid rgba(224,168,0,0.45)", color: "#8a5a00" }}>
-                      Filing unlocks once your franchise agreement is active. You can still review customers and loans.
+            {section === "apply" && (
+              <div className="space-y-4">
+                {!canSubmit && (
+                  <p className="rounded-xl px-4 py-3 text-[12.5px] font-semibold" style={{ background: "#fff8e6", border: "1px solid rgba(224,168,0,0.45)", color: "#8a5a00" }}>
+                    Filing unlocks once your franchise agreement is active. You can still review customers and loans.
+                  </p>
+                )}
+                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="max-w-xl text-[12.5px] leading-relaxed text-slate-500">
+                      Pick a product below. Its filing dashboard opens with the customer, the form
+                      and the credit-score step in one workspace — identity fields are filled and
+                      locked from the customer record.
                     </p>
-                  )}
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="max-w-xl text-[12.5px] leading-relaxed text-slate-500">
-                        Pick a product below. Its filing dashboard opens with the customer, the form
-                        and the credit-score step in one workspace — identity fields are filled and
-                        locked from the customer record.
-                      </p>
-                      <Button variant="outline" size="sm" onClick={() => goToSection("customers")}>
-                        Manage customers
-                      </Button>
-                    </div>
-                    <LoanFormsMenu
-                      session={session}
-                      canSubmit={canSubmit}
-                      onOpenProduct={openFilingDashboard}
-                      filingFor={applyForCustomer}
-                      onClearClient={() => setApplyForCustomer(null)}
-                    />
+                    <Button variant="outline" size="sm" onClick={() => goToSection("customers")}>
+                      Manage customers
+                    </Button>
                   </div>
+                  <LoanFormsMenu
+                    session={session}
+                    canSubmit={canSubmit}
+                    onOpenProduct={openFilingDashboard}
+                    filingFor={applyForCustomer}
+                    onClearClient={() => setApplyForCustomer(null)}
+                  />
                 </div>
-              )}
-            </section>
-          </div>
+              </div>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

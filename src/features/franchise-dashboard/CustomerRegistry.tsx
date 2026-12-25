@@ -1,18 +1,16 @@
 import { useMemo, useState } from "react";
-import Button from "../../ui/Button";
-import FranchiseIcon from "../FranchiseIcon";
-import CustomerRegisterModal from "../../../pages/franchise/loan-forms/CustomerRegisterModal";
+import Button from "../../components/ui/Button";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
+import CustomerRegisterModal from "../../pages/franchise/loan-forms/CustomerRegisterModal";
 import CustomerDetailsModal from "./CustomerDetailsModal";
 import { dateValue, formatDate, fullNameInitials } from "./franchiseFormat";
-import type { FranchiseCustomer } from "../../../api/franchiseCustomers";
+import type { FranchiseCustomer } from "../../api/franchiseCustomers";
 
 interface CustomerRegistryProps {
   customers: FranchiseCustomer[];
   loading: boolean;
   error: string | null;
-  /** Reloads the registry after a registration. */
   onReload: () => void;
-  /** Surfaces a one-line confirmation in the page's live region. */
   onNotice: (message: string) => void;
   onApplyLoan: (customer: FranchiseCustomer) => void;
 }

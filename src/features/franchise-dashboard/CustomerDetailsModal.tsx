@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import Modal from "../../ui/Modal";
-import Button from "../../ui/Button";
-import { DetailItem } from "../../ui/DetailItem";
-import FranchiseIcon from "../FranchiseIcon";
+import Modal from "../../components/ui/Modal";
+import Button from "../../components/ui/Button";
+import { DetailItem } from "../../components/ui/DetailItem";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import {
   formatDate,
@@ -20,7 +20,7 @@ import {
   fetchFranchiseCustomer,
   type FranchiseCustomer,
   type FranchiseCustomerLoan,
-} from "../../../api/franchiseCustomers";
+} from "../../api/franchiseCustomers";
 
 interface CustomerDetailsModalProps {
   open: boolean;

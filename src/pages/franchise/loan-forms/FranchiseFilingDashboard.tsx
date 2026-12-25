@@ -5,9 +5,9 @@ import type { ApplicantPrefill } from "../../../context/applicantPrefillContext"
 import { useAuth } from "../../../context/authContext";
 import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
 import CreditScoreGate from "../../../components/loan-eligibility/CreditScoreGate";
-import { agreementTone } from "../../../components/franchise/dashboard/agreementTone";
+import { agreementTone } from "../../../features/franchise-dashboard/agreementTone";
 import { beginFranchiseFiling, endFranchiseFiling } from "../../../api/franchiseFiling";
-import { fetchFranchiseProfile } from "../../../api/franchise";
+import { fetchFranchiseProfile } from "../../../api/franchiseProfile";
 import {
   deleteFranchiseCustomerDraft,
   fetchFranchiseCustomerDraft,

@@ -1,5 +1,5 @@
 import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
-import { fullNameInitials } from "../../../components/franchise/dashboard/franchiseFormat";
+import { fullNameInitials } from "../../../features/franchise-dashboard/franchiseFormat";
 import type { FranchiseCustomer, FranchiseCustomerDraft } from "../../../api/franchiseCustomers";
 import type { LoanProduct } from "./loanCatalogue";
 import { LockBadge } from "./FilingStepsAside";
@@ -109,13 +109,13 @@ export const FilingRightPanel = ({
         <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Application state</p>
         <p className="mt-0.5 text-[12px] font-semibold text-slate-700">
           {finalized
-            ? "Submitted — the lenders have it"              : draftIsPending
-                ? "Draft saved — awaiting its credit score"
-                : proceeded
-                  ? "Details final — enter the credit score"
-                  : draft
-                    ? "Unfinished draft saved"
-                    : "Not started yet"}
+            ? "Submitted — the lenders have it" : draftIsPending
+              ? "Draft saved — awaiting its credit score"
+              : proceeded
+                ? "Details final — enter the credit score"
+                : draft
+                  ? "Unfinished draft saved"
+                  : "Not started yet"}
         </p>
       </div>
     </div>

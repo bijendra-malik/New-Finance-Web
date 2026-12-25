@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import FranchiseIcon from "../../../components/franchise/FranchiseIcon";
-import { fullNameInitials } from "../../../components/franchise/dashboard/franchiseFormat";
+import { fullNameInitials } from "../../../features/franchise-dashboard/franchiseFormat";
 import type { StepKey, StepMeta } from "./filingDashboardParts";
 
 export const LockBadge = ({ hint }: { hint: string }) => (

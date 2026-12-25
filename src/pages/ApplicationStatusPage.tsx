@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PageBanner from "../components/common/PageBanner";
-import FranchiseStatusCheck from "../components/franchise/FranchiseStatusCheck";
+import FranchiseStatusCheck from "../components/status/FranchiseStatusCheck";
 import CustomerStatusLookup from "../components/status/CustomerStatusLookup";
 import useSEO from "../hooks/useSEO";
 

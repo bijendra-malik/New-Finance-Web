@@ -1,4 +1,4 @@
-import { statusPalette } from "../../status/statusFormat";
+import { statusPalette } from "../../components/status/statusFormat";
 
 /** One consistent status pill for customers, loans and applications. */
 const FranchiseStatusChip = ({

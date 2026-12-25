@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import Modal from "../../ui/Modal";
-import Button from "../../ui/Button";
-import { DetailItem } from "../../ui/DetailItem";
-import { asRecord } from "../../../utils/objects";
+import Modal from "../../components/ui/Modal";
+import Button from "../../components/ui/Button";
+import { DetailItem } from "../../components/ui/DetailItem";
+import { asRecord } from "../../utils/objects";
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import {
   formatDate,
@@ -18,8 +18,8 @@ import {
   loanSubmittedAt,
   loanUpdatedAt,
 } from "./franchiseFormat";
-import { fetchCustomerLoanStatus, type FranchiseCustomerLoan } from "../../../api/franchiseCustomers";
-import { detailGroupsFromBag, type ApplicationDetailGroup } from "../../status/applicationDetails";
+import { fetchCustomerLoanStatus, type FranchiseCustomerLoan } from "../../api/franchiseCustomers";
+import { detailGroupsFromBag, type ApplicationDetailGroup } from "../../components/status/applicationDetails";
 
 interface ApplicationDetailsModalProps {
   open: boolean;

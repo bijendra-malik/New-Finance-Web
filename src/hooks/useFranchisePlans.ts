@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { fetchFranchisePlans, type FranchisePlansResponse } from "../api/franchise";
+import { fetchFranchisePlans, type FranchisePlansResponse } from "../api/franchisePlans";
 import { getApiErrorMessage } from "../utils/apiError";
 import type { FranchisePlan } from "../components/franchise/franchiseData";
 

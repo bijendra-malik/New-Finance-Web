@@ -1,4 +1,4 @@
-import type { FranchiseIconName } from "../FranchiseIcon";
+import type { FranchiseIconName } from "../../components/franchise/FranchiseIcon";
 
 export type Section = "overview" | "customers" | "loans" | "notifications" | "apply" | "profile" | "plan";
 

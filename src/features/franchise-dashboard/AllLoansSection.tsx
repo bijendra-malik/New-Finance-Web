@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import Button from "../../ui/Button";
-import FranchiseIcon from "../FranchiseIcon";
+import Button from "../../components/ui/Button";
+import FranchiseIcon from "../../components/franchise/FranchiseIcon";
 import FranchiseStatusChip from "./FranchiseStatusChip";
 import ApplicationDetailsModal from "./ApplicationDetailsModal";
 import {
@@ -19,7 +19,7 @@ import {
   loanSubmittedAt,
   sortLoansNewestFirst,
 } from "./franchiseFormat";
-import type { FranchiseCustomerLoan } from "../../../api/franchiseCustomers";
+import type { FranchiseCustomerLoan } from "../../api/franchiseCustomers";
 
 interface AllLoansSectionProps {
   loans: FranchiseCustomerLoan[];
