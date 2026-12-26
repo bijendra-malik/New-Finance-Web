@@ -1,9 +1,6 @@
 import Button from "../ui/Button";
 import CodeBoxes from "../ui/CodeBoxes";
 
-const PRIMARY_BUTTON =
-  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
-
 interface OtpEntryPanelProps {
   idPrefix: string;
   maskedMobile?: string;
@@ -83,7 +80,7 @@ const OtpEntryPanel = ({
         </p>
       )}
 
-      <Button type="submit" size="lg" fullWidth loading={busy} className={PRIMARY_BUTTON}>
+      <Button type="submit" variant="gradient" size="lg" fullWidth loading={busy}>
         {busy ? "Verifying…" : verifyLabel}
       </Button>
 

@@ -5,11 +5,15 @@ import {
   type CustomerStatusResponse,
 } from "../api/statusTracking";
 import { useStatusOtpFlow, type StatusOtpErrors } from "../components/status/useStatusOtpFlow";
+import {
+  CUSTOMER_STATUS_SEND_ERROR,
+  CUSTOMER_STATUS_VERIFY_ERROR,
+  validateCustomerStatusDetails,
+} from "../components/status/customerStatusFlow";
 import { useAuth } from "../context/authContext";
 import { accountFieldDefaults } from "../utils/accountProfile";
 import { maskMobile } from "../utils/formatters";
 import { onAuthCleared } from "../utils/sessionSignals";
-import { MOBILE_REGEX, PAN_REGEX } from "../utils/validation";
 
 export const useCustomerStatusCheck = () => {
   const { user } = useAuth();
@@ -20,16 +24,10 @@ export const useCustomerStatusCheck = () => {
   );
   const [mobile, setMobile] = useState(() => (user?.mobile ?? "").replace(/\D/g, "").slice(0, 10));
 
-  const validateDetails = useCallback((): StatusOtpErrors => {
-    const next: StatusOtpErrors = {};
-    const id = customerId.trim().toUpperCase();
-    const pan = panNumber.trim().toUpperCase();
-    // No format check on the customer ID: the ID scheme is not final yet.
-    if (!id) next.customerId = "Enter your customer ID";
-    if (!PAN_REGEX.test(pan)) next.panNumber = "Enter a valid PAN number";
-    if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter your registered 10-digit mobile number";
-    return next;
-  }, [customerId, panNumber, mobile]);
+  const validateDetails = useCallback(
+    (): StatusOtpErrors => validateCustomerStatusDetails({ customerId, panNumber, mobile }),
+    [customerId, panNumber, mobile],
+  );
 
   const {
     stage: flowStage,
@@ -61,9 +59,8 @@ export const useCustomerStatusCheck = () => {
     },
     validate: validateDetails,
     maskSource: () => mobile,
-    sendErrorMessage:
-      "We could not send the OTP. Check the customer ID, PAN and mobile number, then try again.",
-    verifyErrorMessage: "We could not verify that OTP. Request a new one and try again.",
+    sendErrorMessage: CUSTOMER_STATUS_SEND_ERROR,
+    verifyErrorMessage: CUSTOMER_STATUS_VERIFY_ERROR,
   });
 
   /** The locked-field screen validates before it asks the flow to send. */

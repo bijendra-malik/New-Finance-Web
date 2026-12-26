@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import PageBanner from "../components/common/PageBanner";
 import Modal from "../components/ui/Modal";
 import Button from "../components/ui/Button";
 import FranchiseIcon from "../components/ui/FranchiseIcon";
+import {
+  FranchiseHelpCard,
+  FranchiseQuickLinks,
+  PortalBenefitsCard,
+} from "../components/franchise/FranchiseLoginCards";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";
 import { loginFranchise } from "../api/franchiseLogin";
 import {
@@ -16,31 +21,8 @@ import { useAuth } from "../context/authContext";
 
 type Notice = { tone: "info" | "warn" | "error"; title: string; body: string } | null;
 
-const PORTAL_POINTS = [
-  "Check your Franchisee agreement status at a glance",
-  "Keep plan, renewal and agreement details in one place",
-  "Track leads submitted under your Franchisee agreement",
-  "Review payout statements for successfully disbursed cases",
-];
-
-const PRIMARY_BUTTON =
-  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
-
 const INPUT_BASE =
   "w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-700 transition focus:outline-none focus:ring-2 focus:ring-(--brand-navy)";
-
-const ArrowIcon = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-  >
-    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-  </svg>
-);
 
 const FranchiseLoginPage = () => {
   useSEO({
@@ -179,43 +161,6 @@ const FranchiseLoginPage = () => {
       </div>
     ) : null;
 
-  const quickLinks = (
-    <>
-      <Link
-        to="/franchise"
-        className="group flex items-center justify-between gap-4 rounded-xl border border-(--border-subtle) bg-white px-4 py-3.5 transition hover:border-(--brand-teal)/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
-      >
-        <span className="min-w-0">
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-            Looking to apply for a Franchisee instead?
-          </span>
-          <span className="mt-0.5 block text-[13px] font-bold text-(--brand-navy) group-hover:underline">
-            Go to the Be A Franchisee Application
-          </span>
-        </span>
-        <span className="text-(--brand-navy)">
-          <ArrowIcon />
-        </span>
-      </Link>
-      <Link
-        to="/franchise-application-status"
-        className="group flex items-center justify-between gap-4 rounded-xl border border-(--border-subtle) bg-white px-4 py-3.5 transition hover:border-(--brand-teal)/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
-      >
-        <span className="min-w-0">
-          <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-            Waiting for approval?
-          </span>
-          <span className="mt-0.5 block text-[13px] font-bold text-(--brand-navy) group-hover:underline">
-            Check your Franchisee application status
-          </span>
-        </span>
-        <span className="text-(--brand-navy)">
-          <ArrowIcon />
-        </span>
-      </Link>
-    </>
-  );
-
   return (
     <>
       <PageBanner
@@ -237,28 +182,7 @@ const FranchiseLoginPage = () => {
         <div className="relative mx-auto max-w-lg px-5 py-10 sm:px-6 md:py-14 xl:max-w-7xl">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,464px)_minmax(0,1fr)] xl:items-start xl:gap-8">
             <aside className="hidden xl:block xl:w-full xl:max-w-xs xl:justify-self-center xl:space-y-4">
-              <div className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_2px_10px_rgba(6,106,156,0.06)]">
-                <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-teal-deep)">
-                  <span aria-hidden="true" className="h-1 w-5 rounded-full bg-(--brand-teal)" />
-                  Portal benefits
-                </p>
-                <h2 className="mt-2.5 text-base font-extrabold leading-snug tracking-tight text-slate-900">
-                  One desk for your franchise business
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {PORTAL_POINTS.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white"
-                        style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-navy))" }}
-                      >
-                        <FranchiseIcon name="check" filled className="h-3 w-3" />
-                      </span>
-                      <p className="text-[13px] leading-6 text-slate-600">{point}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <PortalBenefitsCard />
               {notice?.tone === "info" && noticeBox("")}
             </aside>
 
@@ -339,7 +263,7 @@ const FranchiseLoginPage = () => {
                     </p>
                   </div>
 
-                  <Button type="submit" size="lg" fullWidth loading={submitting} className={PRIMARY_BUTTON}>
+                  <Button type="submit" variant="gradient" size="lg" fullWidth loading={submitting}>
                     {submitting ? "Verifying…" : "Log in →"}
                   </Button>
                 </form>
@@ -347,30 +271,16 @@ const FranchiseLoginPage = () => {
                 {notice && (notice.tone === "info" ? noticeBox("mt-5 xl:hidden") : noticeBox("mt-5"))}
               </div>
 
-              <div className="mt-4 space-y-2.5 xl:hidden">{quickLinks}</div>
+              <div className="mt-4 space-y-2.5 xl:hidden">
+                <FranchiseQuickLinks />
+              </div>
             </div>
 
             <aside className="hidden xl:block xl:w-full xl:max-w-xs xl:justify-self-center xl:space-y-4">
-              <div className="space-y-2.5">{quickLinks}</div>
-
-              <div className="rounded-2xl border border-(--border-subtle) bg-white p-5 shadow-[0_2px_10px_rgba(6,106,156,0.06)]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-(--brand-navy-14) text-(--brand-navy)">
-                  <FranchiseIcon name="mail" className="h-4.5 w-4.5" />
-                </span>
-                <h2 className="mt-3 text-base font-extrabold leading-snug tracking-tight text-slate-900">
-                  Need help signing in?
-                </h2>
-                <p className="mt-1.5 text-[13px] leading-6 text-slate-600">
-                  Write to the franchise team if your credentials need to be re-issued.
-                </p>
-                <a
-                  href={`mailto:${FRANCHISE_EMAIL}`}
-                  className="group mt-3 inline-flex items-center gap-1.5 rounded text-[13px] font-bold text-(--brand-navy) underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40"
-                >
-                  {FRANCHISE_EMAIL}
-                  <ArrowIcon />
-                </a>
+              <div className="space-y-2.5">
+                <FranchiseQuickLinks />
               </div>
+              <FranchiseHelpCard />
             </aside>
           </div>
         </div>
@@ -401,9 +311,9 @@ const FranchiseLoginPage = () => {
         </div>
         <div className="mt-5 flex justify-end border-t border-slate-100 px-6 py-4">
           <Button
+            variant="gradient"
             size="md"
             onClick={() => navigate("/franchisor-dashboard")}
-            className={PRIMARY_BUTTON}
           >
             Go to dashboard →
           </Button>

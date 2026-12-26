@@ -6,17 +6,19 @@ import {
   type CustomerStatusResponse,
 } from "../../api/statusTracking";
 import { formatTimestamp, formatPAN, maskMobile } from "../../utils/formatters";
-import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "./OtpEntryPanel";
+import StatusSummaryCard from "./StatusSummaryCard";
+import {
+  CUSTOMER_STATUS_SEND_ERROR,
+  CUSTOMER_STATUS_VERIFY_ERROR,
+  validateCustomerStatusDetails,
+} from "./customerStatusFlow";
 import { formatInr, statusTone, titleCase } from "./statusFormat";
-import { useStatusOtpFlow, type StatusOtpErrors } from "./useStatusOtpFlow";
+import { useStatusOtpFlow } from "./useStatusOtpFlow";
 import { Link } from "react-router-dom";
 import { clearCredentials, readCredentials, saveCredentials } from "../../utils/credentialStorage";
-
-const PRIMARY_BUTTON =
-  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
 
 const applicationName = (application: CustomerStatusApplication) =>
   application.loanType?.trim() ||
@@ -70,18 +72,10 @@ const CustomerStatusLookup = () => {
       const response = await verifyCustomerStatusOtp({ mobile, otp: code });
       return { success: response.success, message: response.message, data: response };
     },
-    validate: () => {
-      const next: StatusOtpErrors = {};
-      const id = customerId.trim().toUpperCase();
-      if (!id) next.customerId = "Enter your customer ID";
-      if (!PAN_REGEX.test(panNumber.trim().toUpperCase())) next.panNumber = "Enter a valid PAN number";
-      if (!MOBILE_REGEX.test(mobile)) next.mobile = "Enter your registered 10-digit mobile number";
-      return next;
-    },
+    validate: () => validateCustomerStatusDetails({ customerId, panNumber, mobile }),
     maskSource: () => mobile,
-    sendErrorMessage:
-      "We could not send the OTP. Check the customer ID, PAN and mobile number, then try again.",
-    verifyErrorMessage: "We could not verify that OTP. Request a new one and try again.",
+    sendErrorMessage: CUSTOMER_STATUS_SEND_ERROR,
+    verifyErrorMessage: CUSTOMER_STATUS_VERIFY_ERROR,
     // Persist only after the fields pass validation so stale/partial input is not cached.
     onDetailsAccepted: () =>
       saveCredentials("customer-status", {
@@ -108,45 +102,24 @@ const CustomerStatusLookup = () => {
     const tone = statusTone(overall || (applications.length ? "Applications found" : "No applications found"));
     const customer = result.customer;
     const shownCustomerId = customer?.customerId || customerId.toUpperCase();
+    const firstApplied = formatTimestamp(result.appliedAt);
+    const lastUpdated = formatTimestamp(result.updatedAt);
+    const summaryItems = [
+      { label: "Customer ID", value: shownCustomerId },
+      { label: "Registered mobile", value: customer?.mobileMasked || maskedMobile || maskMobile(mobile) },
+      ...(firstApplied ? [{ label: "First applied", value: firstApplied }] : []),
+      ...(lastUpdated ? [{ label: "Last updated", value: lastUpdated }] : []),
+    ];
 
     return (
       <section aria-live="polite" className="space-y-4">
-        <div className="rounded-2xl border border-(--brand-teal)/25 bg-(--brand-teal-14) p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Customer status</p>
-              <h3 className="mt-1 text-xl font-extrabold tracking-tight text-(--brand-navy)">
-                {customer?.name?.trim() || "Verified customer"}
-              </h3>
-            </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone.className}`}>{tone.label}</span>
-          </div>
-
-          <dl className="mt-4 grid gap-2.5 border-t border-slate-200/70 pt-4 text-sm sm:grid-cols-2">
-            <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Customer ID</dt>
-              <dd className="mt-0.5 font-semibold text-slate-800">{customer?.customerId || customerId.toUpperCase()}</dd>
-            </div>
-            <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Registered mobile</dt>
-              <dd className="mt-0.5 font-semibold text-slate-800">{customer?.mobileMasked || maskedMobile || maskMobile(mobile)}</dd>
-            </div>
-            {formatTimestamp(result.appliedAt) && (
-              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">First applied</dt>
-                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.appliedAt)}</dd>
-              </div>
-            )}
-            {formatTimestamp(result.updatedAt) && (
-              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Last updated</dt>
-                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.updatedAt)}</dd>
-              </div>
-            )}
-          </dl>
-
-          {result.message && <p className="mt-3 text-sm leading-6 text-slate-600">{result.message}</p>}
-
+        <StatusSummaryCard
+          eyebrow="Customer status"
+          title={customer?.name?.trim() || "Verified customer"}
+          tone={tone}
+          items={summaryItems}
+          message={result.message}
+        >
           {/* The headline number of this screen: how many applications we found. */}
           <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-white px-4 py-3.5 ring-1 ring-slate-200/80">
             <div>
@@ -164,7 +137,7 @@ const CustomerStatusLookup = () => {
               {applications.length}
             </span>
           </div>
-        </div>
+        </StatusSummaryCard>
 
         {applications.length > 0 ? (
           <div>
@@ -314,7 +287,7 @@ const CustomerStatusLookup = () => {
               </p>
             )}
 
-            <Button type="submit" size="lg" fullWidth loading={busy} className={PRIMARY_BUTTON}>
+            <Button type="submit" variant="gradient" size="lg" fullWidth loading={busy}>
               {busy ? "Sending OTP…" : "Send OTP"}
             </Button>
           </form>

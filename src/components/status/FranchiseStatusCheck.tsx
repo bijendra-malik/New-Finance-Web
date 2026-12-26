@@ -13,13 +13,11 @@ import { MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import { Field, TextField } from "../ui/FieldRenderer";
 import OtpEntryPanel from "./OtpEntryPanel";
+import StatusSummaryCard from "./StatusSummaryCard";
 import { statusTone } from "./statusFormat";
 import { useStatusOtpFlow } from "./useStatusOtpFlow";
 import FranchiseIcon from "../ui/FranchiseIcon";
 import { EMAIL_CONTACT } from "../../constants/companyContact";
-
-const PRIMARY_BUTTON =
-  "bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] hover:brightness-110";
 
 const FranchiseStatusCheck = () => {
   const [stored] = useState(() => readCredentials("franchise-status"));
@@ -91,48 +89,27 @@ const FranchiseStatusCheck = () => {
   const franchiseId = result?.franchise?.franchiseId?.trim() || result?.franchise?.franchiseeCode?.trim();
 
   if (stage === "result" && result) {
+    const appliedOn = formatTimestamp(result.appliedAt);
+    const updatedOn = formatTimestamp(result.updatedAt);
+    const summaryItems = [
+      ...(franchiseId ? [{ label: "Franchisee ID", value: franchiseId }] : []),
+      {
+        label: "Registered mobile",
+        value: result.franchise?.mobileMasked || maskedMobile || maskMobile(mobile),
+      },
+      ...(appliedOn ? [{ label: "Applied on", value: appliedOn }] : []),
+      ...(updatedOn ? [{ label: "Last updated", value: updatedOn }] : []),
+    ];
+
     return (
       <section aria-live="polite" className="space-y-4">
-        <div className="rounded-2xl border border-(--brand-teal)/25 bg-(--brand-teal-14) p-4 sm:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Application status</p>
-              <h3 className="mt-1 text-xl font-extrabold tracking-tight text-(--brand-navy)">
-                {result.franchise?.name?.trim() || "Franchisee application"}
-              </h3>
-            </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone.className}`}>{tone.label}</span>
-          </div>
-
-          <dl className="mt-4 grid gap-2.5 border-t border-slate-200/70 pt-4 text-sm sm:grid-cols-2">
-            {franchiseId && (
-              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Franchisee ID</dt>
-                <dd className="mt-0.5 font-semibold text-slate-800">{franchiseId}</dd>
-              </div>
-            )}
-            <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-              <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Registered mobile</dt>
-              <dd className="mt-0.5 font-semibold text-slate-800">
-                {result.franchise?.mobileMasked || maskedMobile || maskMobile(mobile)}
-              </dd>
-            </div>
-            {formatTimestamp(result.appliedAt) && (
-              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Applied on</dt>
-                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.appliedAt)}</dd>
-              </div>
-            )}
-            {formatTimestamp(result.updatedAt) && (
-              <div className="rounded-lg bg-white/80 px-3.5 py-2.5 ring-1 ring-slate-200/70">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Last updated</dt>
-                <dd className="mt-0.5 font-semibold text-slate-800">{formatTimestamp(result.updatedAt)}</dd>
-              </div>
-            )}
-          </dl>
-
-          {result.message && <p className="mt-3 text-sm leading-6 text-slate-600">{result.message}</p>}
-        </div>
+        <StatusSummaryCard
+          eyebrow="Application status"
+          title={result.franchise?.name?.trim() || "Franchisee application"}
+          tone={tone}
+          items={summaryItems}
+          message={result.message}
+        />
 
         {result.canLogin ? (
           <p className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-800">
@@ -240,7 +217,7 @@ const FranchiseStatusCheck = () => {
               </p>
             )}
 
-            <Button type="submit" size="lg" fullWidth loading={busy} className={PRIMARY_BUTTON}>
+            <Button type="submit" variant="gradient" size="lg" fullWidth loading={busy}>
               {busy ? "Sending OTP…" : "Send OTP"}
             </Button>
           </form>

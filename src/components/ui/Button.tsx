@@ -2,12 +2,13 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import Spinner from "./Spinner";
 import { cx } from "./cx";
 
-type ButtonVariant = "primary" | "teal" | "outline" | "ghost" | "danger" | "link";
+type ButtonVariant = "primary" | "teal" | "gradient" | "outline" | "ghost" | "danger" | "link";
 type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "text-white bg-(--brand-navy) shadow-xs hover:bg-(--brand-navy-deep) hover:shadow-md active:bg-(--brand-teal-deep)",
   teal: "text-white bg-(--brand-teal) shadow-xs hover:bg-(--brand-teal-deep) hover:shadow-md active:bg-(--brand-navy)",
+  gradient: "text-white bg-[linear-gradient(135deg,var(--brand-navy)_0%,var(--brand-dark)_100%)] shadow-xs hover:brightness-110 hover:shadow-md active:brightness-95",
   outline: "border border-slate-300 text-slate-700 bg-white hover:border-(--brand-teal) hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:border-(--brand-teal-deep) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)",
   ghost: "text-slate-700 hover:bg-slate-100 hover:text-(--brand-navy) active:bg-slate-200/80 active:text-(--brand-navy-deep)",
   danger: "border border-red-200 bg-red-50 text-red-600 hover:border-red-300 hover:bg-red-100 hover:text-red-700 active:bg-red-200 active:text-red-800",
