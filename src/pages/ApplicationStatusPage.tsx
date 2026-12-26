@@ -30,7 +30,7 @@ const ApplicationStatusPage = () => {
   const support = activePanel === "customer"
     ? {
         needs: ["Customer ID", "PAN number", "Registered mobile number"],
-        note: "Your customer ID was issued with your application (for example IFCDN000001).",
+        note: "Your customer ID was issued with your application.",
         switchLead: "Applied to become a Franchisee instead?",
         switchAction: "Check your Franchisee application status",
         switchTo: "franchise" as const,
