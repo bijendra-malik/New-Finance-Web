@@ -1,5 +1,7 @@
 type Listener = () => void;
 
+export const HERO_VIDEO_HOLD_ID = "hero-video";
+
 const MIN_SHOW_MS = 2000;
 const startedAt = Date.now();
 

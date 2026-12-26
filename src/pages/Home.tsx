@@ -2,7 +2,7 @@ import { Suspense, lazy, useState, useEffect, useRef } from "react";
 import bannerVideo from "../assets/2.mp4";
 import useSEO from "../hooks/useSEO";
 import LoanProducts from "../components/sections/LoanProducts";
-import { holdSiteLoader, releaseSiteLoader } from "../components/common/siteLoader";
+import { HERO_VIDEO_HOLD_ID, holdSiteLoader, releaseSiteLoader } from "../components/common/siteLoader";
 
 const CreditScore = lazy(() => import("../components/sections/CreditScore"));
 const ProductDetails = lazy(() => import("../components/sections/ProductDetails"));
@@ -33,9 +33,9 @@ const Home = () => {
     const v = videoRef.current;
     if (!v) return;
 
-    const release = () => releaseSiteLoader("hero-video");
+    const release = () => releaseSiteLoader(HERO_VIDEO_HOLD_ID);
 
-    if (v.readyState < 2) holdSiteLoader("hero-video");
+    if (v.readyState < 2) holdSiteLoader(HERO_VIDEO_HOLD_ID);
     if (v.readyState >= 2) release();
 
     v.addEventListener("loadeddata", release, { once: true });
@@ -44,7 +44,7 @@ const Home = () => {
     return () => {
       v.removeEventListener("loadeddata", release);
       v.removeEventListener("error", release);
-      releaseSiteLoader("hero-video");
+      releaseSiteLoader(HERO_VIDEO_HOLD_ID);
     };
   }, []);
 

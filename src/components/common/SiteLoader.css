@@ -1,4 +1,180 @@
 /* Styles for the site loading screen. */
+.site-loader {
+  --loader-aqua: #63e5cf;
+  --loader-aqua-glow: rgba(99, 229, 207, 0.2);
+  --loader-glow-soft: rgba(99, 229, 207, 0.3);
+  --loader-ring: rgba(126, 232, 219, 0.55);
+  --loader-halo-mid: rgba(38, 174, 144, 0.1);
+  --loader-backdrop: rgba(38, 174, 144, 0.32);
+  --loader-backdrop-deep: rgba(2, 34, 54, 0.62);
+  --loader-bg-start: #03304d;
+  --loader-bg-mid: #06597f;
+  --loader-bg-end: #0b6f76;
+  --loader-sheen: rgba(255, 255, 255, 0.07);
+  --loader-shadow: rgba(2, 22, 38, 0.5);
+  --loader-floor: rgba(1, 18, 30, 0.5);
+  --loader-text-shadow: rgba(2, 32, 52, 0.35);
+  --loader-company-text: rgba(255, 255, 255, 0.88);
+  --loader-dot-glow: rgba(242, 242, 49, 0.45);
+
+  z-index: var(--z-loader);
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(46% 42% at 50% 34%, var(--loader-backdrop) 0%, transparent 70%),
+    radial-gradient(120% 90% at 50% 120%, var(--loader-backdrop-deep) 0%, transparent 72%),
+    linear-gradient(150deg, var(--loader-bg-start) 0%, var(--loader-bg-mid) 48%, var(--loader-bg-end) 100%);
+  animation: site-loader-fade-in 280ms ease-out both;
+}
+
+.site-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 46% at 50% 0%, var(--loader-sheen), transparent 70%);
+}
+
+.site-loader > * {
+  position: relative;
+}
+
+.site-loader--leaving {
+  pointer-events: none;
+  animation: site-loader-fade-out 320ms ease-in forwards;
+}
+
+.site-loader--leaving .site-loader-earth,
+.site-loader--leaving .site-loader-halo,
+.site-loader--leaving .site-loader-ring,
+.site-loader--leaving .site-loader-dot {
+  animation-play-state: paused;
+}
+
+.site-loader-earth {
+  flex: 0 0 auto;
+  width: clamp(132px, min(50vw, 28vh), 228px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(28px, 5vh, 52px);
+  animation: site-loader-float 4.2s ease-in-out infinite;
+}
+
+.site-loader-globe {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 34px var(--loader-shadow));
+}
+
+.site-loader-halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle,
+    var(--loader-glow-soft) 0%,
+    var(--loader-halo-mid) 45%,
+    transparent 68%
+  );
+  animation: site-loader-breathe 4.2s ease-in-out infinite;
+}
+
+.site-loader-ring {
+  position: absolute;
+  inset: -4%;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--loader-ring);
+  animation: site-loader-ring 3.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.site-loader-ring--outer {
+  inset: -10%;
+  animation-delay: 1.7s;
+}
+
+.site-loader-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -13%;
+  width: 66%;
+  height: 9%;
+  border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, var(--loader-floor) 0%, transparent 70%);
+  filter: blur(2px);
+}
+
+.site-loader-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(9px, 1.5vh, 13px);
+  max-width: calc(100vw - 3rem);
+  min-width: 0;
+  text-shadow: 0 2px 18px var(--loader-text-shadow);
+}
+
+.site-loader-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.2rem, 5vw, 2.1rem);
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: var(--brand-yellow);
+  white-space: nowrap;
+}
+
+.site-loader-company {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  width: 100%;
+  min-width: 0;
+}
+
+.site-loader-rule {
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: clamp(3px, 0.35vw, 4px);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent 0%, var(--loader-aqua) 45%, var(--brand-yellow) 100%);
+  box-shadow: 0 0 12px var(--loader-aqua-glow);
+}
+
+.site-loader-company-name {
+  margin: 0;
+  font-size: clamp(0.6875rem, 2.2vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--loader-company-text);
+  white-space: nowrap;
+}
+
+.site-loader-dots {
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1.4vw, 10px);
+  margin-top: clamp(26px, 4.5vh, 40px);
+}
+
+.site-loader-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-yellow);
+  box-shadow: 0 0 10px var(--loader-dot-glow);
+  animation: site-loader-dot 1.4s ease-in-out infinite;
+}
+
+.site-loader-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.site-loader-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
 @keyframes site-loader-fade-in {
   from {
     opacity: 0;
@@ -8,97 +184,14 @@
   }
 }
 
-.site-loader {
-  animation: site-loader-fade-in 250ms ease-out both;
-}
-
-.site-loader-earth {
-  flex: 0 0 auto;
-  margin-bottom: clamp(32px, 5vh, 56px);
-  animation: site-loader-float 3.2s ease-in-out infinite;
-}
-
-.site-loader-ring {
-  inset: -10px;
-  border: 2px solid rgba(66, 219, 208, 0.48);
-  animation: site-loader-ring 2.4s ease-out infinite;
-}
-
-.site-loader-brand {
-  position: relative;
-  width: max-content;
-  max-width: calc(100vw - 3rem);
-  padding-bottom: clamp(22px, 3vh, 30px);
-  min-width: 0;
-  text-shadow: 0 2px 16px rgba(3, 48, 82, 0.18);
-}
-
-.site-loader-title {
-  width: fit-content;
-  max-width: 100%;
-  font-size: clamp(1.125rem, 5vw, 2rem);
-  letter-spacing: 0.18em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.site-loader-company {
-  position: absolute;
-  top: calc(clamp(1.125rem, 5vw, 2rem) + clamp(10px, 1.8vh, 14px));
-  left: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(44px, 1fr) auto;
-  align-items: center;
-  gap: clamp(8px, 2vw, 16px);
-  min-width: 0;
-}
-
-.site-loader-company-line {
-  width: 100%;
-  height: clamp(5px, 0.55vw, 7px);
-  border-radius: 999px;
-  background: #63e5cf;
-  box-shadow: 0 0 12px rgba(99, 229, 207, 0.2);
-}
-
-.site-loader-company-name {
-  font-size: clamp(0.625rem, 2.15vw, 1.15rem);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.site-loader-dots {
-  gap: clamp(8px, 1.5vw, 12px);
-  margin-top: clamp(44px, 7vh, 68px);
-}
-
-@media (max-height: 600px) {
-  .site-loader-earth img {
-    width: min(42vw, 22vh, 180px) !important;
+@keyframes site-loader-fade-out {
+  from {
+    opacity: 1;
+    visibility: visible;
   }
-
-  .site-loader-earth {
-    margin-bottom: 22px;
-  }
-
-  .site-loader-dots {
-    margin-top: 28px;
-  }
-}
-
-@media (max-width: 360px) {
-  .site-loader-brand {
-    max-width: calc(100vw - 2.5rem);
-  }
-
-  .site-loader-title {
-    font-size: 1.125rem;
-    letter-spacing: 0.14em;
-  }
-
-  .site-loader-company-name {
-    font-size: 0.625rem;
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -108,36 +201,31 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes site-loader-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
   }
 }
 
 @keyframes site-loader-ring {
   0% {
-    transform: scale(0.8);
-    opacity: 0.7;
+    transform: scale(0.86);
+    opacity: 0.65;
   }
   100% {
-    transform: scale(1.35);
+    transform: scale(1.42);
     opacity: 0;
   }
-}
-
-.site-loader-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--brand-yellow);
-  box-shadow: 0 0 14px rgba(242, 242, 49, 0.6);
-  animation: site-loader-dot 1.2s ease-in-out infinite;
-}
-
-.site-loader-dot:nth-child(2) {
-  animation-delay: 0.16s;
-}
-
-.site-loader-dot:nth-child(3) {
-  animation-delay: 0.32s;
 }
 
 @keyframes site-loader-dot {
@@ -148,13 +236,46 @@
     opacity: 0.45;
   }
   30% {
-    transform: translateY(-9px);
+    transform: translateY(-5px);
     opacity: 1;
   }
 }
 
+@media (max-height: 600px) {
+  .site-loader-earth {
+    width: min(38vw, 22vh, 170px);
+    margin-bottom: 20px;
+  }
+
+  .site-loader-brand {
+    gap: 8px;
+  }
+
+  .site-loader-dots {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-loader-brand {
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  .site-loader-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+  }
+
+  .site-loader-company-name {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .site-loader,
   .site-loader-earth,
+  .site-loader-halo,
   .site-loader-ring {
     animation: none;
   }
@@ -166,5 +287,9 @@
   .site-loader-dot {
     animation: none;
     opacity: 0.85;
+  }
+
+  .site-loader--leaving {
+    animation: site-loader-fade-out 320ms ease-in forwards;
   }
 }

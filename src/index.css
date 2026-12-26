@@ -58,6 +58,7 @@
   --z-modal: 60;
   --z-popover: 70;
   --z-toast: 80;
+  --z-loader: 100;
 
   /* ── Brand colors ───────────────────────────────────────────────────── */
   --brand-teal: #26ae90;
