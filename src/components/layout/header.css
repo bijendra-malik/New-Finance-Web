@@ -1,3 +1,5 @@
+@reference "../../index.css";
+
 .nav-link {
   position: relative;
   display: inline-flex;
@@ -10,7 +12,7 @@
   color: #334155;
   text-decoration: none;
   z-index: 1;
-  transition: color .35s ease;
+  transition: color .35s ease, transform .2s ease;
   white-space: nowrap;
   gap: 4px;
 }
@@ -38,21 +40,29 @@
   z-index: -1;
 }
 .nav-link:hover {
-  color: #fff;
+  @apply -translate-y-0.5 text-white;
 }
 .nav-link:hover::before,
 .nav-link:hover::after {
-  transform: scaleY(1);
+  transform: scale(1);
   opacity: 1;
 }
+.nav-link:active {
+  @apply translate-y-0 scale-[0.98] text-white;
+}
+.nav-link:active::after {
+  background-color: var(--brand-teal-deep);
+}
+.nav-link:active::before {
+  border-color: var(--brand-teal-deep);
+}
 
-/* The current tab keeps that teal box after the mouse exits. */
 .nav-link.is-active {
-  color: #fff;
+  @apply text-white;
 }
 .nav-link.is-active::before,
 .nav-link.is-active::after {
-  transform: scaleY(1);
+  transform: scale(1);
   opacity: 1;
 }
 
@@ -65,54 +75,39 @@
 }
 
 .header-action {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  padding: 0 8px;
-  font-size: 11.5px;
-  font-weight: 750;
-  letter-spacing: .02em;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease, border-color .2s ease;
-  white-space: nowrap;
+  @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-[10px] px-3 text-[11.5px] font-bold tracking-[0.02em] leading-[1.2] text-center no-underline whitespace-nowrap transition-all duration-200 ease-out;
+  @apply hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
+  @apply motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100;
 }
 
 .header-action-login {
-  border: 1px solid var(--brand-navy);
-  background: linear-gradient(135deg, var(--brand-navy), var(--brand-dark));
-  color: #fff;
-  box-shadow: 0 3px 10px rgba(6,106,156,.16);
+  @apply border border-(--brand-navy) bg-(--brand-navy) text-white shadow-[0_3px_10px_rgba(6,106,156,0.16)];
 }
 
 .header-action-login:hover,
 .header-action-login.is-active {
-  transform: translateY(-1px);
-  background: linear-gradient(135deg, var(--brand-dark), #073e60);
-  box-shadow: 0 6px 16px rgba(6,106,156,.25);
+  @apply border-(--brand-navy-deep) bg-(--brand-navy-deep) shadow-[0_6px_16px_rgba(6,106,156,0.25)];
+}
+
+.header-action-login:active {
+  @apply border-(--brand-teal-deep) bg-(--brand-teal-deep) shadow-[0_2px_6px_rgba(15,127,122,0.22)];
 }
 
 .header-action-status {
-  border: 1px solid rgba(39,174,144,.48);
-  background: rgba(39,174,144,.09);
-  color: var(--brand-navy);
+  @apply border border-[rgba(38,174,144,0.48)] bg-[rgba(38,174,144,0.09)] text-(--brand-navy);
 }
 
 .header-action-status:hover,
 .header-action-status.is-active {
-  transform: translateY(-1px);
-  border-color: var(--brand-teal);
-  background: var(--brand-teal);
-  color: #fff;
-  box-shadow: 0 5px 14px rgba(39,174,144,.2);
+  @apply border-(--brand-teal) bg-(--brand-teal) text-white shadow-[0_5px_14px_rgba(38,174,144,0.2)];
+}
+
+.header-action-status:active {
+  @apply border-(--brand-teal-deep) bg-(--brand-teal-deep) text-white shadow-[0_2px_6px_rgba(15,127,122,0.22)];
 }
 
 .header-action:focus-visible {
-  outline: 3px solid rgba(39,174,144,.45);
-  outline-offset: 3px;
+  @apply outline-3 outline-[rgba(38,174,144,0.45)] outline-offset-3;
 }
 
 /* Tighter centered cluster inside the 1280–1439 window band */

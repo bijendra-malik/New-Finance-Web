@@ -53,7 +53,7 @@ const MobileMenu = ({
                   <button
                     onClick={() => onToggleDropdown(link.dropdown!)}
                     aria-expanded={openDropdown === link.dropdown}
-                    className="flex min-h-13 w-full items-center justify-between px-5 py-4 text-left text-xs font-bold uppercase tracking-[0.06em] text-slate-700 transition-colors hover:bg-(--brand-teal-14) hover:text-(--brand-navy)"
+                    className="flex min-h-13 w-full items-center justify-between px-5 py-4 text-left text-xs font-bold uppercase tracking-[0.06em] text-slate-700 transition-colors hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
                   >
                     <span className="pointer-events-none">{link.label}</span>
                     <svg
@@ -78,7 +78,7 @@ const MobileMenu = ({
                           key={item.key}
                           to={item.to}
                           aria-current={pathname === item.to ? "page" : undefined}
-                          className="block border-b border-slate-100 px-8 py-3 text-xs font-medium text-slate-600 transition-colors last:border-b-0 hover:bg-(--brand-teal-14) hover:text-(--brand-navy)"
+                          className="block border-b border-slate-100 px-8 py-3 text-xs font-medium text-slate-600 transition-colors last:border-b-0 hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
                           onClick={onClose}
                         >
                           → {item.label}
@@ -91,12 +91,12 @@ const MobileMenu = ({
                 <li key={link.label}>
                   <Link
                     to={link.href}
-                    className={`flex min-h-13 items-center px-5 py-4 text-xs uppercase font-bold tracking-[0.06em] transition-colors ${
+                    className={`flex min-h-13 items-center px-5 py-4 text-xs uppercase font-bold tracking-[0.06em] transition-all duration-150 ${
                       link.href === FRANCHISEE_LOGIN_LINK.href
-                        ? "mt-3 rounded-xl bg-(--brand-navy) text-white hover:bg-(--brand-navy-deep)"
+                        ? "mx-4 my-3 justify-center rounded-xl bg-(--brand-navy) text-white hover:bg-(--brand-navy-deep) active:bg-(--brand-teal-deep) active:scale-[0.98]"
                         : link.href === APPLICATION_STATUS_LINK.href
-                          ? "mb-3 rounded-xl bg-(--brand-teal-14) text-(--brand-navy) hover:bg-(--brand-teal) hover:text-white"
-                          : "text-slate-700 hover:bg-(--brand-teal-14) hover:text-(--brand-navy)"
+                          ? "mx-4 mb-4 justify-center rounded-xl border border-(--brand-teal-44) bg-(--brand-teal-14) text-(--brand-navy) hover:border-(--brand-teal) hover:bg-(--brand-teal) hover:text-white active:border-(--brand-teal-deep) active:bg-(--brand-teal-deep) active:text-white active:scale-[0.98]"
+                          : "text-slate-700 hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
                     }`}
                     aria-current={isRouteActive(pathname, link.href, link.match) ? "page" : undefined}
                     onClick={onClose}

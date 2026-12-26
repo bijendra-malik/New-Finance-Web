@@ -153,18 +153,17 @@
 
   /* ── Baseline button interaction states ─────────────────────────────── */
   :where(button, [role="button"]) {
-    cursor: pointer;
-    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
-    transition-duration: 180ms;
-    transition-timing-function: ease;
+    @apply cursor-pointer transition-all duration-200 ease-out;
+    @apply motion-reduce:transition-none;
   }
 
-  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
-    transform: scale(0.98);
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]) {
+    @apply hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.98];
+    @apply motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100;
   }
 
   :where(button:disabled, button[aria-disabled="true"], [role="button"][aria-disabled="true"]) {
-    cursor: not-allowed;
+    @apply cursor-not-allowed opacity-60 hover:translate-y-0 hover:shadow-none active:scale-100;
   }
 
   /* ── Custom scrollbar ───────────────────────────────────────────────── */

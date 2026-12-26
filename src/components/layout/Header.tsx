@@ -134,7 +134,7 @@ const Header = () => {
               type="button"
               ref={menuButtonRef}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-900/5 xl:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-700 transition-all duration-150 hover:bg-slate-900/5 hover:text-(--brand-navy) active:bg-slate-900/10 active:text-(--brand-navy-deep) xl:hidden"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
