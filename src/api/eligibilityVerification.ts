@@ -1,13 +1,8 @@
 import axiosInstance from "./axiosInstance";
 import { readApiFailure, type ApiFailure } from "./apiFailure";
+import type { EligibilityContact } from "./eligibilityTypes";
 
-/** Mobile and email that a visitor verifies before using an eligibility calculator. */
-export interface EligibilityContact {
-  mobile: string;
-  email: string;
-  fullName?: string;
-  dob?: string;
-}
+export type { EligibilityContact } from "./eligibilityTypes";
 
 export interface EligibilityVerificationReply {
   success?: boolean;

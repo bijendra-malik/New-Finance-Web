@@ -5,8 +5,8 @@ import {
   readEligibilityVerificationError,
   requestEligibilityOtp,
   verifyEligibilityOtp,
-  type EligibilityContact,
 } from "../../api/eligibilityVerification";
+import type { EligibilityContact } from "../../api/eligibilityTypes";
 import { Card, FieldError, FieldLabel } from "./fieldControls";
 import VerificationChannel from "./VerificationChannel";
 import { fieldClass } from "../../utils/formatters";

@@ -1,4 +1,4 @@
-import type { EligibilityContact } from "../../api/eligibilityVerification";
+import type { EligibilityContact } from "../../api/eligibilityTypes";
 
 const STORAGE_KEY = "indexia.eligibility.verification";
 const TOKEN_STORAGE_KEY = "indexia.eligibility.verification-token";

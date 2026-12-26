@@ -5,7 +5,7 @@ import { useApplyGate } from "../../hooks/useApplyGate";
 import { useSetApplicantPrefill } from "../../context/applicantPrefillContext";
 import { checkEligibility, readEligibilityError, type EligibilityApiResult } from "../../api/eligibility";
 import { onAuthCleared } from "../../utils/sessionSignals";
-import type { EligibilityContact } from "../../api/eligibilityVerification";
+import type { EligibilityContact } from "../../api/eligibilityTypes";
 import {
   CREDIT_SCORE_FLOOR,
   assetLtvFor,

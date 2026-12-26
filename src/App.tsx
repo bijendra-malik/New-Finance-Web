@@ -27,7 +27,7 @@ const BeAFranchisorPage = lazy(() => import("./pages/BeAFranchisorPage"));
 const CreditScorePage = lazy(() => import("./pages/CreditScorePage"));
 const KnowYourScorePage = lazy(() => import("./pages/KnowYourScorePage"));
 const ImproveCreditScorePage = lazy(() => import("./pages/ImproveCreditScorePage"));
-const FAQPage = lazy(() => import("./pages/FAQPage"));
+const FAQPage = lazy(() => import("./pages/faq/FAQPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
 const CareersApplyPage = lazy(() => import("./pages/CareersApplyPage"));
 
