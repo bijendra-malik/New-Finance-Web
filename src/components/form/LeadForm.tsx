@@ -109,7 +109,7 @@ const LeadForm = ({
       <button
         type="submit"
         disabled={submitting}
-        className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-(--brand-navy-deep) active:scale-[0.995] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100"
+        className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-teal) px-6 text-sm font-bold text-white shadow-sm transition-all hover:bg-(--brand-teal-deep) active:scale-[0.995] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100"
       >
         {submitting ? (
           <>
