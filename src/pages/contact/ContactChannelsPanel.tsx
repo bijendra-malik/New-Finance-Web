@@ -4,7 +4,7 @@ import { socialLinks } from "../../constants/socialLinks";
 import { EMAIL_LINES, PHONE_LINES } from "./contactData";
 
 const ROW_CLASS =
-  "group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 transition-colors hover:border-white/25 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-yellow)";
+  "group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 transition-colors hover:border-white/25 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-yellow) sm:gap-3 sm:px-4";
 
 const SECTION_HEADING_CLASS =
   "flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80";
@@ -27,22 +27,22 @@ const ContactChannelsPanel = () => (
     />
 
     <div className="relative flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col justify-center px-6 py-5 md:px-7">
+      <div className="flex flex-1 flex-col justify-center px-4 py-5 sm:px-6 md:px-7">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-(--brand-yellow)">
           Direct lines
         </p>
-        <h2 id="contact-desk-heading" className="mt-1.5 text-2xl font-extrabold leading-tight tracking-tight">
+        <h2 id="contact-desk-heading" className="mt-1.5 text-[22px] font-extrabold leading-tight tracking-tight sm:text-2xl">
           Happy to Serve You at Your Doorstep.
         </h2>
-        <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/75">
-          <Clock className="h-3.5 w-3.5 text-(--brand-teal)" aria-hidden="true" />
-          Mon–Sat · 9:30 AM – 6:30 PM IST
+        <p className="mt-2.5 flex w-fit max-w-full items-start gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-[9.5px] leading-relaxed uppercase tracking-[0.08em] text-white/75 sm:inline-flex sm:items-center sm:rounded-full sm:text-[10.5px] sm:tracking-[0.12em]">
+          <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--brand-teal) sm:mt-0" aria-hidden="true" />
+          <span>Mon–Sat · 9:30 AM – 6:30 PM IST</span>
         </p>
       </div>
 
       <section
         aria-labelledby="contact-call-heading"
-        className="flex flex-1 flex-col justify-center border-t border-white/10 px-6 py-4 md:px-7"
+        className="flex flex-1 flex-col justify-center border-t border-white/10 px-4 py-4 sm:px-6 md:px-7"
       >
         <h3 id="contact-call-heading" className={SECTION_HEADING_CLASS}>
           <Phone className="h-4 w-4 text-(--brand-teal)" aria-hidden="true" />
@@ -52,13 +52,13 @@ const ContactChannelsPanel = () => (
           {PHONE_LINES.map((line) => (
             <li key={line.href}>
               <a href={line.href} className={ROW_CLASS}>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-white/70">
+                <span className="min-w-0 text-[10px] font-semibold uppercase tracking-[0.04em] text-white/70 sm:text-[11px] sm:tracking-[0.06em]">
                   {line.label}
                 </span>
-                <span className="flex items-center gap-1.5 text-[15px] font-bold tracking-tight text-white transition-colors group-hover:text-(--brand-yellow)">
+                <span className="flex shrink-0 items-center gap-1 text-[13px] font-bold tracking-tight text-white transition-colors group-hover:text-(--brand-yellow) sm:gap-1.5 sm:text-[15px]">
                   {line.number}
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100"
+                    className="hidden h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100 sm:block"
                     aria-hidden="true"
                   />
                 </span>
@@ -70,7 +70,7 @@ const ContactChannelsPanel = () => (
 
       <section
         aria-labelledby="contact-write-heading"
-        className="flex flex-1 flex-col justify-center border-t border-white/10 px-6 py-4 md:px-7"
+        className="flex flex-1 flex-col justify-center border-t border-white/10 px-4 py-4 sm:px-6 md:px-7"
       >
         <h3 id="contact-write-heading" className={SECTION_HEADING_CLASS}>
           <Mail className="h-4 w-4 text-(--brand-teal)" aria-hidden="true" />
@@ -84,7 +84,7 @@ const ContactChannelsPanel = () => (
                   <span className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-(--brand-yellow)">
                     {label}
                   </span>
-                  <span className="mt-0.5 block break-all text-[13.5px] font-semibold text-white/90 transition-colors group-hover:text-white">
+                  <span className="mt-0.5 block wrap-break-word text-[12.5px] font-semibold text-white/90 transition-colors group-hover:text-white sm:text-[13.5px]">
                     {email}
                   </span>
                 </span>
@@ -98,7 +98,7 @@ const ContactChannelsPanel = () => (
         </ul>
       </section>
 
-      <div className="border-t border-white/10 px-6 py-3.5 md:px-7">
+      <div className="border-t border-white/10 px-4 py-3.5 sm:px-6 md:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">Follow Us</p>
           <ul aria-label="Indexia Finance social profiles" className="flex items-center gap-2">

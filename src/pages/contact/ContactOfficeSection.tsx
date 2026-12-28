@@ -6,7 +6,7 @@ const ContactOfficeSection = () => (
     aria-labelledby="office-heading"
     className="mt-8 overflow-hidden rounded-2xl border border-(--border-subtle) bg-white shadow-sm"
   >
-    <div className="border-b border-(--border-subtle) bg-(--surface-muted) px-6 py-5 md:px-8">
+    <div className="border-b border-(--border-subtle) bg-(--surface-muted) px-4 py-4 sm:px-6 sm:py-5 md:px-8">
       <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-navy)">
         Our Office
       </p>
@@ -16,7 +16,7 @@ const ContactOfficeSection = () => (
     </div>
 
     <div className="grid lg:grid-cols-5">
-      <div className="flex flex-col justify-center gap-5 p-6 md:p-8 lg:col-span-2">
+      <div className="flex flex-col justify-center gap-5 p-4 sm:p-6 md:p-8 lg:col-span-2">
         <div className="flex items-start gap-3.5">
           <span
             className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--surface-tint) text-(--brand-teal-deep) ring-1 ring-inset ring-(--brand-teal-26)"
@@ -24,7 +24,7 @@ const ContactOfficeSection = () => (
           >
             <MapPin className="h-5 w-5" />
           </span>
-          <address className="not-italic text-sm leading-7 text-(--text-body)">
+          <address className="min-w-0 not-italic text-[13px] leading-6 text-(--text-body) sm:text-sm sm:leading-7">
             {OFFICE.addressLines.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -54,11 +54,11 @@ const ContactOfficeSection = () => (
         </div>
       </div>
 
-      <div className="border-t border-(--border-subtle) p-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:p-5">
+      <div className="min-w-0 border-t border-(--border-subtle) p-3 sm:p-4 lg:col-span-3 lg:border-l lg:border-t-0 lg:p-5">
         <iframe
           src={OFFICE.mapEmbedUrl}
           title="Indexia Finserve Pvt. Ltd., Naraina Vihar, New Delhi on Google Maps"
-          className="h-full min-h-72 w-full rounded-xl border-0 bg-(--surface-muted)"
+          className="h-64 w-full rounded-xl border-0 bg-(--surface-muted) sm:h-72 lg:h-full lg:min-h-72"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
