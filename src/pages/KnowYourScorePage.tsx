@@ -3,44 +3,17 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CalendarClock,
-  Check,
   CreditCard,
   Gauge,
-  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
-import {
-  BAND_META,
-  SCORE_MAX,
-  SCORE_MIN,
-  bandForScore,
-  isValidScore,
-  ratingForScore,
-  type CreditBand,
-} from "../components/loan-eligibility/creditScoreEvaluation";
-import ScoreDial from "../components/loan-eligibility/ScoreDial";
+import CreditReportModal from "../components/creditReport/CreditReportModal";
+import CreditReportResult from "../components/creditReport/CreditReportResult";
+import { readCreditReportResult, saveCreditReportResult } from "../components/creditReport/creditReportStore";
+import type { CreditBureauId } from "../constants/creditBureaus";
 import useSEO from "../hooks/useSEO";
 import { DEFAULT_ELIGIBILITY_PATH } from "./eligibility/routes";
-
-const NEXT_STEPS: Record<CreditBand, string[]> = {
-  poor: [
-    "Clear overdue EMIs or credit-card dues first.",
-    "Keep credit utilisation below 30% and avoid new applications for a few months.",
-  ],
-  average: [
-    "Pay every EMI and card bill on time for the next few months.",
-    "Reduce outstanding balances before applying, and consider a co-applicant.",
-  ],
-  good: [
-    "Compare offers from a few lenders before choosing.",
-    "Keep your existing EMIs comfortable relative to your income.",
-  ],
-  excellent: [
-    "Ask lenders to match or beat the best rate you are offered.",
-    "Apply selectively — several enquiries at once can still affect your profile.",
-  ],
-};
 
 const FACTORS = [
   {
@@ -69,7 +42,7 @@ const FAQS = [
   {
     question: "Does this page check my credit report?",
     answer:
-      "Yes. We run a soft CIBIL check through Experian/TransUnion. A soft enquiry does not affect your credit score.",
+      "You can choose a credit report from TransUnion (₹99) or CRIF (₹49) on this page and see the result here. The free checker only explains the band for a score you type in. Checking your own score is a soft enquiry and does not affect it.",
   },
   {
     question: "What is considered a good credit score?",
@@ -90,34 +63,26 @@ const FAQS = [
 
 const KnowYourScorePage = () => {
   useSEO({
-    title: "Know Your Credit Score — Free Score Band Check",
+    title: "Know Your Credit Score — Free Band Check & CIBIL Report",
     description:
-      "Enter your credit score to see the band it falls in, what lenders may think, and practical next steps. Free, private, and no impact on your score.",
+      "Enter your credit score for a free band check, or choose TransUnion (₹99) or CRIF (₹49) to see your credit report result and next steps.",
     path: "/know-your-score",
   });
 
-  const [score, setScore] = useState("");
+  const [report, setReport] = useState(() => readCreditReportResult());
+  const [reportOpen, setReportOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(FAQS[0].question);
-  const parsedScore = Number(score);
-  const hasScore = score.length > 0;
-  const isValid = hasScore && isValidScore(parsedScore);
-  const band = isValid ? bandForScore(parsedScore) : null;
-  const meta = band ? BAND_META[band] : null;
-  // Band name and copy come from the same rule set as the eligibility tool.
-  const rating = ratingForScore(parsedScore);
-  const dialProps = isValid
-    ? {
-      progress: (parsedScore - SCORE_MIN) / (SCORE_MAX - SCORE_MIN),
-      label: rating.label,
-      tip: rating.tip,
-    }
-    : {
-      progress: 0,
-      value: null,
-      label: "Awaiting score",
-      accent: "#94a3b8",
-    };
-  const showError = hasScore && !isValid && score.length >= 3;
+
+  const handleChooseBureau = (bureauId: CreditBureauId) => {
+    setReport(saveCreditReportResult(bureauId));
+    setReportOpen(false);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("credit-report-result");
+      if (!target) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  };
 
   return (
     <>
@@ -128,225 +93,11 @@ const KnowYourScorePage = () => {
         tagline="A clear check. A clear next step."
       />
 
+      {report && (
+        <CreditReportResult result={report} onChooseAnother={() => setReportOpen(true)} />
+      )}
+
       <main>
-        {/* ── Score checker ───────────────────────────────────────────────── */}
-        <section className="bg-white px-6 py-12 md:px-8 md:py-16">
-          <div className="mx-auto max-w-6xl">
-            <header className="mb-8 max-w-2xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
-                Free score band check
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-4xl">
-                Enter your score. See what it means.
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                Use the score from your latest credit report. We&apos;ll show the band it falls
-                in and the next step that makes sense for your profile.
-              </p>
-            </header>
-
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-              {/* Input card */}
-              <div className="lg:col-span-5">
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_16px_40px_-24px_rgba(6,106,156,0.35)] sm:p-8">
-                  <div className="flex items-center gap-2 text-(--brand-navy)">
-                    <Gauge className="h-5 w-5" aria-hidden="true" />
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em]">
-                      Score check
-                    </p>
-                  </div>
-
-                  <label
-                    htmlFor="credit-score-entry"
-                    className="mt-5 block text-sm font-bold text-slate-800"
-                  >
-                    Enter your credit score
-                  </label>
-
-                  <div className="relative mt-2">
-                    <input
-                      id="credit-score-entry"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      maxLength={3}
-                      value={score}
-                      onChange={(event) => {
-                        setScore(event.target.value.replace(/\D/g, "").slice(0, 3));
-                      }}
-                      placeholder="e.g. 750"
-                      aria-invalid={showError || undefined}
-                      aria-describedby={showError ? "score-error" : "score-hint"}
-                      className={`w-full rounded-2xl border-2 bg-white px-5 py-4 pr-20 text-4xl font-extrabold tracking-tight outline-none transition ${showError
-                          ? "border-red-300 text-red-900 focus:border-red-400 focus:ring-4 focus:ring-red-100"
-                          : "border-slate-200 text-(--brand-navy) focus:border-(--brand-teal) focus:ring-4 focus:ring-(--brand-teal-20)"
-                        }`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400"
-                    >
-                      / 900
-                    </span>
-                  </div>
-
-                  {showError ? (
-                    <p
-                      id="score-error"
-                      role="alert"
-                      className="mt-2 text-xs font-semibold text-red-600"
-                    >
-                      Enter a whole-number score between {SCORE_MIN} and {SCORE_MAX}.
-                    </p>
-                  ) : (
-                    <p id="score-hint" className="mt-2 text-xs leading-5 text-slate-400">
-                      Use the three-digit score shown on your latest credit report.
-                    </p>
-                  )}
-
-                  <div className="mt-6 border-t border-slate-100 pt-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-                      Where to find it
-                    </p>
-                    <ol className="mt-3 space-y-2.5">
-                      {[
-                        "Open your bank or credit-card app, or your latest credit report.",
-                        "Find the three-digit score shown there.",
-                        "Enter it above to see your band and next steps.",
-                      ].map((step, index) => (
-                        <li
-                          key={step}
-                          className="flex gap-2.5 text-[12.5px] leading-5 text-slate-500"
-                        >
-                          <span
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--brand-teal)/10 text-[10px] font-bold text-(--brand-navy)"
-                            aria-hidden="true"
-                          >
-                            {index + 1}
-                          </span>
-                          {step}
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <p className="mt-5 flex gap-2 rounded-2xl bg-slate-50 p-3.5 text-[11px] leading-5 text-slate-500">
-                    <ShieldCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-(--brand-teal)"
-                      aria-hidden="true"
-                    />
-                    We run a soft CIBIL check through Experian/TransUnion. A soft enquiry does
-                    not affect your credit score.
-                  </p>
-                </div>
-              </div>
-
-              {/* Result card */}
-              <div className="lg:col-span-7">
-                <p className="sr-only" aria-live="polite">
-                  {meta && band
-                    ? `Score ${parsedScore}. ${rating.label} band. ${meta.blurb}`
-                    : ""}
-                </p>
-                <div
-                  className="flex h-full flex-col rounded-3xl border p-6 sm:p-8"
-                  style={{
-                    borderColor: meta ? meta.border : "#e2e8f0",
-                    backgroundColor: meta ? meta.bg : "#f8fafc",
-                  }}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-                      Your result
-                    </p>
-                    <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/60"
-                      style={{ color: isValid ? rating.color : "#94a3b8" }}
-                      aria-hidden="true"
-                    >
-                      <ShieldCheck className="h-5 w-5" />
-                    </span>
-                  </div>
-
-                  <div className="mt-2 flex justify-center">
-                    <ScoreDial {...dialProps} />
-                  </div>
-
-                  {meta && band ? (
-                    <>
-                      <p className="mt-4 text-sm leading-6 text-slate-700">{meta.blurb}</p>
-
-                      <div className="mt-6">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-                          What to do next
-                        </p>
-                        <ul className="mt-2 space-y-2">
-                          {NEXT_STEPS[band].map((step) => (
-                            <li
-                              key={step}
-                              className="flex gap-2 text-[12.5px] leading-5 text-slate-600"
-                            >
-                              <Check
-                                className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                                style={{ color: meta.color }}
-                                strokeWidth={3}
-                                aria-hidden="true"
-                              />
-                              {step}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="mt-4">
-                      <h3 className="text-xl font-extrabold tracking-tight text-slate-800">
-                        Your band will appear here.
-                      </h3>
-                      <p className="mt-2 max-w-md text-sm leading-6 text-slate-500">
-                        Enter a score from {SCORE_MIN} to {SCORE_MAX} to see what it means
-                        for your loan options and what to do next.
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                    <Link
-                      to={DEFAULT_ELIGIBILITY_PATH}
-                      className="group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[12.5px] font-bold text-white transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) focus-visible:ring-offset-1"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%)",
-                      }}
-                    >
-                      Estimate my eligibility
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    {(band === "poor" || band === "average") && (
-                      <Link
-                        to="/how-to-improve-credit-score"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-(--brand-teal) bg-white px-4 py-2.5 text-[12.5px] font-bold text-(--brand-navy) transition hover:bg-(--brand-teal-20) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
-                      >
-                        How to improve your score
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    )}
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white/70 px-4 py-2.5 text-[12.5px] font-bold text-slate-700 transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
-                    >
-                      Talk to a specialist
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ── Score factors ──────────────────────────────────────────────── */}
         <section className="bg-slate-50 px-6 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-6xl">
@@ -468,6 +219,12 @@ const KnowYourScorePage = () => {
           </div>
         </section>
       </main>
+
+      <CreditReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        onChoose={handleChooseBureau}
+      />
     </>
   );
 };

@@ -43,7 +43,7 @@ const Modal = ({ open, onClose, labelledBy, children, maxWidth = "max-w-lg" }: M
           aria-modal="true"
           aria-labelledby={labelledBy}
           className={cx(
-            "relative flex max-h-[92vh] w-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl",
+            "relative flex max-h-[94dvh] w-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl",
             maxWidth,
           )}
         >

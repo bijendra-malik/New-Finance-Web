@@ -1,7 +1,10 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import ScoreDial from "../loan-eligibility/ScoreDial";
+import CreditReportModal from "../creditReport/CreditReportModal";
+import { saveCreditReportResult } from "../creditReport/creditReportStore";
+import type { CreditBureauId } from "../../constants/creditBureaus";
 import {
   SCORE_MAX,
   SCORE_MIN,
@@ -205,6 +208,8 @@ const LabelCard = memo(({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const CreditScore = () => {
+  const navigate = useNavigate();
+  const [reportOpen, setReportOpen] = useState(false);
   const [started, setStarted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [score, setScore] = useState(TARGET_SCORE);
@@ -267,6 +272,12 @@ const CreditScore = () => {
     setScore(next);
   }, []);
 
+  const handleChooseBureau = (bureauId: CreditBureauId) => {
+    saveCreditReportResult(bureauId);
+    setReportOpen(false);
+    navigate("/know-your-score");
+  };
+
   const { label: ratingLabel, tip: ratingTip } = ratingForScore(score);
   const comparison = COMPARISON_BY_BAND[bandForScore(score)];
 
@@ -310,8 +321,8 @@ const CreditScore = () => {
         <h2 className="mx-auto max-w-2xl text-center text-[26px] font-extrabold leading-tight tracking-tight text-[#0f2a4a] sm:text-3xl md:text-[34px]">
           Get Your <span style={{ color: "var(--brand-teal)" }}>Credit Score</span> and Report
         </h2>
-        <p className="mx-auto mt-2 flex max-w-xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-center text-[11.5px] leading-snug text-slate-500 sm:text-sm">
-          <span>Powered By TransUnion/Experian</span>
+        <p className="mx-auto mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-center text-[11.5px] leading-snug text-slate-500 sm:text-sm">
+          <span>Powered By TransUnion CIBIL / CRIF High Mark</span>
           <span aria-hidden="true" className="hidden text-slate-400 sm:inline">·</span>
           <span>Updated Instantly</span>
           <span aria-hidden="true" className="hidden text-slate-400 sm:inline">·</span>
@@ -372,9 +383,10 @@ const CreditScore = () => {
 
         {/* CTA button */}
         <div className="flex flex-col items-center">
-          <Link
-            to="/know-your-score"
-            className="group mt-6 flex w-full max-w-sm items-center justify-center gap-2 rounded-full px-6 py-3.5 text-center text-sm font-bold text-white shadow-[0_18px_34px_-16px_rgba(4,78,116,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-16px_rgba(4,78,116,0.6)] active:scale-[.99] sm:mt-8 md:text-base"
+          <button
+            type="button"
+            onClick={() => setReportOpen(true)}
+            className="group mt-6 flex w-full max-w-sm cursor-pointer items-center justify-center gap-2 rounded-full border-0 px-6 py-3.5 text-center text-sm font-bold text-white shadow-[0_18px_34px_-16px_rgba(4,78,116,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-16px_rgba(4,78,116,0.6)] active:scale-[.99] sm:mt-8 md:text-base"
             style={{
               backgroundImage:
                 "linear-gradient(115deg, #12b39b 0%, #0d8f92 48%, #0a5079 100%)",
@@ -382,7 +394,7 @@ const CreditScore = () => {
           >
             Know Your Score
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 md:h-4.5 md:w-4.5" aria-hidden="true" />
-          </Link>
+          </button>
 
           <p className="mt-3 max-w-xs text-center text-[11px] text-slate-500">
             Checking Your Own Credit Score Doesn't Affect It.
@@ -401,6 +413,12 @@ const CreditScore = () => {
           </div>
         </div>
       </div>
+
+      <CreditReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        onChoose={handleChooseBureau}
+      />
     </section>
   );
 };
