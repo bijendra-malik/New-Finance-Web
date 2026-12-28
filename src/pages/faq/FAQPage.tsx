@@ -57,7 +57,7 @@ const FAQPage = () => {
           <FaqSectionSelect active={activeSection} onSelect={goToSection} />
 
           <div className="mt-6 grid gap-8 lg:mt-0 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:items-start lg:gap-12">
-            <aside className="hidden min-w-0 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:block">
+            <aside className="hidden min-w-0 lg:block [@media(min-width:1024px)_and_(min-height:650px)]:sticky [@media(min-width:1024px)_and_(min-height:650px)]:top-[calc(var(--header-h)+1.5rem)]">
               <FaqIntro />
               <nav aria-label="FAQ categories" className="mt-6">
                 <FaqCategoryNav active={activeSection} onSelect={goToSection} />

@@ -94,7 +94,7 @@ const AdvertiseWithUsPage = () => {
               </div>
             </div>
 
-            <figure className="lg:sticky lg:top-24">
+            <figure className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky [@media(min-width:1024px)_and_(min-height:620px)]:top-[calc(var(--header-h)+1.5rem)]">
               <img
                 src={startingImage}
                 alt="A phone showing the Indexia Finance site, with the message: place your ad on this site"

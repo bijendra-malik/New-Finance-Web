@@ -15,11 +15,11 @@ const EmiFaq = () => {
   const baseId = useId();
 
   return (
-    <div style={{ background: T.cream, borderTop: `1px solid ${T.line}` }}>
+    <div style={{ background: T.paper, borderTop: `1px solid ${T.line}` }}>
       <Container>
         <div className="px-4 py-10 md:px-8 md:py-14">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
-            <div className="lg:sticky lg:top-6">
+            <div className="[@media(min-width:1024px)_and_(min-height:420px)]:sticky [@media(min-width:1024px)_and_(min-height:420px)]:top-[calc(var(--header-h)+1.5rem)]">
               <span
                 className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]"
                 style={{ background: T.emeraldSoft, color: T.ink }}

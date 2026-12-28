@@ -384,7 +384,7 @@ export const renderBlocks = (
       <div className="space-y-4 md:space-y-5">
         {renderBlockList(contentBlocks, false, details)}
       </div>
-      <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+      <aside className="[@media(min-width:1024px)_and_(min-height:560px)]:sticky [@media(min-width:1024px)_and_(min-height:560px)]:top-[calc(var(--header-h)+1.5rem)]">
         {toolCardBlocks.map((block, blockIndex) => (
           <Fragment key={`tool-${blockIndex}`}>{renderBlock(block, blockIndex, false, details, section.toolCardsWide)}</Fragment>
         ))}
