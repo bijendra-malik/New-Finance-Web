@@ -52,12 +52,12 @@ const ContactPage = () => {
             <section aria-labelledby="enquiry-form-heading" className={`${PANEL_CLASS} lg:col-span-3`}>
               <div
                 className="h-1 w-full"
-                style={{ background: "linear-gradient(90deg, var(--brand-navy), var(--brand-teal))" }}
+                style={{ background: "linear-gradient(90deg, var(--brand-teal), var(--brand-teal-deep))" }}
               />
               <div className="p-6 md:p-8">
                 <div className="mb-7 flex flex-wrap items-start justify-between gap-4 border-b border-(--border-subtle) pb-5">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-(--brand-navy)">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-(--brand-teal-deep)">
                       Enquiry form
                     </p>
                     <h2
