@@ -71,7 +71,13 @@ const FranchiseJourney = () => (
       ))}
     </ol>
 
-    <div className="mt-6 grid gap-4 md:grid-cols-2">
+    <div
+      aria-hidden="true"
+      className="mt-5 h-1 w-full rounded-full"
+      style={{ background: "linear-gradient(90deg, transparent 0%, var(--brand-teal) 18%, var(--brand-navy) 82%, transparent 100%)" }}
+    />
+
+    <div className="mt-5 grid gap-4 md:grid-cols-2">
       {LANES.map((lane, i) => (
         <div key={lane.title} className={cx(CARD, "flex items-start gap-3.5 p-5")}>
           <span className={cx(ICON_TILE, "h-10 w-10")} style={TILE_GRADIENT}>

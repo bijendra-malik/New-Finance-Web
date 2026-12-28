@@ -26,7 +26,7 @@ const FranchisePayout = () => (
         >
           <div className="absolute inset-x-0 top-0 h-1" style={TILE_GRADIENT} />
 
-          <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+          <div className="relative grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div className="flex min-w-0 items-center gap-3">
               <span className={cx(ICON_TILE, "h-11 w-11")} style={TILE_GRADIENT}>
                 <FranchiseIcon name={p.icon} filled className="h-5.5 w-5.5" />
@@ -35,16 +35,16 @@ const FranchisePayout = () => (
                 {p.title}
               </h3>
             </div>
-            <div className="rounded-xl bg-(--brand-navy-14) px-3 py-2 text-right">
+            <div className="flex w-full items-center justify-between rounded-xl bg-(--brand-navy-14) px-3 py-2 sm:block sm:w-auto sm:text-right">
               <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">{p.caption}</p>
-              <p className="mt-0.5 whitespace-nowrap text-[22px] font-extrabold leading-none tracking-tight text-(--brand-navy) sm:text-[26px]">
+              <p className="whitespace-nowrap text-[22px] font-extrabold leading-none tracking-tight text-(--brand-navy) sm:mt-0.5 sm:text-[26px]">
                 {p.rate}
               </p>
             </div>
           </div>
 
-          <p className="mt-4 text-[13px] leading-relaxed text-slate-600 sm:text-sm">{p.desc}</p>
-          <p className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-[11.5px] font-medium leading-relaxed text-slate-600 sm:text-xs">
+          <p className="mt-3 text-[13px] leading-relaxed text-slate-600 sm:mt-4 sm:text-sm">{p.desc}</p>
+          <p className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2.5 text-[11.5px] font-medium leading-relaxed text-slate-600 sm:mt-4 sm:px-3.5 sm:text-xs">
             Ceiling rate for eligible cases — not a fixed or guaranteed rate.
           </p>
         </article>
