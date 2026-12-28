@@ -1,5 +1,6 @@
 import type { RefObject } from "react";
 import { Link } from "react-router-dom";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import {
   APPLICATION_STATUS_LINK,
   FRANCHISEE_LOGIN_LINK,
@@ -17,6 +18,21 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
+const rowBase =
+  "flex min-h-11 items-center rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-[0.06em] transition-all duration-150";
+const rowActive = "bg-(--brand-teal-14) text-(--brand-navy)";
+const rowIdle = "text-slate-700 hover:bg-slate-50 hover:text-(--brand-navy)";
+
+const linkStyle = (href: string, active: boolean) => {
+  if (href === FRANCHISEE_LOGIN_LINK.href) {
+    return "justify-center bg-(--brand-navy) text-white shadow-[0_3px_10px_rgba(6,106,156,0.16)] hover:bg-(--brand-navy-deep) active:scale-[0.98]";
+  }
+  if (href === APPLICATION_STATUS_LINK.href) {
+    return "mt-1.5 justify-center border border-(--brand-teal-44) bg-(--brand-teal-14) text-(--brand-navy) hover:border-(--brand-teal) hover:bg-(--brand-teal) hover:text-white active:scale-[0.98]";
+  }
+  return active ? rowActive : rowIdle;
+};
+
 const MobileMenu = ({
   open,
   pathname,
@@ -31,7 +47,7 @@ const MobileMenu = ({
     <>
       <div
         aria-hidden="true"
-        className="fixed inset-0 top-(--header-h) bg-slate-950/40 backdrop-blur-[2px] xl:hidden"
+        className="fixed inset-0 top-(--header-h) bg-slate-950/35 backdrop-blur-[2px] xl:hidden"
         style={{ zIndex: "calc(var(--z-header) - 1)" }}
         onClick={onClose}
       />
@@ -42,70 +58,84 @@ const MobileMenu = ({
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
-        className="mobile-drawer fixed right-0 top-(--header-h) bottom-0 w-[min(20rem,calc(100vw-2.5rem))] overflow-y-auto border-l border-slate-200/80 bg-white shadow-2xl xl:hidden"
+        className="mobile-panel fixed right-3 top-[calc(var(--header-h)+0.5rem)] max-h-[calc(100dvh-var(--header-h)-1.5rem)] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5 xl:hidden"
         style={{ zIndex: "var(--z-header)" }}
       >
-        <nav className="text-slate-600 font-medium">
-          <ul className="flex flex-col divide-y divide-slate-200">
-            {[...NAV_LINKS, FRANCHISEE_LOGIN_LINK, APPLICATION_STATUS_LINK].map((link) =>
-              link.dropdown ? (
-                <li key={link.label}>
-                  <button
-                    onClick={() => onToggleDropdown(link.dropdown!)}
-                    aria-expanded={openDropdown === link.dropdown}
-                    className="flex min-h-13 w-full items-center justify-between px-5 py-4 text-left text-xs font-bold uppercase tracking-[0.06em] text-slate-700 transition-colors hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
-                  >
-                    <span className="pointer-events-none">{link.label}</span>
-                    <svg
-                      className={`h-4 w-4 transition-transform duration-300 ${
-                        openDropdown === link.dropdown ? "rotate-180" : ""
-                      }`}
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </button>
+        <nav aria-label="Mobile" className="font-medium text-slate-600">
+          <ul className="flex flex-col p-2">
+            {[...NAV_LINKS, FRANCHISEE_LOGIN_LINK, APPLICATION_STATUS_LINK].map((link) => {
+              const active = isRouteActive(pathname, link.href, link.match);
 
-                  {openDropdown === link.dropdown && (
-                    <div className="bg-slate-50 border-l-4 border-emerald-500 pl-0">
-                      {menuItems(link.dropdown).map((item) => (
-                        <Link
-                          key={item.key}
-                          to={item.to}
-                          aria-current={pathname === item.to ? "page" : undefined}
-                          className="block border-b border-slate-100 px-8 py-3 text-xs font-medium text-slate-600 transition-colors last:border-b-0 hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
-                          onClick={onClose}
-                        >
-                          → {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ) : (
-                <li key={link.label}>
+              if (link.dropdown) {
+                const dropdownOpen = openDropdown === link.dropdown;
+                return (
+                  <li key={link.label}>
+                    <button
+                      type="button"
+                      onClick={() => onToggleDropdown(link.dropdown!)}
+                      aria-expanded={dropdownOpen}
+                      aria-current={active ? "page" : undefined}
+                      className={`mt-0.5 w-full justify-between text-left ${rowBase} ${
+                        active ? rowActive : rowIdle
+                      }`}
+                    >
+                      <span className="pointer-events-none">{link.label}</span>
+                      <ChevronDown
+                        size={16}
+                        strokeWidth={2.4}
+                        aria-hidden="true"
+                        className={`text-slate-400 transition-transform duration-300 ${
+                          dropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {dropdownOpen && (
+                      <div className="mb-1 ml-4 mt-1 rounded-xl border border-slate-100 bg-slate-50 p-1">
+                        {menuItems(link.dropdown).map((item) => (
+                          <Link
+                            key={item.key}
+                            to={item.to}
+                            aria-current={pathname === item.to ? "page" : undefined}
+                            className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px] transition-colors hover:bg-white hover:text-(--brand-navy) ${
+                              pathname === item.to
+                                ? "bg-white font-bold text-(--brand-navy)"
+                                : "font-medium text-slate-600"
+                            }`}
+                            onClick={onClose}
+                          >
+                            <ChevronRight
+                              size={14}
+                              strokeWidth={2.4}
+                              aria-hidden="true"
+                              className="text-(--brand-teal)"
+                            />
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
+              const isCta = link.href === FRANCHISEE_LOGIN_LINK.href;
+              return (
+                <li
+                  key={link.label}
+                  className={isCta ? "mt-2 pt-1" : undefined}
+                >
                   <Link
                     to={link.href}
-                    className={`flex min-h-13 items-center px-5 py-4 text-xs uppercase font-bold tracking-[0.06em] transition-all duration-150 ${
-                      link.href === FRANCHISEE_LOGIN_LINK.href
-                        ? "mx-4 my-3 justify-center rounded-xl bg-(--brand-navy) text-white hover:bg-(--brand-navy-deep) active:bg-(--brand-teal-deep) active:scale-[0.98]"
-                        : link.href === APPLICATION_STATUS_LINK.href
-                          ? "mx-4 mb-4 justify-center rounded-xl border border-(--brand-teal-44) bg-(--brand-teal-14) text-(--brand-navy) hover:border-(--brand-teal) hover:bg-(--brand-teal) hover:text-white active:border-(--brand-teal-deep) active:bg-(--brand-teal-deep) active:text-white active:scale-[0.98]"
-                          : "text-slate-700 hover:bg-(--brand-teal-14) hover:text-(--brand-navy) active:bg-(--brand-teal-26) active:text-(--brand-navy-deep)"
-                    }`}
-                    aria-current={isRouteActive(pathname, link.href, link.match) ? "page" : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={`${rowBase} ${linkStyle(link.href, active)}`}
                     onClick={onClose}
                   >
                     {link.label}
                   </Link>
                 </li>
-              ),
-            )}
+              );
+            })}
           </ul>
         </nav>
       </div>
