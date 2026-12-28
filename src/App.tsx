@@ -25,7 +25,7 @@ const EligibilityCalculatorPage = lazy(() => import("./pages/eligibility/Eligibi
 const EMICalculatorPage = lazy(() => import("./pages/emi/EMICalculatorPage"));
 const BeAFranchisorPage = lazy(() => import("./pages/BeAFranchisorPage"));
 const CreditScorePage = lazy(() => import("./pages/CreditScorePage"));
-const KnowYourScorePage = lazy(() => import("./pages/KnowYourScorePage"));
+const KnowYourScorePage = lazy(() => import("./pages/know-your-score/KnowYourScorePage"));
 const ImproveCreditScorePage = lazy(() => import("./pages/ImproveCreditScorePage"));
 const FAQPage = lazy(() => import("./pages/faq/FAQPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));

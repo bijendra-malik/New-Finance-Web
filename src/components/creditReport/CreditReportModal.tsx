@@ -76,7 +76,7 @@ const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) 
       <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50 px-4 py-5">
         <fieldset>
           <legend className="sr-only">Choose a credit bureau</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             {CREDIT_BUREAUS.map((bureau, index) => {
               const selected = selectedId === bureau.id;
               return (
@@ -91,7 +91,7 @@ const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) 
                     className="peer sr-only"
                   />
                   <div
-                    className={`flex h-full flex-col rounded-2xl border-2 bg-white p-3.5 transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-(--brand-teal) peer-focus-visible:ring-offset-2 sm:p-5 ${selected
+                    className={`flex h-full flex-col rounded-2xl border-2 bg-white p-4 transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-(--brand-teal) peer-focus-visible:ring-offset-2 sm:p-5 ${selected
                       ? "border-(--brand-teal) shadow-[0_14px_32px_-22px_rgba(15,127,122,0.7)]"
                       : "border-slate-200 hover:border-(--brand-teal)/50"
                       }`}
@@ -99,37 +99,37 @@ const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) 
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <span
-                          className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.1em] sm:px-2.5 sm:text-[10px] ${selected
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.1em] ${selected
                             ? "bg-(--brand-teal) text-white"
                             : "bg-(--brand-teal-14) text-(--brand-navy)"
                             }`}
                         >
                           {bureau.badge}
                         </span>
-                        <h3 className="mt-2 text-[15px] font-extrabold leading-tight text-slate-900 sm:text-base">
+                        <h3 className="mt-2 text-base font-extrabold leading-tight text-slate-900">
                           {bureau.name}
                         </h3>
                       </div>
-                      <div className="w-[58px] shrink-0 text-right sm:w-auto">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                          Report price
+                      <div className="shrink-0 text-right">
+                        <p className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                          Price
                         </p>
-                        <p className="mt-0.5 text-[23px] font-extrabold leading-none text-(--brand-navy) sm:text-[26px]">
+                        <p className="mt-1 text-2xl font-extrabold leading-none text-(--brand-navy) sm:text-[26px]">
                           {bureau.priceLabel}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-2 text-[12.5px] leading-5 text-slate-500">{bureau.summary}</p>
+                    <p className="mt-2.5 text-[13px] leading-5 text-slate-600">{bureau.summary}</p>
 
-                    <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
+                    <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
                       Advantages
                     </p>
-                    <ul className="mt-2 flex-1 space-y-2">
+                    <ul className="mt-2.5 flex-1 space-y-2">
                       {bureau.advantages.map((advantage) => (
-                        <li key={advantage} className="flex items-start gap-2 text-[12.5px] leading-5 text-slate-700">
+                        <li key={advantage} className="flex items-start gap-2.5 text-[13px] leading-5 text-slate-700">
                           <Check
-                            className="mt-1 h-3.5 w-3.5 shrink-0 text-(--brand-teal-deep)"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-(--brand-teal-deep)"
                             strokeWidth={2.8}
                             aria-hidden="true"
                           />
@@ -140,11 +140,12 @@ const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) 
 
                     <span
                       aria-hidden="true"
-                      className={`mt-4 inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-extrabold ${selected
+                      className={`mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${selected
                         ? "bg-(--brand-teal) text-white"
                         : "bg-slate-100 text-slate-600"
                         }`}
                     >
+                      {selected && <Check className="h-3 w-3" strokeWidth={3} />}
                       {selected ? "Selected" : "Select this bureau"}
                     </span>
                   </div>
