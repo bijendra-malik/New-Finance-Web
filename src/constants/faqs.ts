@@ -114,7 +114,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "Does checking my score lower it?",
-        a: "No. Checking your own score or report is a soft enquiry and does not lower it. Our Know Your Score page only explains the band for a score you type in. We do not pull your credit report on this website. If you apply with a lender, that lender may check your report with your consent.",
+        a: "No. Checking your own score or report is a soft enquiry and does not lower it. On Know Your Score, you can type a score to see its band for free, or choose a credit report from TransUnion (₹99) or CRIF (₹49) to see the selected bureau result on the page. If you apply with a lender, that lender may check your report with your consent."
       },
       {
         q: "How is my credit score used in my application?",
