@@ -1,10 +1,9 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import ScoreDial from "../loan-eligibility/ScoreDial";
 import CreditReportModal from "../creditReport/CreditReportModal";
-import { saveCreditReportResult } from "../creditReport/creditReportStore";
-import type { CreditBureauId } from "../../constants/creditBureaus";
+import useCreditReportPopup from "../creditReport/useCreditReportPopup";
 import {
   SCORE_MAX,
   SCORE_MIN,
@@ -208,8 +207,12 @@ const LabelCard = memo(({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const CreditScore = () => {
-  const navigate = useNavigate();
-  const [reportOpen, setReportOpen] = useState(false);
+  const {
+    open: reportOpen,
+    openPopup: openReport,
+    closePopup: closeReport,
+    chooseBureau,
+  } = useCreditReportPopup();
   const [started, setStarted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [score, setScore] = useState(TARGET_SCORE);
@@ -271,12 +274,6 @@ const CreditScore = () => {
     scoreRef.current = next;
     setScore(next);
   }, []);
-
-  const handleChooseBureau = (bureauId: CreditBureauId) => {
-    saveCreditReportResult(bureauId);
-    setReportOpen(false);
-    navigate("/know-your-score");
-  };
 
   const { label: ratingLabel, tip: ratingTip } = ratingForScore(score);
   const comparison = COMPARISON_BY_BAND[bandForScore(score)];
@@ -385,7 +382,7 @@ const CreditScore = () => {
         <div className="flex flex-col items-center">
           <button
             type="button"
-            onClick={() => setReportOpen(true)}
+            onClick={openReport}
             className="group mt-6 flex w-full max-w-sm cursor-pointer items-center justify-center gap-2 rounded-full border-0 px-6 py-3.5 text-center text-sm font-bold text-white shadow-[0_18px_34px_-16px_rgba(4,78,116,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-16px_rgba(4,78,116,0.6)] active:scale-[.99] sm:mt-8 md:text-base"
             style={{
               backgroundImage:
@@ -416,8 +413,8 @@ const CreditScore = () => {
 
       <CreditReportModal
         open={reportOpen}
-        onClose={() => setReportOpen(false)}
-        onChoose={handleChooseBureau}
+        onClose={closeReport}
+        onChoose={chooseBureau}
       />
     </section>
   );

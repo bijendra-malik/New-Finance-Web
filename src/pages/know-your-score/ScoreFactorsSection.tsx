@@ -1,5 +1,5 @@
 import { SCORE_FACTORS } from "./knowYourScoreData";
-import SectionEyebrow from "./SectionEyebrow";
+import SectionEyebrow from "../../components/common/SectionEyebrow";
 
 /** Four cards explaining what shapes a credit score. */
 const ScoreFactorsSection = () => (

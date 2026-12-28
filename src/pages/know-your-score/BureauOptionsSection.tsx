@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { CREDIT_BUREAUS, type CreditBureauId } from "../../constants/creditBureaus";
-import SectionEyebrow from "./SectionEyebrow";
+import SectionEyebrow from "../../components/common/SectionEyebrow";
 
 interface BureauOptionsSectionProps {
   selectedBureauId?: CreditBureauId;

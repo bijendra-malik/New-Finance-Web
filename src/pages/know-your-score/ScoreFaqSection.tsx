@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Plus, ShieldCheck } from "lucide-react";
 import { SCORE_FAQS } from "./knowYourScoreData";
-import SectionEyebrow from "./SectionEyebrow";
+import SectionEyebrow from "../../components/common/SectionEyebrow";
 
 interface ScoreFaqSectionProps {
   onChooseBureau: () => void;
