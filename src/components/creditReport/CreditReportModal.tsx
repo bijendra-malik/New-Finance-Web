@@ -6,7 +6,7 @@ import { CREDIT_BUREAUS, creditBureauById, type CreditBureauId } from "../../con
 interface CreditReportModalProps {
   open: boolean;
   onClose: () => void;
-  onChoose: (bureauId: CreditBureauId) => void;
+  onChoose?: (bureauId: CreditBureauId) => void;
 }
 
 const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) => {
@@ -20,7 +20,7 @@ const CreditReportModal = ({ open, onClose, onChoose }: CreditReportModalProps) 
 
   const handleContinue = () => {
     if (!selectedId) return;
-    onChoose(selectedId);
+    onChoose?.(selectedId);
     setSelectedId(null);
   };
 

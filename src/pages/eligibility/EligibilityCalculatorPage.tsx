@@ -1,8 +1,12 @@
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, CircleAlert, Landmark, LoaderCircle, UserRound } from "lucide-react";
 import NotFoundPage from "../NotFoundPage";
 import PageBanner from "../../components/common/PageBanner";
 import Container from "../../components/common/Container";
+import CreditReportModal from "../../components/creditReport/CreditReportModal";
+import { saveCreditReportResult } from "../../components/creditReport/creditReportStore";
+import type { CreditBureauId } from "../../constants/creditBureaus";
 import useSEO from "../../hooks/useSEO";
 import { DateOfBirthPicker } from "../../components/form/FormControls";
 import { fieldClass } from "../../utils/formatters";
@@ -17,6 +21,8 @@ import EligibilityVerificationGate from "./EligibilityVerificationGate";
 import { useEligibilityCalculator } from "./useEligibilityCalculator";
 
 const EligibilityCalculatorPage = () => {
+  const navigate = useNavigate();
+  const [reportOpen, setReportOpen] = useState(false);
   const { productSlug: slug } = useParams<{ productSlug: string }>();
   const routeProduct = productBySlug(slug);
   const product = routeProduct ?? productByKey("personal");
@@ -54,6 +60,12 @@ const EligibilityCalculatorPage = () => {
   if (!routeProduct) {
     return <NotFoundPage />;
   }
+
+  const handleChooseBureau = (bureauId: CreditBureauId) => {
+    saveCreditReportResult(bureauId);
+    setReportOpen(false);
+    navigate("/know-your-score");
+  };
 
   return (
     <div className="bg-(--surface-muted)">
@@ -244,13 +256,14 @@ const EligibilityCalculatorPage = () => {
                           className={fieldClass(errors.creditScore)}
                         />
                         <FieldError>{errors.creditScore}</FieldError>
-                        <Link
-                          to="/know-your-score"
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
+                        <button
+                          type="button"
+                          onClick={() => setReportOpen(true)}
+                          className="mt-2 inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-left text-xs font-semibold text-(--brand-navy) underline underline-offset-2 hover:text-(--brand-navy-deep)"
                         >
                           Don't know your score? Check it here
-                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-                        </Link>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                        </button>
                       </div>
                     </div>
 
@@ -286,6 +299,12 @@ const EligibilityCalculatorPage = () => {
       </Container>
 
       {gate}
+
+      <CreditReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        onChoose={handleChooseBureau}
+      />
     </div>
   );
 };
