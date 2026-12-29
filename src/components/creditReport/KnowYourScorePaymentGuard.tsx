@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { ROUTES } from "../../constants/routes";
 import {
-  hasCreditDataFetched,
   isPaymentSuccessful,
   readCreditOrderReturnPath,
   type CreditReportOrder,
@@ -25,8 +24,7 @@ const KnowYourScorePaymentGuard = ({ children }: KnowYourScorePaymentGuardProps)
   const isVerifiedForRoute =
     Boolean(verifiedOrder?.orderId) &&
     (!queryOrderId || verifiedOrder?.orderId === queryOrderId) &&
-    isPaymentSuccessful(verifiedOrder?.status) &&
-    hasCreditDataFetched(verifiedOrder ?? {});
+    isPaymentSuccessful(verifiedOrder?.status);
 
   if (isVerifiedForRoute) {
     return <>{children}</>;

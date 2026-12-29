@@ -4,7 +4,6 @@ import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { getCreditScoreOrderStatus, readCreditScoreError } from "../../api/creditScore";
 import {
   getPaymentErrorInfo,
-  hasCreditDataFetched,
   isPaymentSuccessful,
   mergeOrderStatus,
   readCreditOrderReturnPath,
@@ -17,9 +16,9 @@ import { ROUTES } from "../../constants/routes";
 
 type StepStatus = "pending" | "loading" | "done" | "error";
 
-const MAX_CREDIT_RETRIES = 3;
-const RETRY_DELAY_MS = 2500;
-const REDIRECT_DELAY_MS = 900;
+const MIN_LOADER_MS = 2000;
+const CREDIT_UI_STEP_MS = 900;
+const REDIRECT_DELAY_MS = 600;
 
 const PaymentVerificationPage = () => {
   const navigate = useNavigate();
@@ -28,16 +27,31 @@ const PaymentVerificationPage = () => {
   const [paymentStep, setPaymentStep] = useState<StepStatus>("loading");
   const [creditStep, setCreditStep] = useState<StepStatus>("pending");
   const [headline, setHeadline] = useState("Verifying your payment…");
-  const [message, setMessage] = useState(
-    "Please wait while we confirm your payment and check your credit report status.",
-  );
+  const [message, setMessage] = useState("Please wait while we confirm your payment status.");
 
   useEffect(() => {
     let active = true;
     const timers: number[] = [];
+    const startedAt = Date.now();
 
     const returnPath = readCreditOrderReturnPath();
     const orderId = searchParams.get("orderId")?.trim() || "";
+
+    const schedule = (callback: () => void, delayMs: number) => {
+      const id = window.setTimeout(() => {
+        if (active) callback();
+      }, delayMs);
+      timers.push(id);
+    };
+
+    const runAfterMinLoader = (callback: () => void) => {
+      const remaining = Math.max(0, MIN_LOADER_MS - (Date.now() - startedAt));
+      if (remaining === 0) {
+        if (active) callback();
+        return;
+      }
+      schedule(callback, remaining);
+    };
 
     const scheduleRedirect = (
       to: string,
@@ -48,25 +62,18 @@ const PaymentVerificationPage = () => {
         verifiedResult?: CreditReportResult | null;
       },
     ) => {
-      const id = window.setTimeout(() => {
-        if (!active) return;
-        navigate(to, { replace: true, state });
-      }, REDIRECT_DELAY_MS);
-      timers.push(id);
+      schedule(() => navigate(to, { replace: true, state }), REDIRECT_DELAY_MS);
     };
 
-    const failAndReturn = (title: string, errorMessage: string, failCredit = false) => {
-      if (!active) return;
-      if (failCredit) {
-        setCreditStep("error");
-      } else {
+    const failAndReturn = (title: string, errorMessage: string) => {
+      runAfterMinLoader(() => {
         setPaymentStep("error");
-      }
-      setHeadline(title);
-      setMessage(`${errorMessage} Redirecting you back…`);
-      scheduleRedirect(returnPath, {
-        paymentErrorTitle: title,
-        paymentError: errorMessage,
+        setHeadline(title);
+        setMessage(`${errorMessage} Redirecting you back…`);
+        scheduleRedirect(returnPath, {
+          paymentErrorTitle: title,
+          paymentError: errorMessage,
+        });
       });
     };
 
@@ -81,7 +88,7 @@ const PaymentVerificationPage = () => {
       };
     }
 
-    const verify = async (attempt: number) => {
+    const verify = async () => {
       try {
         const response = await getCreditScoreOrderStatus(orderId);
         if (!active) return;
@@ -107,54 +114,35 @@ const PaymentVerificationPage = () => {
           return;
         }
 
-        setPaymentStep("done");
-        setCreditStep("loading");
-        setHeadline("Payment confirmed");
+        runAfterMinLoader(() => {
+          setPaymentStep("done");
+          setCreditStep("loading");
+          setHeadline("Payment confirmed");
+          setMessage("Preparing your credit report…");
 
-        if (hasCreditDataFetched(updated)) {
-          setCreditStep("done");
-          setMessage("Your credit report is ready! Opening Know Your Score…");
-          scheduleRedirect(`${ROUTES.knowYourScore}?orderId=${encodeURIComponent(orderId)}`, {
-            verifiedOrder: updated,
-            verifiedResult: toCreditReportResult(updated),
-          });
-          return;
-        }
-
-        if (attempt < MAX_CREDIT_RETRIES) {
-          setMessage(
-            `Fetching your credit report from the bureau (attempt ${attempt + 1} of ${MAX_CREDIT_RETRIES + 1})…`,
-          );
-          const id = window.setTimeout(() => {
-            if (active) void verify(attempt + 1);
-          }, RETRY_DELAY_MS);
-          timers.push(id);
-          return;
-        }
-
-        failAndReturn(
-          "Report not ready yet",
-          "Payment succeeded, but your credit report could not be fetched yet. Please try again in a moment.",
-          true,
-        );
+          schedule(() => {
+            setCreditStep("done");
+            setMessage("Redirecting you to your result…");
+            scheduleRedirect(`${ROUTES.knowYourScore}?orderId=${encodeURIComponent(orderId)}`, {
+              verifiedOrder: updated,
+              verifiedResult: toCreditReportResult(updated),
+            });
+          }, CREDIT_UI_STEP_MS);
+        });
       } catch (error: unknown) {
         if (!active) return;
         const apiMessage = readCreditScoreError(error).message;
-        failAndReturn(
-          "Verification failed",
-          `Could not verify your payment status: ${apiMessage}`,
-          paymentStep === "done",
-        );
+        failAndReturn("Verification failed", `Could not verify your payment status: ${apiMessage}`);
       }
     };
 
-    void verify(0);
+    void verify();
 
     return () => {
       active = false;
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [navigate, searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [navigate, searchParams]);
 
   const renderStepIcon = (status: StepStatus) => {
     if (status === "done") {
