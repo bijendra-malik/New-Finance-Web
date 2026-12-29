@@ -1,4 +1,4 @@
-export type CreditBureauId = "transunion" | "crif";
+export type CreditBureauId = "cibil" | "crif";
 
 export interface CreditBureauOption {
   id: CreditBureauId;
@@ -13,7 +13,7 @@ export interface CreditBureauOption {
 
 export const CREDIT_BUREAUS: readonly CreditBureauOption[] = [
   {
-    id: "transunion",
+    id: "cibil",
     name: "TransUnion CIBIL",
     shortName: "TransUnion",
     price: 99,

@@ -1,15 +1,20 @@
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
-import { CREDIT_BUREAUS, type CreditBureauId } from "../../constants/creditBureaus";
+import {
+  CREDIT_BUREAUS,
+  type CreditBureauId,
+  type CreditBureauOption,
+} from "../../constants/creditBureaus";
 import SectionEyebrow from "../../components/common/SectionEyebrow";
 
 interface BureauOptionsSectionProps {
+  bureaus?: readonly CreditBureauOption[];
   selectedBureauId?: CreditBureauId;
   onCompare: () => void;
   onChoose: (bureauId: CreditBureauId) => void;
 }
 
-/** Credit bureau cards with prices, advantages and report actions. */
 const BureauOptionsSection = ({
+  bureaus = CREDIT_BUREAUS,
   selectedBureauId,
   onCompare,
   onChoose,
@@ -37,7 +42,7 @@ const BureauOptionsSection = ({
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {CREDIT_BUREAUS.map((bureau) => {
+        {bureaus.map((bureau) => {
           const isSelected = selectedBureauId === bureau.id;
           return (
             <article
@@ -52,7 +57,7 @@ const BureauOptionsSection = ({
                 <div className="min-w-0">
                   <span
                     className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] ${
-                      bureau.id === "transunion"
+                      bureau.id === "cibil"
                         ? "bg-(--brand-navy) text-white"
                         : "bg-(--brand-teal)/15 text-(--brand-teal-deep)"
                     }`}

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useSearchParams } fro
 import WebsiteLayout from "./components/layout/WebsiteLayout";
 import ScrollToTop from "./components/common/ScrollToTop";
 import AutoLogoutGuard from "./components/common/AutoLogoutGuard";
+import KnowYourScorePaymentGuard from "./components/creditReport/KnowYourScorePaymentGuard";
 import { AuthProvider } from "./context/AuthProvider";
 import { useAuth } from "./context/authContext";
 import ApplicantPrefillProvider from "./context/ApplicantPrefillProvider";
@@ -26,6 +27,7 @@ const EMICalculatorPage = lazy(() => import("./pages/emi/EMICalculatorPage"));
 const BeAFranchisorPage = lazy(() => import("./pages/BeAFranchisorPage"));
 const CreditScorePage = lazy(() => import("./pages/CreditScorePage"));
 const KnowYourScorePage = lazy(() => import("./pages/know-your-score/KnowYourScorePage"));
+const PaymentVerificationPage = lazy(() => import("./pages/know-your-score/PaymentVerificationPage"));
 const ImproveCreditScorePage = lazy(() => import("./pages/improve-credit-score/ImproveCreditScorePage"));
 const FAQPage = lazy(() => import("./pages/faq/FAQPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
@@ -206,7 +208,23 @@ function App() {
               <Route path={ROUTES.eligibilityCalculatorLegacy} element={<Navigate to={`${ROUTES.eligibilityCalculatorLegacy}/personal-loan`} replace />} />
               <Route path={`${ROUTES.eligibilityCalculatorLegacy}/:productSlug`} element={<EligibilityCalculatorPage />} />
               <Route path={ROUTES.creditScore} element={<CreditScorePage />} />
-              <Route path={ROUTES.knowYourScore} element={<KnowYourScorePage />} />
+              <Route path={ROUTES.knowYourScoreVerify} element={<PaymentVerificationPage />} />
+              <Route
+                path={ROUTES.knowYourScore}
+                element={
+                  <KnowYourScorePaymentGuard>
+                    <KnowYourScorePage />
+                  </KnowYourScorePaymentGuard>
+                }
+              />
+              <Route
+                path={ROUTES.knowYourScoreResult}
+                element={
+                  <KnowYourScorePaymentGuard>
+                    <KnowYourScorePage />
+                  </KnowYourScorePaymentGuard>
+                }
+              />
               <Route path={ROUTES.improveCreditScore} element={<ImproveCreditScorePage />} />
               <Route path={ROUTES.faqs} element={<FAQPage />} />
               <Route path={ROUTES.careers} element={<CareersPage />} />

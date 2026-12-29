@@ -269,6 +269,26 @@ footer a:focus-visible {
   outline-color: var(--brand-yellow);
 }
 
+/* ── Top-right notification toast pop/slide from right ──────────────────── */
+@keyframes toastPopSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(110%) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast-pop-in {
+  animation: toastPopSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

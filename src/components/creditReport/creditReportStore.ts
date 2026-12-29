@@ -1,4 +1,15 @@
-import { CREDIT_BUREAUS, creditBureauById, type CreditBureauId } from "../../constants/creditBureaus";
+import {
+  CREDIT_BUREAUS,
+  creditBureauById,
+  type CreditBureauId,
+  type CreditBureauOption,
+} from "../../constants/creditBureaus";
+import type {
+  CreditScoreOrderResponse,
+  CreditScoreProductsResponse,
+  CreditScoreStatusResponse,
+  PayuParams,
+} from "../../api/creditScore";
 import { isValidScore } from "../loan-eligibility/creditScoreEvaluation";
 import { readStorage, writeStorage } from "../../utils/storage";
 
@@ -11,60 +22,242 @@ export interface CreditReportResult {
   score: number;
   reference: string;
   generatedAt: string;
+  orderId?: string;
+  status?: string;
+  reportUrl?: string;
 }
 
-const STORAGE_KEY = "indexia_credit_report_result";
+export interface CreditReportOrder {
+  orderId: string;
+  bureauId: CreditBureauId;
+  bureauName: string;
+  shortName: string;
+  amount: number;
+  priceLabel: string;
+  status: string;
+  payuAction?: string;
+  payuParams?: PayuParams;
+  score?: number;
+  reportUrl?: string;
+  message?: string;
+  updatedAt: string;
+}
 
-const SAMPLE_SCORES: Record<CreditBureauId, number> = {
-  transunion: 782,
-  crif: 768,
+const RETURN_PATH_KEY = "indexia_credit_report_return_path";
+
+export const saveCreditOrderReturnPath = (path: string): void => {
+  const safePath = path.startsWith("/") && !path.startsWith("/know-your-score") ? path : "/";
+  writeStorage(RETURN_PATH_KEY, safePath);
 };
 
-const isValidStoredResult = (value: unknown): value is CreditReportResult => {
-  if (!value || typeof value !== "object") return false;
-  const candidate = value as Partial<CreditReportResult>;
-  return Boolean(
-    creditBureauById(candidate.bureauId) &&
-    typeof candidate.score === "number" &&
-    isValidScore(candidate.score) &&
-    typeof candidate.generatedAt === "string" &&
-    !Number.isNaN(Date.parse(candidate.generatedAt)),
-  );
+export const readCreditOrderReturnPath = (): string => {
+  const saved = readStorage(RETURN_PATH_KEY);
+  return saved && saved.startsWith("/") && !saved.startsWith("/know-your-score") ? saved : "/";
 };
 
-export const readCreditReportResult = (): CreditReportResult | null => {
-  const raw = readStorage(STORAGE_KEY);
-  if (!raw) return null;
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!isValidStoredResult(parsed)) return null;
-    const bureau = creditBureauById(parsed.bureauId);
-    if (!bureau) return null;
+const PAID_STATUSES = new Set([
+  "paid",
+  "success",
+  "succeeded",
+  "completed",
+  "complete",
+  "report_ready",
+  "ready",
+]);
+
+const CREDIT_READY_STATUSES = new Set(["report_ready", "ready", "completed", "complete"]);
+
+export const isPaymentSuccessful = (status: string | undefined): boolean =>
+  typeof status === "string" && PAID_STATUSES.has(status.trim().toLowerCase());
+
+export const hasCreditDataFetched = (order: {
+  status?: string;
+  score?: number;
+  reportUrl?: string;
+}): boolean => {
+  if (typeof order.score === "number" && isValidScore(order.score)) return true;
+  if (typeof order.reportUrl === "string" && order.reportUrl.trim().length > 0) return true;
+  return CREDIT_READY_STATUSES.has((order.status ?? "").trim().toLowerCase());
+};
+
+export const formatOrderStatus = (status: string): string => {
+  const cleaned = status.replace(/_/g, " ").trim();
+  if (!cleaned) return "Pending";
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+};
+
+export interface PaymentErrorInfo {
+  title: string;
+  message: string;
+}
+
+export const getPaymentErrorInfo = (status: string): PaymentErrorInfo => {
+  const normalized = status.trim().toLowerCase();
+
+  if (
+    normalized === "cancelled" ||
+    normalized === "canceled" ||
+    normalized === "usercancelled" ||
+    normalized === "aborted"
+  ) {
     return {
-      ...parsed,
-      bureauName: bureau.name,
-      shortName: bureau.shortName,
-      price: bureau.price,
-      priceLabel: bureau.priceLabel,
+      title: "Payment cancelled",
+      message: "Your payment was cancelled. No amount was charged. Please try again to view your credit score.",
     };
-  } catch {
-    return null;
   }
+
+  if (normalized === "failed" || normalized === "payment_failed" || normalized === "bounced") {
+    return {
+      title: "Payment failed",
+      message: "Your payment failed. Please try again or use a different payment method.",
+    };
+  }
+
+  if (normalized === "declined") {
+    return {
+      title: "Payment declined",
+      message: "Your bank or payment provider declined the transaction. Please try again.",
+    };
+  }
+
+  if (normalized === "expired" || normalized === "timeout" || normalized === "timed_out") {
+    return {
+      title: "Payment expired",
+      message: "Your payment session timed out before completion. Please start a new payment.",
+    };
+  }
+
+  if (normalized === "pending_payment" || normalized === "pending" || normalized === "initiated") {
+    return {
+      title: "Payment pending",
+      message: "Your payment is still pending. Please complete payment to view your credit score.",
+    };
+  }
+
+  return {
+    title: "Payment not completed",
+    message: `Payment could not be verified (status: ${formatOrderStatus(status)}). Please try again.`,
+  };
 };
 
-export const saveCreditReportResult = (bureauId: CreditBureauId): CreditReportResult => {
-  const bureau = creditBureauById(bureauId) ?? CREDIT_BUREAUS[0];
-  const now = new Date();
-  const result: CreditReportResult = {
+export const submitPayuCheckout = (payuAction: string, payuParams: PayuParams): void => {
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = payuAction;
+  form.style.display = "none";
+
+  for (const [name, value] of Object.entries(payuParams)) {
+    if (typeof value !== "string") continue;
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.appendChild(input);
+  }
+
+  document.body.appendChild(form);
+  form.submit();
+};
+
+export const toCreditReportResult = (order: CreditReportOrder): CreditReportResult | null => {
+  if (typeof order.score !== "number" || !isValidScore(order.score)) return null;
+  const bureau = creditBureauById(order.bureauId) ?? CREDIT_BUREAUS[0];
+  return {
+    bureauId: bureau.id,
+    bureauName: order.bureauName || bureau.name,
+    shortName: order.shortName || bureau.shortName,
+    price: order.amount || bureau.price,
+    priceLabel: order.priceLabel || bureau.priceLabel,
+    score: order.score,
+    reference: order.orderId,
+    generatedAt: order.updatedAt,
+    orderId: order.orderId,
+    status: order.status,
+    reportUrl: order.reportUrl,
+  };
+};
+
+/** Merge live GET /credit-score/products response onto default bureau definitions. */
+export const mergeCreditScoreProducts = (
+  response: CreditScoreProductsResponse,
+): readonly CreditBureauOption[] => {
+  const products = Array.isArray(response?.products) ? response.products : [];
+  if (products.length === 0) return CREDIT_BUREAUS;
+
+  return CREDIT_BUREAUS.map((bureau) => {
+    const match = products.find(
+      (item) => String(item.bureau ?? "").toLowerCase() === bureau.id,
+    );
+    if (!match) return bureau;
+
+    const apiPrice =
+      typeof match.price === "number" && Number.isFinite(match.price) && match.price > 0
+        ? match.price
+        : bureau.price;
+
+    return {
+      ...bureau,
+      shortName: typeof match.label === "string" && match.label.trim()
+        ? match.label.trim()
+        : bureau.shortName,
+      price: apiPrice,
+      priceLabel: `₹${apiPrice}`,
+      advantages: bureau.advantages.map((point) =>
+        bureau.id === "crif" ? point.replace(/₹\d+/, `₹${apiPrice}`) : point,
+      ),
+    };
+  });
+};
+
+export const extractOrderDetails = (
+  response: CreditScoreOrderResponse,
+  bureauId: CreditBureauId,
+  bureaus: readonly CreditBureauOption[] = CREDIT_BUREAUS,
+): CreditReportOrder => {
+  const bureau =
+    bureaus.find((item) => item.id === bureauId) ?? creditBureauById(bureauId) ?? CREDIT_BUREAUS[0];
+  const amount =
+    typeof response.amount === "number" && Number.isFinite(response.amount)
+      ? response.amount
+      : bureau.price;
+
+  return {
+    orderId: response.orderId ?? "",
     bureauId: bureau.id,
     bureauName: bureau.name,
     shortName: bureau.shortName,
-    price: bureau.price,
-    priceLabel: bureau.priceLabel,
-    score: SAMPLE_SCORES[bureau.id],
-    reference: `${bureau.id === "transunion" ? "TU" : "CRIF"}-SAMPLE-${now.getFullYear()}`,
-    generatedAt: now.toISOString(),
+    amount,
+    priceLabel: `₹${amount}`,
+    status: "pending_payment",
+    payuAction: response.payuAction,
+    payuParams: response.payuParams,
+    message: typeof response.message === "string" ? response.message : undefined,
+    updatedAt: new Date().toISOString(),
   };
-  writeStorage(STORAGE_KEY, JSON.stringify(result));
-  return result;
+};
+
+export const mergeOrderStatus = (
+  existing: CreditReportOrder,
+  response: CreditScoreStatusResponse,
+): CreditReportOrder => {
+  const bureauId: CreditBureauId =
+    response.bureau === "cibil" || response.bureau === "crif"
+      ? response.bureau
+      : existing.bureauId;
+  const amount =
+    typeof response.amount === "number" && Number.isFinite(response.amount)
+      ? response.amount
+      : existing.amount;
+
+  return {
+    ...existing,
+    bureauId,
+    amount,
+    priceLabel: `₹${amount}`,
+    status: typeof response.status === "string" && response.status ? response.status : existing.status,
+    score: typeof response.score === "number" ? response.score : existing.score,
+    reportUrl: typeof response.reportUrl === "string" ? response.reportUrl : existing.reportUrl,
+    message: typeof response.message === "string" ? response.message : existing.message,
+    updatedAt: new Date().toISOString(),
+  };
 };

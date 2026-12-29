@@ -18,6 +18,8 @@ export const ROUTES = {
   eligibilityCalculatorLegacy: "/eligibility/calculator",
   creditScore: "/credit-score",
   knowYourScore: "/know-your-score",
+  knowYourScoreVerify: "/know-your-score/verify",
+  knowYourScoreResult: "/know-your-score/result",
   improveCreditScore: "/how-to-improve-credit-score",
   faqs: "/faqs",
   careers: "/careers",
