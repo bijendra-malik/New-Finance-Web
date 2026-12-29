@@ -63,6 +63,7 @@ const PAID_STATUSES = new Set([
   "complete",
   "report_ready",
   "ready",
+  "processing",
 ]);
 
 const CREDIT_READY_STATUSES = new Set(["report_ready", "ready", "completed", "complete"]);

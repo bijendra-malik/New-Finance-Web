@@ -19,6 +19,8 @@ type StepStatus = "pending" | "loading" | "done" | "error";
 const MIN_LOADER_MS = 2000;
 const CREDIT_UI_STEP_MS = 900;
 const REDIRECT_DELAY_MS = 600;
+const MAX_PROCESSING_RETRIES = 4;
+const PROCESSING_POLL_MS = 2000;
 
 const readResponseErrorMessage = (response: { message?: unknown; error?: unknown }): string => {
   if (typeof response.message === "string" && response.message.trim()) {
@@ -87,6 +89,24 @@ const PaymentVerificationPage = () => {
       });
     };
 
+    const succeedAndOpen = (updated: CreditReportOrder) => {
+      runAfterMinLoader(() => {
+        setPaymentStep("done");
+        setCreditStep("loading");
+        setHeadline("Payment confirmed");
+        setMessage("Preparing your credit report…");
+
+        schedule(() => {
+          setCreditStep("done");
+          setMessage("Redirecting you to your result…");
+          scheduleRedirect(`${ROUTES.knowYourScore}?orderId=${encodeURIComponent(orderId)}`, {
+            verifiedOrder: updated,
+            verifiedResult: toCreditReportResult(updated),
+          });
+        }, CREDIT_UI_STEP_MS);
+      });
+    };
+
     if (!orderId) {
       failAndReturn(
         "Payment required",
@@ -98,7 +118,7 @@ const PaymentVerificationPage = () => {
       };
     }
 
-    const verify = async () => {
+    const verify = async (attempt: number) => {
       try {
         const response = await getCreditScoreOrderStatus(orderId);
         if (!active) return;
@@ -125,21 +145,18 @@ const PaymentVerificationPage = () => {
           return;
         }
 
-        runAfterMinLoader(() => {
+        if (updated.status.trim().toLowerCase() === "processing" && attempt < MAX_PROCESSING_RETRIES) {
           setPaymentStep("done");
           setCreditStep("loading");
           setHeadline("Payment confirmed");
           setMessage("Preparing your credit report…");
-
           schedule(() => {
-            setCreditStep("done");
-            setMessage("Redirecting you to your result…");
-            scheduleRedirect(`${ROUTES.knowYourScore}?orderId=${encodeURIComponent(orderId)}`, {
-              verifiedOrder: updated,
-              verifiedResult: toCreditReportResult(updated),
-            });
-          }, CREDIT_UI_STEP_MS);
-        });
+            void verify(attempt + 1);
+          }, PROCESSING_POLL_MS);
+          return;
+        }
+
+        succeedAndOpen(updated);
       } catch (error: unknown) {
         if (!active) return;
         const apiMessage = readCreditScoreError(error).message;
@@ -147,7 +164,7 @@ const PaymentVerificationPage = () => {
       }
     };
 
-    void verify();
+    void verify(0);
 
     return () => {
       active = false;
