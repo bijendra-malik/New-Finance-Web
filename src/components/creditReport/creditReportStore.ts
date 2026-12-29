@@ -147,11 +147,11 @@ export const submitPayuCheckout = (payuAction: string, payuParams: PayuParams): 
   form.style.display = "none";
 
   for (const [name, value] of Object.entries(payuParams)) {
-    if (typeof value !== "string") continue;
+    if (value == null) continue;
     const input = document.createElement("input");
     input.type = "hidden";
     input.name = name;
-    input.value = value;
+    input.value = String(value);
     form.appendChild(input);
   }
 
