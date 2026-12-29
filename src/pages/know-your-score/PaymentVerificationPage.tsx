@@ -20,6 +20,16 @@ const MIN_LOADER_MS = 2000;
 const CREDIT_UI_STEP_MS = 900;
 const REDIRECT_DELAY_MS = 600;
 
+const readResponseErrorMessage = (response: { message?: unknown; error?: unknown }): string => {
+  if (typeof response.message === "string" && response.message.trim()) {
+    return response.message.trim();
+  }
+  if (typeof response.error === "string" && response.error.trim()) {
+    return response.error.trim();
+  }
+  return "";
+};
+
 const PaymentVerificationPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -110,7 +120,8 @@ const PaymentVerificationPage = () => {
 
         if (!isPaymentSuccessful(updated.status)) {
           const info = getPaymentErrorInfo(updated.status);
-          failAndReturn(info.title, info.message);
+          const apiMessage = readResponseErrorMessage(response);
+          failAndReturn(info.title, apiMessage || info.message);
           return;
         }
 
@@ -132,7 +143,7 @@ const PaymentVerificationPage = () => {
       } catch (error: unknown) {
         if (!active) return;
         const apiMessage = readCreditScoreError(error).message;
-        failAndReturn("Verification failed", `Could not verify your payment status: ${apiMessage}`);
+        failAndReturn("Verification failed", apiMessage);
       }
     };
 
