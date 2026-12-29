@@ -24,7 +24,7 @@ const joinBirthDate = (day: string, month: string, year: string): string => {
 };
 
 const DOB_PART_CLASS =
-  "min-w-0 bg-transparent px-1 py-(--form-field-pad-y) text-center text-sm tabular-nums focus:outline-none disabled:cursor-not-allowed";
+  "min-w-0 bg-transparent px-0.5 py-(--form-field-pad-y) text-center text-sm tabular-nums focus:outline-none disabled:cursor-not-allowed";
 
 interface DateOfBirthPickerProps {
   value: string; onChange: (v: string) => void; err?: string; disabled?: boolean;
@@ -155,7 +155,7 @@ export const DateOfBirthPicker = memo(({
         aria-label="Date of birth"
         aria-invalid={shownError ? true : undefined}
         aria-describedby={describedBy}
-        className={`flex items-center overflow-hidden border transition-all focus-within:border-(--brand-teal) focus-within:ring-2 focus-within:ring-(--brand-teal-20) ${
+        className={`flex items-center overflow-hidden border pl-3 transition-all focus-within:border-(--brand-teal) focus-within:ring-2 focus-within:ring-(--brand-teal-20) ${
           onPage ? "rounded-xl" : "rounded-(--form-field-radius)"
         } ${
           shownError
@@ -177,10 +177,10 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-day"
           aria-label="Day of birth"
           maxLength={2}
-          className={`${DOB_PART_CLASS} w-11${partTextClass}`}
+          className={`${DOB_PART_CLASS} w-8${partTextClass}`}
           style={partStyle}
         />
-        <span aria-hidden="true" className="text-sm text-slate-400">
+        <span aria-hidden="true" className="px-1 text-sm text-slate-400">
           /
         </span>
         <input
@@ -201,10 +201,10 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-month"
           aria-label="Month of birth"
           maxLength={2}
-          className={`${DOB_PART_CLASS} w-11${partTextClass}`}
+          className={`${DOB_PART_CLASS} w-9${partTextClass}`}
           style={partStyle}
         />
-        <span aria-hidden="true" className="text-sm text-slate-400">
+        <span aria-hidden="true" className="px-1 text-sm text-slate-400">
           /
         </span>
         <input
@@ -224,7 +224,7 @@ export const DateOfBirthPicker = memo(({
           autoComplete="bday-year"
           aria-label="Year of birth"
           maxLength={4}
-          className={`${DOB_PART_CLASS} w-16${partTextClass}`}
+          className={`${DOB_PART_CLASS} w-12${partTextClass}`}
           style={partStyle}
         />
         <button
