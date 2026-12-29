@@ -28,7 +28,12 @@ const linkFocusClass = "no-underline underline-offset-4 hover:underline focus-vi
 const renderColumn = (title: string, links: FooterNavLink[]) => (
   <div>
     <p className={FOOTER_HEADING}>
-      <span aria-hidden="true" className="h-1 w-1 rounded-full bg-(--brand-teal)" />
+      <span
+        aria-hidden="true"
+        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
+      >
+        <span className="h-1 w-1 rounded-full bg-(--brand-teal)" />
+      </span>
       {title}
     </p>
     <div className="mt-3 flex flex-col gap-1">
