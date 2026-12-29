@@ -194,6 +194,21 @@ export const fetchStatesByCountry = (): Promise<string[]> => {
   return statesPromise;
 };
 
+const statesByCountryIdPromises = new Map<string, Promise<string[]>>();
+export const fetchStatesByCountryId = (countryId: string): Promise<string[]> => {
+  let promise = statesByCountryIdPromises.get(countryId);
+  if (!promise) {
+    promise = fetchStateRecords(countryId)
+      .then((records) => records.map((s) => s.name))
+      .catch((err) => {
+        statesByCountryIdPromises.delete(countryId);
+        throw err;
+      });
+    statesByCountryIdPromises.set(countryId, promise);
+  }
+  return promise;
+};
+
 const citiesPromises = new Map<string, Promise<string[]>>();
 export const fetchCitiesByState = (state: string): Promise<string[]> => {
   const key = state.trim().toLowerCase();

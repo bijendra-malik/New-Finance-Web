@@ -1,5 +1,6 @@
 import type { AuthActionResponse } from "../../api/auth";
 import {
+  AADHAAR_REGEX,
   EMAIL_REGEX,
   MOBILE_REGEX,
   NAME_REGEX,
@@ -57,8 +58,12 @@ export interface DetailsFormValues {
   emailOtpUnavailable: boolean;
   dob: string;
   pan: string;
+  panVerified: boolean;
   continent: string;
   country: string;
+  state: string;
+  aadhaar: string;
+  aadhaarVerified: boolean;
 }
 
 export const validateDetailsForm = (values: DetailsFormValues): Record<string, string> => {
@@ -75,8 +80,13 @@ export const validateDetailsForm = (values: DetailsFormValues): Record<string, s
   else if (!isAtMostAge(values.dob, 65)) e.dob = "Applicants must be 65 years old or younger";
   if (!values.pan.trim()) e.pan = "PAN is required";
   else if (!PAN_REGEX.test(values.pan)) e.pan = "Enter a valid PAN, e.g. ABCDE1234F";
+  else if (!values.panVerified) e.pan = "Verify your PAN to continue";
   if (!values.continent) e.continent = "Select a continent";
   if (!values.country) e.country = "Select a country";
+  if (!values.state) e.state = "Select a state";
+  if (!values.aadhaar) e.aadhaar = "Aadhaar number is required";
+  else if (!AADHAAR_REGEX.test(values.aadhaar)) e.aadhaar = "Enter a valid 12-digit Aadhaar number";
+  else if (!values.aadhaarVerified) e.aadhaar = "Verify your Aadhaar to continue";
   return e;
 };
 

@@ -5,6 +5,7 @@ import { formatIndianNumber } from "./formatters";
 export const NAME_REGEX = /^[A-Za-z][A-Za-z .'-]{1,98}$/;
 export const COMPANY_NAME_REGEX = /^[A-Za-z0-9][A-Za-z0-9 .,'&()/-]{0,99}$/;
 export const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+export const AADHAAR_REGEX = /^[2-9]\d{11}$/;
 export const PINCODE_REGEX = /^[1-9]\d{5}$/;
 export const MOBILE_REGEX = /^\d{10}$/;
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,7 +13,6 @@ export const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
 export const stripOther = (items: string[]): string[] => items.filter(item => item !== OTHER_OPTION);
 
-/** Whole years between an ISO date (yyyy-mm-dd) and today. -1 when unparseable. */
 export const ageOn = (dob: string, today = new Date()): number => {
   if (!dob) return -1;
   const born = new Date(`${dob}T00:00:00`);
@@ -23,13 +23,11 @@ export const ageOn = (dob: string, today = new Date()): number => {
   return age;
 };
 
-/** True only for a real date at or past `minAge` (loan applicants must be 18+). */
 export const isAtLeastAge = (dob: string, minAge = 18, today = new Date()): boolean => {
   const age = ageOn(dob, today);
   return age >= minAge;
 };
 
-/** True only for a real date at or below `maxAge` (loan applicants must be 65 or younger). */
 export const isAtMostAge = (dob: string, maxAge = 65, today = new Date()): boolean => {
   const age = ageOn(dob, today);
   return age >= 0 && age <= maxAge;
@@ -85,7 +83,6 @@ interface PersonalDetailsOptions {
   panExample?: boolean;
 }
 
-/** Co-applicant identity details. Every field is required. */
 export const validateCoApplicant = (
   draft: {
     coApplicantFullName: string;

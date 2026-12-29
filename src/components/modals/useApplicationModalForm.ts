@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { MOBILE_REGEX } from "../../utils/validation";
+import { AADHAAR_REGEX, MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import { useSetApplicantPrefill } from "../../context/applicantPrefillContext";
 import { useAuth } from "../../context/authContext";
 import {
@@ -57,12 +57,20 @@ export const useApplicationModalForm = ({
   const [pan, __setPan] = useState("");
   const [continent, setContinent] = useState("");
   const [country, setCountry] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [aadhaar, setAadhaar] = useState("");
+  const [verifiedPan, setVerifiedPan] = useState("");
+  const [verifiedAadhaar, setVerifiedAadhaar] = useState("");
+  const panVerified = verifiedPan !== "" && verifiedPan === pan;
+  const aadhaarVerified = verifiedAadhaar !== "" && verifiedAadhaar === aadhaar;
   const {
     continents: continentOptions,
     countries: countryOptions,
+    states: stateOptions,
     continentsLoading,
     countriesLoading,
-  } = useLocationMasters(continent);
+    statesLoading,
+  } = useLocationMasters(continent, country);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const {
     cleanEmail,
@@ -96,14 +104,12 @@ export const useApplicationModalForm = ({
   // ── Step 1 — Save eligibility details → eligibility test ────────────────────
   const [apiError, setApiError] = useState("");
 
-  /** Email edit: clears its error and invalidates any code sent to the old address. */
   const handleEmailChange = (value: string) => {
     setEmail(value);
     setFieldErrors((p) => ({ ...p, email: "" }));
     resetEmailOtp();
   };
 
-  /** Mobile edit: digits only; any code sent to the previous number no longer applies. */
   const handleMobileChange = (value: string) => {
     setMobile(value.replace(/\D/g, "").slice(0, 10));
     setFieldErrors((p) => ({ ...p, mobile: "" }));
@@ -112,14 +118,55 @@ export const useApplicationModalForm = ({
     setMobileOtpNotice("");
   };
 
-  /** A new continent resets the country list and its selection. */
   const selectContinent = (name: string) => {
     setContinent(name);
     setCountry("");
-    setFieldErrors((p) => ({ ...p, continent: "", country: "" }));
+    setStateName("");
+    setFieldErrors((p) => ({ ...p, continent: "", country: "", state: "" }));
   };
 
-  /** Verify the emailed code and clear the field error once it is accepted. */
+  const selectCountry = (name: string) => {
+    setCountry(name);
+    setStateName("");
+    setFieldErrors((p) => ({ ...p, country: "", state: "" }));
+  };
+
+  const selectState = (name: string) => {
+    setStateName(name);
+    setFieldErrors((p) => ({ ...p, state: "" }));
+  };
+
+  const handleAadhaarChange = (value: string) => {
+    setAadhaar(value.replace(/\D/g, "").slice(0, 12));
+    setFieldErrors((p) => ({ ...p, aadhaar: "" }));
+  };
+
+  const handleVerifyPan = () => {
+    if (!pan.trim()) {
+      setFieldErrors((p) => ({ ...p, pan: "PAN is required" }));
+      return;
+    }
+    if (!PAN_REGEX.test(pan)) {
+      setFieldErrors((p) => ({ ...p, pan: "Enter a valid PAN, e.g. ABCDE1234F" }));
+      return;
+    }
+    setVerifiedPan(pan);
+    setFieldErrors((p) => ({ ...p, pan: "" }));
+  };
+
+  const handleVerifyAadhaar = () => {
+    if (!aadhaar) {
+      setFieldErrors((p) => ({ ...p, aadhaar: "Aadhaar number is required" }));
+      return;
+    }
+    if (!AADHAAR_REGEX.test(aadhaar)) {
+      setFieldErrors((p) => ({ ...p, aadhaar: "Enter a valid 12-digit Aadhaar number" }));
+      return;
+    }
+    setVerifiedAadhaar(aadhaar);
+    setFieldErrors((p) => ({ ...p, aadhaar: "" }));
+  };
+
   const handleVerifyEmailOtp = () =>
     verifyEmailCode(() => setFieldErrors((p) => ({ ...p, email: "" })));
 
@@ -127,6 +174,7 @@ export const useApplicationModalForm = ({
 
   // ── Step 2 — the OTP gate (POST /auth/personal-loan → POST /auth/verify-otp) ──
   const [step, setStep] = useState<"details" | "otp">("details");
+  const [signupStep, setSignupStep] = useState<1 | 2 | 3>(1);
   const [otp, setOtp] = useState("");
   const [otpError, setOtpError] = useState("");
   const [otpBusy, setOtpBusy] = useState(false);
@@ -136,7 +184,6 @@ export const useApplicationModalForm = ({
   const [sessionWasSignedIn, setSessionWasSignedIn] = useState(true);
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [blockedNotice, setBlockedNotice] = useState<BlockedNotice | null>(null);
-  const [captchaBusy, setCaptchaBusy] = useState(false);
 
   const resetAll = () => {
     setFullName("");
@@ -146,6 +193,11 @@ export const useApplicationModalForm = ({
     __setPan("");
     setContinent("");
     setCountry("");
+    setStateName("");
+    setAadhaar("");
+    setVerifiedPan("");
+    setVerifiedAadhaar("");
+    setSignupStep(1);
     setFieldErrors({});
     setApiError("");
     setDetailsBusy(false);
@@ -165,7 +217,6 @@ export const useApplicationModalForm = ({
     setMobileOtp("");
     setMobileOtpError("");
     setMobileOtpNotice("");
-    setCaptchaBusy(false);
     captcha.reset();
   };
 
@@ -178,6 +229,7 @@ export const useApplicationModalForm = ({
     if (next === mode) return;
     setMode(next);
     setStep("details");
+    setSignupStep(1);
     setOtp("");
     setOtpError("");
     setResendNotice("");
@@ -215,8 +267,12 @@ export const useApplicationModalForm = ({
       emailOtpUnavailable,
       dob,
       pan,
+      panVerified,
       continent,
       country,
+      state: stateName,
+      aadhaar,
+      aadhaarVerified,
     });
     setFieldErrors(e);
     return Object.keys(e).length === 0;
@@ -249,8 +305,8 @@ export const useApplicationModalForm = ({
     country,
   });
 
-/** Asks for the OTP: apply registers the product (POST /auth/{loanKey}),
-   * sign-in hits POST /auth/login/request-otp. A resend uses the same call. */
+  /** Asks for the OTP: apply registers the product (POST /auth/{loanKey}),
+     * sign-in hits POST /auth/login/request-otp. A resend uses the same call. */
   const requestOtp = (): Promise<AuthActionResponse> => {
     if (!loanKey) {
       return Promise.reject(new Error("This product cannot be applied for yet."));
@@ -311,7 +367,7 @@ export const useApplicationModalForm = ({
               return;
             }
             setAlreadyRegistered(true);
-            markOtpSent(dashboardPath, inline);
+            markOtpSent(dashboardPath, false);
           } catch (loginError) {
             const message = getApiErrorMessage(
               loginError,
@@ -357,19 +413,14 @@ export const useApplicationModalForm = ({
   const handleDetailsSubmit = async (e: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     e.preventDefault();
     if (!validateDetails()) return;
+    if (!isLoginMode && mobileOtpSent) {
+      await handleVerifyMobileOtp();
+      return;
+    }
     if (mobileOtpSent) {
       setStep("otp");
       return;
     }
-    await sendOtpCode(false);
-  };
-
-  const confirmSecurityCheck = async () => {
-    if (captchaBusy) return;
-    setCaptchaBusy(true);
-    const problem = await captcha.verify();
-    setCaptchaBusy(false);
-    if (problem) return;
     await sendOtpCode(false);
   };
 
@@ -413,6 +464,10 @@ export const useApplicationModalForm = ({
       setMobileOtpError("Enter a valid 10-digit mobile number first");
       return;
     }
+    if (!isLoginMode) {
+      await sendOtpCode(true);
+      return;
+    }
     await sendMobileOtpCode();
   };
 
@@ -444,9 +499,9 @@ export const useApplicationModalForm = ({
               state: draftDashboard
                 ? undefined
                 : {
-                    product: loanLabelFor(pendingDraft.loanKey) ?? pendingDraft.loanKey,
-                    requestedProduct: productName,
-                  },
+                  product: loanLabelFor(pendingDraft.loanKey) ?? pendingDraft.loanKey,
+                  requestedProduct: productName,
+                },
             });
             return;
           }
@@ -495,7 +550,6 @@ export const useApplicationModalForm = ({
     setOtpBusy(false);
   };
 
-  /** Verifies the code typed beside the mobile number. */
   const handleVerifyMobileOtp = async () => {
     const code = mobileOtp.replace(/\D/g, "");
     if (!isValidOtpCode(code)) {
@@ -552,11 +606,23 @@ export const useApplicationModalForm = ({
     continent,
     selectContinent,
     country,
-    setCountry,
+    selectCountry,
+    stateName,
+    selectState,
+    aadhaar,
+    handleAadhaarChange,
+    panVerified,
+    aadhaarVerified,
+    handleVerifyPan,
+    handleVerifyAadhaar,
+    signupStep,
+    setSignupStep,
     continentOptions,
     continentsLoading,
     countryOptions,
     countriesLoading,
+    stateOptions,
+    statesLoading,
     fieldErrors,
     setFieldErrors,
     emailVerified,
@@ -597,8 +663,6 @@ export const useApplicationModalForm = ({
     handleOtpVerify,
     handleOtpResend,
     captcha,
-    captchaBusy,
-    confirmSecurityCheck,
     handleClose,
     switchMode,
     setStep,

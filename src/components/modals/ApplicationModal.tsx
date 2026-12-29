@@ -40,7 +40,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="apply-modal-title"
-          className="w-full max-w-xl min-w-0 flex flex-col shadow-2xl rounded-2xl overflow-hidden bg-white max-h-[92vh]"
+          className={`w-full min-w-0 flex flex-col shadow-2xl rounded-2xl overflow-hidden bg-white max-h-[92vh] ${isLoginMode ? "max-w-xl" : "max-w-4xl"}`}
         >
 
           {/* ── Header band — navy, single column: the Sign up / Sign in panel ── */}
@@ -86,7 +86,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
               </div>
 
               {/* Step rail */}
-              <ol className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              <ol className={`mt-3 flex-wrap items-center gap-x-2 gap-y-1.5 ${isLoginMode ? "flex" : "hidden sm:flex"}`}>
 
                 {[
                   { label: isLoginMode ? "Your number" : "Your details", state: step === "otp" ? "done" : "active" },
