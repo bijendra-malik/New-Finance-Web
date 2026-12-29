@@ -42,8 +42,8 @@ const FooterGlobe = () => {
   }, [reachedFooter]);
 
   return (
-    <div className="flex items-center justify-center self-center lg:order-2 lg:col-span-3">
-      <div className="relative aspect-square w-full max-w-44 sm:max-w-52 lg:max-w-none">
+    <div className="flex items-center justify-center self-center lg:order-2 lg:justify-self-center">
+      <div className="relative aspect-square w-full max-w-44 sm:max-w-52 lg:w-52 lg:max-w-none xl:w-60">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,var(--brand-teal-40)_0%,transparent_70%)]"
