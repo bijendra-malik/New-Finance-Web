@@ -2,12 +2,8 @@ import { useState } from "react";
 import { EMAIL_REGEX } from "../utils/validation";
 import { EmailOtpUnavailableError, sendEmailOtp, verifyEmailOtp } from "../api/emailOtp";
 
-export const useEmailOtp = ({ email, fullName }: { email: string; fullName: string }) => {
-  const [challenge, setChallenge] = useState<{
-    email: string;
-    expiresAt: number;
-    signature: string;
-  } | null>(null);
+export const useEmailOtp = ({ email }: { email: string; fullName?: string }) => {
+  const [sentEmail, setSentEmail] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<"" | "send" | "verify">("");
   const [error, setError] = useState("");
@@ -17,10 +13,10 @@ export const useEmailOtp = ({ email, fullName }: { email: string; fullName: stri
 
   const cleanEmail = email.trim().toLowerCase();
   const verified = verifiedEmail !== "" && verifiedEmail === cleanEmail;
-  const sent = !verified && challenge?.email === cleanEmail;
+  const sent = !verified && sentEmail !== "" && sentEmail === cleanEmail;
 
   const reset = () => {
-    setChallenge(null);
+    setSentEmail("");
     setCode("");
     setError("");
     setNotice("");
@@ -36,18 +32,17 @@ export const useEmailOtp = ({ email, fullName }: { email: string; fullName: stri
     setError("");
     setNotice("");
     try {
-      const response = await sendEmailOtp(cleanEmail, fullName.trim());
-      if (!response.success || !response.challenge) {
+      const response = await sendEmailOtp(cleanEmail);
+      if (!response.success) {
         setError(response.message || "We could not send the OTP just now. Please try again.");
         return;
       }
-      setChallenge({ email: cleanEmail, ...response.challenge });
+      setSentEmail(cleanEmail);
       setCode("");
       setUnavailable(false);
       setNotice(response.message || "OTP sent to your email.");
     } catch (err) {
       if (err instanceof EmailOtpUnavailableError) {
-        // No mail transport on this deployment: do not trap the applicant here.
         setUnavailable(true);
         setError(err.message);
         return;
@@ -60,12 +55,11 @@ export const useEmailOtp = ({ email, fullName }: { email: string; fullName: stri
     }
   };
 
-  /** Checks the typed code against the challenge issued for this address. */
   const verify = async (codeOrOnVerified?: string | (() => void), onVerifiedArg?: () => void) => {
     const codeOverride = typeof codeOrOnVerified === "string" ? codeOrOnVerified : undefined;
     const onVerified = typeof codeOrOnVerified === "function" ? codeOrOnVerified : onVerifiedArg;
     const digits = (codeOverride ?? code).replace(/\D/g, "");
-    if (!challenge || challenge.email !== cleanEmail) {
+    if (!sentEmail || sentEmail !== cleanEmail) {
       setError("Request a new OTP for this email address.");
       return;
     }
@@ -77,10 +71,7 @@ export const useEmailOtp = ({ email, fullName }: { email: string; fullName: stri
     setError("");
     setNotice("");
     try {
-      const response = await verifyEmailOtp(cleanEmail, digits, {
-        expiresAt: challenge.expiresAt,
-        signature: challenge.signature,
-      });
+      const response = await verifyEmailOtp(cleanEmail, digits);
       if (!response.success) {
         setError(response.message || "That code is not correct. Please try again.");
         return;

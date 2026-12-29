@@ -1,17 +1,12 @@
-/** Email OTP calls — served same-origin by api/email-otp/* (nodemailer). */
+import axios from "axios";
+import axiosInstance from "./axiosInstance";
+import { readApiFailure } from "./apiFailure";
 
-interface EmailOtpChallenge {
-  expiresAt: number;
-  signature: string;
-}
-
-interface EmailOtpResponse {
+export interface EmailOtpResponse {
   success: boolean;
-  message: string;
-  challenge?: EmailOtpChallenge;
+  message?: string;
 }
 
-/** Thrown when the deployment has no mail transport configured. */
 export class EmailOtpUnavailableError extends Error {
   constructor(message: string) {
     super(message);
@@ -19,37 +14,32 @@ export class EmailOtpUnavailableError extends Error {
   }
 }
 
-const postJson = async (path: string, payload: unknown): Promise<EmailOtpResponse> => {
-  let response: Response;
+const FALLBACK_ERROR = "We could not reach the email service. Please try again.";
+
+const postEmailOtp = async (
+  path: string,
+  payload: Record<string, string>,
+): Promise<EmailOtpResponse> => {
   try {
-    response = await fetch(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-  } catch {
-    throw new EmailOtpUnavailableError("Email verification is unavailable right now.");
+    const response = await axiosInstance.post<EmailOtpResponse>(path, payload);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status;
+      if (!error.response || status === 404 || status === 503) {
+        const message = readApiFailure(error, "Email verification is unavailable right now.").message;
+        throw new EmailOtpUnavailableError(message);
+      }
+      throw new Error(readApiFailure(error, FALLBACK_ERROR).message, { cause: error });
+    }
+    throw new Error(FALLBACK_ERROR, { cause: error });
   }
-
-  const data = (await response.json().catch(() => null)) as EmailOtpResponse | null;
-
-  if (response.status === 404 || response.status === 503) {
-    throw new EmailOtpUnavailableError(
-      data?.message || "Email verification is unavailable right now.",
-    );
-  }
-  if (!data) {
-    throw new Error("We could not reach the email service. Please try again.");
-  }
-  return data;
 };
 
-export const sendEmailOtp = (email: string, name = ""): Promise<EmailOtpResponse> =>
-  postJson("/api/email-otp/send", { email, name });
+// POST /otp/email/send { email }
+export const sendEmailOtp = (email: string): Promise<EmailOtpResponse> =>
+  postEmailOtp("/otp/email/send", { email });
 
-export const verifyEmailOtp = (
-  email: string,
-  otp: string,
-  challenge: EmailOtpChallenge,
-): Promise<EmailOtpResponse> =>
-  postJson("/api/email-otp/verify", { email, otp, ...challenge });
+// POST /otp/email/verify { email, otp }
+export const verifyEmailOtp = (email: string, otp: string): Promise<EmailOtpResponse> =>
+  postEmailOtp("/otp/email/verify", { email, otp });
