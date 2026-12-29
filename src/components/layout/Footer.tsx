@@ -92,9 +92,9 @@ const Footer = () => {
       {/* Main */}
       <div className="relative z-1">
         <div className={CONTAINER}>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-7 py-7 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-12 lg:gap-8 lg:py-8">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-7 py-7 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-[1fr_auto_1fr] lg:items-start lg:gap-8 lg:py-8">
             {/* Brand + contact */}
-            <div className="min-w-0 lg:col-span-4">
+            <div className="min-w-0 lg:justify-self-start">
               <Link
                 to="/"
                 className="group/logo inline-flex items-baseline gap-1.5 rounded-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-yellow)"
@@ -151,7 +151,7 @@ const Footer = () => {
             <FooterGlobe />
 
             {/* Company + Resources */}
-            <div className="min-w-0 sm:col-span-2 lg:order-3 lg:col-span-5 lg:justify-self-end">
+            <div className="min-w-0 sm:col-span-2 lg:order-3 lg:col-span-1 lg:justify-self-end">
               <div className="grid grid-cols-1 gap-x-6 gap-y-6 min-[360px]:grid-cols-2 sm:gap-x-20 lg:gap-x-10 lg:border-l lg:border-white/10 lg:pl-6 xl:gap-x-16 xl:pl-8">
                 {renderColumn("Company", COMPANY_LINKS)}
                 {renderColumn("Resources", RESOURCE_LINKS)}
