@@ -8,14 +8,12 @@ import {
 } from "../../constants/creditBureaus";
 import {
   createCreditScoreOrder,
-  getCreditScoreOrderStatus,
   getCreditScoreProducts,
   readCreditScoreError,
 } from "../../api/creditScore";
 import {
   extractOrderDetails,
   mergeCreditScoreProducts,
-  mergeOrderStatus,
   saveCreditOrderReturnPath,
   submitPayuCheckout,
   type CreditReportOrder,
@@ -63,16 +61,12 @@ const validateForm = (values: OrderFormValues): Record<string, string> => {
 
 interface CreditReportModalBodyProps {
   onClose: () => void;
-  onChoose?: (bureauId: CreditBureauId) => void;
-  onOrderCreated?: (order: CreditReportOrder) => void;
   initialBureauId: CreditBureauId | null;
   bureausProp?: readonly CreditBureauOption[];
 }
 
 const CreditReportModalBody = ({
   onClose,
-  onChoose,
-  onOrderCreated,
   initialBureauId,
   bureausProp,
 }: CreditReportModalBodyProps) => {
@@ -152,29 +146,15 @@ const CreditReportModalBody = ({
         consent: form.consent,
       });
 
-      let order = extractOrderDetails(response, selectedId, liveBureaus);
+      const order = extractOrderDetails(response, selectedId, liveBureaus);
 
-      if (order.orderId) {
-        try {
-          const statusRes = await getCreditScoreOrderStatus(order.orderId);
-          order = mergeOrderStatus(order, statusRes);
-        } catch {
-        }
-      }
-
-      if (onOrderCreated) {
-        onOrderCreated(order);
-      } else if (onChoose) {
-        onChoose(selectedId);
-      }
-
-      if (order.payuAction && order.payuParams) {
-        saveCreditOrderReturnPath(window.location.pathname + window.location.search);
-        submitPayuCheckout(order.payuAction, order.payuParams);
+      if (!order.payuAction || !order.payuParams) {
+        setSubmitError("Payment gateway details were not returned. Please try again.");
         return;
       }
 
-      onClose();
+      saveCreditOrderReturnPath(window.location.pathname + window.location.search);
+      submitPayuCheckout(order.payuAction, order.payuParams);
     } catch (error) {
       const failure = readCreditScoreError(error);
       setSubmitError(failure.message);
@@ -504,8 +484,6 @@ const CreditReportModalBody = ({
 const CreditReportModal = ({
   open,
   onClose,
-  onChoose,
-  onOrderCreated,
   initialBureauId = null,
   bureaus,
 }: CreditReportModalProps) => (
@@ -519,8 +497,6 @@ const CreditReportModal = ({
       <CreditReportModalBody
         key={initialBureauId ?? "pick"}
         onClose={onClose}
-        onChoose={onChoose}
-        onOrderCreated={onOrderCreated}
         initialBureauId={initialBureauId}
         bureausProp={bureaus}
       />
