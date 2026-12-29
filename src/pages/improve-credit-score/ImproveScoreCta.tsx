@@ -52,7 +52,7 @@ const ImproveScoreCta = ({ onCheckScore }: ImproveScoreCtaProps) => (
       </div>
     </div>
 
-    <p className="mt-4 max-w-3xl text-xs leading-5 text-slate-500">
+    <p className="mt-4 text-center text-xs leading-5 text-slate-500">
       This page is general information, not financial advice. Your score is calculated by
       credit bureaus, and lender decisions depend on their own policy and the rest of your
       profile.
