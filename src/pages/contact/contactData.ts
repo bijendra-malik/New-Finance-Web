@@ -26,7 +26,7 @@ export const EMAIL_LINES = [
   { label: "General queries", email: EMAIL_CONTACT },
 ];
 
-const CONTACT_TOPIC_OPTIONS = [...LOAN_MENU.map((item) => item.label), "Franchisee", "Other"];
+const CONTACT_TOPIC_OPTIONS = [...LOAN_MENU.map((item) => item.label), "Franchisee", "Advertising", "Other"];
 
 export const CONTACT_FORM_FIELDS: LeadFieldConfig[] = [
   ...LEAD_IDENTITY_FIELDS,
