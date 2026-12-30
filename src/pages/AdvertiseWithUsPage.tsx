@@ -1,9 +1,7 @@
 import { GalleryHorizontal, Type } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
-import LeadForm from "../components/form/LeadForm";
-import { LEAD_IDENTITY_FIELDS } from "../components/form/leadFormConfig";
+import SectionEyebrow from "../components/common/SectionEyebrow";
 import useSEO from "../hooks/useSEO";
-import { submitContactEnquiry } from "../api/contact";
 import startingImage from "../assets/advertise-with-us/starting-img.webp";
 import textAdsImage from "../assets/advertise-with-us/text-ads.webp";
 import bannerAdsImage from "../assets/advertise-with-us/banner-ads.webp";
@@ -53,6 +51,9 @@ const BANNER_WEIGHT_GROUPS = BANNER_SPECS.reduce<
   return groups;
 }, []);
 
+const SECTION_HEADING =
+  "text-2xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-3xl";
+
 const AdvertiseWithUsPage = () => {
   useSEO({
     title: "Advertise With Us",
@@ -70,39 +71,49 @@ const AdvertiseWithUsPage = () => {
         tagline="Now, Right Bank will come at your doorstep"
       />
 
-      <div className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-12 md:px-8">
-          {/* Intro — mirrored from the original Advertise page */}
+      <main className="bg-white">
+        <div className="mx-auto max-w-6xl space-y-12 px-(--container-pad) py-10 sm:space-y-16 sm:py-14 md:space-y-20 md:py-20">
+          {/* Intro */}
           <section
             aria-labelledby="advertise-intro-heading"
-            className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
+            className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12"
           >
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
-                Advertise
-              </p>
+            <div className="min-w-0">
+              <SectionEyebrow>Advertise</SectionEyebrow>
               <h2
                 id="advertise-intro-heading"
-                className="mt-2 mb-5 text-2xl font-extrabold leading-tight text-slate-900 md:text-3xl"
+                className="mt-3 wrap-break-word text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl"
               >
                 Reach the right audience at the right cost
               </h2>
-              <div className="space-y-4 text-sm leading-7 text-gray-600 md:text-[15px]">
-                {INTRO_PARAGRAPHS.map((para) => (
-                  <p key={para.slice(0, 24)}>{para}</p>
+              <span aria-hidden="true" className="mt-5 block h-1 w-12 rounded-full bg-(--brand-teal)" />
+              <div className="mt-6 space-y-4">
+                {INTRO_PARAGRAPHS.map((para, index) => (
+                  <p
+                    key={para.slice(0, 24)}
+                    className={
+                      index === 0
+                        ? "text-base leading-8 text-slate-700"
+                        : "text-sm leading-7 text-slate-600 md:text-[15px]"
+                    }
+                  >
+                    {para}
+                  </p>
                 ))}
               </div>
             </div>
 
             <figure className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky [@media(min-width:1024px)_and_(min-height:620px)]:top-[calc(var(--header-h)+1.5rem)]">
-              <img
-                src={startingImage}
-                alt="A phone showing the Indexia Finance site, with the message: place your ad on this site"
-                width={1254}
-                height={1254}
-                loading="lazy"
-                className="w-full rounded-2xl object-cover shadow-[0_24px_48px_-32px_rgba(6,106,156,0.55)] ring-1 ring-slate-200"
-              />
+              <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-(--surface-muted) p-3 shadow-(--shadow-xs) sm:p-4">
+                <img
+                  src={startingImage}
+                  alt="A phone showing the Indexia Finance site, with the message: place your ad on this site"
+                  width={1254}
+                  height={1254}
+                  loading="lazy"
+                  className="w-full rounded-2xl object-cover"
+                />
+              </div>
               <figcaption className="mt-3 text-xs leading-5 text-slate-500">
                 Your ad in front of a finance-focused audience.
               </figcaption>
@@ -110,102 +121,92 @@ const AdvertiseWithUsPage = () => {
           </section>
 
           {/* Ad options */}
-          <section aria-labelledby="ad-options-heading" className="mt-12">
-            <h2
-              id="ad-options-heading"
-              className="mb-6 text-2xl font-extrabold text-slate-900 md:text-3xl"
-            >
-              Ad options on <span className="text-(--brand-teal)">IndexiaFinance.com</span>
-            </h2>
+          <section aria-labelledby="ad-options-heading" className="border-t border-slate-200 pt-10 md:pt-14">
+            <div className="mb-7 flex items-center gap-4">
+              <h2 id="ad-options-heading" className={SECTION_HEADING}>
+                Ad options on <span className="text-(--brand-teal-deep)">IndexiaFinance.com</span>
+              </h2>
+              <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
+            </div>
+
             <div className="grid gap-6 md:grid-cols-2">
               {AD_OPTIONS.map((option) => {
                 const Icon = option.icon;
-
                 return (
-                <div
-                  key={option.title}
-                  className="overflow-hidden rounded-2xl bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-32px_rgba(6,106,156,0.45)]"
-                  style={{
-                    border: "1px solid rgba(6,106,156,0.12)",
-                    boxShadow: "0 2px 12px rgba(6,106,156,0.06)",
-                  }}
-                >
-                  <img
-                    src={option.image}
-                    alt={option.alt}
-                    loading="lazy"
-                    className="aspect-video w-full border-b border-slate-100 bg-white object-contain"
-                  />
-                  <div className="p-6">
-                    <div className="mb-3 flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="flex h-10 w-10 items-center justify-center rounded-xl text-white"
-                        style={{ background: "linear-gradient(135deg, var(--brand-teal), var(--brand-navy))" }}
-                      >
-                        <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-                      </span>
-                      <h3 className="text-lg font-bold text-gray-800">{option.title}</h3>
+                  <article
+                    key={option.title}
+                    className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-(--shadow-xs) transition-all duration-200 hover:-translate-y-1 hover:border-(--brand-teal)/50 hover:shadow-(--shadow-sm) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <div className="bg-(--surface-muted) p-4 sm:p-5">
+                      <img
+                        src={option.image}
+                        alt={option.alt}
+                        loading="lazy"
+                        className="aspect-video w-full rounded-2xl bg-white object-contain ring-1 ring-slate-200/80"
+                      />
                     </div>
-                    <p className="text-sm leading-7 text-gray-600">{option.desc}</p>
-                  </div>
-                </div>
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="mb-3.5 flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--brand-navy) text-(--brand-yellow) shadow-xs"
+                        >
+                          <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <h3 className="text-lg font-bold text-slate-900">{option.title}</h3>
+                      </div>
+                      <p className="text-sm leading-7 text-slate-600">{option.desc}</p>
+                    </div>
+                  </article>
                 );
               })}
             </div>
           </section>
 
           {/* Banner specifications */}
-          <section aria-labelledby="banner-specs-heading" className="mt-12">
-            <h2
-              id="banner-specs-heading"
-              className="mb-2 text-2xl font-extrabold text-slate-900 md:text-3xl"
-            >
-              Banner specifications
-            </h2>
-            <p className="mb-6 text-sm text-gray-500">
-              Size &amp; weight, all in 72 dpi.
-            </p>
+          <section aria-labelledby="banner-specs-heading" className="border-t border-slate-200 pt-10 md:pt-14">
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+              <h2 id="banner-specs-heading" className={SECTION_HEADING}>
+                Banner specifications
+              </h2>
+              <p className="text-sm text-slate-500">Size &amp; weight, all in 72 dpi.</p>
+            </div>
+
             <figure className="mb-6">
-              <img
-                src={bannerSizesImage}
-                alt="Banner ads mocked up in the eight standard sizes, from 728 x 90 to 120 x 60 pixels"
-                width={1536}
-                height={1024}
-                loading="lazy"
-                className="w-full rounded-2xl border border-slate-200 bg-white object-contain"
-              />
+              <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-(--surface-muted) p-3 shadow-(--shadow-xs) sm:p-4">
+                <img
+                  src={bannerSizesImage}
+                  alt="Banner ads mocked up in the eight standard sizes, from 728 x 90 to 120 x 60 pixels"
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  className="w-full rounded-2xl border border-slate-200 bg-white object-contain"
+                />
+              </div>
               <figcaption className="mt-3 text-xs leading-5 text-slate-500">
                 Our standard banner sizes, shown to relative scale.
               </figcaption>
             </figure>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-              <div
-                aria-hidden="true"
-                className="hidden items-center gap-6 border-b border-slate-200 bg-slate-50/80 px-5 py-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-(--brand-navy) sm:flex"
-              >
-                <span className="w-24 shrink-0">Weight</span>
-                <span>Sizes</span>
-              </div>
-              <dl className="divide-y divide-slate-100">
+
+            <dl className="grid gap-4 md:grid-cols-3">
               {BANNER_WEIGHT_GROUPS.map((group) => (
                 <div
                   key={group.weightKb}
-                  className="flex flex-col gap-2.5 px-5 py-4 sm:flex-row sm:items-center sm:gap-6"
+                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs)"
                 >
-                  <dt className="flex shrink-0 items-baseline gap-1.5 sm:w-24">
-                    <span className="text-[13px] font-bold tabular-nums text-slate-800">
+                  <dt className="flex items-baseline gap-2">
+                    <span className="rounded-lg bg-(--brand-navy-14) px-2.5 py-1 text-sm font-bold tabular-nums text-(--brand-navy)">
                       {group.weightKb} KB
                     </span>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
                       max
                     </span>
                   </dt>
-                  <dd className="flex flex-wrap gap-1.5">
+                  <dd className="mt-4 flex flex-wrap gap-2">
                     {group.sizes.map((size) => (
                       <span
                         key={`${size.width}x${size.height}`}
-                        className="rounded-md bg-slate-50 px-2 py-1 text-[12px] font-semibold tabular-nums text-slate-600 ring-1 ring-slate-200/80"
+                        className="rounded-lg border border-slate-200 bg-(--surface-muted) px-2.5 py-1.5 text-xs font-semibold tabular-nums text-slate-700"
                       >
                         {size.width} × {size.height} px
                       </span>
@@ -213,70 +214,11 @@ const AdvertiseWithUsPage = () => {
                   </dd>
                 </div>
               ))}
-              </dl>
-            </div>
+            </dl>
           </section>
 
-          {/* Enquiry */}
-          <section aria-labelledby="advertise-enquiry-heading" className="mt-12">
-            <div
-              className="rounded-2xl p-6 md:p-8"
-              style={{ border: "1px solid rgba(6,106,156,0.16)", background: "#fbfcfd" }}
-            >
-              <div className="mb-6 border-b border-slate-200 pb-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-(--brand-navy)">
-                  For all advertising enquiries
-                </p>
-                <h2
-                  id="advertise-enquiry-heading"
-                  className="mt-1 text-xl font-extrabold tracking-tight text-slate-900"
-                >
-                  Send An Enquiry
-                </h2>
-              </div>
-
-              <LeadForm
-                submitLabel="Send Enquiry"
-                successTitle="Enquiry Sent!"
-                successMessage="Thank you for your advertising enquiry. Our team will get back to you shortly."
-                submitErrorMessage="We could not send your enquiry just now. Please try again."
-                onSubmit={async (values) => {
-                  const company = values.company?.trim();
-                  const message = [
-                    company ? `Company / Brand: ${company}` : "",
-                    values.message.trim(),
-                  ]
-                    .filter(Boolean)
-                    .join("\n\n");
-
-                  const response = await submitContactEnquiry({
-                    name: values.name.trim(),
-                    mobile: values.phone.trim(),
-                    email: values.email.trim(),
-                    topic: "Advertising",
-                    message,
-                    source: "website-advertise-with-us",
-                  });
-
-                  return response.message;
-                }}
-                fields={[
-                  ...LEAD_IDENTITY_FIELDS,
-                  { name: "company", label: "Company / Brand", placeholder: "Your Company Or Brand Name" },
-                  {
-                    name: "message",
-                    label: "Your Message",
-                    type: "textarea",
-                    required: true,
-                    minLength: 50,
-                    placeholder: "Tell Us Briefly What You'd Like To Advertise (Minimum 50 Characters)",
-                  },
-                ]}
-              />
-            </div>
-          </section>
         </div>
-      </div>
+      </main>
     </>
   );
 };
