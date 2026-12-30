@@ -283,19 +283,21 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
         </div>
       )}
 
+      <hr className={`my-4 border-t border-(--form-field-border) ${isLoginMode ? "" : "max-sm:hidden"}`} />
+
       {/* Security check and buttons — one row on large screens to keep the form on one screen */}
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className={`mt-4 flex flex-col gap-3 ${isLoginMode ? "" : "sm:flex-row sm:items-center sm:justify-between"}`}>
         <CaptchaField
           captcha={captcha}
           idPrefix="apply-captcha"
           className={`sm:shrink-0${!isLoginMode && signupStep !== 3 ? " max-sm:hidden" : ""}`}
         />
-        <div className="flex w-full gap-3 sm:w-auto sm:shrink-0">
+        <div className={`flex w-full flex-col gap-2 sm:gap-3 ${isLoginMode ? "sm:flex-row" : "sm:w-auto sm:shrink-0 sm:flex-row"}`}>
           {!isLoginMode && signupStep > 1 && (
             <Button
               type="button"
               variant="outline"
-              className="flex-1 rounded-lg font-semibold sm:hidden"
+              className="w-full rounded-lg font-semibold sm:hidden"
               onClick={() => setSignupStep((signupStep - 1) as 1 | 2 | 3)}
             >
               ← Back
@@ -304,7 +306,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
           <Button
             type="button"
             variant="outline"
-            className={`flex-1 rounded-lg font-semibold sm:min-w-28${!isLoginMode && signupStep > 1 ? " max-sm:hidden" : ""}`}
+            className={`w-full rounded-lg font-semibold ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:flex-1 sm:min-w-28"}${!isLoginMode && signupStep > 1 ? " max-sm:hidden" : ""}`}
             onClick={handleClose}
           >
             Cancel
@@ -312,7 +314,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
           {!isLoginMode && signupStep < 3 && (
             <Button
               type="button"
-              className="flex-1 whitespace-nowrap rounded-lg font-semibold sm:hidden"
+              className="w-full whitespace-nowrap rounded-lg font-semibold sm:hidden"
               disabled={signupStep === 1 ? !panVerified : !aadhaarVerified}
               onClick={() => setSignupStep((signupStep + 1) as 1 | 2 | 3)}
             >
@@ -321,7 +323,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
           )}
           <Button
             type="submit"
-            className={`flex-1 whitespace-nowrap rounded-lg font-semibold sm:min-w-32${!isLoginMode && signupStep < 3 ? " max-sm:hidden" : ""}`}
+            className={`w-full whitespace-nowrap rounded-lg font-semibold ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:flex-1 sm:min-w-32"}${!isLoginMode && signupStep < 3 ? " max-sm:hidden" : ""}`}
             loading={detailsBusy}
           >
             {detailsBusy ? "Sending OTP…" : isLoginMode ? "Log In →" : "Continue →"}
