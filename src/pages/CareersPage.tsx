@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, Briefcase, RefreshCw } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { EMAIL_CAREERS, OFFICE_ADDRESS_LINES, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
+import { COMPANY_LEGAL_NAME, EMAIL_CAREERS, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
 import { CAREER_JOB_LIMIT, careerMailtoHref } from "../features/careers/careerJob";
 import { useCareerJobs } from "../features/careers/useCareerJobs";
 import { useCareerFilters } from "../features/careers/useCareerFilters";
@@ -56,7 +56,7 @@ const CareersPage = () => {
       />
 
       <main className="bg-white">
-        <div className="mx-auto max-w-6xl space-y-10 px-(--container-pad) py-10 sm:space-y-12 sm:py-12 md:space-y-16 md:py-16">
+        <div className="mx-auto max-w-7xl space-y-10 px-(--container-pad) py-10 sm:space-y-12 sm:py-12 md:space-y-16 md:py-16">
           {/* Intro */}
           <header className="border-t border-slate-200 pt-5">
             <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end">
@@ -69,7 +69,7 @@ const CareersPage = () => {
                   <span className="text-(--brand-teal-deep)">file actually moves.</span>
                 </h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-slate-500 md:justify-self-end md:pb-1 md:text-right">
+              <p className="text-sm leading-relaxed text-slate-500 md:justify-self-end md:pb-1 md:text-right">
                 We are a loan facilitation business — part advisory, part operations, part product. If
                 that mix appeals to you, we would like to talk.
               </p>
@@ -84,7 +84,7 @@ const CareersPage = () => {
                 <h2 id="open-roles" className={SECTION_HEADING}>
                   Open Roles
                 </h2>
-                <p className="text-xs font-medium text-slate-500">{OFFICE_ADDRESS_LINES[2]}</p>
+                <p className="text-xs font-medium text-slate-500">{COMPANY_LEGAL_NAME}</p>
               </div>
 
               {showFilters && (

@@ -1,5 +1,5 @@
 export const COMPANY_LEGAL_NAME =
-  "Indexia Finserve Pvt. Ltd. (Indexia Finance) — an Indexia Group company";
+  "Indexia Finserve Pvt. Ltd. (Indexia Finance) — An Indexia Group company";
 
 export const OFFICE_DISPLAY_NAME =
   "Indexia Finserve Pvt. Ltd. - An Indexia Group Company";
