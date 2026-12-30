@@ -40,13 +40,13 @@ const ApplicationModal = (props: ApplicationModalProps) => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="apply-modal-title"
-          className={`w-full min-w-0 flex flex-col shadow-2xl rounded-2xl overflow-hidden bg-white max-h-[92vh] ${isLoginMode ? "max-w-xl" : "max-w-4xl"}`}
+          className={`w-full min-w-0 flex flex-col shadow-2xl rounded-xl sm:rounded-2xl overflow-hidden bg-white max-h-[calc(100dvh-1rem)] sm:max-h-[92vh] ${isLoginMode ? "max-w-xl" : "max-w-4xl"}`}
         >
 
           {/* ── Header band — navy, single column: the Sign up / Sign in panel ── */}
           <div className="relative shrink-0 overflow-hidden bg-linear-to-br from-(--brand-navy) via-(--brand-dark) to-(--brand-navy-deep) text-white">
             <div className="h-1 w-full bg-(--brand-teal)" />
-            <div className="px-5 py-3.5 sm:px-6 sm:py-4">
+            <div className="px-4 py-3 sm:px-6 sm:py-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   {/* Sign up / Sign in — the panel's mode switch. */}
@@ -120,7 +120,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
           <div className="flex-1 w-full min-w-0 min-h-0 flex flex-col bg-white overflow-hidden">
 
             {/* Body (scrolls when taller than the card) */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 md:px-6 md:py-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5 sm:py-3.5 md:px-6 md:py-4">
 
               {/* API-level error */}
               {apiError && (
@@ -159,10 +159,10 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                       {blockedNotice.detail}
                     </p>
                   )}
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                     <Button
                       variant="outline"
-                      className="rounded-lg font-semibold"
+                      className="w-full rounded-lg font-semibold sm:w-auto"
                       onClick={() => {
                         setBlockedNotice(null);
                         if (step === "otp") form.setStep("details");
@@ -172,7 +172,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                     </Button>
                     <Button
                       variant="ghost"
-                      className="rounded-lg font-semibold"
+                      className="w-full rounded-lg font-semibold sm:w-auto"
                       onClick={() => {
                         setBlockedNotice(null);
                         handleClose();
@@ -184,7 +184,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                     {blockedNotice.kind === "rejected" && (
                       <Button
                         variant="ghost"
-                        className="rounded-lg font-semibold"
+                        className="w-full rounded-lg font-semibold sm:w-auto"
                         onClick={() => {
                           setBlockedNotice(null);
                           handleClose();
