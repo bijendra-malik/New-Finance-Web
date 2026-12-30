@@ -13,7 +13,7 @@ import { LOAN_MENU_ORDER, LOAN_ROUTES, ROUTES } from "./constants/routes";
 import type { LoanKey } from "./constants/loanSlugs";
 
 const ContactPage = lazy(() => import("./pages/contact/ContactPage"));
-const AdvertiseWithUsPage = lazy(() => import("./pages/AdvertiseWithUsPage"));
+const AdvertiseWithUsPage = lazy(() => import("./pages/advertise-with-us/AdvertiseWithUsPage"));
 const ProductsServicesPage = lazy(() => import("./pages/ProductsServicesPage"));
 const TermsOfUsePage = lazy(() => import("./pages/TermsOfUsePage"));
 const TermsConditionsPage = lazy(() => import("./pages/TermsConditionsPage"));
