@@ -36,7 +36,7 @@ export const ROUTES = {
   notFound: "*",
 } as const;
 
-export interface LoanRouteEntry {
+interface LoanRouteEntry {
   label: string;
   detail: string;
   dashboard: string;

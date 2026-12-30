@@ -1,6 +1,6 @@
 import type { EmploymentFormValues } from "../../../../components/form/employmentForm";
 
-export interface IdentityFields {
+interface IdentityFields {
   fullName: string;
   mobile: string;
   email: string;
@@ -8,7 +8,7 @@ export interface IdentityFields {
   panNumber: string;
 }
 
-export interface ResidenceFields {
+interface ResidenceFields {
   state: string;
   city: string;
   pincode: string;
@@ -16,13 +16,13 @@ export interface ResidenceFields {
   residenceStatusOther: string;
 }
 
-export interface LoanRequirementFields {
+interface LoanRequirementFields {
   loanAmount: number;
   loanTenureYears: number;
   loanTenureYearsCustom: number;
 }
 
-export interface ExposureFields {
+interface ExposureFields {
   existingEMI: string;
   existingLoanAmount: string;
   existingBanks: string[];
@@ -31,7 +31,7 @@ export interface ExposureFields {
   existingLoanTypesOther: string[];
 }
 
-export interface CoApplicantFields {
+interface CoApplicantFields {
   coApplicantFullName: string;
   coApplicantMobile: string;
   coApplicantEmail: string;

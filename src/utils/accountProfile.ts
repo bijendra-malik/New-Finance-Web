@@ -1,7 +1,5 @@
 import { AUTH_USER_KEY, readStorage } from "./storage";
 
-export type Role = "Customer" | "Franchise";
-
 export type LockableField =
   | "fullName" | "mobile" | "email" | "dob" | "panNumber"
   | "state" | "city" | "pincode" | "residenceStatus" | "residenceStatusOther";

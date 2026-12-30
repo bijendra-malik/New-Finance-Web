@@ -1,13 +1,13 @@
 import axiosInstance from "./axiosInstance";
 
-export interface PanVerifyPayload {
+interface PanVerifyPayload {
   name: string;
   panNumber: string;
   dob: string;
   consent: boolean;
 }
 
-export interface PanVerifyResponse {
+interface PanVerifyResponse {
   success: boolean;
   verified?: boolean;
   message?: string;

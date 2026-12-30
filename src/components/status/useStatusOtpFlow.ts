@@ -2,17 +2,17 @@ import { useState } from "react";
 import { getApiErrorMessage } from "../../utils/apiError";
 import { maskMobile } from "../../utils/formatters";
 
-export type StatusOtpStage = "details" | "otp" | "result";
+type StatusOtpStage = "details" | "otp" | "result";
 
 export type StatusOtpErrors = Record<string, string | undefined>;
 
-export interface StatusOtpSendResult {
+interface StatusOtpSendResult {
   success: boolean;
   message?: string;
   mobileMasked?: string;
 }
 
-export interface StatusOtpVerifyResult<TResult> extends StatusOtpSendResult {
+interface StatusOtpVerifyResult<TResult> extends StatusOtpSendResult {
   data: TResult;
 }
 

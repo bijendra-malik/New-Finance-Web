@@ -4,7 +4,7 @@ import textAdsImage from "../../assets/advertise-with-us/text-ads.webp";
 import bannerAdsImage from "../../assets/advertise-with-us/banner-ads.webp";
 import bannerSizesImage from "../../assets/advertise-with-us/banner-specifications.webp";
 
-export interface AdvertiseOption {
+interface AdvertiseOption {
   title: string;
   icon: LucideIcon;
   image: string;
@@ -12,7 +12,7 @@ export interface AdvertiseOption {
   desc: string;
 }
 
-export interface BannerWeightGroup {
+interface BannerWeightGroup {
   weightKb: number;
   sizes: { width: number; height: number }[];
 }

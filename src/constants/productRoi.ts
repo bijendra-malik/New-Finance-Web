@@ -1,6 +1,6 @@
 import type { LoanKey } from "./loanSlugs";
 
-export type RoiKey = Exclude<LoanKey, "filmFunding" | "npaLoan" | "fdiLoan">;
+type RoiKey = Exclude<LoanKey, "filmFunding" | "npaLoan" | "fdiLoan">;
 
 /** Products that have an ROI in the eligibility calculator. */
 export type EligibilityRoiKey = Exclude<RoiKey, "balanceTransfer" | "creditCard">;

@@ -1,7 +1,7 @@
 import { Banknote, Landmark, TrendingUp, type LucideIcon } from "lucide-react";
 import { LOAN_MENU_ORDER, LOAN_ROUTES } from "../../constants/routes";
 
-export interface SpotlightService {
+interface SpotlightService {
   title: string;
   tagline: string;
   desc: string;
@@ -11,7 +11,7 @@ export interface SpotlightService {
   cta: string;
 }
 
-export interface LoanRangeLink {
+interface LoanRangeLink {
   key: string;
   label: string;
   href: string;

@@ -31,7 +31,7 @@ export const statusTone = (raw?: string | null): StatusTone => {
   return { label, className: TONES.neutral };
 };
 
-export interface StatusPalette {
+interface StatusPalette {
   bg: string;
   border: string;
   text: string;

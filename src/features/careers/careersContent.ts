@@ -1,12 +1,12 @@
 import { BookOpen, Scale, Target, TrendingUp, type LucideIcon } from "lucide-react";
 
-export interface CareerValue {
+interface CareerValue {
   icon: LucideIcon;
   title: string;
   desc: string;
 }
 
-export interface HiringStep {
+interface HiringStep {
   step: string;
   title: string;
   desc: string;

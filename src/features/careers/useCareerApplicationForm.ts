@@ -10,7 +10,7 @@ import {
 import { submitCareerApplication, type CareerJob } from "../../api/careers";
 import { EMAIL_REGEX } from "../../utils/validation";
 
-export interface CareerFormState {
+interface CareerFormState {
   fullName: string;
   email: string;
   phone: string;
@@ -19,7 +19,7 @@ export interface CareerFormState {
   about: string;
 }
 
-export type CareerFormErrors = Partial<Record<keyof CareerFormState | "resume", string>>;
+type CareerFormErrors = Partial<Record<keyof CareerFormState | "resume", string>>;
 
 const SUBMIT_FALLBACK = "We could not send your application. Please try again.";
 

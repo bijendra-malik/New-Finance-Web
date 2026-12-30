@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** A readonly pair of related text values, such as a title and description. */
 export type TextPair = readonly [string, string];
 export type TextPairList = readonly TextPair[];
-export type CardItem = readonly [string, string, string?];
+type CardItem = readonly [string, string, string?];
 export type CardList = readonly CardItem[];
 
 export type BulletItem = string | TextPair;

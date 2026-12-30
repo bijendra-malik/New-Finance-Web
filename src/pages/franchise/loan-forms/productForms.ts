@@ -7,7 +7,7 @@ interface ProductFormProps {
   onSubmit?: (id: string, application: unknown) => void;
 }
 
-export type ProductForm = ComponentType<ProductFormProps>;
+type ProductForm = ComponentType<ProductFormProps>;
 
 const load = <T extends object>(
   loader: () => Promise<{ default: ComponentType<T> }>,

@@ -1,12 +1,12 @@
 import { Clock, ShieldCheck, TrendingUp, type LucideIcon } from "lucide-react";
 
-export interface ScorePointer {
+interface ScorePointer {
   title: string;
   copy: string;
   action: string;
 }
 
-export interface QuickPointer {
+interface QuickPointer {
   icon: LucideIcon;
   title: string;
   copy: string;

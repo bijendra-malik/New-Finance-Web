@@ -1,4 +1,4 @@
-export interface DocItem {
+interface DocItem {
   name: string;
   note?: string;
 }

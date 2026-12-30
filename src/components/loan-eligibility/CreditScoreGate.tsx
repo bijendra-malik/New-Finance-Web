@@ -50,9 +50,6 @@ const reapplyAtFrom = (response: CreditScoreResponse): string => {
   return "";
 };
 
-const formatDay = (date: Date): string =>
-  date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-
 const ANALYZING_MS = 5000;
 const pause = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 

@@ -4,7 +4,7 @@ import { PRODUCTS, productPath } from "../../pages/eligibility/models";
 
 export type NavItem = { label: string; href: string; dropdown?: string; match?: string };
 
-export type MenuItem = { key: string; label: string; to: string };
+type MenuItem = { key: string; label: string; to: string };
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },

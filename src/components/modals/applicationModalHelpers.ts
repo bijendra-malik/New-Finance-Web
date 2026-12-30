@@ -30,9 +30,6 @@ export interface ApplicationModalProps {
   activeProduct?: { id: string } | null;
 }
 
-export const formatDay = (date: Date): string =>
-  date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-
 export const alreadyAppliedError = (
   err: unknown,
 ): { message: string; availableAt?: string } | null => {
@@ -75,10 +72,10 @@ export const aadhaarProblem = (aadhaar: string): string => {
   return "";
 };
 
-export const mobileProblem = (mobile: string): string =>
+const mobileProblem = (mobile: string): string =>
   MOBILE_REGEX.test(mobile) ? "" : "Enter a valid 10-digit mobile number";
 
-export interface DetailsFormValues {
+interface DetailsFormValues {
   mobile: string;
   isLoginMode: boolean;
   fullName: string;
@@ -140,7 +137,7 @@ export const structurePan = (value: string): string => {
 
 export const isValidOtpCode = (code: string): boolean => /^\d{6}$/.test(code);
 
-export const formatAvailableAt = (value?: string): string => {
+const formatAvailableAt = (value?: string): string => {
   if (!value) return "";
   const ms = Date.parse(value);
   return Number.isNaN(ms) ? "" : formatDay(new Date(ms));

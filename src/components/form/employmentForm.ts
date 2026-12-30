@@ -49,7 +49,7 @@ export interface EmploymentFormValues {
   existingEMI: string;
 }
 
-export type SalariedEmploymentValues = Pick<
+type SalariedEmploymentValues = Pick<
   EmploymentFormValues,
   | "employmentType"
   | "companyName"
@@ -185,7 +185,7 @@ export const resetEmploymentFields = (
     : {}),
 });
 
-export interface EmploymentPayload {
+interface EmploymentPayload {
   employmentType: string;
   companyName?: string;
   companyType?: string;
@@ -225,7 +225,7 @@ export interface EmploymentPayload {
   businessPlaceStatusOther?: string;
 }
 
-export interface SalariedEmploymentPayload {
+interface SalariedEmploymentPayload {
   companyName?: string;
   companyType?: string;
   companyTypeOther?: string;

@@ -2,7 +2,7 @@ import axiosInstance from "./axiosInstance";
 import eligibilityHttp from "./eligibilityHttp";
 import { readApiFailure, type ApiFailure } from "./apiFailure";
 /** Cap on a product, as the eligibility service returns them. */
-export interface EligibilityApiCap {
+interface EligibilityApiCap {
   key: string;
   label: string;
   value: number;
@@ -32,7 +32,7 @@ export interface EligibilityApiResult {
   [key: string]: unknown;
 }
 
-export type EligibilityFailure = ApiFailure;
+type EligibilityFailure = ApiFailure;
 
 const FALLBACK_MESSAGE =
   "We could not check your eligibility just now. Please try again in a moment.";

@@ -1,11 +1,4 @@
-/**
- * One-way signals: subscribe to a change, notify subscribers.
- *
- * The app needs several — "a new sign-in happened", "the API cleared the
- * session", "a pending credit-score draft changed" — and each is the same
- * twelve-line handler set, so they all share this factory.
- */
-export interface SessionSignal {
+interface SessionSignal {
   subscribe: (handler: () => void) => () => void;
   notify: () => void;
 }

@@ -2,7 +2,7 @@ import axios from "axios";
 import axiosInstance from "./axiosInstance";
 import { readApiFailure } from "./apiFailure";
 
-export interface EmailOtpResponse {
+interface EmailOtpResponse {
   success: boolean;
   message?: string;
 }

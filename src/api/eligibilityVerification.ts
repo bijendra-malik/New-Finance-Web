@@ -4,7 +4,7 @@ import type { EligibilityContact } from "./eligibilityTypes";
 
 export type { EligibilityContact } from "./eligibilityTypes";
 
-export interface EligibilityVerificationReply {
+interface EligibilityVerificationReply {
   success?: boolean;
   message?: string;
   verificationToken?: string;
@@ -12,7 +12,7 @@ export interface EligibilityVerificationReply {
   [key: string]: unknown;
 }
 
-export type EligibilityVerificationFailure = ApiFailure;
+type EligibilityVerificationFailure = ApiFailure;
 
 const FALLBACK_MESSAGE =
   "We could not complete this step just now. Please try again in a moment.";

@@ -10,7 +10,7 @@ import { FORM } from "../../constants/formStyles";
 import { THEME as C } from "../../constants/theme";
 import { formatPAN } from "../../utils/formatters";
 
-export interface CoApplicantFormValues {
+interface CoApplicantFormValues {
   coApplicantFullName: string;
   coApplicantMobile: string;
   coApplicantEmail: string;
@@ -29,7 +29,7 @@ interface CoApplicantDetailsSectionProps {
 }
 
 /** The co-applicant's own identity details. All fields are required. */
-export const CoApplicantDetailsSection = ({ form, set, errors }: CoApplicantDetailsSectionProps) => (
+const CoApplicantDetailsSection = ({ form, set, errors }: CoApplicantDetailsSectionProps) => (
   <FormCard
     title="Co-Applicant Details"
     subtitle="Required — enter the person who applies with you"

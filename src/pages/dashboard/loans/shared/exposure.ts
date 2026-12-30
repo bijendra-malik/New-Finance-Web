@@ -1,9 +1,9 @@
-export interface ExistingExposureValues {
+interface ExistingExposureValues {
   existingEMI: string;
   existingLoanAmount: string;
 }
 
-export interface ExposurePills {
+interface ExposurePills {
   pillBanksSelected: boolean;
   pillLoanTypesSelected: boolean;
   hasExposure: boolean;

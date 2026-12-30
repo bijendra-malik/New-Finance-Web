@@ -1,10 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-/**
- * Tracks a CSS media query in React state. Used to switch between a single
- * horizontal layout on wide screens and a stepped layout on smaller ones.
- */
-export const useMediaQuery = (query: string): boolean => {
+const useMediaQuery = (query: string): boolean => {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
       const mql = window.matchMedia(query);

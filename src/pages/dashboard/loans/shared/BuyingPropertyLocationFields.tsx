@@ -5,7 +5,7 @@ import {
   TextField,
 } from "../../../../components/form/FormControls";
 
-export interface BuyingPropertyLocationFieldsProps {
+interface BuyingPropertyLocationFieldsProps {
   age: string;
   onAgeChange: (value: string) => void;
   ageError?: string;
@@ -24,11 +24,6 @@ export interface BuyingPropertyLocationFieldsProps {
   cityError?: string;
 }
 
-/**
- * The age, pincode, state and city fields of the property being bought.
- * Shared by the Home Loan and Commercial Purchase forms; the surrounding
- * property-type and value fields stay in each form.
- */
 const BuyingPropertyLocationFields = ({
   age,
   onAgeChange,

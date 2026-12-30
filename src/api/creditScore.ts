@@ -1,10 +1,10 @@
 import axiosInstance from "./axiosInstance";
 import { readApiFailure, type ApiFailure } from "./apiFailure";
 
-export type CreditScoreApiBureau = "cibil" | "crif";
+type CreditScoreApiBureau = "cibil" | "crif";
 
 /** A bureau product returned by GET /credit-score/products. */
-export interface CreditScoreProduct {
+interface CreditScoreProduct {
   bureau: CreditScoreApiBureau | string;
   label: string;
   price: number;
@@ -18,7 +18,7 @@ export interface CreditScoreProductsResponse {
 }
 
 /** Request body for POST /credit-score/order. */
-export interface CreditScoreOrderPayload {
+interface CreditScoreOrderPayload {
   firstName: string;
   lastName: string;
   mobile: string;

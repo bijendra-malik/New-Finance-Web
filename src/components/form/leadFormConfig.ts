@@ -18,10 +18,10 @@ export const LEAD_IDENTITY_FIELDS: readonly LeadFieldConfig[] = [
   { name: "email", label: "Email Address", type: "email", required: true, placeholder: "your@email.com" },
 ];
 
-export const validateTel = (v: string): string | undefined =>
+const validateTel = (v: string): string | undefined =>
   v && !MOBILE_REGEX.test(v) ? "Enter a valid 10-digit number" : undefined;
 
-export const validateEmail = (v: string): string | undefined =>
+const validateEmail = (v: string): string | undefined =>
   v && !EMAIL_REGEX.test(v) ? "Enter a valid email" : undefined;
 
 export const validateLeadValues = (

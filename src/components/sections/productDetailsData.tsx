@@ -6,7 +6,7 @@ export interface Feature {
   title: string;
   desc: string;
 }
-export interface Product {
+interface Product {
   id: string;
   label: string;
   heading: string;

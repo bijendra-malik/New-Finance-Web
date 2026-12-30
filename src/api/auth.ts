@@ -58,17 +58,6 @@ export const requestLoanApplyOTP = async (
   return response.data;
 };
 
-export const register = async (
-  payload: RegistrationPayload,
-): Promise<AuthActionResponse> => {
-  const response = await axiosInstance.post<AuthActionResponse>(
-    "/auth/register",
-    payload,
-    { withCredentials: true },
-  );
-  return response.data;
-};
-
 export const verifyOTP = async (
   payload: VerifyOTPPayload,
 ): Promise<VerifyOTPResponse> => {

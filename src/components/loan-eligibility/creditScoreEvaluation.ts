@@ -1,7 +1,7 @@
 export const SCORE_MIN = 300;
 export const SCORE_MAX = 900;
 
-export type CreditBand = "poor" | "average" | "good" | "excellent";
+type CreditBand = "poor" | "average" | "good" | "excellent";
 
 interface BandMeta {
   label: string;

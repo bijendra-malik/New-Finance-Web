@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export interface ResearchPublication {
+interface ResearchPublication {
   label: string;
   icon: LucideIcon;
 }

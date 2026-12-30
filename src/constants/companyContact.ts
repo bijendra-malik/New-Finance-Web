@@ -12,7 +12,7 @@ export const OFFICE_ADDRESS_LINES = [
 
 export const OFFICE_ADDRESS = OFFICE_ADDRESS_LINES.join(", ");
 
-export const OFFICE_MAP_QUERY =
+const OFFICE_MAP_QUERY =
   "Indexia Finserve Pvt. Ltd., 213, Imperial Tower, C Block Commercial Complex, Naraina Vihar, New Delhi 110028";
 
 export const OFFICE_MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(OFFICE_MAP_QUERY)}&output=embed`;

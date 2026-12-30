@@ -66,20 +66,8 @@ const PAID_STATUSES = new Set([
   "processing",
 ]);
 
-const CREDIT_READY_STATUSES = new Set(["report_ready", "ready", "completed", "complete"]);
-
 export const isPaymentSuccessful = (status: string | undefined): boolean =>
   typeof status === "string" && PAID_STATUSES.has(status.trim().toLowerCase());
-
-export const hasCreditDataFetched = (order: {
-  status?: string;
-  score?: number;
-  reportUrl?: string;
-}): boolean => {
-  if (typeof order.score === "number" && isValidScore(order.score)) return true;
-  if (typeof order.reportUrl === "string" && order.reportUrl.trim().length > 0) return true;
-  return CREDIT_READY_STATUSES.has((order.status ?? "").trim().toLowerCase());
-};
 
 export const formatOrderStatus = (status: string): string => {
   const cleaned = status.replace(/_/g, " ").trim();
@@ -87,7 +75,7 @@ export const formatOrderStatus = (status: string): string => {
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 };
 
-export interface PaymentErrorInfo {
+interface PaymentErrorInfo {
   title: string;
   message: string;
 }

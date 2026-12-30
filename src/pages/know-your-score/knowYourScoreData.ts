@@ -1,6 +1,6 @@
 import { CalendarClock, CreditCard, Gauge, TrendingUp, type LucideIcon } from "lucide-react";
 
-export interface ScoreFactor {
+interface ScoreFactor {
   index: string;
   icon: LucideIcon;
   title: string;
@@ -8,7 +8,7 @@ export interface ScoreFactor {
   accent: string;
 }
 
-export interface ScoreFaq {
+interface ScoreFaq {
   question: string;
   answer: string;
 }

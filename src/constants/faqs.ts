@@ -5,7 +5,7 @@ import {
   PHONE_MOBILE,
 } from "./companyContact";
 
-export interface Faq {
+interface Faq {
   q: string;
   a: string;
 }

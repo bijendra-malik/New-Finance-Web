@@ -2,12 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ApplicantPrefillActionsContext, ApplicantPrefillContext } from "./applicantPrefillContext";
 import type { ApplicantPrefill } from "./applicantPrefillContext";
 
-/**
- * Supplies the identity a hosted application form should fill and lock — used by
- * the franchisor portal so a form applies for the selected client rather than the
- * signed-in Franchisee.
- */
-export const ApplicantPrefillProvider = ({
+const ApplicantPrefillProvider = ({
   value,
   children,
 }: {
