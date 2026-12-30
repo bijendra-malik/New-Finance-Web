@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { AADHAAR_REGEX, EMAIL_REGEX, MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import CodeBoxes from "../ui/CodeBoxes";
@@ -7,8 +7,6 @@ import CaptchaField from "../ui/CaptchaField";
 import { advanceOnEnter } from "../../utils/enterToNext";
 import { Field, FieldErrorText, FieldLabel, Select, VerifyField } from "./applicationModalFields";
 import type { ApplicationModalForm } from "./useApplicationModalForm";
-
-const STEPS = ["Details", "Location", "Contact"] as const;
 
 const OTP_BUTTON_CLASS =
   "inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-(--brand-navy) px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-(--brand-navy-deep) active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-40) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
@@ -108,35 +106,6 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
 
   return (
     <form onSubmit={handleDetailsSubmit} onKeyDown={advanceOnEnter} className="space-y-4" noValidate>
-      {/* Small-screen step rail */}
-      {!isLoginMode && (
-        <ol className="flex items-center gap-1.5 sm:hidden" aria-label="Registration steps">
-          {STEPS.map((label, index) => {
-            const stepNumber = (index + 1) as 1 | 2 | 3;
-            const active = signupStep === stepNumber;
-            const done = signupStep > stepNumber;
-            return (
-              <li key={label} className="min-w-0 flex-1">
-                <span
-                  aria-current={active ? "step" : undefined}
-                  className={`flex items-center justify-center gap-1 rounded-full px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide ${active
-                    ? "bg-(--brand-teal) text-white"
-                    : done
-                      ? "bg-(--brand-teal-14) text-(--brand-navy)"
-                      : "bg-slate-100 text-slate-500"
-                    }`}
-                >
-                  {done
-                    ? <Check className="h-3 w-3 shrink-0" strokeWidth={3} aria-hidden="true" />
-                    : <span aria-hidden="true">{stepNumber}.</span>}
-                  <span className="truncate">{label}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-
       {isLoginMode && (
         <Field
           label="Mobile Number"
