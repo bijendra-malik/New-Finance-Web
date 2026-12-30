@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { MOBILE_REGEX } from "../../utils/validation";
@@ -51,7 +51,6 @@ export const useApplicationModalForm = ({
 
   const {
     mode,
-    setMode,
     fullName,
     setFullName,
     mobile,
@@ -66,9 +65,7 @@ export const useApplicationModalForm = ({
     setAadhaar,
     fieldErrors,
     setFieldErrors,
-    sentMobile,
     setSentMobile,
-    verifiedMobile,
     setVerifiedMobile,
     mobileOtp,
     setMobileOtp,

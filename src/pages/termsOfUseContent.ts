@@ -20,7 +20,7 @@ export const CONTACT_INFO: [string, string][] = [
   ],
 ];
 
-export interface InfoGroup {
+interface InfoGroup {
   title: string;
   note?: string;
   items: string[];
