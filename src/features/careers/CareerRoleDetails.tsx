@@ -41,7 +41,7 @@ const Fact = ({ icon: Icon, label, value, wide = false }: RoleFact) => (
     </span>
     <div className="min-w-0">
       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">{label}</p>
-      <p className="mt-0.5 text-[13px] font-semibold leading-snug text-slate-800">{value}</p>
+      <p className="mt-0.5 wrap-break-word text-[13px] font-semibold leading-snug text-slate-800">{value}</p>
     </div>
   </div>
 );
@@ -77,17 +77,17 @@ const CareerRoleDetails = ({
             <span className="text-[11px] font-medium text-slate-400">Posted {posted}</span>
           )}
         </div>
-        <Heading id={titleId} className="mt-3 text-lg font-extrabold leading-snug tracking-tight text-slate-900">
+        <Heading id={titleId} className="mt-3 wrap-break-word text-base font-extrabold leading-snug tracking-tight text-slate-900 sm:text-lg">
           {role.title}
         </Heading>
       </header>
 
       {role.description && (
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">{role.description}</p>
+        <p className="mt-2 wrap-break-word text-sm leading-relaxed text-slate-600">{role.description}</p>
       )}
 
       {facts.length > 0 && (
-        <div className="mt-4 grid gap-x-4 gap-y-3.5 rounded-xl border border-slate-100 bg-(--surface-muted) p-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-3.5 rounded-xl border border-slate-100 bg-(--surface-muted) p-3.5 sm:grid-cols-2 sm:p-4">
           {facts.map((fact) => (
             <Fact key={fact.label} {...fact} />
           ))}

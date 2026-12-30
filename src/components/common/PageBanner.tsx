@@ -13,7 +13,7 @@ const PageBanner = ({ breadcrumb, title, highlight, titleParts, tagline }: PageB
   <HeroShell className="min-h-60">
     <HeroBreadcrumb label={breadcrumb} />
 
-    <h1 className={HERO_HEADING}>
+    <h1 className={`${HERO_HEADING} wrap-break-word`}>
       {titleParts
         ? titleParts.map((part, index) => (
           <span

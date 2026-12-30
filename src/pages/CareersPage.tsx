@@ -52,7 +52,7 @@ const HIRING_STEPS = [
   { step: "04", title: "Offer", desc: "We come back with a clear offer and a start date, usually within two weeks of the first call." },
 ];
 
-const SECTION_HEADING = "text-2xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-3xl";
+const SECTION_HEADING = "text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl md:text-3xl";
 
 const INLINE_LINK = "font-semibold text-(--brand-navy) underline underline-offset-4";
 
@@ -197,7 +197,7 @@ const CareersPage = () => {
       />
 
       <main className="bg-white">
-        <div className="mx-auto max-w-6xl space-y-14 px-(--container-pad) py-12 md:space-y-16 md:py-16">
+        <div className="mx-auto max-w-6xl space-y-10 px-(--container-pad) py-10 sm:space-y-12 sm:py-12 md:space-y-16 md:py-16">
           {/* Intro */}
           <header className="border-t border-slate-200 pt-5">
             <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end">
@@ -205,7 +205,7 @@ const CareersPage = () => {
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
                   Careers / Indexia Finance
                 </p>
-                <h2 className="mt-2 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-tight text-slate-900 md:text-4xl">
+                <h2 className="mt-2 max-w-2xl wrap-break-word text-2xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
                   Work where the customer&apos;s{" "}
                   <span className="text-(--brand-teal-deep)">file actually moves.</span>
                 </h2>
@@ -345,7 +345,7 @@ const CareersPage = () => {
                     <p className="text-xs font-medium text-slate-500">
                       Showing {pageStart + 1}–{pageStart + pageJobs.length} of {visibleJobs.length} roles
                     </p>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
                         aria-label="Previous page"
@@ -444,17 +444,13 @@ const CareersPage = () => {
               <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
             </div>
 
-            <ol className="relative grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-5 right-5 top-[18px] hidden h-px bg-linear-to-r from-(--brand-teal)/50 via-(--brand-teal)/25 to-(--brand-teal)/10 lg:block"
-              />
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {HIRING_STEPS.map((item) => (
-                <li key={item.step} className="relative flex flex-col">
-                  <span className="relative z-10 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-(--brand-teal) bg-white font-mono text-xs font-bold text-(--brand-navy) shadow-(--shadow-xs)">
-                    {item.step}
-                  </span>
-                  <article className="mt-4 flex flex-1 flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs) transition-[border-color,box-shadow] duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none">
+                <li key={item.step} className="flex">
+                  <article className="flex flex-1 flex-col items-center rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-(--shadow-xs) transition-[border-color,box-shadow] duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none">
+                    <span className="mb-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-(--brand-teal) bg-(--brand-teal-14) font-mono text-xs font-bold text-(--brand-navy)">
+                      {item.step}
+                    </span>
                     <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
                   </article>
@@ -468,12 +464,12 @@ const CareersPage = () => {
             aria-labelledby="careers-cta"
             className="overflow-hidden rounded-2xl bg-linear-to-br from-(--brand-navy-deep) via-(--brand-navy) to-(--brand-dark) text-white"
           >
-            <div className="flex flex-col gap-5 px-6 py-8 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8">
+            <div className="flex flex-col gap-5 px-5 py-7 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between md:gap-8">
               <div className="min-w-0">
-                <h2 id="careers-cta" className="text-xl font-extrabold tracking-tight md:text-2xl">
+                <h2 id="careers-cta" className="text-lg font-extrabold tracking-tight sm:text-xl md:text-2xl">
                   Ready to apply?
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80">
+                <p className="mt-2 max-w-2xl wrap-break-word text-sm leading-relaxed text-white/80">
                   Send your application in two minutes, or write to{" "}
                   <a href={careerMailtoHref()} className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
                     {EMAIL_CAREERS}
@@ -487,7 +483,7 @@ const CareersPage = () => {
               </div>
               <Link
                 to="/careers/apply?role=Open%20application"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-(--brand-yellow) px-6 py-3 text-sm font-extrabold text-(--brand-navy) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-(--brand-navy) active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 md:self-auto"
+                className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-(--brand-yellow) px-6 py-3 text-sm font-extrabold text-(--brand-navy) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-(--brand-navy) active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 md:w-auto"
               >
                 Apply now
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

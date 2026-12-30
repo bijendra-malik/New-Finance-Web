@@ -35,12 +35,12 @@ const CareerResumeField = ({
         onChange={(e) => onFile(e.target.files?.[0])}
       />
       {resume ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-(--surface-muted) px-4 py-3">
+        <div className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-(--surface-muted) px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-800">{resume.name}</p>
             <p className="text-xs text-slate-500">Attached · {formatFileSize(resume.size)}</p>
           </div>
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-4 sm:gap-3">
             <button
               type="button"
               onClick={() => fileRef.current?.click()}

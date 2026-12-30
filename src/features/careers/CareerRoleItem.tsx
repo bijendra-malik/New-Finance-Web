@@ -22,7 +22,7 @@ const CareerRoleItem = ({ role }: { role: CareerJob }) => (
         {role.isAcceptingApplications ? "Accepting applications" : "Applications closed"}
       </p>
       {role.isAcceptingApplications && (
-        <Link to={careerApplyHref(role)} className={APPLY_LINK}>
+        <Link to={careerApplyHref(role)} className={`${APPLY_LINK} w-full sm:w-auto`}>
           Apply now
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
