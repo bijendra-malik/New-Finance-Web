@@ -121,6 +121,7 @@ const CareerApplyForm = ({
             value={effectiveRole}
             onChange={(e) => set("role", e.target.value)}
             error={errors.role}
+            disabled
           >
             <option value="">
               {jobsLoading ? "Loading roles…" : "Select the role you are applying for"}
