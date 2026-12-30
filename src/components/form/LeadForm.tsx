@@ -13,7 +13,6 @@ interface LeadFormProps {
   submitErrorMessage?: string;
 }
 
-/** Enquiry form shared by the Contact and Advertise With Us pages. */
 const LeadForm = ({
   fields,
   submitLabel,
