@@ -12,6 +12,7 @@ import {
   type NotificationTarget,
 } from "./notificationUi";
 import { formatDate } from "./franchiseFormat";
+import { localMonthKey } from "../../utils/formatters";
 import {
   fetchFranchiseNotifications,
   fetchFranchiseNotificationsForMonth,
@@ -38,13 +39,12 @@ const PAGE_SIZE = 10;
 
 const MONTH_LABEL = new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric" });
 
-/** `YYYY-MM` values and labels for the current month and the eleven before it. */
 const monthOptions = (): { value: string; label: string }[] => {
   const options: { value: string; label: string }[] = [];
   const cursor = new Date();
   cursor.setDate(1);
   for (let offset = 0; offset < 12; offset += 1) {
-    const value = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}`;
+    const value = localMonthKey(cursor);
     options.push({ value, label: MONTH_LABEL.format(cursor) });
     cursor.setMonth(cursor.getMonth() - 1);
   }

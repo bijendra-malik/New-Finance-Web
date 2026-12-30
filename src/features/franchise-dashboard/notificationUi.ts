@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { formatDate } from "./franchiseFormat";
+import { formatTimestamp, monthKeyOf } from "../../utils/formatters";
 import { readStorage, writeStorage } from "../../utils/storage";
 import { LOAN_PRODUCTS } from "../../pages/franchise/loan-forms/loanCatalogue";
 import type { FranchiseNotificationOutcome } from "../../api/franchiseNotifications";
@@ -94,24 +95,7 @@ export const productLabel = (raw?: string): string | undefined => {
 };
 
 /** Absolute timestamp for the full notifications list, e.g. "20 Nov 2026, 4:12 pm". */
-export const formatDateTime = (iso?: string): string => {
-  const time = timeValue(iso);
-  if (!time) return "—";
-  return new Date(time).toLocaleString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
-};
-
-const monthKeyOf = (iso?: string): string => {
-  const time = timeValue(iso);
-  if (!time) return "";
-  const date = new Date(time);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-};
+export const formatDateTime = (iso?: string): string => formatTimestamp(iso) ?? "—";
 
 export interface NotificationReadState {
   ids: string[];

@@ -23,6 +23,18 @@ export const formatINR = (value: number): string => `₹${formatNumber(value)}`;
 
 export const formatINRRounded = (value: number): string => `₹${formatNumber(Math.round(value))}`;
 
+export const formatLongDate = (date: Date): string =>
+  date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+
+export const localMonthKey = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+
+export const monthKeyOf = (value?: string | null): string => {
+  if (!value) return "";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : localMonthKey(date);
+};
+
 export const formatTimestamp = (value?: string | null): string | undefined => {
   if (!value) return undefined;
   const parsed = new Date(value);

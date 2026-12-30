@@ -1,6 +1,7 @@
 import axiosInstance from "./axiosInstance";
 import { franchisePortalError } from "./franchiseCustomers";
 import { asRecord, pickString } from "../utils/objects";
+import { monthKeyOf } from "../utils/formatters";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -437,7 +438,7 @@ export const fetchFranchiseNotificationsForMonth = async (
 
     const rows = res.page.items;
     for (const item of rows) {
-      const key = monthOf(item.at);
+      const key = monthKeyOf(item.at);
       if (key === month) {
         if (!seen.has(item.id)) {
           seen.add(item.id);

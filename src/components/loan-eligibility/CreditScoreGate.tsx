@@ -4,6 +4,7 @@ import { submitCreditScore, type CreditScoreResponse } from "../../api/customer"
 import { submitFranchiseCreditScore } from "../../api/franchiseCustomers";
 import { readFranchiseFiling } from "../../api/franchiseFiling";
 import { getApiErrorMessage } from "../../utils/apiError";
+import { formatLongDate } from "../../utils/formatters";
 import { asRecord } from "../../utils/objects";
 import {
   clearPendingCreditScoreDraft,
@@ -110,7 +111,7 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
       );
       if (!eligible) {
         const reapplyAt = reapplyAtFrom(response);
-        setReapplyFrom(reapplyAt ? formatDay(new Date(reapplyAt)) : "");
+        setReapplyFrom(reapplyAt ? formatLongDate(new Date(reapplyAt)) : "");
       }
       clearPendingCreditScoreDraft();
       clearApplySessionPending();

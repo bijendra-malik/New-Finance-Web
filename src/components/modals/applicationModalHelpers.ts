@@ -1,4 +1,5 @@
 import type { AuthActionResponse } from "../../api/auth";
+import { formatLongDate } from "../../utils/formatters";
 import {
   AADHAAR_REGEX,
   EMAIL_REGEX,
@@ -140,7 +141,7 @@ export const isValidOtpCode = (code: string): boolean => /^\d{6}$/.test(code);
 const formatAvailableAt = (value?: string): string => {
   if (!value) return "";
   const ms = Date.parse(value);
-  return Number.isNaN(ms) ? "" : formatDay(new Date(ms));
+  return Number.isNaN(ms) ? "" : formatLongDate(new Date(ms));
 };
 
 export const noticeForBlockedApplication = (
