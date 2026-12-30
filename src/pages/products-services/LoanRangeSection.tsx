@@ -24,7 +24,7 @@ const LoanRangeSection = () => (
           <li key={key} className="h-full">
             <Link
               to={product.detail}
-              className="group flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 text-sm font-semibold text-slate-700 shadow-(--shadow-xs) transition-colors duration-200 hover:border-(--brand-teal)/60 hover:bg-(--surface-muted) hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none"
+              className="group flex h-full items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-3.5 py-3 text-sm font-semibold text-slate-700 shadow-(--shadow-xs) transition-colors duration-200 hover:border-(--brand-teal)/60 hover:bg-(--surface-muted) hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none sm:px-4 sm:py-3.5"
             >
               <span className="min-w-0 wrap-break-word">{product.label}</span>
               <ChevronRight

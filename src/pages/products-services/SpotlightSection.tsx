@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { SPOTLIGHT_SERVICES } from "./productsServicesData";
 
 const ENQUIRE_LINK =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-(--brand-navy) transition-colors duration-200 hover:border-(--brand-navy) hover:bg-(--brand-navy) hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none";
+  "inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-(--brand-navy) transition-colors duration-200 hover:border-(--brand-navy) hover:bg-(--brand-navy) hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none sm:w-auto";
 
 const SpotlightSection = () => (
   <section aria-labelledby="spotlight-heading">
@@ -23,10 +23,10 @@ const SpotlightSection = () => (
         return (
           <article
             key={item.title}
-            className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs) transition-all duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none sm:p-6 md:p-7"
+            className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-4 shadow-(--shadow-xs) transition-all duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none sm:p-6 md:p-7"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--brand-navy) text-(--brand-yellow) shadow-xs">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--brand-navy) text-(--brand-yellow) shadow-xs sm:h-11 sm:w-11">
                 <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               </span>
               <span
@@ -59,7 +59,7 @@ const SpotlightSection = () => (
               ))}
             </ul>
 
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <Link to="/contact" className={ENQUIRE_LINK}>
                 Enquire Now
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
