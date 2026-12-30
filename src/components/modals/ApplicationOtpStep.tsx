@@ -57,16 +57,16 @@ const ApplicationOtpStep = ({ form }: { form: ApplicationModalForm }) => {
         {resendNotice && <p className="mt-1 text-[11px] font-medium text-emerald-600">{resendNotice}</p>}
       </div>
 
-      <div className="flex gap-3 pt-1">
+      <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:gap-3">
         <Button
           variant="outline"
-          className="flex-1 rounded-lg font-semibold"
+          className="w-full rounded-lg font-semibold sm:flex-1"
           disabled={otpBusy}
           onClick={() => { setStep("details"); setOtp(""); setOtpError(""); setResendNotice(""); }}
         >
           ← Back
         </Button>
-        <Button type="submit" className="flex-1 rounded-lg font-semibold" loading={otpBusy}>
+        <Button type="submit" className="w-full rounded-lg font-semibold sm:flex-1" loading={otpBusy}>
           {otpBusy
             ? "Verifying…"
             : isLoginMode
