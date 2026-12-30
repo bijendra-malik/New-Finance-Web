@@ -289,6 +289,50 @@ footer a:focus-visible {
   animation: toastPopSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ── Modal overlay entrances ─────────────────────────────────────────────── */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn 0.18s ease-out both;
+}
+
+.modal-dialog-in {
+  animation: modalDialogIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-step-in {
+  animation: modalStepIn 0.2s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

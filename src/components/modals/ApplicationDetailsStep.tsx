@@ -1,16 +1,43 @@
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { AADHAAR_REGEX, EMAIL_REGEX, MOBILE_REGEX, PAN_REGEX } from "../../utils/validation";
 import Button from "../ui/Button";
 import CodeBoxes from "../ui/CodeBoxes";
 import { DateOfBirthPicker } from "../form/FormControls";
 import CaptchaField from "../ui/CaptchaField";
 import { advanceOnEnter } from "../../utils/enterToNext";
-import { Field, Select, VerifyField } from "./applicationModalFields";
+import { Field, FieldErrorText, FieldLabel, Select, VerifyField } from "./applicationModalFields";
 import type { ApplicationModalForm } from "./useApplicationModalForm";
 
 const STEPS = ["Details", "Location", "Contact"] as const;
 
 const OTP_BUTTON_CLASS =
-  "w-full cursor-pointer rounded-lg bg-(--brand-navy) px-4 py-2.5 text-xs font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-(--brand-navy) px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-(--brand-navy-deep) active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-40) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+
+const InlineOtpPanel = ({
+  idPrefix, label, value, onChange, invalid, busy, verifyLabel, onVerify, canVerify,
+}: {
+  idPrefix: string; label: string; value: string; onChange: (value: string) => void;
+  invalid: boolean; busy: boolean; verifyLabel: string; onVerify: () => void; canVerify: boolean;
+}) => (
+  <div className="mt-2.5 space-y-2">
+    <CodeBoxes
+      idPrefix={idPrefix}
+      label={label}
+      value={value}
+      onChange={onChange}
+      invalid={invalid}
+      disabled={busy}
+    />
+    <button
+      type="button"
+      onClick={onVerify}
+      disabled={busy || !canVerify}
+      className={OTP_BUTTON_CLASS}
+    >
+      {verifyLabel}
+    </button>
+  </div>
+);
 
 const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
   const {
@@ -80,7 +107,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
     !isLoginMode && signupStep !== stepNumber ? "max-sm:hidden" : "";
 
   return (
-    <form onSubmit={handleDetailsSubmit} onKeyDown={advanceOnEnter} className="space-y-3" noValidate>
+    <form onSubmit={handleDetailsSubmit} onKeyDown={advanceOnEnter} className="space-y-4" noValidate>
       {/* Small-screen step rail */}
       {!isLoginMode && (
         <ol className="flex items-center gap-1.5 sm:hidden" aria-label="Registration steps">
@@ -91,14 +118,18 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             return (
               <li key={label} className="min-w-0 flex-1">
                 <span
-                  className={`flex items-center justify-center rounded-full px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${active
+                  aria-current={active ? "step" : undefined}
+                  className={`flex items-center justify-center gap-1 rounded-full px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide ${active
                     ? "bg-(--brand-teal) text-white"
                     : done
                       ? "bg-(--brand-teal-14) text-(--brand-navy)"
                       : "bg-slate-100 text-slate-500"
                     }`}
                 >
-                  {stepNumber}. {label}
+                  {done
+                    ? <Check className="h-3 w-3 shrink-0" strokeWidth={3} aria-hidden="true" />
+                    : <span aria-hidden="true">{stepNumber}.</span>}
+                  <span className="truncate">{label}</span>
                 </span>
               </li>
             );
@@ -107,29 +138,23 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
       )}
 
       {isLoginMode && (
-        <div className="mt-1">
-          <label htmlFor="apply-mobile" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
-            Mobile Number <span className="text-red-500 ml-0.5">*</span>
-          </label>
-          <input
-            id="apply-mobile"
-            type="tel"
-            name="mobile"
-            autoComplete="tel"
-            inputMode="numeric"
-            maxLength={10}
-            value={mobile}
-            onChange={(event) => handleMobileChange(event.target.value)}
-            placeholder="10-Digit Mobile Number"
-            className={`w-full px-3.5 py-2.5 border rounded-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-(--brand-teal-20) focus:border-(--brand-teal) ${fieldErrors.mobile ? "border-red-400" : "border-(--form-field-border)"}`}
-          />
-          {fieldErrors.mobile && <p className="text-xs text-red-500 mt-1">{fieldErrors.mobile}</p>}
-        </div>
+        <Field
+          label="Mobile Number"
+          type="tel"
+          name="mobile"
+          value={mobile}
+          onChange={handleMobileChange}
+          placeholder="10-Digit Mobile Number"
+          error={fieldErrors.mobile}
+          inputMode="numeric"
+          autoComplete="tel"
+          maxLength={10}
+        />
       )}
 
       {/* Signup fields — one aligned grid: 1 column on phones, 2 on tablets, 3 on large screens */}
       {!isLoginMode && (
-        <div className="mt-1 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {/* Step 1 — identity */}
           <Field
             label="Full Name" type="text" name="fullName"
@@ -138,9 +163,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             containerCls={stepVisibility(1)}
           />
           <div className={stepVisibility(1)}>
-            <label htmlFor="apply-dob-day" className="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-(--brand-dark)">
-              Date of Birth <span className="text-red-500 ml-0.5">*</span>
-            </label>
+            <FieldLabel htmlFor="apply-dob-day">Date of Birth</FieldLabel>
             <DateOfBirthPicker
               id="apply-dob-day"
               value={dob}
@@ -224,27 +247,22 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             verifyDisabled={!aadhaarVerified || emailOtpBusy === "send" || !EMAIL_REGEX.test(cleanEmail)}
           >
             {emailOtpSent && (
-              <div className="mt-2 space-y-2">
-                <CodeBoxes
-                  idPrefix="apply-email-otp"
-                  label="Email OTP"
-                  value={emailOtp}
-                  onChange={(v) => { setEmailOtp(v); setEmailOtpError(""); }}
-                  invalid={Boolean(emailOtpError)}
-                  disabled={emailOtpBusy === "verify"}
-                />
-                <button
-                  type="button"
-                  onClick={handleVerifyEmailOtp}
-                  disabled={emailOtpBusy === "verify" || emailOtp.length !== 6}
-                  className={OTP_BUTTON_CLASS}
-                >
-                  {emailOtpBusy === "verify" ? "Verifying…" : "Verify Email"}
-                </button>
-              </div>
+              <InlineOtpPanel
+                idPrefix="apply-email-otp"
+                label="Email OTP"
+                value={emailOtp}
+                onChange={(v) => { setEmailOtp(v); setEmailOtpError(""); }}
+                invalid={Boolean(emailOtpError)}
+                busy={emailOtpBusy === "verify"}
+                verifyLabel={emailOtpBusy === "verify" ? "Verifying…" : "Verify Email"}
+                onVerify={handleVerifyEmailOtp}
+                canVerify={emailOtp.length === 6}
+              />
             )}
-            {emailOtpError && <p className="text-xs text-red-500 mt-1">{emailOtpError}</p>}
-            {emailOtpNotice && !emailOtpError && <p className="mt-1 text-xs font-medium text-emerald-600">{emailOtpNotice}</p>}
+            {emailOtpError && <FieldErrorText>{emailOtpError}</FieldErrorText>}
+            {emailOtpNotice && !emailOtpError && (
+              <p role="status" className="mt-1.5 text-xs font-medium text-emerald-600">{emailOtpNotice}</p>
+            )}
           </VerifyField>
 
           <VerifyField
@@ -259,34 +277,29 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             verifyDisabled={!aadhaarVerified || mobileOtpBusy === "send" || !MOBILE_REGEX.test(mobile)}
           >
             {mobileOtpSent && (
-              <div className="mt-2 space-y-2">
-                <CodeBoxes
-                  idPrefix="apply-mobile-otp"
-                  label="Mobile OTP"
-                  value={mobileOtp}
-                  onChange={(v) => { setMobileOtp(v); setMobileOtpError(""); }}
-                  invalid={Boolean(mobileOtpError)}
-                  disabled={mobileOtpBusy === "verify"}
-                />
-                <button
-                  type="button"
-                  onClick={handleVerifyMobileOtp}
-                  disabled={mobileOtpBusy === "verify" || mobileOtp.length < 4}
-                  className={OTP_BUTTON_CLASS}
-                >
-                  {mobileOtpBusy === "verify" ? "Verifying…" : "Verify Mobile"}
-                </button>
-              </div>
+              <InlineOtpPanel
+                idPrefix="apply-mobile-otp"
+                label="Mobile OTP"
+                value={mobileOtp}
+                onChange={(v) => { setMobileOtp(v); setMobileOtpError(""); }}
+                invalid={Boolean(mobileOtpError)}
+                busy={mobileOtpBusy === "verify"}
+                verifyLabel={mobileOtpBusy === "verify" ? "Verifying…" : "Verify Mobile"}
+                onVerify={handleVerifyMobileOtp}
+                canVerify={mobileOtp.length >= 4}
+              />
             )}
-            {mobileOtpError && <p className="text-xs text-red-500 mt-1">{mobileOtpError}</p>}
-            {mobileOtpNotice && !mobileOtpError && <p className="mt-1 text-xs font-medium text-emerald-600">{mobileOtpNotice}</p>}
+            {mobileOtpError && <FieldErrorText>{mobileOtpError}</FieldErrorText>}
+            {mobileOtpNotice && !mobileOtpError && (
+              <p role="status" className="mt-1.5 text-xs font-medium text-emerald-600">{mobileOtpNotice}</p>
+            )}
           </VerifyField>
         </div>
       )}
 
-      <hr className={`my-4 border-t border-(--form-field-border) ${isLoginMode ? "" : "max-sm:hidden"}`} />
+      <hr className={`border-t border-(--form-field-border) ${isLoginMode ? "" : "max-sm:hidden"}`} />
 
-      <div className={`mt-4 flex flex-col gap-3 ${isLoginMode ? "" : "sm:flex-row sm:items-center sm:justify-between"}`}>
+      <div className={`flex flex-col gap-3 ${isLoginMode ? "" : "sm:flex-row sm:items-end sm:justify-between"}`}>
         <CaptchaField
           captcha={captcha}
           idPrefix="apply-captcha"
@@ -298,16 +311,17 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             <Button
               type="button"
               variant="outline"
-              className="w-full rounded-lg font-semibold sm:hidden"
+              className="w-full sm:hidden"
               onClick={() => setSignupStep((signupStep - 1) as 1 | 2 | 3)}
             >
-              ← Back
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back
             </Button>
           )}
           <Button
             type="button"
             variant="outline"
-            className={`w-full rounded-lg font-semibold ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:flex-1 sm:min-w-28"}${!isLoginMode && signupStep > 1 ? " max-sm:hidden" : ""}`}
+            className={`w-full ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:min-w-28"}${!isLoginMode && signupStep > 1 ? " max-sm:hidden" : ""}`}
             onClick={handleClose}
           >
             Cancel
@@ -315,19 +329,21 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
           {!isLoginMode && signupStep < 3 && (
             <Button
               type="button"
-              className="w-full whitespace-nowrap rounded-lg font-semibold sm:hidden"
+              className="w-full whitespace-nowrap sm:hidden"
               disabled={signupStep === 1 ? !panVerified : !aadhaarVerified}
               onClick={() => setSignupStep((signupStep + 1) as 1 | 2 | 3)}
             >
-              Next →
+              Next
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}
           <Button
             type="submit"
-            className={`w-full whitespace-nowrap rounded-lg font-semibold ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:flex-1 sm:min-w-32"}${!isLoginMode && signupStep < 3 ? " max-sm:hidden" : ""}`}
+            className={`w-full whitespace-nowrap ${isLoginMode ? "sm:flex-1" : "sm:w-auto sm:min-w-32"}${!isLoginMode && signupStep < 3 ? " max-sm:hidden" : ""}`}
             loading={detailsBusy}
           >
-            {detailsBusy ? "Sending OTP…" : isLoginMode ? "Log In →" : "Continue →"}
+            {detailsBusy ? "Sending OTP…" : isLoginMode ? "Log In" : "Continue"}
+            {!detailsBusy && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
           </Button>
         </div>
       </div>

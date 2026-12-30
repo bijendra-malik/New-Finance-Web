@@ -1,14 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  AADHAAR_REGEX,
-  MOBILE_REGEX,
-  NAME_REGEX,
-  PAN_REGEX,
-  isAtLeastAge,
-  isAtMostAge,
-} from "../../utils/validation";
+import { MOBILE_REGEX } from "../../utils/validation";
 import { useSetApplicantPrefill } from "../../context/applicantPrefillContext";
 import { useAuth } from "../../context/authContext";
 import {
@@ -18,11 +11,9 @@ import {
   verifyOTP,
   type AuthActionResponse,
 } from "../../api/auth";
-import { verifyPan } from "../../api/kyc";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { useCaptcha } from "../../hooks/useCaptcha";
 import { useEmailOtp } from "../../hooks/useEmailOtp";
-import { useLocationMasters } from "../../hooks/useLocationMasters";
 import { getApiErrorMessage } from "../../utils/apiError";
 import { loanKeyFor } from "../../constants/loanSlugs";
 import { loanLabelFor, loanRouteFor } from "../../constants/routes";
@@ -43,6 +34,8 @@ import {
   type ApplicationModalProps,
   type BlockedNotice,
 } from "./applicationModalHelpers";
+import { useKycVerification } from "./useKycVerification";
+import { useLocationSelection } from "./useLocationSelection";
 
 export const useApplicationModalForm = ({
   isOpen,
@@ -58,38 +51,41 @@ export const useApplicationModalForm = ({
   const openedAsLogin = productName.trim().toLowerCase() === "log In";
   const [mode, setMode] = useState<"signup" | "signin">(openedAsLogin ? "signin" : "signup");
 
+  // ── Identity fields ────────────────────────────────────────────────────────
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
   const [dob, setDob] = useState("");
   const [pan, __setPan] = useState("");
-  const [continent, setContinent] = useState("");
-  const [country, setCountry] = useState("");
-  const [stateName, setStateName] = useState("");
   const [aadhaar, setAadhaar] = useState("");
-  const [panVerification, setPanVerification] = useState<{
-    token: string;
-    name: string;
-    pan: string;
-    dob: string;
-  } | null>(null);
-  const [panVerifyBusy, setPanVerifyBusy] = useState(false);
-  const [verifiedAadhaar, setVerifiedAadhaar] = useState("");
-  const panVerified =
-    panVerification !== null &&
-    panVerification.pan === pan &&
-    panVerification.name === fullName.trim().toUpperCase() &&
-    panVerification.dob === dob;
-  const aadhaarVerified = verifiedAadhaar !== "" && verifiedAadhaar === aadhaar;
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
   const {
-    continents: continentOptions,
-    countries: countryOptions,
-    states: stateOptions,
+    continent,
+    country,
+    stateName,
+    selectContinent,
+    selectCountry,
+    selectState,
+    continentOptions,
+    countryOptions,
+    stateOptions,
     continentsLoading,
     countriesLoading,
     statesLoading,
-  } = useLocationMasters(continent, country);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+    resetLocation,
+  } = useLocationSelection(setFieldErrors);
+
+  const {
+    panVerification,
+    panVerified,
+    panVerifyBusy,
+    aadhaarVerified,
+    handleVerifyPan,
+    handleVerifyAadhaar,
+    resetVerification,
+  } = useKycVerification({ fullName, dob, pan, aadhaar, setFieldErrors });
+
   const {
     cleanEmail,
     verified: emailVerified,
@@ -105,6 +101,7 @@ export const useApplicationModalForm = ({
     verify: verifyEmailCode,
     reset: resetEmailOtp,
   } = useEmailOtp({ email, fullName });
+
   const [sentMobile, setSentMobile] = useState("");
   const [verifiedMobile, setVerifiedMobile] = useState("");
   const [mobileOtp, setMobileOtp] = useState("");
@@ -136,84 +133,8 @@ export const useApplicationModalForm = ({
     setMobileOtpNotice("");
   };
 
-  const selectContinent = (name: string) => {
-    setContinent(name);
-    setCountry("");
-    setStateName("");
-    setFieldErrors((p) => ({ ...p, continent: "", country: "", state: "" }));
-  };
-
-  const selectCountry = (name: string) => {
-    setCountry(name);
-    setStateName("");
-    setFieldErrors((p) => ({ ...p, country: "", state: "" }));
-  };
-
-  const selectState = (name: string) => {
-    setStateName(name);
-    setFieldErrors((p) => ({ ...p, state: "" }));
-  };
-
   const handleAadhaarChange = (value: string) => {
     setAadhaar(value.replace(/\D/g, "").slice(0, 12));
-    setFieldErrors((p) => ({ ...p, aadhaar: "" }));
-  };
-
-  const handleVerifyPan = async () => {
-    if (panVerifyBusy) return;
-    const name = fullName.trim().toUpperCase();
-    const problems: Record<string, string> = {};
-    if (!name) problems.fullName = "Full name is required";
-    else if (!NAME_REGEX.test(fullName.trim())) problems.fullName = "Enter a valid full name";
-    if (!dob) problems.dob = "Date of birth is required";
-    else if (!isAtLeastAge(dob, 18)) problems.dob = "You must be at least 18 years old to apply for a loan";
-    else if (!isAtMostAge(dob, 65)) problems.dob = "Applicants must be 65 years old or younger";
-    if (!pan.trim()) problems.pan = "PAN is required";
-    else if (!PAN_REGEX.test(pan)) problems.pan = "Enter a valid PAN, e.g. ABCDE1234F";
-    if (Object.keys(problems).length > 0) {
-      setFieldErrors((p) => ({ ...p, ...problems }));
-      return;
-    }
-
-    setPanVerifyBusy(true);
-    setFieldErrors((p) => ({ ...p, pan: "" }));
-    try {
-      const response = await verifyPan({ name, panNumber: pan, dob, consent: true });
-      if (!response.success || !response.verificationToken) {
-        const message = response.message || "PAN verification failed. Check your name, PAN and date of birth.";
-        setFieldErrors((p) => ({
-          ...p,
-          pan: /provider request failed/i.test(message)
-            ? "We could not verify this PAN. Check your name, PAN and date of birth."
-            : message,
-        }));
-        return;
-      }
-      setPanVerification({ token: response.verificationToken, name, pan, dob });
-      setFieldErrors((p) => ({ ...p, pan: "" }));
-    } catch (err) {
-      const message = getApiErrorMessage(err, "We could not verify PAN just now. Please try again.");
-      setFieldErrors((p) => ({
-        ...p,
-        pan: /provider request failed/i.test(message)
-          ? "We could not verify this PAN. Check your name, PAN and date of birth."
-          : message,
-      }));
-    } finally {
-      setPanVerifyBusy(false);
-    }
-  };
-
-  const handleVerifyAadhaar = () => {
-    if (!aadhaar) {
-      setFieldErrors((p) => ({ ...p, aadhaar: "Aadhaar number is required" }));
-      return;
-    }
-    if (!AADHAAR_REGEX.test(aadhaar)) {
-      setFieldErrors((p) => ({ ...p, aadhaar: "Enter a valid 12-digit Aadhaar number" }));
-      return;
-    }
-    setVerifiedAadhaar(aadhaar);
     setFieldErrors((p) => ({ ...p, aadhaar: "" }));
   };
 
@@ -241,13 +162,9 @@ export const useApplicationModalForm = ({
     setEmail("");
     setDob("");
     __setPan("");
-    setContinent("");
-    setCountry("");
-    setStateName("");
+    resetLocation();
     setAadhaar("");
-    setPanVerification(null);
-    setPanVerifyBusy(false);
-    setVerifiedAadhaar("");
+    resetVerification();
     setSignupStep(1);
     setFieldErrors({});
     setApiError("");
@@ -705,7 +622,6 @@ export const useApplicationModalForm = ({
     mobileOtpError,
     setMobileOtpError,
     mobileOtpNotice,
-    setMobileOtpNotice,
     mobileOtpSent,
     handleSendMobileOtp,
     handleVerifyMobileOtp,
