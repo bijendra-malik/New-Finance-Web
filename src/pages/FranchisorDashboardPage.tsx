@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import PageBanner from "../components/common/PageBanner";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import FranchiseSignedOutView from "../features/franchise-dashboard/FranchiseSignedOutView";
+import FranchiseSidebar from "../features/franchise-dashboard/FranchiseSidebar";
+import { useFranchisorDashboardData } from "../features/franchise-dashboard/useFranchisorDashboardData";
 import Button from "../components/ui/Button";
 import FranchiseIcon from "../components/ui/FranchiseIcon";
 import CustomerRegistry from "../features/franchise-dashboard/CustomerRegistry";
@@ -12,36 +13,11 @@ import { useNotificationReadState } from "../features/franchise-dashboard/notifi
 import ProfilePanel from "../features/franchise-dashboard/ProfilePanel";
 import LoanFormsMenu from "./franchise/loan-forms/LoanFormsMenu";
 import { FRANCHISE_EMAIL } from "../components/franchise/franchiseData";
-import { fetchFranchiseProfile } from "../api/franchiseProfile";
-import type { FranchiseProfileResponse } from "../api/franchiseProfile";
-import {
-  fetchFranchiseCustomers,
-  fetchFranchiseLoans,
-  type FranchiseCustomer,
-  type FranchiseCustomerLoan,
-} from "../api/franchiseCustomers";
-import {
-  formatDate,
-  fullNameInitials,
-} from "../features/franchise-dashboard/franchiseFormat";
+import { formatDate, fullNameInitials } from "../features/franchise-dashboard/franchiseFormat";
 import { SECTIONS, resolveSection, type Section } from "../features/franchise-dashboard/franchiseSections";
 import { agreementTone } from "../features/franchise-dashboard/agreementTone";
 import OverviewPanel from "../features/franchise-dashboard/OverviewPanel";
 import useSEO from "../hooks/useSEO";
-import {
-  mergeFranchiseProfile,
-  readFranchiseSession,
-  isFranchiseSignedIn,
-} from "../utils/franchiseSession";
-import { useAuth } from "../context/authContext";
-import { onAuthCleared } from "../utils/sessionSignals";
-import type { FranchiseSession } from "../utils/franchiseSession";
-
-// ── Sections ─────────────────────────────────────────────────────────────────
-
-const EXPIRED = "Your franchise session is no longer valid. Sign in again to refresh your details.";
-const UNREACHABLE = "Could not reach the franchise service. Your saved details are shown below; live data could not be refreshed.";
-
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 const FranchisorDashboardPage = () => {
@@ -54,24 +30,28 @@ const FranchisorDashboardPage = () => {
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { isLoggedIn, logout } = useAuth();
-
-  const [session, setSession] = useState<FranchiseSession | null>(() => readFranchiseSession());
-  const [hasToken, setHasToken] = useState(isFranchiseSignedIn);
-  const [profile, setProfile] = useState<FranchiseProfileResponse["franchise"] | null>(null);
-  const [profileError, setProfileError] = useState<string | null>(null);
-  const [loadingProfile, setLoadingProfile] = useState(() => Boolean(readFranchiseSession()));
-
-  const [customers, setCustomers] = useState<FranchiseCustomer[]>([]);
-  const [customersError, setCustomersError] = useState<string | null>(null);
-  const [loadingCustomers, setLoadingCustomers] = useState(() => Boolean(readFranchiseSession()));
-
-  const [loans, setLoans] = useState<FranchiseCustomerLoan[]>([]);
-  const [loansError, setLoansError] = useState<string | null>(null);
-  const [loadingLoans, setLoadingLoans] = useState(() => Boolean(readFranchiseSession()));
-
-  const [notice, setNotice] = useState<string | null>(null);
-  const [applyForCustomer, setApplyForCustomer] = useState<FranchiseCustomer | null>(null);
+  const {
+    isLoggedIn,
+    session,
+    hasToken,
+    profile,
+    profileError,
+    loadingProfile,
+    customers,
+    customersError,
+    loadingCustomers,
+    loans,
+    loansError,
+    loadingLoans,
+    notice,
+    setNotice,
+    applyForCustomer,
+    setApplyForCustomer,
+    loadCustomers,
+    loadLoans,
+    refreshAll,
+    signOut,
+  } = useFranchisorDashboardData();
 
   const { readState, markRead, markAllRead } = useNotificationReadState(session?.franchiseId ?? "");
 
@@ -88,101 +68,8 @@ const FranchisorDashboardPage = () => {
     navigate(`/franchisor-dashboard/apply/${productKey}${query}`);
   };
 
-  const sessionId = session?.franchiseId;
-
-  const loadProfile = useCallback(async () => {
-    setLoadingProfile(true);
-    try {
-      const res = await fetchFranchiseProfile();
-      if (res.success && res.franchise) {
-        const account = res.franchise;
-        setProfile(account);
-        setProfileError(null);
-        setSession(
-          mergeFranchiseProfile({
-            franchiseId: account.franchiseId,
-            name: account.name,
-            mobile: account.mobile,
-            email: account.email,
-            franchiseStatus: account.franchiseStatus,
-            isVerified: account.isVerified,
-            continent: account.continent,
-            country: account.country,
-          }),
-        );
-      } else {
-        setProfileError(
-          res.success
-            ? "The franchise service returned an empty profile response."
-            : "The franchise service reported no record for this session.",
-        );
-      }
-    } catch (error) {
-      const rejected = (error as { response?: unknown })?.response !== undefined;
-      setProfileError(rejected ? EXPIRED : UNREACHABLE);
-    } finally {
-      setLoadingProfile(false);
-    }
-  }, []);
-
-  const loadCustomers = useCallback(async () => {
-    setLoadingCustomers(true);
-    const res = await fetchFranchiseCustomers();
-    if (res.ok) {
-      setCustomers(res.customers);
-      setCustomersError(null);
-    } else {
-      setCustomersError(res.message);
-    }
-    setLoadingCustomers(false);
-  }, []);
-
-  const loadLoans = useCallback(async () => {
-    setLoadingLoans(true);
-    const res = await fetchFranchiseLoans();
-    if (res.ok) {
-      setLoans(res.loans);
-      setLoansError(null);
-    } else {
-      setLoansError(res.message);
-    }
-    setLoadingLoans(false);
-  }, []);
-
-  const refreshAll = useCallback(async () => {
-    await Promise.all([loadProfile(), loadCustomers(), loadLoans()]);
-  }, [loadProfile, loadCustomers, loadLoans]);
-
-  useEffect(() => {
-    if (!sessionId || !hasToken || !isLoggedIn) return;
-    let active = true;
-    void (async () => {
-      await Promise.resolve();
-      if (active) await refreshAll();
-    })();
-    return () => {
-      active = false;
-    };
-  }, [sessionId, hasToken, isLoggedIn, refreshAll]);
-
-  useEffect(
-    () =>
-      onAuthCleared(() => {
-        setSession(null);
-        setHasToken(false);
-        setProfile(null);
-        setCustomers([]);
-        setLoans([]);
-        setApplyForCustomer(null);
-      }),
-    [],
-  );
-
   const handleSignOut = () => {
-    setSession(null);
-    setHasToken(false);
-    setProfile(null);
-    logout();
+    signOut();
     navigate("/franchise-login");
   };
 
@@ -202,62 +89,7 @@ const FranchisorDashboardPage = () => {
 
   // ── Signed-out guard ───────────────────────────────────────────────────────
   if (!session || !hasToken || !isLoggedIn) {
-    return (
-      <>
-        <PageBanner
-          breadcrumb="Franchisee Dashboard"
-          title="Franchisee"
-          highlight="Dashboard"
-          tagline="Partner workspace for Indexia Finance Franchisees"
-        />
-        <div className="bg-white">
-          <div className="mx-auto max-w-3xl px-6 py-14 md:px-8">
-            <div
-              className="rounded-2xl p-7 text-center"
-              style={{ border: "1px solid rgba(6,106,156,0.12)", boxShadow: "0 2px 16px rgba(6,106,156,0.08)" }}
-            >
-              <span
-                className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl text-white"
-                style={{ background: "linear-gradient(135deg,var(--brand-navy),var(--brand-dark))" }}
-              >
-                <FranchiseIcon name="lock" filled className="h-6 w-6" />
-              </span>
-              <h1 className="mt-4 text-xl font-bold text-slate-800">Sign in to open your dashboard</h1>
-              <p className="mx-auto mt-2 text-[13px] leading-relaxed text-slate-600">
-                Your dashboard holds your agreement status, registered customers and every loan filed under your
-                franchise ID. Portal credentials are issued with your franchise agreement.
-              </p>
-
-              {profileError && (
-                <p
-                  role="status"
-                  className="mx-auto mt-4 rounded-xl px-4 py-3 text-[12.5px] font-semibold"
-                  style={{ background: "var(--form-error-bg)", border: "1px solid var(--form-error-border)", color: "var(--form-error-text)" }}
-                >
-                  {profileError}
-                </p>
-              )}
-
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  to="/franchise-login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
-                  style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-dark) 100%)" }}
-                >
-                  Go to Franchisee Login
-                </Link>
-                <Link
-                  to="/franchise"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-bold text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 active:translate-y-0 active:scale-[0.98] active:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
-                >
-                  Not a Franchisee yet? Apply
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </>
-    );
+    return <FranchiseSignedOutView profileError={profileError} />;
   }
 
   // ── Dashboard ──────────────────────────────────────────────────────────────
@@ -266,110 +98,21 @@ const FranchisorDashboardPage = () => {
     <div style={{ background: "var(--form-page-bg)", marginTop: "var(--header-h)", minHeight: "calc(100vh - var(--header-h))" }}>
       <div className="lg:flex lg:items-stretch">
         {/* Left panel — identity and section navigation */}
-        <aside
-          className="text-white lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100vh-var(--header-h))] lg:w-66 lg:shrink-0 lg:flex-col lg:overflow-y-auto"
-          style={{ background: "linear-gradient(165deg,var(--brand-navy-deep) 0%,var(--brand-navy) 58%,var(--brand-navy-light) 100%)" }}
-        >
-          <div className="flex items-center gap-3 px-4 pt-4 pb-3 lg:flex-col lg:items-start lg:gap-3 lg:px-5 lg:pt-5">
-            <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold lg:h-12 lg:w-12 lg:text-base"
-              style={{ background: "linear-gradient(135deg,var(--brand-teal),var(--brand-yellow))", color: "var(--brand-navy-deep)" }}
-              aria-hidden="true"
-            >
-              {initials}
-            </span>
-
-            <div className="min-w-0 flex-1 lg:w-full lg:flex-none">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em]" style={{ color: "var(--brand-yellow)" }}>
-                Franchisee
-              </p>
-              <p className="truncate text-[15px] font-bold leading-tight text-white">{name}</p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-white/60">
-                <span>ID {session.franchiseId}</span>
-                {profile?.isVerified && (
-                  <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold" style={{ background: "rgba(38,174,144,0.28)", color: "#d6fff5" }}>
-                    ✓ Verified
-                  </span>
-                )}
-              </p>
-              {partnerMeta && (
-                <p className="mt-1 hidden text-[11px] text-white/45 lg:block">{partnerMeta}</p>
-              )}
-            </div>
-
-            <span
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold whitespace-nowrap"
-              style={{ background: status.bg, border: `1px solid ${status.border}`, color: status.text }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.text }} aria-hidden="true" />
-              {status.label}
-            </span>
-          </div>
-
-          <p className="hidden px-5 pb-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/35 lg:block">
-            Workspace
-          </p>
-
-          <nav
-            aria-label="Dashboard sections"
-            className="grid grid-cols-2 gap-1 px-2.5 pb-2.5 lg:flex lg:flex-col lg:gap-0.5 lg:px-2.5 lg:pb-2"
-          >
-            {SECTIONS.map((item) => {
-              const isActive = item.id === section;
-              const count =
-                item.id === "customers" ? customers.length : item.id === "loans" ? loans.length : null;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => goToSection(item.id)}
-                  aria-current={isActive ? "page" : undefined}
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[12.5px] font-bold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 lg:w-full"
-                  style={
-                    isActive
-                      ? { background: "rgba(255,255,255,0.16)", color: "#fff" }
-                      : { color: "rgba(255,255,255,0.7)" }
-                  }
-                >
-                  <FranchiseIcon name={item.icon} className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                  {count !== null && (
-                    <span
-                      className="ml-auto rounded-full px-1.5 py-0.5 text-[10px] font-extrabold"
-                      style={
-                        isActive
-                          ? { background: "rgba(255,255,255,0.22)", color: "#fff" }
-                          : { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.75)" }
-                      }
-                    >
-                      {count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2 border-t border-white/10 px-3 py-2.5 lg:mt-auto lg:flex-col lg:items-stretch">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void refreshAll()}
-              loading={refreshing}
-              className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
-            >
-              Refresh
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleSignOut}
-              className="flex-1 border-white/25 bg-white/10 text-white hover:bg-white/20 lg:w-full lg:flex-none"
-            >
-              Sign out
-            </Button>
-          </div>
-        </aside>
+        <FranchiseSidebar
+          session={session}
+          profile={profile}
+          name={name}
+          initials={initials}
+          partnerMeta={partnerMeta}
+          status={status}
+          section={section}
+          customersCount={customers.length}
+          loansCount={loans.length}
+          refreshing={refreshing}
+          onGoToSection={goToSection}
+          onRefresh={() => void refreshAll()}
+          onSignOut={handleSignOut}
+        />
 
         {/* Right panel — section content (the layout already owns the page's main landmark) */}
         <div className="mt-5 min-w-0 px-4 py-6 md:px-6 md:py-7 lg:mt-0 lg:flex-1">
