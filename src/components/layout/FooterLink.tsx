@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 export const FOOTER_HEADING =
   "flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-(--brand-yellow)";
@@ -16,12 +16,22 @@ type FooterLinkProps = {
 export function FooterLink({ to, label, external }: FooterLinkProps) {
   const inner = (
     <>
-      <span
-        aria-hidden="true"
-        className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
-      >
-        <ChevronRight className="h-3.5 w-3.5 text-(--brand-teal) transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-(--brand-yellow) motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
-      </span>
+      {external ? (
+        <span
+          aria-hidden="true"
+          className="relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
+        >
+          <ChevronRight className="absolute h-3.5 w-3.5 text-(--brand-teal) transition-all duration-200 ease-out group-hover:-translate-x-1 group-hover:opacity-0 group-focus-visible:-translate-x-1 group-focus-visible:opacity-0 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+          <ArrowUpRight className="absolute h-3.5 w-3.5 translate-y-0.5 text-(--brand-yellow) opacity-0 transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0" />
+        </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
+        >
+          <ChevronRight className="h-3.5 w-3.5 text-(--brand-teal) transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-(--brand-yellow) motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+        </span>
+      )}
       {label}
     </>
   );
