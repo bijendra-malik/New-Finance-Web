@@ -18,7 +18,7 @@ const ProductsServicesPage = lazy(() => import("./pages/ProductsServicesPage"));
 const TermsOfUsePage = lazy(() => import("./pages/TermsOfUsePage"));
 const TermsConditionsPage = lazy(() => import("./pages/TermsConditionsPage"));
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
-const GlobalResearchPage = lazy(() => import("./pages/GlobalResearchPage"));
+const GlobalResearchPage = lazy(() => import("./pages/global-research/GlobalResearchPage"));
 const FranchiseLoginPage = lazy(() => import("./pages/FranchiseLoginPage"));
 const MyApplicationsPage = lazy(() => import("./pages/MyApplicationsPage"));
 const ApplicationStatusPage = lazy(() => import("./pages/ApplicationStatusPage"));
