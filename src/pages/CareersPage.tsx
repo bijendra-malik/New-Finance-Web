@@ -1,102 +1,20 @@
-import { useMemo, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import {
-  AlertTriangle,
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  RefreshCw,
-  Scale,
-  SlidersHorizontal,
-  Target,
-  TrendingUp,
-  X,
-} from "lucide-react";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
+import { AlertTriangle, ArrowRight, Briefcase, RefreshCw } from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
 import { EMAIL_CAREERS, OFFICE_ADDRESS_LINES, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
-import { CAREER_JOB_LIMIT, CAREER_PAGE_SIZE, careerMailtoHref } from "../features/careers/careerJob";
+import { CAREER_JOB_LIMIT, careerMailtoHref } from "../features/careers/careerJob";
 import { useCareerJobs } from "../features/careers/useCareerJobs";
+import { useCareerFilters } from "../features/careers/useCareerFilters";
+import { CAREER_VALUES, HIRING_STEPS } from "../features/careers/careersContent";
+import CareerFilters from "../features/careers/CareerFilters";
+import CareerPagination from "../features/careers/CareerPagination";
 import CareerRoleItem from "../features/careers/CareerRoleItem";
-
-const VALUES = [
-  {
-    icon: Target,
-    title: "Own the outcome",
-    desc: "Small teams, short chains of approval. If you find the problem, you get to fix it.",
-  },
-  {
-    icon: Scale,
-    title: "Fair by default",
-    desc: "Transparent pricing and honest advice to customers — the same standard we hold each other to.",
-  },
-  {
-    icon: BookOpen,
-    title: "Learn in the open",
-    desc: "Credit, compliance and engineering sit close together, so what you build meets what the business needs.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Grow with the group",
-    desc: "Indexia Group's businesses span financial services across India — careers move across them.",
-  },
-];
-
-const HIRING_STEPS = [
-  { step: "01", title: "Apply", desc: "Send your CV with the role in the subject line. Every application is read by a person." },
-  { step: "02", title: "Conversation", desc: "A 30-minute call about your experience, what you want next and how the role fits." },
-  { step: "03", title: "Meet the team", desc: "One or two focused interviews with the people you would work with, plus a practical discussion." },
-  { step: "04", title: "Offer", desc: "We come back with a clear offer and a start date, usually within two weeks of the first call." },
-];
 
 const SECTION_HEADING = "text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl md:text-3xl";
 
 const INLINE_LINK = "font-semibold text-(--brand-navy) underline underline-offset-4";
-
-const isFresherRole = (experience: string) => /^fresher$/i.test(experience.trim());
-
-const pageBtnCls = (active = false) =>
-  `inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-xl border px-3 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${active
-    ? "border-(--brand-navy) bg-(--brand-navy) text-white shadow-xs"
-    : "border-slate-200 bg-white text-slate-600 hover:border-(--brand-teal) hover:text-(--brand-navy)"
-  }`;
-
-const FilterSelect = ({
-  id, label, allLabel, options, value, onChange,
-}: {
-  id: string;
-  label: string;
-  allLabel: string;
-  options: string[];
-  value: string;
-  onChange: (next: string) => void;
-}) => (
-  <div className="min-w-0">
-    <label htmlFor={id} className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
-      {label}
-    </label>
-    <div className="relative">
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`w-full appearance-none rounded-xl border bg-white px-3.5 py-2.5 pr-9 text-sm font-semibold transition-colors focus:outline-none focus:border-(--brand-teal) focus:ring-2 focus:ring-(--brand-teal-33) ${value !== "All"
-            ? "border-(--brand-teal) text-(--brand-navy)"
-            : "border-(--form-field-border) text-slate-700 hover:border-slate-300"
-          }`}
-      >
-        <option value="All">{allLabel}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>{option}</option>
-        ))}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-    </div>
-  </div>
-);
 
 const CareersPage = () => {
   useSEO({
@@ -107,81 +25,22 @@ const CareersPage = () => {
   });
 
   const { jobs, loading, error: jobsError, reload: retryJobs } = useCareerJobs(CAREER_JOB_LIMIT);
-  const [searchParams, setSearchParams] = useSearchParams();
   const listTopRef = useRef<HTMLDivElement>(null);
 
-  const department = searchParams.get("department") ?? "All";
-  const employmentType = searchParams.get("type") ?? "All";
-  const experienceLevel = searchParams.get("experience") ?? "All";
-  const pageParam = Number(searchParams.get("page") ?? "1");
-  const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
-
-  const updateParams = (updates: {
-    department?: string;
-    type?: string;
-    experience?: string;
-    page?: number;
-  }) => {
-    const next = new URLSearchParams(searchParams);
-    const setOrDelete = (key: string, value: string | undefined) => {
-      if (!value || value === "All") next.delete(key);
-      else next.set(key, value);
-    };
-    if ("department" in updates) setOrDelete("department", updates.department);
-    if ("type" in updates) setOrDelete("type", updates.type);
-    if ("experience" in updates) setOrDelete("experience", updates.experience);
-    if (updates.page !== undefined) {
-      if (updates.page <= 1) next.delete("page");
-      else next.set("page", String(updates.page));
-    }
-    setSearchParams(next);
-  };
+  const {
+    departments, employmentTypes, experienceLevels,
+    activeDepartment, activeType, activeExperience,
+    visibleJobs, hasActiveFilters,
+    totalPages, currentPage, pageStart, pageJobs,
+    setDepartment, setType, setExperience, setPage, clearFilters,
+  } = useCareerFilters(jobs);
 
   const goToPage = (next: number) => {
-    updateParams({ page: next });
+    setPage(next);
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     listTopRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   };
 
-  const departments = useMemo(
-    () =>
-      [...new Set(jobs.map((job) => job.department).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
-    [jobs],
-  );
-
-  const employmentTypes = useMemo(
-    () =>
-      [...new Set(jobs.map((job) => job.employmentType).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
-    [jobs],
-  );
-
-  const experienceLevels = useMemo(() => {
-    const hasFresher = jobs.some((job) => isFresherRole(job.experience));
-    const hasExperienced = jobs.some((job) => job.experience !== "" && !isFresherRole(job.experience));
-    return [...(hasFresher ? ["Fresher"] : []), ...(hasExperienced ? ["Experienced"] : [])];
-  }, [jobs]);
-
-  const activeDepartment = department !== "All" && departments.includes(department) ? department : "All";
-  const activeType =
-    employmentType !== "All" && employmentTypes.includes(employmentType) ? employmentType : "All";
-  const activeExperience =
-    experienceLevel !== "All" && experienceLevels.includes(experienceLevel) ? experienceLevel : "All";
-  const visibleJobs = jobs.filter(
-    (job) =>
-      (activeDepartment === "All" || job.department === activeDepartment) &&
-      (activeType === "All" || job.employmentType === activeType) &&
-      (activeExperience === "All" ||
-        (isFresherRole(job.experience) ? "Fresher" : "Experienced") === activeExperience),
-  );
-  const hasActiveFilters =
-    activeDepartment !== "All" || activeType !== "All" || activeExperience !== "All";
-  const clearFilters = () => {
-    updateParams({ department: "All", type: "All", experience: "All", page: 1 });
-  };
-  const totalPages = Math.max(1, Math.ceil(visibleJobs.length / CAREER_PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageStart = (currentPage - 1) * CAREER_PAGE_SIZE;
-  const pageJobs = visibleJobs.slice(pageStart, pageStart + CAREER_PAGE_SIZE);
   const showFilters =
     !loading &&
     !jobsError &&
@@ -229,57 +88,19 @@ const CareersPage = () => {
               </div>
 
               {showFilters && (
-                <div className="mb-6 rounded-2xl border border-slate-200/80 bg-(--surface-muted) p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
-                      <SlidersHorizontal className="h-4 w-4 text-(--brand-navy)" aria-hidden="true" />
-                      Filter roles
-                    </p>
-                    {hasActiveFilters && (
-                      <button
-                        type="button"
-                        onClick={clearFilters}
-                        className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-(--brand-navy) hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2"
-                      >
-                        <X className="h-3.5 w-3.5" aria-hidden="true" />
-                        Clear filters
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
-                    {departments.length > 1 && (
-                      <FilterSelect
-                        id="career-filter-department"
-                        label="Department"
-                        allLabel="All roles"
-                        options={departments}
-                        value={activeDepartment}
-                        onChange={(next) => updateParams({ department: next, page: 1 })}
-                      />
-                    )}
-                    {employmentTypes.length > 1 && (
-                      <FilterSelect
-                        id="career-filter-type"
-                        label="Job type"
-                        allLabel="All types"
-                        options={employmentTypes}
-                        value={activeType}
-                        onChange={(next) => updateParams({ type: next, page: 1 })}
-                      />
-                    )}
-                    {experienceLevels.length > 1 && (
-                      <FilterSelect
-                        id="career-filter-experience"
-                        label="Experience"
-                        allLabel="All levels"
-                        options={experienceLevels}
-                        value={activeExperience}
-                        onChange={(next) => updateParams({ experience: next, page: 1 })}
-                      />
-                    )}
-                  </div>
-                </div>
+                <CareerFilters
+                  departments={departments}
+                  employmentTypes={employmentTypes}
+                  experienceLevels={experienceLevels}
+                  department={activeDepartment}
+                  type={activeType}
+                  experience={activeExperience}
+                  hasActiveFilters={hasActiveFilters}
+                  onDepartmentChange={setDepartment}
+                  onTypeChange={setType}
+                  onExperienceChange={setExperience}
+                  onClear={clearFilters}
+                />
               )}
             </div>
 
@@ -340,45 +161,14 @@ const CareersPage = () => {
                   ))}
                 </div>
 
-                {totalPages > 1 && (
-                  <nav aria-label="Roles pagination" className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-xs font-medium text-slate-500">
-                      Showing {pageStart + 1}–{pageStart + pageJobs.length} of {visibleJobs.length} roles
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        type="button"
-                        aria-label="Previous page"
-                        disabled={currentPage === 1}
-                        onClick={() => goToPage(currentPage - 1)}
-                        className={pageBtnCls()}
-                      >
-                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                      {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
-                        <button
-                          key={number}
-                          type="button"
-                          aria-label={`Page ${number}`}
-                          aria-current={number === currentPage ? "page" : undefined}
-                          onClick={() => goToPage(number)}
-                          className={pageBtnCls(number === currentPage)}
-                        >
-                          {number}
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        aria-label="Next page"
-                        disabled={currentPage === totalPages}
-                        onClick={() => goToPage(currentPage + 1)}
-                        className={pageBtnCls()}
-                      >
-                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </nav>
-                )}
+                <CareerPagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  firstIndex={pageStart + 1}
+                  lastIndex={pageStart + pageJobs.length}
+                  total={visibleJobs.length}
+                  onPageChange={goToPage}
+                />
               </>
             )}
 
@@ -408,7 +198,7 @@ const CareersPage = () => {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {VALUES.map((value, index) => {
+              {CAREER_VALUES.map((value, index) => {
                 const Icon = value.icon;
                 return (
                   <article

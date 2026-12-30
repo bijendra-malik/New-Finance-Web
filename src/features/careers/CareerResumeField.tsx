@@ -1,14 +1,8 @@
 import type { RefObject } from "react";
 import { Upload } from "lucide-react";
-import { RESUME_EXTENSIONS, RESUME_MAX_BYTES } from "../../constants/careersForm";
+import { RESUME_EXTENSIONS, RESUME_MAX_MB } from "../../constants/careersForm";
+import { formatFileSize } from "../../utils/formatters";
 import { FieldError, FieldLabel } from "./CareerFormField";
-
-const MAX_RESUME_MB = Math.round(RESUME_MAX_BYTES / (1024 * 1024));
-
-const formatFileSize = (bytes: number): string =>
-  bytes >= 1024 * 1024
-    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 const ACTION_LINK =
   "cursor-pointer rounded-lg text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2";
@@ -68,7 +62,7 @@ const CareerResumeField = ({
             <Upload className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </span>
           <span className="text-sm font-semibold text-slate-700">Click to upload resume</span>
-          <span className="text-[11px] text-slate-500">PDF, DOC or DOCX (max {MAX_RESUME_MB} MB)</span>
+          <span className="text-[11px] text-slate-500">PDF, DOC or DOCX (max {RESUME_MAX_MB} MB)</span>
         </label>
       )}
       {error && <FieldError id={errorId}>{error}</FieldError>}

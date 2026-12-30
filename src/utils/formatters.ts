@@ -14,6 +14,11 @@ const IN_NUMBER = new Intl.NumberFormat("en-IN");
 
 export const formatNumber = (value: number): string => IN_NUMBER.format(value);
 
+export const formatFileSize = (bytes: number): string =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
 export const formatINR = (value: number): string => `₹${formatNumber(value)}`;
 
 export const formatINRRounded = (value: number): string => `₹${formatNumber(Math.round(value))}`;

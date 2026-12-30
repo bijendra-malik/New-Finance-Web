@@ -5,6 +5,7 @@ import {
   OPEN_APPLICATION,
   RESUME_EXTENSIONS,
   RESUME_MAX_BYTES,
+  RESUME_MAX_MB,
 } from "../../constants/careersForm";
 import { submitCareerApplication, type CareerJob } from "../../api/careers";
 import { EMAIL_REGEX } from "../../utils/validation";
@@ -20,7 +21,6 @@ export interface CareerFormState {
 
 export type CareerFormErrors = Partial<Record<keyof CareerFormState | "resume", string>>;
 
-const MAX_RESUME_MB = Math.round(RESUME_MAX_BYTES / (1024 * 1024));
 const SUBMIT_FALLBACK = "We could not send your application. Please try again.";
 
 export const useCareerApplicationForm = ({
@@ -77,7 +77,7 @@ export const useCareerApplicationForm = ({
     }
     if (file.size > RESUME_MAX_BYTES) {
       setResume(null);
-      setErrors((prev) => ({ ...prev, resume: `That file is ${MAX_RESUME_MB} MB+ — please attach a smaller resume` }));
+      setErrors((prev) => ({ ...prev, resume: `That file is ${RESUME_MAX_MB} MB+ — please attach a smaller resume` }));
       return;
     }
     setResume(file);

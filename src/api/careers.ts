@@ -28,7 +28,7 @@ export interface CareerJob {
   isAcceptingApplications: boolean;
 }
 
-const JOBS_FALLBACK = "We could not load the open roles. Please try again.";
+export const CAREER_JOBS_FALLBACK = "We could not load the open roles. Please try again.";
 const APPLY_FALLBACK = "We could not send your application just now. Please try again.";
 
 const asTextList = (value: unknown): string[] => {
@@ -100,12 +100,12 @@ export const fetchCareerJobs = async (limit = 50): Promise<CareerJob[]> => {
       params: { limit },
     });
   } catch (error) {
-    throw new Error(getApiErrorMessage(error, JOBS_FALLBACK), { cause: error });
+    throw new Error(getApiErrorMessage(error, CAREER_JOBS_FALLBACK), { cause: error });
   }
 
   const body = asRecord(response.data) ?? {};
   if (body.success === false) {
-    throw new Error(asText(body.message) || JOBS_FALLBACK);
+    throw new Error(asText(body.message) || CAREER_JOBS_FALLBACK);
   }
 
   const nestedData = asRecord(body.data) ?? {};

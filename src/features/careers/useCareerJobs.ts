@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { fetchCareerJobs, type CareerJob } from "../../api/careers";
-
-const JOBS_FALLBACK = "We could not load the open roles. Please try again.";
+import { CAREER_JOBS_FALLBACK, fetchCareerJobs, type CareerJob } from "../../api/careers";
 
 export const useCareerJobs = (limit: number) => {
   const [jobs, setJobs] = useState<CareerJob[]>([]);
@@ -20,7 +18,7 @@ export const useCareerJobs = (limit: number) => {
       .catch((loadError: unknown) => {
         if (!active) return;
         setJobs([]);
-        setError(loadError instanceof Error ? loadError.message : JOBS_FALLBACK);
+        setError(loadError instanceof Error ? loadError.message : CAREER_JOBS_FALLBACK);
       })
       .finally(() => {
         if (active) setLoading(false);
