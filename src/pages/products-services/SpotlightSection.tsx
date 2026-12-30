@@ -1,0 +1,75 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Check } from "lucide-react";
+import { SPOTLIGHT_SERVICES } from "./productsServicesData";
+
+const ENQUIRE_LINK =
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-(--brand-navy) transition-colors duration-200 hover:border-(--brand-navy) hover:bg-(--brand-navy) hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none";
+
+const SpotlightSection = () => (
+  <section aria-labelledby="spotlight-heading">
+    <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mb-8">
+      <h2
+        id="spotlight-heading"
+        className="min-w-0 wrap-break-word text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl md:text-3xl"
+      >
+        Our <span className="text-(--brand-teal-deep)">spotlight</span> services
+      </h2>
+      <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
+    </div>
+
+    <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
+      {SPOTLIGHT_SERVICES.map((item, index) => {
+        const Icon = item.icon;
+        return (
+          <article
+            key={item.title}
+            className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs) transition-all duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none sm:p-6 md:p-7"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--brand-navy) text-(--brand-yellow) shadow-xs">
+                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs font-bold tracking-[0.2em] text-slate-300"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <h3 className="mt-4 wrap-break-word text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl md:text-2xl">
+              {item.title}
+            </h3>
+            <p className="mt-1 text-sm font-semibold text-(--brand-navy)">{item.tagline}</p>
+            <p className="mt-3 wrap-break-word text-sm leading-7 text-slate-600">{item.desc}</p>
+
+            <ul className="mt-4 flex-1 space-y-2">
+              {item.points.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 wrap-break-word text-sm leading-6 text-slate-600"
+                >
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-(--brand-teal-deep)"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6">
+              <Link to="/contact" className={ENQUIRE_LINK}>
+                Enquire Now
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+);
+
+export default SpotlightSection;

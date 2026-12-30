@@ -14,7 +14,7 @@ import type { LoanKey } from "./constants/loanSlugs";
 
 const ContactPage = lazy(() => import("./pages/contact/ContactPage"));
 const AdvertiseWithUsPage = lazy(() => import("./pages/advertise-with-us/AdvertiseWithUsPage"));
-const ProductsServicesPage = lazy(() => import("./pages/ProductsServicesPage"));
+const ProductsServicesPage = lazy(() => import("./pages/products-services/ProductsServicesPage"));
 const TermsOfUsePage = lazy(() => import("./pages/TermsOfUsePage"));
 const TermsConditionsPage = lazy(() => import("./pages/TermsConditionsPage"));
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
