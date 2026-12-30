@@ -1,5 +1,4 @@
-import axiosInstance from "./axiosInstance";
-import eligibilityHttp from "./eligibilityHttp";
+import axiosInstance, { postWithExplicitToken } from "./axiosInstance";
 import { readApiFailure, type ApiFailure } from "./apiFailure";
 /** Cap on a product, as the eligibility service returns them. */
 interface EligibilityApiCap {
@@ -43,12 +42,11 @@ export const checkEligibility = async (
   token?: string,
 ): Promise<EligibilityApiResult> => {
   if (token) {
-    const response = await eligibilityHttp.post<EligibilityApiResult>(
+    return postWithExplicitToken<EligibilityApiResult>(
       `/eligibility/calculator/${slug}`,
       payload,
-      { headers: { Authorization: `Bearer ${token}` } },
+      token,
     );
-    return response.data;
   }
   const response = await axiosInstance.post<EligibilityApiResult>(
     `/eligibility/calculator/${slug}`,

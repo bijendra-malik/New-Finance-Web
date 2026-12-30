@@ -15,6 +15,17 @@ const axiosInstance = axios.create({
   headers: { ...API_DEFAULT_HEADERS },
 });
 
+export const postWithExplicitToken = async <T>(
+  url: string,
+  payload: unknown,
+  token: string,
+): Promise<T> => {
+  const response = await axios.post<T>(`${API_BASE_URL}${url}`, payload, {
+    headers: { ...API_DEFAULT_HEADERS, Authorization: `Bearer ${token}` },
+  });
+  return response.data;
+};
+
 axiosInstance.interceptors.request.use(
   franchiseApplyRequestInterceptor,
   (error) => Promise.reject(error)
