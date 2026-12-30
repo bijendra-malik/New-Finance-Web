@@ -41,7 +41,6 @@ const EligibilityVerificationGate = ({
   const [mobileVerified, setMobileVerified] = useState(false);
   const [token, setToken] = useState("");
 
-  // Email code, sent by this site's own mail service.
   const emailOtp = useEmailOtp({ email, fullName });
   const emailBusy = emailOtp.busy !== "";
 
@@ -257,6 +256,7 @@ const EligibilityVerificationGate = ({
             onChange={(next) => {
               setEmail(next);
               clearError("email");
+              emailOtp.reset();
             }}
             error={errors.email}
             verified={emailOtp.verified}

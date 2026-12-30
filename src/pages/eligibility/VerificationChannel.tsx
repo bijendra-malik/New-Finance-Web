@@ -88,7 +88,7 @@ const VerificationChannel = ({
         </button>
       )}
     </div>
-    <FieldError>{error}</FieldError>
+    <FieldError>{error || (!sent ? otpError : "")}</FieldError>
 
     {sent && !verified && (
       <div className="mt-3">
