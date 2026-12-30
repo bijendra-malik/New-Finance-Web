@@ -51,7 +51,7 @@ const GlobalResearchPage = () => {
 
             <aside
               aria-label="Our reach"
-              className="relative isolate flex flex-col justify-between overflow-hidden rounded-3xl bg-linear-to-br from-(--brand-navy-deep) via-(--brand-navy) to-(--brand-dark) p-5 text-white sm:p-8"
+              className="relative isolate flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-(--brand-navy-deep) via-(--brand-navy) to-(--brand-dark) p-5 text-white sm:rounded-3xl sm:p-8"
             >
               <span
                 aria-hidden="true"
@@ -79,11 +79,11 @@ const GlobalResearchPage = () => {
           {/* How we work with clients */}
           <section
             aria-labelledby="how-we-work"
-            className="rounded-3xl border border-slate-200/80 bg-(--surface-muted) p-5 sm:p-8 md:p-10"
+            className="rounded-2xl border border-slate-200/80 bg-(--surface-muted) p-5 sm:rounded-3xl sm:p-8 md:p-10"
           >
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-10">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.1fr)] lg:gap-10">
               <ResearchHeading id="how-we-work">How we work with clients</ResearchHeading>
-              <div className="space-y-4 wrap-break-word text-sm leading-7 text-slate-600 sm:space-y-5 sm:text-[15px] sm:leading-8 md:text-base">
+              <div className="min-w-0 space-y-4 wrap-break-word text-sm leading-7 text-slate-600 sm:space-y-5 sm:text-[15px] sm:leading-8 md:text-base">
                 <p>
                   We interact with our clients through frequent presentations and
                   the production of a range of high-quality publications

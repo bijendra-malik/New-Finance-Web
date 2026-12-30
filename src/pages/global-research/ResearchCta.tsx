@@ -20,7 +20,7 @@ const ResearchCta = () => (
       aria-hidden="true"
       className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-(--brand-teal) opacity-20 blur-3xl"
     />
-    <div className="relative flex flex-col gap-6 px-4 py-7 sm:gap-7 sm:px-8 sm:py-10 md:flex-row md:items-center md:justify-between md:gap-10">
+    <div className="relative flex flex-col gap-6 px-4 py-7 sm:gap-7 sm:px-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
       <div className="min-w-0 max-w-2xl">
         <h2
           id="group-website"
@@ -31,13 +31,13 @@ const ResearchCta = () => (
             href="https://www.indexiagroup.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="wrap-break-word text-(--brand-yellow) underline decoration-(--brand-yellow)/50 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="wrap-anywhere text-(--brand-yellow) underline decoration-(--brand-yellow)/50 decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             www.indexiagroup.com
           </a>
         </h2>
       </div>
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3 md:shrink-0">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3 lg:shrink-0">
         <Link to="/products-services" className={PRIMARY_CTA}>
           Explore Product &amp; Services
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
