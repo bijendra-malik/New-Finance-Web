@@ -1,24 +1,45 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo, useRef } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+  Scale,
+  SlidersHorizontal,
+  Target,
+  TrendingUp,
+  X,
+} from "lucide-react";
 import PageBanner from "../components/common/PageBanner";
 import useSEO from "../hooks/useSEO";
-import { fetchCareerJobs, type CareerJob } from "../api/careers";
 import { EMAIL_CAREERS, OFFICE_ADDRESS_LINES, PHONE_LANDLINE, PHONE_LANDLINE_HREF } from "../constants/companyContact";
+import { CAREER_JOB_LIMIT, CAREER_PAGE_SIZE, careerMailtoHref } from "../features/careers/careerJob";
+import { useCareerJobs } from "../features/careers/useCareerJobs";
+import CareerRoleItem from "../features/careers/CareerRoleItem";
 
 const VALUES = [
   {
+    icon: Target,
     title: "Own the outcome",
     desc: "Small teams, short chains of approval. If you find the problem, you get to fix it.",
   },
   {
+    icon: Scale,
     title: "Fair by default",
     desc: "Transparent pricing and honest advice to customers — the same standard we hold each other to.",
   },
   {
+    icon: BookOpen,
     title: "Learn in the open",
     desc: "Credit, compliance and engineering sit close together, so what you build meets what the business needs.",
   },
   {
+    icon: TrendingUp,
     title: "Grow with the group",
     desc: "Indexia Group's businesses span financial services across India — careers move across them.",
   },
@@ -31,6 +52,52 @@ const HIRING_STEPS = [
   { step: "04", title: "Offer", desc: "We come back with a clear offer and a start date, usually within two weeks of the first call." },
 ];
 
+const SECTION_HEADING = "text-2xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-3xl";
+
+const INLINE_LINK = "font-semibold text-(--brand-navy) underline underline-offset-4";
+
+const isFresherRole = (experience: string) => /^fresher$/i.test(experience.trim());
+
+const pageBtnCls = (active = false) =>
+  `inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-xl border px-3 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${active
+    ? "border-(--brand-navy) bg-(--brand-navy) text-white shadow-xs"
+    : "border-slate-200 bg-white text-slate-600 hover:border-(--brand-teal) hover:text-(--brand-navy)"
+  }`;
+
+const FilterSelect = ({
+  id, label, allLabel, options, value, onChange,
+}: {
+  id: string;
+  label: string;
+  allLabel: string;
+  options: string[];
+  value: string;
+  onChange: (next: string) => void;
+}) => (
+  <div className="min-w-0">
+    <label htmlFor={id} className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      {label}
+    </label>
+    <div className="relative">
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full appearance-none rounded-xl border bg-white px-3.5 py-2.5 pr-9 text-sm font-semibold transition-colors focus:outline-none focus:border-(--brand-teal) focus:ring-2 focus:ring-(--brand-teal-33) ${value !== "All"
+            ? "border-(--brand-teal) text-(--brand-navy)"
+            : "border-(--form-field-border) text-slate-700 hover:border-slate-300"
+          }`}
+      >
+        <option value="All">{allLabel}</option>
+        {options.map((option) => (
+          <option key={option} value={option}>{option}</option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+    </div>
+  </div>
+);
+
 const CareersPage = () => {
   useSEO({
     title: "Careers at Indexia Finance — Open Roles",
@@ -39,55 +106,86 @@ const CareersPage = () => {
     path: "/careers",
   });
 
-  const mailto = (role?: string) =>
-    `mailto:${EMAIL_CAREERS}?subject=${encodeURIComponent(role ? `Application — ${role}` : "Career enquiry")}`;
+  const { jobs, loading, error: jobsError, reload: retryJobs } = useCareerJobs(CAREER_JOB_LIMIT);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const listTopRef = useRef<HTMLDivElement>(null);
 
-  const [jobs, setJobs] = useState<CareerJob[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [jobsError, setJobsError] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
+  const department = searchParams.get("department") ?? "All";
+  const employmentType = searchParams.get("type") ?? "All";
+  const experienceLevel = searchParams.get("experience") ?? "All";
+  const pageParam = Number(searchParams.get("page") ?? "1");
+  const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
 
-  useEffect(() => {
-    let active = true;
-    fetchCareerJobs(50)
-      .then((list) => {
-        if (!active) return;
-        setJobs(list);
-        setJobsError("");
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        setJobs([]);
-        setJobsError(
-          error instanceof Error ? error.message : "We could not load the open roles. Please try again.",
-        );
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
+  const updateParams = (updates: {
+    department?: string;
+    type?: string;
+    experience?: string;
+    page?: number;
+  }) => {
+    const next = new URLSearchParams(searchParams);
+    const setOrDelete = (key: string, value: string | undefined) => {
+      if (!value || value === "All") next.delete(key);
+      else next.set(key, value);
     };
-  }, [reloadKey]);
-
-  const retryJobs = () => {
-    setLoading(true);
-    setJobsError("");
-    setReloadKey((key) => key + 1);
+    if ("department" in updates) setOrDelete("department", updates.department);
+    if ("type" in updates) setOrDelete("type", updates.type);
+    if ("experience" in updates) setOrDelete("experience", updates.experience);
+    if (updates.page !== undefined) {
+      if (updates.page <= 1) next.delete("page");
+      else next.set("page", String(updates.page));
+    }
+    setSearchParams(next);
   };
 
-  const roleGroups = useMemo(() => {
-    const groups = new Map<string, CareerJob[]>();
-    for (const job of jobs) {
-      const label = /intern/i.test(job.employmentType)
-        ? "Internships"
-        : job.employmentType || "Open roles";
-      const list = groups.get(label) ?? [];
-      list.push(job);
-      groups.set(label, list);
-    }
-    return [...groups.entries()].map(([label, roles]) => ({ label, roles }));
+  const goToPage = (next: number) => {
+    updateParams({ page: next });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    listTopRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
+
+  const departments = useMemo(
+    () =>
+      [...new Set(jobs.map((job) => job.department).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
+    [jobs],
+  );
+
+  const employmentTypes = useMemo(
+    () =>
+      [...new Set(jobs.map((job) => job.employmentType).filter(Boolean))].sort((a, b) => a.localeCompare(b)),
+    [jobs],
+  );
+
+  const experienceLevels = useMemo(() => {
+    const hasFresher = jobs.some((job) => isFresherRole(job.experience));
+    const hasExperienced = jobs.some((job) => job.experience !== "" && !isFresherRole(job.experience));
+    return [...(hasFresher ? ["Fresher"] : []), ...(hasExperienced ? ["Experienced"] : [])];
   }, [jobs]);
+
+  const activeDepartment = department !== "All" && departments.includes(department) ? department : "All";
+  const activeType =
+    employmentType !== "All" && employmentTypes.includes(employmentType) ? employmentType : "All";
+  const activeExperience =
+    experienceLevel !== "All" && experienceLevels.includes(experienceLevel) ? experienceLevel : "All";
+  const visibleJobs = jobs.filter(
+    (job) =>
+      (activeDepartment === "All" || job.department === activeDepartment) &&
+      (activeType === "All" || job.employmentType === activeType) &&
+      (activeExperience === "All" ||
+        (isFresherRole(job.experience) ? "Fresher" : "Experienced") === activeExperience),
+  );
+  const hasActiveFilters =
+    activeDepartment !== "All" || activeType !== "All" || activeExperience !== "All";
+  const clearFilters = () => {
+    updateParams({ department: "All", type: "All", experience: "All", page: 1 });
+  };
+  const totalPages = Math.max(1, Math.ceil(visibleJobs.length / CAREER_PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageStart = (currentPage - 1) * CAREER_PAGE_SIZE;
+  const pageJobs = visibleJobs.slice(pageStart, pageStart + CAREER_PAGE_SIZE);
+  const showFilters =
+    !loading &&
+    !jobsError &&
+    (departments.length > 1 || employmentTypes.length > 1 || experienceLevels.length > 1);
 
   return (
     <>
@@ -98,17 +196,18 @@ const CareersPage = () => {
         tagline="Lending that is fair, fast and human — built by people who care"
       />
 
-      <div className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
+      <main className="bg-white">
+        <div className="mx-auto max-w-6xl space-y-14 px-(--container-pad) py-12 md:space-y-16 md:py-16">
           {/* Intro */}
-          <header className="mb-10 border-t border-slate-200 pt-5">
+          <header className="border-t border-slate-200 pt-5">
             <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-end">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
                   Careers / Indexia Finance
                 </p>
                 <h2 className="mt-2 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-tight text-slate-900 md:text-4xl">
-                  Work where the customer's <span className="text-(--brand-teal)">file actually moves.</span>
+                  Work where the customer&apos;s{" "}
+                  <span className="text-(--brand-teal-deep)">file actually moves.</span>
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-slate-500 md:justify-self-end md:pb-1 md:text-right">
@@ -116,190 +215,271 @@ const CareersPage = () => {
                 that mix appeals to you, we would like to talk.
               </p>
             </div>
+
           </header>
 
-          {/* Values */}
-          <section aria-labelledby="why-indexia" className="mb-14">
-            <h3 id="why-indexia" className="mb-4 text-lg font-bold text-slate-900">
-              Why Indexia
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {VALUES.map((value, index) => (
-                <div
-                  key={value.title}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
-                >
-                  <span
-                    className="mb-3 flex h-8 w-8 items-center justify-center rounded-full text-xs font-extrabold text-white"
-                    style={{ background: index % 2 === 0 ? "var(--brand-navy)" : "var(--brand-teal)" }}
-                  >
-                    {index + 1}
-                  </span>
-                  <h4 className="text-[15px] font-bold text-slate-900">{value.title}</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{value.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* Open roles */}
-          <section aria-labelledby="open-roles" className="mb-14">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 id="open-roles" className="text-lg font-bold text-(--brand-navy)">
-                Open Roles
-              </h3>
-              <p className="text-xs text-slate-500">
-                {loading ? "Loading roles…" : `${jobs.length} openings`} · {OFFICE_ADDRESS_LINES[2]}
-              </p>
+          <section aria-labelledby="open-roles">
+            <div ref={listTopRef}>
+              <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 id="open-roles" className={SECTION_HEADING}>
+                  Open Roles
+                </h2>
+                <p className="text-xs font-medium text-slate-500">{OFFICE_ADDRESS_LINES[2]}</p>
+              </div>
+
+              {showFilters && (
+                <div className="mb-6 rounded-2xl border border-slate-200/80 bg-(--surface-muted) p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
+                      <SlidersHorizontal className="h-4 w-4 text-(--brand-navy)" aria-hidden="true" />
+                      Filter roles
+                    </p>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={clearFilters}
+                        className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-(--brand-navy) hover:text-(--brand-navy) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        Clear filters
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
+                    {departments.length > 1 && (
+                      <FilterSelect
+                        id="career-filter-department"
+                        label="Department"
+                        allLabel="All roles"
+                        options={departments}
+                        value={activeDepartment}
+                        onChange={(next) => updateParams({ department: next, page: 1 })}
+                      />
+                    )}
+                    {employmentTypes.length > 1 && (
+                      <FilterSelect
+                        id="career-filter-type"
+                        label="Job type"
+                        allLabel="All types"
+                        options={employmentTypes}
+                        value={activeType}
+                        onChange={(next) => updateParams({ type: next, page: 1 })}
+                      />
+                    )}
+                    {experienceLevels.length > 1 && (
+                      <FilterSelect
+                        id="career-filter-experience"
+                        label="Experience"
+                        allLabel="All levels"
+                        options={experienceLevels}
+                        value={activeExperience}
+                        onChange={(next) => updateParams({ experience: next, page: 1 })}
+                      />
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {loading ? (
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">
-                Loading open roles…
+              <div role="status" aria-live="polite" className="grid gap-5 lg:grid-cols-2">
+                <span className="sr-only">Loading open roles…</span>
+                {[0, 1, 2, 3].map((row) => (
+                  <div
+                    key={row}
+                    aria-hidden="true"
+                    className="animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6"
+                  >
+                    <div className="flex gap-1.5">
+                      <span className="h-5 w-24 rounded-full bg-slate-100" />
+                      <span className="h-5 w-16 rounded-full bg-slate-100" />
+                    </div>
+                    <div className="mt-3 h-5 w-2/3 rounded-full bg-slate-200" />
+                    <div className="mt-3 h-3 w-full rounded-full bg-slate-100" />
+                    <div className="mt-2 h-3 w-4/5 rounded-full bg-slate-100" />
+                    <div className="mt-4 h-24 rounded-xl bg-slate-100" />
+                  </div>
+                ))}
               </div>
             ) : jobsError ? (
               <div
                 role="alert"
-                className="rounded-2xl border border-red-200 bg-red-50 px-5 py-6 text-sm text-red-600"
+                className="flex flex-col items-start gap-4 rounded-2xl border border-red-200 bg-(--form-error-bg) px-5 py-6 text-sm text-(--form-error-text) sm:flex-row sm:items-center sm:justify-between"
               >
-                <p>{jobsError}</p>
+                <p className="flex items-start gap-2.5 leading-relaxed">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{jobsError}</span>
+                </p>
                 <button
                   type="button"
                   onClick={retryJobs}
-                  className="mt-3 cursor-pointer rounded-full border border-red-300 px-4 py-1.5 text-xs font-bold text-red-600 transition-colors hover:bg-red-100"
+                  className="inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-4 py-2 text-xs font-bold text-(--form-error-text) transition-colors hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Try again
                 </button>
               </div>
-            ) : roleGroups.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 px-5 py-8 text-center text-sm text-slate-500">
-                There are no open roles right now. Send an open application below and we will keep it on file.
+            ) : visibleJobs.length === 0 ? (
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-(--surface-muted) px-5 py-10 text-center">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-(--brand-navy-14) text-(--brand-navy)">
+                  <Briefcase className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <p className="max-w-md text-sm leading-relaxed text-slate-600">
+                  {jobs.length === 0
+                    ? "There are no open roles right now. Send an open application below and we will keep it on file."
+                    : "No roles match these filters. Try another department or type, or send an open application below."}
+                </p>
               </div>
             ) : (
-              <div className="space-y-6">
-                {roleGroups.map((group) => (
-                  <div key={group.label}>
-                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
-                      {group.label} · {group.roles.length}
+              <>
+                <div className="grid gap-5 lg:grid-cols-2">
+                  {pageJobs.map((job) => (
+                    <CareerRoleItem key={job.id} role={job} />
+                  ))}
+                </div>
+
+                {totalPages > 1 && (
+                  <nav aria-label="Roles pagination" className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs font-medium text-slate-500">
+                      Showing {pageStart + 1}–{pageStart + pageJobs.length} of {visibleJobs.length} roles
                     </p>
-                    <ul className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-                      {group.roles.map((role) => (
-                        <li
-                          key={role.id}
-                          className="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 last:border-0 sm:flex-row sm:items-start sm:justify-between"
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        aria-label="Previous page"
+                        disabled={currentPage === 1}
+                        onClick={() => goToPage(currentPage - 1)}
+                        className={pageBtnCls()}
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
+                        <button
+                          key={number}
+                          type="button"
+                          aria-label={`Page ${number}`}
+                          aria-current={number === currentPage ? "page" : undefined}
+                          onClick={() => goToPage(number)}
+                          className={pageBtnCls(number === currentPage)}
                         >
-                          <div className="min-w-0">
-                            <h4 className="text-[15px] font-bold text-(--brand-teal)">{role.title}</h4>
-                            {role.description && (
-                              <p className="mt-1 text-sm leading-relaxed text-slate-600">{role.description}</p>
-                            )}
-                            {role.requirements.length > 0 && (
-                              <ul className="mt-2.5 grid gap-1.5 text-[13px] leading-relaxed text-slate-500">
-                                {role.requirements.map((requirement, index) => (
-                                  <li key={`${requirement}-${index}`} className="flex gap-2">
-                                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-(--brand-teal)" />
-                                    <span>{requirement}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                            {role.skills.length > 0 && (
-                              <p className="mt-2.5 text-xs leading-relaxed text-slate-500">
-                                <span className="font-semibold text-slate-600">Skills: </span>
-                                {role.skills.join(", ")}
-                              </p>
-                            )}
-                            <div className="mt-3 flex flex-wrap gap-1.5">
-                              {[
-                                role.department,
-                                role.location,
-                                role.employmentType,
-                                role.experience,
-                                role.salaryLabel,
-                              ]
-                                .filter(Boolean)
-                                .map((tag, index) => (
-                                  <span
-                                    key={`${tag}-${index}`}
-                                    className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600"
-                                  >
-                                    {tag}
-                                  </span>
-                                ))}
-                            </div>
-                          </div>
-                          {role.isAcceptingApplications ? (
-                            <Link
-                              to={`/careers/apply?role=${encodeURIComponent(role.title)}&dept=${encodeURIComponent(role.department)}&jobId=${encodeURIComponent(role.id)}`}
-                              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-(--brand-navy) px-5 py-2.5 text-xs font-bold text-(--brand-navy) transition-all duration-300 hover:bg-(--brand-navy) hover:text-white active:scale-95"
-                            >
-                              Apply now →
-                            </Link>
-                          ) : (
-                            <span className="shrink-0 self-start rounded-full border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-500">
-                              Applications closed
-                            </span>
-                          )}
-                        </li>
+                          {number}
+                        </button>
                       ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+                      <button
+                        type="button"
+                        aria-label="Next page"
+                        disabled={currentPage === totalPages}
+                        onClick={() => goToPage(currentPage + 1)}
+                        className={pageBtnCls()}
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </nav>
+                )}
+              </>
             )}
 
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
               Nothing matching your skills?{" "}
-              <Link
-                to="/careers/apply?role=Open%20application"
-                className="font-semibold text-(--brand-navy) underline underline-offset-4"
-              >
+              <Link to="/careers/apply?role=Open%20application" className={INLINE_LINK}>
                 Send an open application
               </Link>{" "}
               or write to{" "}
-              <a href={mailto()} className="font-semibold text-(--brand-navy) underline underline-offset-4">
+              <a href={careerMailtoHref()} className={INLINE_LINK}>
                 {EMAIL_CAREERS}
               </a>
               .
             </p>
           </section>
 
+          {/* Values */}
+          <section
+            aria-labelledby="why-indexia"
+            className="rounded-3xl border border-slate-200/80 bg-(--surface-muted) p-5 sm:p-8 md:p-10"
+          >
+            <div className="mb-7">
+              <span aria-hidden="true" className="mb-3 block h-1 w-10 rounded-full bg-(--brand-teal)" />
+              <h2 id="why-indexia" className={SECTION_HEADING}>
+                Why Indexia
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {VALUES.map((value, index) => {
+                const Icon = value.icon;
+                return (
+                  <article
+                    key={value.title}
+                    className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-(--brand-teal) to-(--brand-teal)/0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none"
+                    />
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-(--brand-navy) text-(--brand-yellow) shadow-xs">
+                        <Icon className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
+                      </span>
+                      <span aria-hidden="true" className="font-mono text-xs font-bold tracking-[0.2em] text-slate-300">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-slate-900">{value.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{value.desc}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Hiring process */}
-          <section aria-labelledby="hiring-process" className="mb-14">
-            <h3 id="hiring-process" className="mb-4 text-lg font-bold text-slate-900">
-              How hiring works
-            </h3>
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-labelledby="hiring-process">
+            <div className="mb-6 flex items-center gap-4">
+              <h2 id="hiring-process" className={SECTION_HEADING}>
+                How hiring works
+              </h2>
+              <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
+            </div>
+
+            <ol className="relative grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-5 right-5 top-[18px] hidden h-px bg-linear-to-r from-(--brand-teal)/50 via-(--brand-teal)/25 to-(--brand-teal)/10 lg:block"
+              />
               {HIRING_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5"
-                >
-                  <span className="font-mono text-xs font-bold tracking-[0.2em] text-(--brand-teal)">
+                <li key={item.step} className="relative flex flex-col">
+                  <span className="relative z-10 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-(--brand-teal) bg-white font-mono text-xs font-bold text-(--brand-navy) shadow-(--shadow-xs)">
                     {item.step}
                   </span>
-                  <h4 className="mt-2 text-sm font-bold text-slate-900">{item.title}</h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+                  <article className="mt-4 flex flex-1 flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-(--shadow-xs) transition-[border-color,box-shadow] duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none">
+                    <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                  </article>
                 </li>
               ))}
             </ol>
           </section>
 
           {/* CTA */}
-          <div
-            className="overflow-hidden rounded-2xl text-white"
-            style={{ background: "linear-gradient(135deg, var(--brand-navy-deep) 0%, var(--brand-navy) 100%)" }}
+          <section
+            aria-labelledby="careers-cta"
+            className="overflow-hidden rounded-2xl bg-linear-to-br from-(--brand-navy-deep) via-(--brand-navy) to-(--brand-dark) text-white"
           >
-            <div className="flex flex-col gap-4 px-6 py-7 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h3 className="text-xl font-extrabold">Ready to apply?</h3>
-                <p className="mt-1 text-sm text-white/75">
+            <div className="flex flex-col gap-5 px-6 py-8 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-8">
+              <div className="min-w-0">
+                <h2 id="careers-cta" className="text-xl font-extrabold tracking-tight md:text-2xl">
+                  Ready to apply?
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80">
                   Send your application in two minutes, or write to{" "}
-                  <a href={mailto()} className="font-semibold underline underline-offset-4">
+                  <a href={careerMailtoHref()} className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
                     {EMAIL_CAREERS}
                   </a>{" "}
                   and call{" "}
-                  <a href={PHONE_LANDLINE_HREF} className="font-semibold underline underline-offset-4">
+                  <a href={PHONE_LANDLINE_HREF} className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
                     {PHONE_LANDLINE}
                   </a>
                   .
@@ -307,15 +487,15 @@ const CareersPage = () => {
               </div>
               <Link
                 to="/careers/apply?role=Open%20application"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
-                style={{ background: "var(--brand-yellow)", color: "var(--brand-navy)" }}
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-(--brand-yellow) px-6 py-3 text-sm font-extrabold text-(--brand-navy) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:brightness-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-(--brand-navy) active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 md:self-auto"
               >
-                Apply now →
+                Apply now
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </section>
         </div>
-      </div>
+      </main>
     </>
   );
 };

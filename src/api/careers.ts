@@ -7,14 +7,24 @@ export interface CareerJob {
   id: string;
   title: string;
   slug: string;
+  applyUrl: string;
   department: string;
   location: string;
   employmentType: string;
+  workMode: string;
+  workingDays: string;
+  workTiming: string;
   experience: string;
+  salaryMin: number | null;
+  salaryMax: number | null;
+  salaryNegotiable: boolean;
   salaryLabel: string;
+  educationQualification: string;
+  genderPreferenceLabel: string;
   description: string;
   requirements: string[];
   skills: string[];
+  publishedAt: string;
   isAcceptingApplications: boolean;
 }
 
@@ -34,6 +44,15 @@ const asTextList = (value: unknown): string[] => {
   return [];
 };
 
+const asNumberOrNull = (value: unknown): number | null => {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+};
+
 const parseCareerJob = (payload: unknown): CareerJob | null => {
   const raw = asRecord(payload) ?? {};
   const id = asText(raw.id) || asText(raw._id);
@@ -44,15 +63,25 @@ const parseCareerJob = (payload: unknown): CareerJob | null => {
     id,
     title,
     slug: asText(raw.slug),
+    applyUrl: asText(raw.applyUrl),
     department: asText(raw.department) || asText(raw.team) || asText(raw.category),
     location: asText(raw.location),
     employmentType:
       asText(raw.employmentType) || asText(raw.type) || asText(raw.jobType),
+    workMode: asText(raw.workMode),
+    workingDays: asText(raw.workingDays),
+    workTiming: asText(raw.workTiming),
     experience: asText(raw.experience),
+    salaryMin: asNumberOrNull(raw.salaryMin),
+    salaryMax: asNumberOrNull(raw.salaryMax),
+    salaryNegotiable: raw.salaryNegotiable === true,
     salaryLabel: asText(raw.salaryLabel),
+    educationQualification: asText(raw.educationQualification),
+    genderPreferenceLabel: asText(raw.genderPreferenceLabel),
     description: asText(raw.description) || asText(raw.summary),
     requirements: asTextList(raw.requirements),
     skills: asTextList(raw.skills),
+    publishedAt: asText(raw.publishedAt) || asText(raw.createdAt),
     isAcceptingApplications: raw.isAcceptingApplications !== false,
   };
 };
