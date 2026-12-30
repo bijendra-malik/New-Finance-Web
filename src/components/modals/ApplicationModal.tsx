@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { Check } from "lucide-react";
 import Button from "../ui/Button";
 import ApplicationDetailsStep from "./ApplicationDetailsStep";
 import ApplicationOtpStep from "./ApplicationOtpStep";
@@ -16,6 +17,10 @@ const ApplicationModal = (props: ApplicationModalProps) => {
     mode,
     isLoginMode,
     step,
+    panVerified,
+    aadhaarVerified,
+    emailVerified,
+    mobileVerified,
     apiError,
     blockedNotice,
     setBlockedNotice,
@@ -23,6 +28,25 @@ const ApplicationModal = (props: ApplicationModalProps) => {
     handleClose,
     switchMode,
   } = form;
+
+  const verificationSteps = [
+    { label: "PAN", verified: panVerified },
+    { label: "Aadhaar", verified: aadhaarVerified },
+    { label: "Email", verified: emailVerified },
+    { label: "Mobile", verified: mobileVerified },
+  ];
+  const verifiedCount = verificationSteps.filter((item) => item.verified).length;
+  const currentVerificationStep = verificationSteps.findIndex((item) => !item.verified);
+  const progressSteps = isLoginMode
+    ? [
+      { label: "Your number", state: step === "otp" ? "done" : "active" },
+      { label: "Verify mobile", state: step === "otp" ? "active" : "todo" },
+      { label: "Application Form", state: "todo" },
+    ]
+    : verificationSteps.map((item, index) => ({
+      label: item.label,
+      state: item.verified ? "done" : index === currentVerificationStep ? "active" : "todo",
+    }));
 
   if (!props.isOpen) return null;
 
@@ -35,7 +59,7 @@ const ApplicationModal = (props: ApplicationModalProps) => {
       />
 
       {/* Modal — single-card eligibility gateway */}
-      <div className="fixed inset-0 z-110 flex items-center justify-center p-3 sm:p-4">
+      <div className="fixed inset-0 z-110 flex items-center justify-center p-2 sm:p-4">
         <div
           role="dialog"
           aria-modal="true"
@@ -67,11 +91,11 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                     ))}
                   </div>
                   <h2 id="apply-modal-title" className="mt-1.5 text-lg sm:text-xl font-extrabold tracking-tight">
-                    {mode === "signin" ? "Welcome back" : loanKey ? productName : "Create your account"}
+                    {mode === "signin" ? "Welcome Back" : loanKey ? productName : "Create Your Account"}
                   </h2>
                   <p className="mt-0.5 text-xs sm:text-sm text-white/70">
                     {mode === "signin"
-                      ? `Login with the mobile number registered with us. To create a new account, switch to Register New Account above.`
+                      ? <>Login with the mobile number registered with us. To create a new account, switch to <span className="uppercase font-mono font-bold">Register New Account</span> above.</>
                       : "Add your contact and identity details to start your application."}
                   </p>
                 </div>
@@ -86,34 +110,63 @@ const ApplicationModal = (props: ApplicationModalProps) => {
               </div>
 
               {/* Step rail */}
-              <ol className={`mt-3 flex-wrap items-center gap-x-2 gap-y-1.5 ${isLoginMode ? "flex" : "hidden sm:flex"}`}>
-
-                {[
-                  { label: isLoginMode ? "Your number" : "Your details", state: step === "otp" ? "done" : "active" },
-                  { label: "Verify mobile", state: step === "otp" ? "active" : "todo" },
-                  { label: isLoginMode ? "Application Form" : "Application form", state: "todo" },
-                ].map((s, i, arr) => (
-                  <li key={s.label} className="flex items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1
-                      text-[11px] font-bold uppercase tracking-wider transition-all
-                      ${s.state === "active"
-                        ? "bg-(--brand-teal) text-white shadow-(--brand-teal-44)"
-                        : s.state === "done"
-                          ? "bg-white/20 text-white border border-white/25"
-                          : "bg-white/10 text-white/55 border border-white/15"}`}>
-                      {s.state !== "todo" && (
-                        <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      )}
-                      {i + 1}. {s.label}
-                    </span>
-                    {i < arr.length - 1 && (
-                      <span aria-hidden className="text-white/30 text-xs">→</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
+              <div className="mt-2.5 flex items-center gap-3">
+                <ol
+                  aria-label={isLoginMode ? "Login progress" : "Verification progress"}
+                  className="-m-1 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto p-1 sm:gap-2"
+                >
+                  {progressSteps.map((s, i, arr) => {
+                    const isDone = s.state === "done";
+                    const isActive = s.state === "active";
+                    return (
+                      <li
+                        key={s.label}
+                        aria-current={isActive ? "step" : undefined}
+                        className="flex min-w-0 shrink-0 items-center gap-1.5 sm:flex-1 sm:gap-2"
+                      >
+                        <span className="inline-flex shrink-0 items-center gap-1.5">
+                          <span
+                            className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold transition-colors ${isDone
+                              ? "bg-(--brand-teal) text-white"
+                              : isActive
+                                ? "bg-(--brand-yellow) text-(--brand-navy-deep) ring-2 ring-(--brand-yellow)/30"
+                                : "border border-white/25 bg-white/10 text-white/55"
+                              }`}
+                          >
+                            {isDone ? (
+                              <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                            ) : (
+                              i + 1
+                            )}
+                          </span>
+                          <span
+                            className={`whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.08em] sm:text-[11px] ${isDone
+                              ? "text-white"
+                              : isActive
+                                ? "text-(--brand-yellow)"
+                                : "text-white/50"
+                              }`}
+                          >
+                            {s.label}
+                          </span>
+                        </span>
+                        {i < arr.length - 1 && (
+                          <span
+                            aria-hidden="true"
+                            className={`h-px w-3 shrink-0 sm:w-auto sm:flex-1 ${isDone ? "bg-(--brand-teal)" : "bg-white/20"
+                              }`}
+                          />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+                {!isLoginMode && (
+                  <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-white/85">
+                    {verifiedCount}/{verificationSteps.length}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -198,9 +251,6 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                 </div>
               )}
 
-              {/* Feature 1 — the number is already registered, so the panel has
-                  switched itself to LogIn. Informational only: the shift needs no
-                  click, and the tab pills above still allow going back. */}
               {alreadyRegistered && (
                 <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Already in our system</p>
@@ -212,13 +262,8 @@ const ApplicationModal = (props: ApplicationModalProps) => {
                 </div>
               )}
 
-              {/* Capture applicant identity before opening the loan form. */}
               {step === "details" && <ApplicationDetailsStep form={form} />}
 
-              {/* Step 2 — the OTP from POST /auth/{loanKey} (apply) or
-                  POST /auth/login/request-otp (sign-in). A refused application
-                  is told when the API reopens it, so the OTP form itself is
-                  withheld while that notice stands. */}
               {step === "otp" && blockedNotice?.kind !== "rejected" && <ApplicationOtpStep form={form} />}
 
             </div>
