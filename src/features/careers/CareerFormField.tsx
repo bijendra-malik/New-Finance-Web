@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 const labelCls = "mb-1.5 block text-xs font-bold uppercase tracking-wide text-(--brand-dark)";
 
 const controlCls = (invalid: boolean) =>
-  `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-800 transition-colors placeholder:text-slate-400 focus:outline-none focus:border-(--brand-teal) focus:ring-2 focus:ring-(--brand-teal-33) ${
+  `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-800 transition-colors placeholder:text-slate-400 focus:outline-none focus:border-(--brand-teal) focus:ring-2 focus:ring-(--brand-teal-33) disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 disabled:hover:border-(--form-field-border) ${
     invalid ? "border-red-400" : "border-(--form-field-border) hover:border-slate-300"
   }`;
 

@@ -40,7 +40,7 @@ export const useCareerFilters = (jobs: CareerJob[]) => {
       if (updates.page <= 1) next.delete("page");
       else next.set("page", String(updates.page));
     }
-    setSearchParams(next);
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
 
   const departments = useMemo(() => uniqueSorted(jobs.map((job) => job.department)), [jobs]);
