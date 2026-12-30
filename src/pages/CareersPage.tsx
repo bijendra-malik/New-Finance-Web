@@ -444,16 +444,28 @@ const CareersPage = () => {
               <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
             </div>
 
-            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {HIRING_STEPS.map((item) => (
-                <li key={item.step} className="flex">
-                  <article className="flex flex-1 flex-col items-center rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-(--shadow-xs) transition-[border-color,box-shadow] duration-200 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none">
-                    <span className="mb-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-(--brand-teal) bg-(--brand-teal-14) font-mono text-xs font-bold text-(--brand-navy)">
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+              {HIRING_STEPS.map((item, index) => (
+                <li key={item.step} className="relative flex">
+                  <article className="group relative flex flex-1 flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-5 pb-6 pt-8 text-center shadow-(--shadow-xs) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand-teal)/60 hover:shadow-(--shadow-sm) motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-(--brand-teal) via-(--brand-teal)/60 to-(--brand-yellow)"
+                    />
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-(--brand-navy) font-mono text-sm font-extrabold tracking-wider text-(--brand-yellow) shadow-sm transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                       {item.step}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                    <h3 className="mt-4 text-base font-bold text-slate-900">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
                   </article>
+                  {index < HIRING_STEPS.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-7 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-(--brand-teal-deep) shadow-xs lg:inline-flex"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  )}
                 </li>
               ))}
             </ol>
