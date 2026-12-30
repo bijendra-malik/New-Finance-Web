@@ -423,18 +423,6 @@ export const fetchFranchiseNotificationBell = async (
 const MONTH_PAGE_SIZE = 100;
 const MAX_MONTH_PAGES = 5;
 
-const monthOf = (iso?: string): string => {
-  if (!iso) return "";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-};
-
-/**
- * Every notification of one `YYYY-MM` month, newest first. The month is both sent to
- * the API and applied locally, so the filter still works if the API ignores the
- * parameter; paging stops once rows older than the month are reached.
- */
 export const fetchFranchiseNotificationsForMonth = async (
   month: string,
 ): Promise<{ ok: true; items: FranchiseNotificationItem[] } | { ok: false; message: string }> => {
