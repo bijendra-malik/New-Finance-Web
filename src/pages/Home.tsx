@@ -149,7 +149,7 @@ const Home = () => {
         position: absolute; 
         inset-inline: 0.625rem; 
         bottom: 0.625rem; 
-        z-index: 10; 
+        z-index: var(--z-raised); 
         }
         /* Small screens: place the globes below the video as their own section */
         @media (max-width: 767px) {
@@ -178,7 +178,7 @@ const Home = () => {
             preload="auto"
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover object-center"
-            style={{ zIndex: 0 }}
+            style={{ zIndex: "var(--z-base)" }}
           >
             <source src={bannerVideo} type="video/mp4" />
           </video>
@@ -186,7 +186,7 @@ const Home = () => {
           {/* Top accent line */}
           <div
             className="absolute top-0 left-0 w-full h-0.75"
-            style={{ background: "linear-gradient(90deg, var(--brand-navy), var(--brand-teal), var(--brand-yellow))", zIndex: 2 }}
+            style={{ background: "linear-gradient(90deg, var(--brand-navy), var(--brand-teal), var(--brand-yellow))", zIndex: "var(--z-raised)" }}
           />
 
           {/* Play / Pause + Mute / Unmute controls — bottom-right of banner */}

@@ -48,7 +48,7 @@ const HeroShell = ({ image, className = "", children }: HeroShellProps) => (
       <div className="absolute -right-24 -top-24 size-72 rounded-full bg-(--brand-teal)/25 blur-3xl" />
     </div>
 
-    <div className="section-inner relative z-10 py-8 sm:py-10 md:py-14">{children}</div>
+    <div className="section-inner relative z-(--z-raised) py-8 sm:py-10 md:py-14">{children}</div>
   </section>
 );
 

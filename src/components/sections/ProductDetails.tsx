@@ -135,7 +135,7 @@ const ProductDetails = () => {
           );
           transform: translateX(-100%) translateY(100%);
           transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-          z-index: 0;
+          z-index: var(--z-base);
           border-radius: 10px;
         }
         .pd-product-btn:hover::before {
@@ -155,7 +155,7 @@ const ProductDetails = () => {
           transform: translateY(-50%) rotate(45deg) translateX(-5px);
           opacity: 0;
           transition: opacity 0.25s ease, transform 0.25s ease;
-          z-index: 1;
+          z-index: var(--z-raised);
         }
         .pd-product-btn:hover::after {
           opacity: 0.9;
@@ -163,7 +163,7 @@ const ProductDetails = () => {
         }
         .pd-product-btn > * {
           position: relative;
-          z-index: 1;
+          z-index: var(--z-raised);
         }
       `}</style>
 
@@ -181,7 +181,7 @@ const ProductDetails = () => {
           }}
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-10 md:px-8 lg:px-10 pt-5 pb-6 md:py-7 flex flex-col gap-4">
+        <div className="relative z-(--z-raised) w-full max-w-7xl mx-auto px-10 md:px-8 lg:px-10 pt-5 pb-6 md:py-7 flex flex-col gap-4">
 
           <div className="flex flex-col items-center gap-1.5 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1">
@@ -357,7 +357,7 @@ const ProductDetails = () => {
           </div>
 
           {/* CTA bar — matches the panels above */}
-          <div className="relative z-20 mx-auto flex w-full flex-col gap-2.5 pb-3 sm:w-fit sm:flex-row sm:items-center sm:justify-center sm:gap-3">
+          <div className="relative z-(--z-hero) mx-auto flex w-full flex-col gap-2.5 pb-3 sm:w-fit sm:flex-row sm:items-center sm:justify-center sm:gap-3">
             <Link
               to={detailRouteFor(active.id)}
               className="pd-cta inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/40 px-6 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:border-white/70 hover:bg-white/10 active:scale-95 sm:flex-none sm:min-w-44"

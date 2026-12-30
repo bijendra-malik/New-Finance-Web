@@ -25,7 +25,7 @@ export const ColoredRing = ({ colors }: { colors: string[] }) => {
         width="100%"
         height="100%"
         className="absolute inset-0 pointer-events-none color-ring-spin"
-        style={{ zIndex: 2 }}
+        style={{ zIndex: "var(--z-raised)" }}
       >
         <defs>
           <mask id={uid}>

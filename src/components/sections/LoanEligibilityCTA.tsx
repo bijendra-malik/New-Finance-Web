@@ -100,7 +100,7 @@ const LoanEligibilityCTA = () => {
             "linear-gradient(120deg, rgba(14,30,60,0.92) 0%, rgba(27,108,168,0.80) 55%, rgba(30,144,255,0.55) 100%)",
         }}
       />
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-9 px-6 py-14 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+      <div className="relative z-(--z-raised) mx-auto grid max-w-6xl gap-9 px-6 py-14 md:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
         {/* Left — heading, highlights and trust points */}
         <div className="relative text-center lg:text-left">
           <span
@@ -167,7 +167,7 @@ const LoanEligibilityCTA = () => {
         </div>
 
         {/* Right — white call-to-action card */}
-        <div className="relative z-10">
+        <div className="relative z-(--z-raised)">
           <div className="relative rounded-[28px] bg-white p-5 shadow-[0_34px_80px_-34px_rgba(6,23,48,0.75)] sm:p-6">
             {/* Top accent line — clipped by a layer with the card's full shape,
                 so the ends follow the 28px top corners exactly */}
@@ -274,7 +274,7 @@ const LoanEligibilityCTA = () => {
                             focusOption(ELIGIBILITY_PRODUCTS.length - 1);
                           }
                         }}
-                        className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_38px_-16px_rgba(6,43,70,0.48)] sm:absolute sm:inset-x-0 sm:top-full sm:z-50"
+                        className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_38px_-16px_rgba(6,43,70,0.48)] sm:absolute sm:inset-x-0 sm:top-full sm:z-(--z-dropdown)"
                       >
                         {ELIGIBILITY_PRODUCTS.map(([key, label], index) => {
                           const active = key === selectedProductKey;

@@ -73,7 +73,7 @@ const FranchiseSubNav = () => {
   return (
     <div
       ref={barRef}
-      className="sticky top-(--header-h) z-35 w-full border-b transition-[box-shadow,background-color] duration-300"
+      className="sticky top-(--header-h) z-(--z-sticky) w-full border-b transition-[box-shadow,background-color] duration-300"
       style={{
         background: stuck ? "rgba(255,255,255,0.94)" : "rgba(255,255,255,0.8)",
         backdropFilter: "blur(14px) saturate(1.4)",

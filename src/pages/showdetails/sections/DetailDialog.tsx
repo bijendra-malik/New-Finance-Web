@@ -58,11 +58,20 @@ export const DetailDialog = ({
   }, [onClose]);
 
   return (
-    <div
-      role="presentation"
-      onClick={onClose}
-      className="detail-dialog-backdrop fixed inset-0 z-80 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center sm:p-5"
-    >
+    <>
+      <div
+        role="presentation"
+        aria-hidden="true"
+        onClick={onClose}
+        className="detail-dialog-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+        style={{ zIndex: "var(--z-backdrop)" }}
+      />
+      <div
+        role="presentation"
+        onClick={onClose}
+        className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-5"
+        style={{ zIndex: "var(--z-modal)" }}
+      >
       <div
         ref={dialogRef}
         tabIndex={-1}
@@ -115,6 +124,7 @@ export const DetailDialog = ({
           </Button>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };

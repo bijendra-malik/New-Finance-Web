@@ -175,10 +175,10 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "", onVerifie
           <>
             <div
               className="fixed inset-0 bg-black/55 backdrop-blur-sm"
-              style={{ zIndex: 200 }}
+              style={{ zIndex: "var(--z-popover)" }}
               onClick={close}
             />
-            <div className="fixed inset-0 flex items-center justify-center p-4" style={{ zIndex: 201 }}>
+            <div className="fixed inset-0 flex items-center justify-center p-4" style={{ zIndex: "calc(var(--z-popover) + 1)" }}>
               <div
                 role="dialog"
                 aria-modal="true"

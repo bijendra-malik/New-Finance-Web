@@ -55,7 +55,7 @@ const WebsiteLayout = ({ children }: Props) => {
         <div
           role="alert"
           aria-live="assertive"
-          className="toast-pop-in fixed right-4 top-[calc(var(--header-h)+12px)] z-50 w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-red-200 border-l-4 border-l-red-500 bg-white p-4 shadow-[0_18px_42px_-16px_rgba(185,28,28,0.32)] sm:right-6"
+          className="toast-pop-in fixed right-4 top-[calc(var(--header-h)+12px)] z-(--z-toast) w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-red-200 border-l-4 border-l-red-500 bg-white p-4 shadow-[0_18px_42px_-16px_rgba(185,28,28,0.32)] sm:right-6"
         >
           <div className="flex items-start gap-3">
             <span

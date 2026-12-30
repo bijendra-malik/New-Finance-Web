@@ -145,7 +145,7 @@ export const FilingStepsBar = ({
   onSelect: (key: StepKey) => void;
 }) => (
   <div
-    className="md:hidden sticky top-0 z-20 flex border-b"
+    className="md:hidden sticky top-0 z-(--z-sticky) flex border-b"
     style={{ background: "linear-gradient(90deg,var(--brand-navy-deep),var(--brand-navy))", borderColor: "rgba(255,255,255,0.1)" }}
   >
     {steps.map((meta) => {

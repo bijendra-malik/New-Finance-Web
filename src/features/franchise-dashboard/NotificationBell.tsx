@@ -171,7 +171,7 @@ const NotificationBell = ({
         <div
           id="franchise-updates-panel"
           aria-labelledby="franchise-updates-heading"
-          className="absolute top-full right-0 z-40 mt-2 w-80 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+          className="absolute top-full right-0 z-(--z-dropdown) mt-2 w-80 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
         >
           <div className="border-b border-slate-100 px-4 py-3">
             <h2 id="franchise-updates-heading" className="text-[13px] font-extrabold text-slate-800">

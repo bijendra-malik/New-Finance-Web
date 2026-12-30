@@ -125,7 +125,7 @@ const LabelCard = memo(({
   return (
     <div
       ref={cardRef}
-      className={`group relative z-10 flex w-full cursor-pointer bg-white shadow-[0_14px_34px_-22px_rgba(6,106,156,0.55)] ring-1 ring-white/70 transition-all duration-200 hover:z-30 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-20px_rgba(6,106,156,0.5)] focus-within:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) ${isTile
+      className={`group relative z-(--z-raised) flex w-full cursor-pointer bg-white shadow-[0_14px_34px_-22px_rgba(6,106,156,0.55)] ring-1 ring-white/70 transition-all duration-200 hover:z-(--z-dropdown) hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-20px_rgba(6,106,156,0.5)] focus-within:z-(--z-dropdown) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) ${isTile
           ? "flex-col items-center justify-start gap-2 rounded-2xl px-2 py-3 text-center"
           : "items-center gap-3 rounded-full py-2.5 pl-2.5 pr-4"
         }`}
@@ -181,7 +181,7 @@ const LabelCard = memo(({
 
       {show && (
         <div
-          className={`pointer-events-none absolute z-40 rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${isTile ? "w-40 sm:w-48" : "w-56"
+          className={`pointer-events-none absolute z-(--z-popover) rounded-xl bg-slate-800 px-3 py-2 text-center text-[11px] font-medium leading-snug text-white shadow-xl ${isTile ? "w-40 sm:w-48" : "w-56"
             } ${tipAlign === "start"
               ? "left-0"
               : tipAlign === "end"

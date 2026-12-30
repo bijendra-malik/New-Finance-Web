@@ -78,7 +78,7 @@ export const DetailBanner = ({
             <button
               type="button"
               onClick={onApply}
-              className="relative z-10 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-(--brand-yellow) px-4 py-2.5 text-sm font-extrabold text-(--brand-navy) transition-[filter] duration-200 hover:brightness-[1.04] focus-visible:outline-none active:brightness-95"
+              className="relative z-(--z-raised) inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-(--brand-yellow) px-4 py-2.5 text-sm font-extrabold text-(--brand-navy) transition-[filter] duration-200 hover:brightness-[1.04] focus-visible:outline-none active:brightness-95"
             >
               <Zap size={16} strokeWidth={2.4} aria-hidden="true" />
               Apply Now

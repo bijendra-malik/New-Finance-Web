@@ -79,7 +79,7 @@ export const InfoTooltip = ({ label, children }: { label: string; children: Reac
         id={panelId}
         role="tooltip"
         style={{ transform: `translateX(${shift}px)` }}
-        className={`pointer-events-none absolute left-0 top-7 z-30 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl bg-slate-900 p-3 text-xs font-normal normal-case leading-5 tracking-normal text-white shadow-xl transition-opacity ${
+        className={`pointer-events-none absolute left-0 top-7 z-(--z-popover) w-64 max-w-[calc(100vw-1.5rem)] rounded-xl bg-slate-900 p-3 text-xs font-normal normal-case leading-5 tracking-normal text-white shadow-xl transition-opacity ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >

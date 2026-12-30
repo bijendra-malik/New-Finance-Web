@@ -87,7 +87,7 @@ const ROW2 = ALL_LOGOS.slice(19);
 const LogoCard = ({ logo }: { logo: { src: string; name: string } }) => (
   <div
     title={logo.name}
-    className="relative mr-4.25 flex h-21 w-37.5 shrink-0 items-center justify-center rounded-[19px] border border-(--brand-teal)/12 bg-white p-1.25 shadow-[0_5px_18px_color-mix(in_srgb,var(--brand-navy)_7%,transparent)] transition-all duration-300 hover:z-10 hover:scale-105 hover:grayscale-0 hover:border-(--brand-teal)/60 hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--brand-navy)_15%,transparent)] max-[768px]:mr-3 max-[768px]:h-19.5 max-[768px]:w-40 max-[768px]:rounded-[14px] max-[768px]:p-3.5 max-[480px]:h-18.5 max-[480px]:w-37.5"
+    className="relative mr-4.25 flex h-21 w-37.5 shrink-0 items-center justify-center rounded-[19px] border border-(--brand-teal)/12 bg-white p-1.25 shadow-[0_5px_18px_color-mix(in_srgb,var(--brand-navy)_7%,transparent)] transition-all duration-300 hover:z-(--z-raised) hover:scale-105 hover:grayscale-0 hover:border-(--brand-teal)/60 hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--brand-navy)_15%,transparent)] max-[768px]:mr-3 max-[768px]:h-19.5 max-[768px]:w-40 max-[768px]:rounded-[14px] max-[768px]:p-3.5 max-[480px]:h-18.5 max-[480px]:w-37.5"
   >
     <img
       src={logo.src}
@@ -110,7 +110,7 @@ const Partners = () => {
     >
 
       {/* Heading */}
-      <div className="relative z-10 mx-auto mb-5 max-w-4xl px-4 text-center">
+      <div className="relative z-(--z-raised) mx-auto mb-5 max-w-4xl px-4 text-center">
         <div className="mb-2.5 flex items-center justify-center gap-3">
           <span aria-hidden="true" className="h-px w-10 bg-linear-to-r from-transparent to-(--brand-teal) sm:w-20" />
           <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-(--brand-teal) sm:text-[11px]">
@@ -145,7 +145,7 @@ const Partners = () => {
       <div className="group">
         {/* Row 1 — scrolls LEFT */}
         <div
-          className="relative z-10 -my-3 mb-1 overflow-x-clip py-3"
+          className="relative z-(--z-raised) -my-3 mb-1 overflow-x-clip py-3"
           style={{
             maskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
             WebkitMaskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
@@ -158,7 +158,7 @@ const Partners = () => {
 
         {/* Row 2 — scrolls RIGHT */}
         <div
-          className="relative z-10 -my-3 overflow-x-clip py-3"
+          className="relative z-(--z-raised) -my-3 overflow-x-clip py-3"
           style={{
             maskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
             WebkitMaskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",

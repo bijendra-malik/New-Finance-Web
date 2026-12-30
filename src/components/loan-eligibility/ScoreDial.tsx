@@ -377,7 +377,7 @@ const ScoreDial = ({
             )}
 
             {tip && tipOpen && (
-              <div className="absolute left-1/2 top-full z-20 mt-2 w-56 -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-[11px] font-medium leading-relaxed text-slate-700 shadow-xl ring-1 ring-black/5">
+              <div className="absolute left-1/2 top-full z-(--z-popover) mt-2 w-56 -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-[11px] font-medium leading-relaxed text-slate-700 shadow-xl ring-1 ring-black/5">
                 {tip}
               </div>
             )}

@@ -211,7 +211,7 @@ const DashboardShell = <T,>({
       {/* COL 2: MAIN CONTENT (CENTER) */}
       <main id="loan-dashboard-main" className="flex-1 overflow-y-auto h-full">
         {/* Mobile tab bar */}
-        <div className="md:hidden sticky top-0 z-20 flex border-b"
+        <div className="md:hidden sticky top-0 z-(--z-sticky) flex border-b"
           style={{ background:"linear-gradient(90deg,var(--brand-navy-deep),var(--brand-navy))", borderColor:"rgba(255,255,255,0.1)" }}>
           {tabs.map(t => (
             <button key={t.key} onClick={() => { if (!t.locked) setActiveTab(t.key); }}
@@ -324,7 +324,7 @@ const DashboardShell = <T,>({
 
             {/* Dropdown — the account's basic profile, then quick actions */}
             {profileOpen && (
-              <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-50">
+              <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-(--z-dropdown)">
                 <div className="relative overflow-hidden px-4 pb-4 pt-5 text-white"
                   style={{ background: "linear-gradient(135deg, var(--brand-navy-deep), var(--brand-navy))" }}>
                   <div className="flex items-center gap-3">

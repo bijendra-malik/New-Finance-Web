@@ -55,7 +55,7 @@ const Footer = () => {
       {/* Background colour wash + image */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-[linear-gradient(135deg,var(--brand-navy-deep)_0%,var(--brand-navy)_60%,var(--brand-navy-light)_100%)]"
+        className="absolute inset-0 z-(--z-base) bg-[linear-gradient(135deg,var(--brand-navy-deep)_0%,var(--brand-navy)_60%,var(--brand-navy-light)_100%)]"
       />
       <img
         src={footerBg}
@@ -63,17 +63,17 @@ const Footer = () => {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-center opacity-[0.07]"
+        className="pointer-events-none absolute inset-0 z-(--z-base) h-full w-full select-none object-cover object-center opacity-[0.07]"
       />
 
       {/* Top accent line */}
       <div
         aria-hidden="true"
-        className="relative z-1 h-0.75 w-full bg-[linear-gradient(90deg,var(--brand-navy),var(--brand-teal),var(--brand-yellow))]"
+        className="relative z-(--z-raised) h-0.75 w-full bg-[linear-gradient(90deg,var(--brand-navy),var(--brand-teal),var(--brand-yellow))]"
       />
 
       {/* Top strip */}
-      <div className="relative z-1 border-b border-white/10">
+      <div className="relative z-(--z-raised) border-b border-white/10">
         <div className={CONTAINER}>
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-1.5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 max-sm:justify-center max-sm:gap-x-5 sm:justify-start">
             {TOP_STRIP.map((item, i) => (
@@ -95,7 +95,7 @@ const Footer = () => {
       </div>
 
       {/* Main */}
-      <div className="relative z-1">
+      <div className="relative z-(--z-raised)">
         <div className={CONTAINER}>
           <div className="grid grid-cols-1 gap-x-6 gap-y-7 py-7 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-[1fr_auto_1fr] lg:items-start lg:gap-8 lg:py-8">
             {/* Brand + contact */}
@@ -167,14 +167,14 @@ const Footer = () => {
       </div>
 
       {/* Follow + subscribe */}
-      <div className="relative z-1">
+      <div className="relative z-(--z-raised)">
         <div className={CONTAINER}>
           <FooterSubscribe />
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="relative z-1 mt-6 border-t border-white/10">
+      <div className="relative z-(--z-raised) mt-6 border-t border-white/10">
         <div className={CONTAINER}>
           <div className="flex flex-col items-center gap-2 py-4 text-center sm:grid sm:grid-cols-2 sm:items-center sm:gap-x-6 sm:gap-y-3 sm:py-5 sm:text-left lg:flex lg:flex-row lg:justify-between lg:gap-6">
             <p className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-(--brand-yellow) sm:justify-self-start lg:justify-self-auto">

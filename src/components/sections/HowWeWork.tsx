@@ -132,7 +132,7 @@ const HowWeWork = () => {
                   <Fragment key={step.title}>
                     <div className="flex min-w-0 items-center gap-3 lg:flex-1">
                       <span
-                        className={`hww-step-img relative z-10 block shrink-0 overflow-hidden transition-all duration-500 ${isActive
+                        className={`hww-step-img relative z-(--z-raised) block shrink-0 overflow-hidden transition-all duration-500 ${isActive
                           ? "scale-[1.04] grayscale-0"
                           : "grayscale"
                           }`}

@@ -59,7 +59,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
             inset: "4.5%",
             borderRadius: "50%",
             overflow: "hidden",
-            zIndex: 1,
+            zIndex: "var(--z-base)",
             background: "radial-gradient(circle at 50% 36%, #f4faff 0%, #e4f1fd 42%, #cfe6f9 76%, #b6d8f2 100%)",
           }}
         >
@@ -75,7 +75,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
         </div>
 
         {/* Layer 2 — 4-color ring */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none" }}>
+        <div style={{ position: "absolute", inset: 0, zIndex: "var(--z-raised)", pointerEvents: "none" }}>
           <ColoredRing colors={ringColors} />
         </div>
 
@@ -84,7 +84,7 @@ const LoanCard = (props: LoanItem & { onApplyClick?: (productId: string) => void
           style={{
             position: "absolute",
             inset: 0,
-            zIndex: 3,
+            zIndex: "var(--z-hero)",
             borderRadius: "50%",
             display: "flex",
             alignItems: "center",
@@ -285,7 +285,7 @@ const LoanProducts = () => {
         `}</style>
 
         {/* ONE shared Swiper instance for all breakpoints */}
-          <div className="loan-products-controls px-3 md:px-4" style={{ zIndex: 1 }}>
+          <div className="loan-products-controls px-3 md:px-4" style={{ zIndex: "var(--z-raised)" }}>
           <button
             onClick={goPrev}
             disabled={!canScrollLeft}

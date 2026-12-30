@@ -10,7 +10,7 @@ interface FaqSectionSelectProps {
 const FaqSectionSelect = ({ active, onSelect }: FaqSectionSelectProps) => (
   <div
     id="faq-section-jump"
-    className="sticky top-(--header-h) z-30 -mx-6 mt-5 border-y border-slate-200/80 bg-white/95 px-6 py-2.5 backdrop-blur md:-mx-8 md:px-8 lg:hidden"
+    className="sticky top-(--header-h) z-(--z-sticky) -mx-6 mt-5 border-y border-slate-200/80 bg-white/95 px-6 py-2.5 backdrop-blur md:-mx-8 md:px-8 lg:hidden"
   >
     <label htmlFor="faq-section-select" className="sr-only">
       Jump to FAQ section

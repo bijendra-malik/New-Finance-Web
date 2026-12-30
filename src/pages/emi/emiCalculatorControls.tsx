@@ -141,7 +141,7 @@ export function LoanTypePicker({
           ref={listRef}
           role="listbox"
           aria-label="Loan type"
-          className="absolute inset-x-0 z-30 mt-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl border bg-white p-1.5"
+          className="absolute inset-x-0 z-(--z-dropdown) mt-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl border bg-white p-1.5"
           style={{ borderColor: T.line, boxShadow: "0 26px 50px -26px rgba(4,78,116,0.45)" }}
         >
           {loanTypes.map((type, index) => {

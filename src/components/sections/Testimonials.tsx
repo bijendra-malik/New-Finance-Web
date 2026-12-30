@@ -113,7 +113,7 @@ const Testimonials = () => {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-(--z-raised) mx-auto max-w-6xl">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
           <div>
             <span aria-hidden="true" className="flex items-center gap-1.5">
@@ -225,7 +225,7 @@ const Testimonials = () => {
                   style={{
                     transform: `translate(calc(-50% + ${x}%), -50%) rotate(${rotate}deg) scale(${scale})`,
                     opacity,
-                    zIndex: [30, 20, 10][depth],
+                    zIndex: ["var(--z-dropdown)", "var(--z-hero)", "var(--z-raised)"][depth],
                     pointerEvents: "auto",
                   }}
                 >
