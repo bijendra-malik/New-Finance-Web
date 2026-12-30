@@ -8,6 +8,7 @@ interface RegistrationPayload {
   panNumber: string;
   continent: string;
   country: string;
+  panVerificationToken?: string;
 }
 
 export interface AuthActionResponse {

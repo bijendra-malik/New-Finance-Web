@@ -45,6 +45,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
     fieldErrors,
     setFieldErrors,
     panVerified,
+    panVerifyBusy,
     handleVerifyPan,
     aadhaarVerified,
     handleVerifyAadhaar,
@@ -152,9 +153,9 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
             extraCls="uppercase tracking-wider"
             containerCls={stepVisibility(1)}
             verified={panVerified}
-            verifyLabel="Verify PAN"
+            verifyLabel={panVerifyBusy ? "Verifying…" : "Verify PAN"}
             onVerify={handleVerifyPan}
-            verifyDisabled={!PAN_REGEX.test(pan)}
+            verifyDisabled={panVerifyBusy || !PAN_REGEX.test(pan)}
           />
 
           {/* Step 2 — location and Aadhaar (unlocked by a verified PAN) */}
