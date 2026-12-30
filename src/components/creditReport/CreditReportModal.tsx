@@ -78,7 +78,8 @@ const CreditReportModalBody = ({
   const [form, setForm] = useState<OrderFormValues>(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [submitStage, setSubmitStage] = useState<"idle" | "creating" | "redirecting">("idle");
+  const submitting = submitStage !== "idle";
 
   useEffect(() => {
     if (bureausProp) return;
@@ -132,9 +133,10 @@ const CreditReportModalBody = ({
       return;
     }
 
-    setSubmitting(true);
+    setSubmitStage("creating");
     setSubmitError(null);
     setFieldErrors({});
+    let redirecting = false;
 
     try {
       const response = await createCreditScoreOrder({
@@ -153,16 +155,21 @@ const CreditReportModalBody = ({
         return;
       }
 
+      redirecting = true;
+      setSubmitStage("redirecting");
       saveCreditOrderReturnPath(window.location.pathname + window.location.search);
       submitPayuCheckout(order.payuAction, order.payuParams);
     } catch (error) {
+      redirecting = false;
       const failure = readCreditScoreError(error);
       setSubmitError(failure.message);
       if (failure.fieldErrors) {
         setFieldErrors(failure.fieldErrors);
       }
     } finally {
-      setSubmitting(false);
+      if (!redirecting) {
+        setSubmitStage("idle");
+      }
     }
   };
 
@@ -469,9 +476,11 @@ const CreditReportModalBody = ({
                 }}
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {submitting
-                  ? "Creating order…"
-                  : `Create order · ${selected?.priceLabel ?? ""}`}
+                {submitStage === "redirecting"
+                  ? "Opening payment gateway…"
+                  : submitStage === "creating"
+                    ? "Creating order…"
+                    : `Create order · ${selected?.priceLabel ?? ""}`}
               </button>
             </div>
           </div>
