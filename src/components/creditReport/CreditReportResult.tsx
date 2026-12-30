@@ -130,7 +130,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link
                   to={DEFAULT_ELIGIBILITY_PATH}
-                  className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-[13px] font-bold text-white transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) focus-visible:ring-offset-1"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-44) focus-visible:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                   style={{
                     background: "linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%)",
                   }}
@@ -143,7 +143,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
                 </Link>
                 <Link
                   to="/how-to-improve-credit-score"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-(--brand-teal) bg-white px-5 text-[13px] font-bold text-(--brand-navy) transition hover:bg-(--brand-teal-20) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) focus-visible:ring-offset-1"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-(--brand-teal) bg-white px-5 text-[13px] font-bold text-(--brand-navy) transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-teal-20) active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-26) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) focus-visible:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
                   How to improve my score
                 </Link>

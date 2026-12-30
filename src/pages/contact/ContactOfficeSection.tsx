@@ -36,7 +36,7 @@ const ContactOfficeSection = () => (
         <div className="flex flex-col items-start gap-3">
           <a
             href={OFFICE.phone.href}
-            className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-(--brand-teal-26) bg-(--surface-tint) px-4 py-2.5 text-sm font-bold text-(--brand-navy) transition-colors hover:border-(--brand-teal) hover:bg-(--brand-teal-20) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
+            className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-(--brand-teal-26) bg-(--surface-tint) px-4 py-2.5 text-sm font-bold text-(--brand-navy) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand-teal) hover:bg-(--brand-teal-20) active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-26) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
           >
             <Phone className="h-4 w-4 shrink-0 text-(--brand-teal-deep)" aria-hidden="true" />
             Call {OFFICE.phone.label}

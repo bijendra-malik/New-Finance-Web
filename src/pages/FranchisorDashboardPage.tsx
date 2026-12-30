@@ -241,14 +241,14 @@ const FranchisorDashboardPage = () => {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to="/franchise-login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-bold text-white transition-all focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                   style={{ background: "linear-gradient(135deg,var(--brand-navy) 0%,var(--brand-dark) 100%)" }}
                 >
                   Go to Franchisee Login
                 </Link>
                 <Link
                   to="/franchise"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-bold text-slate-600 transition-all hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-bold text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 active:translate-y-0 active:scale-[0.98] active:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-33) focus:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
                   Not a Franchisee yet? Apply
                 </Link>

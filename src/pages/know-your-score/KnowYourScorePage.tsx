@@ -195,7 +195,7 @@ const KnowYourScorePage = () => {
                     href={order.reportUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-(--brand-teal) bg-white px-4 py-2 text-xs font-bold text-(--brand-navy) transition-all hover:bg-(--brand-teal-14)"
+                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-(--brand-teal) bg-white px-4 py-2 text-xs font-bold text-(--brand-navy) transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-teal-14) active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-20) motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                   >
                     View report
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

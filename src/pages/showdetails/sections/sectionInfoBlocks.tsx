@@ -203,7 +203,7 @@ export const renderDocCalloutBlock = ({ text, covers, to, label }: DocCalloutDat
     </div>
     <Link
       to={to}
-      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-(--brand-navy) px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-200 hover:bg-(--brand-navy-deep) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2"
+      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-(--brand-navy) px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-navy) focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
     >
       <span className="capitalize">View {label}</span>
       <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />

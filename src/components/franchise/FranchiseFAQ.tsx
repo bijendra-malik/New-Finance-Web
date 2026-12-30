@@ -33,7 +33,7 @@ const FranchiseFAQ = () => {
           </p>
           <Link
             to="/contact"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-(--brand-navy) px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors duration-200 hover:bg-(--brand-navy-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-(--brand-navy) px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
           >
             Talk to Our Team
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -10,7 +10,7 @@ const SUMMARY_LIST =
   "mx-auto mt-6 max-w-md divide-y divide-dashed divide-slate-200 rounded-xl border border-dashed border-(--brand-navy-44) bg-(--brand-navy-14) px-4 py-1 text-left text-[12.5px]";
 const SUMMARY_ROW = "flex justify-between gap-4 py-2.5";
 const LOGIN_BTN =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[15px] font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[15px] font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal) focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100";
 
 const SuccessIcon = () => (
   <span

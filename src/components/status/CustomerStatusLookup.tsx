@@ -185,7 +185,7 @@ const CustomerStatusLookup = () => {
             </p>
             <Link
               to="/"
-              className="mt-3 inline-flex rounded-lg bg-[linear-gradient(135deg,var(--brand-teal),var(--brand-navy))] px-4 py-2 text-xs font-bold text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-44)"
+              className="mt-3 inline-flex rounded-lg bg-[linear-gradient(135deg,var(--brand-teal),var(--brand-navy))] px-4 py-2 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.98] active:brightness-95 focus:outline-none focus:ring-2 focus:ring-(--brand-teal-44) motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
               Apply for a loan →
             </Link>

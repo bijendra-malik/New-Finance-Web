@@ -257,7 +257,7 @@ const AllLoansSection = ({ loans, loading, error, onReload }: AllLoansSectionPro
                           {continuePath && (
                             <Link
                               to={continuePath}
-                              className="inline-flex items-center rounded-lg border border-(--brand-teal-44) bg-white px-3 py-1.5 text-xs font-bold text-(--brand-navy) transition hover:bg-(--brand-teal-14) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33)"
+                              className="inline-flex items-center rounded-lg border border-(--brand-teal-44) bg-white px-3 py-1.5 text-xs font-bold text-(--brand-navy) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand-teal) hover:bg-(--brand-teal-14) active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-20) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                             >
                               Continue
                             </Link>
