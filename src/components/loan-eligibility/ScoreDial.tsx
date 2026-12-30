@@ -113,7 +113,6 @@ interface ScoreDialProps {
   label: string;
   accent?: string;
   tip?: string;
-  caption?: string;
   /** Lets the user drag the needle's end circle to change the score. */
   interactive?: boolean;
   onProgressChange?: (progress: number) => void;
@@ -125,7 +124,6 @@ const ScoreDial = ({
   label,
   accent,
   tip,
-  caption,
   interactive = false,
   onProgressChange,
 }: ScoreDialProps) => {
@@ -382,10 +380,6 @@ const ScoreDial = ({
               </div>
             )}
           </div>
-
-          {caption && (
-            <p className="mt-[2.5cqw] text-[clamp(9px,3.1cqw,10px)] font-semibold text-(--brand-navy)">{caption}</p>
-          )}
         </div>
       </div>
     </div>

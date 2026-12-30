@@ -7,17 +7,8 @@ import useCreditReportPopup from "../creditReport/useCreditReportPopup";
 import {
   SCORE_MAX,
   SCORE_MIN,
-  bandForScore,
   ratingForScore,
-  type CreditBand,
 } from "../loan-eligibility/creditScoreEvaluation";
-
-const COMPARISON_BY_BAND: Record<CreditBand, number> = {
-  poor: 12,
-  average: 31,
-  good: 48,
-  excellent: 72,
-};
 
 const TARGET_SCORE = 750;
 const AUTO_MIN = 740;
@@ -276,7 +267,6 @@ const CreditScore = () => {
   }, []);
 
   const { label: ratingLabel, tip: ratingTip } = ratingForScore(score);
-  const comparison = COMPARISON_BY_BAND[bandForScore(score)];
 
   const leftLabels = labelDefs.filter((l) => l.side === "left");
   const rightLabels = labelDefs.filter((l) => l.side === "right");
@@ -350,7 +340,6 @@ const CreditScore = () => {
               progress={started ? progressForScore(score) : 0}
               label={ratingLabel}
               tip={ratingTip}
-              caption={`Better Than ${comparison}% Of Users`}
               interactive
               onProgressChange={handleProgressChange}
             />
