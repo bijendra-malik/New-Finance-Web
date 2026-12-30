@@ -3,7 +3,7 @@ import { EMAIL_CAREERS } from "../../constants/companyContact";
 
 export const CAREER_JOB_LIMIT = 50;
 
-export const CAREER_PAGE_SIZE = 6;
+export const CAREER_PAGE_SIZE = 4;
 
 export const isFresherRole = (experience: string): boolean => /^fresher$/i.test(experience.trim());
 
