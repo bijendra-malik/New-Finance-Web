@@ -476,6 +476,16 @@ export const useApplicationModalForm = ({
     await sendOtpCode(false);
   };
 
+  const handleLoginCaptchaVerified = async () => {
+    if (!isLoginMode || detailsBusy || step === "otp") return;
+    if (!validateDetails()) return;
+    if (mobileOtpSent) {
+      setStep("otp");
+      return;
+    }
+    await sendOtpCode(false, false);
+  };
+
   const sendMobileOtpCode = async () => {
     setMobileOtpBusy("send");
     setMobileOtpError("");
@@ -705,6 +715,7 @@ export const useApplicationModalForm = ({
     alreadyRegistered,
     detailsBusy,
     handleDetailsSubmit,
+    handleLoginCaptchaVerified,
     otp,
     setOtp,
     otpError,

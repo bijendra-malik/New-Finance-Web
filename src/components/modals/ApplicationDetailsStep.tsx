@@ -71,6 +71,7 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
     handleVerifyMobileOtp,
     detailsBusy,
     handleDetailsSubmit,
+    handleLoginCaptchaVerified,
     handleClose,
     captcha,
   } = form;
@@ -285,11 +286,11 @@ const ApplicationDetailsStep = ({ form }: { form: ApplicationModalForm }) => {
 
       <hr className={`my-4 border-t border-(--form-field-border) ${isLoginMode ? "" : "max-sm:hidden"}`} />
 
-      {/* Security check and buttons — one row on large screens to keep the form on one screen */}
       <div className={`mt-4 flex flex-col gap-3 ${isLoginMode ? "" : "sm:flex-row sm:items-center sm:justify-between"}`}>
         <CaptchaField
           captcha={captcha}
           idPrefix="apply-captcha"
+          onVerified={isLoginMode ? () => void handleLoginCaptchaVerified() : undefined}
           className={`sm:shrink-0${!isLoginMode && signupStep !== 3 ? " max-sm:hidden" : ""}`}
         />
         <div className={`flex w-full flex-col gap-2 sm:gap-3 ${isLoginMode ? "sm:flex-row" : "sm:w-auto sm:shrink-0 sm:flex-row"}`}>
