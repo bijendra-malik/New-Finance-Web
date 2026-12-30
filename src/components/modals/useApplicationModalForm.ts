@@ -12,6 +12,7 @@ import {
   type AuthActionResponse,
 } from "../../api/auth";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useApplicationModalState } from "./useApplicationModalState";
 import { useCaptcha } from "../../hooks/useCaptcha";
 import { useEmailOtp } from "../../hooks/useEmailOtp";
 import { getApiErrorMessage } from "../../utils/apiError";
@@ -29,10 +30,8 @@ import {
   isAlreadyRegisteredResponse,
   isValidOtpCode,
   noticeForBlockedApplication,
-  structurePan,
   validateDetailsForm,
   type ApplicationModalProps,
-  type BlockedNotice,
 } from "./applicationModalHelpers";
 import { useKycVerification } from "./useKycVerification";
 import { useLocationSelection } from "./useLocationSelection";
@@ -49,16 +48,67 @@ export const useApplicationModalForm = ({
   const captcha = useCaptcha();
 
   const openedAsLogin = productName.trim().toLowerCase() === "log In";
-  const [mode, setMode] = useState<"signup" | "signin">(openedAsLogin ? "signin" : "signup");
 
-  // ── Identity fields ────────────────────────────────────────────────────────
-  const [fullName, setFullName] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [email, setEmail] = useState("");
-  const [dob, setDob] = useState("");
-  const [pan, __setPan] = useState("");
-  const [aadhaar, setAadhaar] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const {
+    mode,
+    setMode,
+    fullName,
+    setFullName,
+    mobile,
+    setMobile,
+    email,
+    setEmail,
+    dob,
+    setDob,
+    pan,
+    setPan,
+    aadhaar,
+    setAadhaar,
+    fieldErrors,
+    setFieldErrors,
+    sentMobile,
+    setSentMobile,
+    verifiedMobile,
+    setVerifiedMobile,
+    mobileOtp,
+    setMobileOtp,
+    mobileOtpBusy,
+    setMobileOtpBusy,
+    mobileOtpError,
+    setMobileOtpError,
+    mobileOtpNotice,
+    setMobileOtpNotice,
+    mobileVerified,
+    mobileOtpSent,
+    apiError,
+    setApiError,
+    detailsBusy,
+    setDetailsBusy,
+    step,
+    setStep,
+    signupStep,
+    setSignupStep,
+    otp,
+    setOtp,
+    otpError,
+    setOtpError,
+    otpBusy,
+    setOtpBusy,
+    resendNotice,
+    setResendNotice,
+    resending,
+    setResending,
+    pendingDashboard,
+    setPendingDashboard,
+    sessionWasSignedIn,
+    setSessionWasSignedIn,
+    alreadyRegistered,
+    setAlreadyRegistered,
+    blockedNotice,
+    setBlockedNotice,
+    resetFields,
+    switchMode,
+  } = useApplicationModalState({ openedAsLogin });
 
   const {
     continent,
@@ -102,22 +152,7 @@ export const useApplicationModalForm = ({
     reset: resetEmailOtp,
   } = useEmailOtp({ email, fullName });
 
-  const [sentMobile, setSentMobile] = useState("");
-  const [verifiedMobile, setVerifiedMobile] = useState("");
-  const [mobileOtp, setMobileOtp] = useState("");
-  const [mobileOtpBusy, setMobileOtpBusy] = useState<"" | "send" | "verify">("");
-  const [mobileOtpError, setMobileOtpError] = useState("");
-  const [mobileOtpNotice, setMobileOtpNotice] = useState("");
-  const mobileVerified = verifiedMobile !== "" && verifiedMobile === mobile;
-  const mobileOtpSent = !mobileVerified && sentMobile !== "" && sentMobile === mobile;
-
-  const setPan = function (v: string) {
-    __setPan(structurePan(v));
-    setFieldErrors((p) => ({ ...p, pan: "" }));
-  };
-
   // ── Step 1 — Save eligibility details → eligibility test ────────────────────
-  const [apiError, setApiError] = useState("");
 
   const handleEmailChange = (value: string) => {
     setEmail(value);
@@ -141,70 +176,16 @@ export const useApplicationModalForm = ({
   const handleVerifyEmailOtp = () =>
     verifyEmailCode(() => setFieldErrors((p) => ({ ...p, email: "" })));
 
-  const [detailsBusy, setDetailsBusy] = useState(false);
-
-  // ── Step 2 — the OTP gate (POST /auth/personal-loan → POST /auth/verify-otp) ──
-  const [step, setStep] = useState<"details" | "otp">("details");
-  const [signupStep, setSignupStep] = useState<1 | 2 | 3>(1);
-  const [otp, setOtp] = useState("");
-  const [otpError, setOtpError] = useState("");
-  const [otpBusy, setOtpBusy] = useState(false);
-  const [resendNotice, setResendNotice] = useState("");
-  const [resending, setResending] = useState(false);
-  const [pendingDashboard, setPendingDashboard] = useState("");
-  const [sessionWasSignedIn, setSessionWasSignedIn] = useState(true);
-  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
-  const [blockedNotice, setBlockedNotice] = useState<BlockedNotice | null>(null);
-
   const resetAll = () => {
-    setFullName("");
-    setMobile("");
-    setEmail("");
-    setDob("");
-    __setPan("");
+    resetFields();
     resetLocation();
-    setAadhaar("");
     resetVerification();
-    setSignupStep(1);
-    setFieldErrors({});
-    setApiError("");
-    setDetailsBusy(false);
-    setStep("details");
-    setOtp("");
-    setOtpError("");
-    setOtpBusy(false);
-    setResendNotice("");
-    setResending(false);
-    setAlreadyRegistered(false);
-    setBlockedNotice(null);
-    setPendingDashboard("");
-    setSessionWasSignedIn(true);
-    setMode(openedAsLogin ? "signin" : "signup");
-    setSentMobile("");
-    setVerifiedMobile("");
-    setMobileOtp("");
-    setMobileOtpError("");
-    setMobileOtpNotice("");
     captcha.reset();
   };
 
   const handleClose = () => {
     resetAll();
     onClose();
-  };
-
-  const switchMode = (next: "signup" | "signin") => {
-    if (next === mode) return;
-    setMode(next);
-    setStep("details");
-    setSignupStep(1);
-    setOtp("");
-    setOtpError("");
-    setResendNotice("");
-    setApiError("");
-    setFieldErrors({});
-    setAlreadyRegistered(false);
-    setBlockedNotice(null);
   };
 
   useEffect(() => {
