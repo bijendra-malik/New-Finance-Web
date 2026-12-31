@@ -60,7 +60,12 @@ export interface CreditScoreStatusResponse {
   bureau: CreditScoreApiBureau | string;
   amount: number;
   score?: number;
+  band?: { key?: string; label?: string };
+  provider?: string;
+  paymentStatus?: string;
+  checkedAt?: string;
   reportUrl?: string;
+  reportData?: unknown;
   message?: string;
   [key: string]: unknown;
 }

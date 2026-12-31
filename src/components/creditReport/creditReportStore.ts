@@ -25,6 +25,11 @@ export interface CreditReportResult {
   orderId?: string;
   status?: string;
   reportUrl?: string;
+  paymentStatus?: string;
+  provider?: string;
+  checkedAt?: string;
+  bandLabel?: string;
+  reportData?: unknown;
 }
 
 export interface CreditReportOrder {
@@ -39,6 +44,11 @@ export interface CreditReportOrder {
   payuParams?: PayuParams;
   score?: number;
   reportUrl?: string;
+  paymentStatus?: string;
+  provider?: string;
+  checkedAt?: string;
+  bandLabel?: string;
+  reportData?: unknown;
   message?: string;
   updatedAt: string;
 }
@@ -163,6 +173,11 @@ export const toCreditReportResult = (order: CreditReportOrder): CreditReportResu
     orderId: order.orderId,
     status: order.status,
     reportUrl: order.reportUrl,
+    paymentStatus: order.paymentStatus,
+    provider: order.provider,
+    checkedAt: order.checkedAt,
+    bandLabel: order.bandLabel,
+    reportData: order.reportData,
   };
 };
 
@@ -246,6 +261,14 @@ export const mergeOrderStatus = (
     status: typeof response.status === "string" && response.status ? response.status : existing.status,
     score: typeof response.score === "number" ? response.score : existing.score,
     reportUrl: typeof response.reportUrl === "string" ? response.reportUrl : existing.reportUrl,
+    paymentStatus: typeof response.paymentStatus === "string" ? response.paymentStatus : existing.paymentStatus,
+    provider: typeof response.provider === "string" ? response.provider : existing.provider,
+    checkedAt: typeof response.checkedAt === "string" ? response.checkedAt : existing.checkedAt,
+    bandLabel:
+      typeof response.band?.label === "string" && response.band.label
+        ? response.band.label
+        : existing.bandLabel,
+    reportData: response.reportData !== undefined ? response.reportData : existing.reportData,
     message: typeof response.message === "string" ? response.message : existing.message,
     updatedAt: new Date().toISOString(),
   };

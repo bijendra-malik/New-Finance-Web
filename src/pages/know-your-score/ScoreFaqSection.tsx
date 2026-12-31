@@ -12,18 +12,18 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
   const [openFaq, setOpenFaq] = useState<string | null>(SCORE_FAQS[0].question);
 
   return (
-    <section className="bg-white px-6 py-10 md:px-8 md:py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <header className="lg:self-start [@media(min-width:1024px)_and_(min-height:500px)]:sticky [@media(min-width:1024px)_and_(min-height:500px)]:top-[calc(var(--header-h)+1.5rem)]">
+    <section className="bg-white px-4 py-10 sm:px-6 md:px-8 md:py-12">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-10">
+        <aside className="static min-w-0 lg:self-start [@media(min-width:1024px)_and_(min-height:500px)]:sticky [@media(min-width:1024px)_and_(min-height:500px)]:top-[calc(var(--header-h)+1.5rem)]">
           <SectionEyebrow>Good to know</SectionEyebrow>
           <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
             Questions, Answered.
           </h2>
-          <p className="mt-2.5 max-w-sm text-[15px] leading-7 text-slate-600">
+          <p className="mt-2.5 max-w-2xl text-[15px] leading-7 text-slate-600 lg:max-w-sm">
             A score is one part of your application. If you are unsure what fits your profile,
             our team can help you work through the options.
           </p>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-linear-to-br from-white to-(--surface-muted) p-4 shadow-[0_12px_30px_-26px_rgba(6,106,156,0.45)]">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-linear-to-br from-white to-(--surface-muted) p-4 shadow-[0_12px_30px_-26px_rgba(6,106,156,0.45)] md:flex md:items-center md:justify-between md:gap-5 lg:block">
             <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
@@ -43,13 +43,13 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
             <button
               type="button"
               onClick={onChooseBureau}
-              className="mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-4 text-[13px] font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2"
+              className="mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-4 text-[13px] font-bold whitespace-nowrap text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2 md:mt-0 md:w-auto md:shrink-0 lg:mt-3.5 lg:w-full"
             >
               Choose a bureau
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-        </header>
+        </aside>
 
         <div className="space-y-2.5">
           {SCORE_FAQS.map(({ question, answer }, index) => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import PageBanner from "../../components/common/PageBanner";
 import CreditReportModal from "../../components/creditReport/CreditReportModal";
@@ -20,6 +20,7 @@ import {
 } from "../../api/creditScore";
 import {
   CREDIT_BUREAUS,
+  creditBureauById,
   type CreditBureauId,
   type CreditBureauOption,
 } from "../../constants/creditBureaus";
@@ -44,6 +45,8 @@ const KnowYourScorePage = () => {
 
   const location = useLocation();
   const locationState = location.state as VerifiedScoreLocationState | null;
+  const [searchParams] = useSearchParams();
+  const orderIdParam = searchParams.get("orderId")?.trim() || "";
 
   const [bureaus, setBureaus] = useState<readonly CreditBureauOption[]>(CREDIT_BUREAUS);
   const [order, setOrder] = useState<CreditReportOrder | null>(
@@ -73,6 +76,41 @@ const KnowYourScorePage = () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (order || !orderIdParam) return;
+    let active = true;
+    getCreditScoreOrderStatus(orderIdParam)
+      .then((response) => {
+        if (!active) return;
+        const bureauId: CreditBureauId =
+          (response.bureau ?? "").toLowerCase() === "crif" ? "crif" : "cibil";
+        const bureau = creditBureauById(bureauId);
+        const base: CreditReportOrder = {
+          orderId: orderIdParam,
+          bureauId,
+          bureauName: bureau?.name ?? "TransUnion CIBIL",
+          shortName: bureau?.shortName ?? "TransUnion",
+          amount: typeof response.amount === "number" ? response.amount : 0,
+          priceLabel: typeof response.amount === "number" ? `₹${response.amount}` : "",
+          status: response.status,
+          updatedAt: new Date().toISOString(),
+        };
+        const updated = mergeOrderStatus(base, response);
+        setOrder(updated);
+        const liveResult = toCreditReportResult(updated);
+        if (liveResult) setReport(liveResult);
+      })
+      .catch((error) => {
+        if (active) setStatusError(readCreditScoreError(error).message);
+      })
+      .finally(() => {
+        if (active) setStatusLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [order, orderIdParam]);
 
   const openReport = () => {
     setInitialBureauId(null);

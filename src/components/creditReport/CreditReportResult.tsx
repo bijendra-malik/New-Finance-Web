@@ -11,6 +11,8 @@ import {
 import { creditBureauById } from "../../constants/creditBureaus";
 import { DEFAULT_ELIGIBILITY_PATH } from "../../pages/eligibility/routes";
 import type { CreditReportResult as Result } from "./creditReportStore";
+import CreditReportDetailsView from "./CreditReportDetailsView";
+import { extractCreditReportDetails } from "./creditReportDetails";
 
 interface CreditReportResultProps {
   result: Result;
@@ -23,6 +25,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
   const meta = BAND_META[band];
   const rating = ratingForScore(result.score);
   const bureau = creditBureauById(result.bureauId);
+  const details = extractCreditReportDetails(result.reportData);
   const generatedOn = new Date(result.generatedAt).toLocaleString("en-IN", {
     day: "numeric",
     month: "short",
@@ -30,6 +33,27 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
     hour: "numeric",
     minute: "2-digit",
   });
+  const summaryRows = [
+    { label: "Bureau", value: result.bureauName },
+    { label: "Report price", value: result.priceLabel },
+    { label: "Reference", value: result.reference },
+    { label: "Generated", value: generatedOn },
+    ...(result.provider ? [{ label: "Provider", value: result.provider }] : []),
+    ...(result.bandLabel ? [{ label: "Score band", value: result.bandLabel }] : []),
+    ...(result.paymentStatus ? [{ label: "Payment status", value: result.paymentStatus }] : []),
+    ...(result.checkedAt
+      ? [{
+        label: "Checked at",
+        value: new Date(result.checkedAt).toLocaleString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        }),
+      }]
+      : []),
+  ];
 
   return (
     <section
@@ -90,12 +114,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
               <p className="mt-2.5 text-[15px] leading-7 text-slate-600">{meta.blurb}</p>
 
               <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
-                {[
-                  { label: "Bureau", value: result.bureauName },
-                  { label: "Report price", value: result.priceLabel },
-                  { label: "Reference", value: result.reference },
-                  { label: "Generated", value: generatedOn },
-                ].map((row) => (
+                {summaryRows.map((row) => (
                   <div key={row.label} className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5">
                     <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
                       {row.label}
@@ -151,6 +170,12 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
             </div>
           </div>
         </div>
+
+        {details && (
+          <div className="border-t border-slate-100 pt-6">
+            <CreditReportDetailsView details={details} reportUrl={result.reportUrl} />
+          </div>
+        )}
       </div>
     </section>
   );
