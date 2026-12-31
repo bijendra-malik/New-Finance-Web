@@ -1,0 +1,276 @@
+import { asRecord, asText } from "../../../utils/objects";
+import type {
+  CreditReportDetails,
+  ReportAddress,
+  ReportFactor,
+  ReportInquiry,
+  ReportPaymentMonth,
+  ReportTradeLine,
+} from "./reportTypes";
+import { firstText, recordList } from "./reportRecordUtils";
+
+/**
+ * Reads CRIF High Mark reports.
+ * Path: reportData.data.credit_report -> HEADER / REQUEST / RESPONSES / INQUIRY-HISTORY ...
+ */
+
+const CRIF_MONTHS: Readonly<Record<string, string>> = {
+  JAN: "01",
+  FEB: "02",
+  MAR: "03",
+  APR: "04",
+  MAY: "05",
+  JUN: "06",
+  JUL: "07",
+  AUG: "08",
+  SEP: "09",
+  OCT: "10",
+  NOV: "11",
+  DEC: "12",
+};
+
+const readCrifReport = (reportData: unknown): Record<string, unknown> | null => {
+  const root = asRecord(reportData);
+  const data = asRecord(root?.data);
+  return asRecord(data?.credit_report);
+};
+
+/** CRIF dates are DD-MM-YYYY. Convert them to YYYY-MM-DD for the UI. */
+const crifDate = (value: string): string => {
+  const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value.trim());
+  return match ? `${match[3]}-${match[2]}-${match[1]}` : value.trim();
+};
+
+/** CRIF payment history months are Mon:YYYY. Convert them to YYYY-MM-01. */
+const crifMonthDate = (value: string): string => {
+  const match = /^([A-Za-z]{3,}):(\d{4})$/.exec(value.trim());
+  if (!match) return value.trim();
+  const month = CRIF_MONTHS[match[1].slice(0, 3).toUpperCase()];
+  return month ? `${match[2]}-${month}-01` : value.trim();
+};
+
+/** CRIF amounts use commas ("49,500"). The UI number formatter needs plain digits. */
+const crifAmount = (value: string): string => value.replace(/,/g, "").trim();
+
+const firstPositive = (...values: readonly string[]): string => {
+  for (const value of values) {
+    const plain = crifAmount(value);
+    if (plain && Number(plain) > 0) return plain;
+  }
+  return "";
+};
+
+const normalizeAddress = (value: string): string =>
+  value.replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/,\s*$/, "");
+
+interface InstallmentDetails {
+  amount: string;
+  frequency: string;
+}
+
+/** INSTALLMENT-AMT looks like "8,250/Monthly/Monthly". */
+const readInstallment = (value: string): InstallmentDetails => {
+  const [amount = "", ...rest] = value.split("/").map((part) => part.trim());
+  const frequency = rest.find((part) => part && !/^\d+$/.test(part)) ?? "";
+  return { amount: crifAmount(amount), frequency };
+};
+
+/** COMBINED-PAYMENT-HISTORY looks like "Aug:2026,000/STD|Jul:2026,000/XXX|". */
+const readPaymentHistory = (value: string): ReportPaymentMonth[] => {
+  if (!value) return [];
+  const months: ReportPaymentMonth[] = [];
+  for (const segment of value.split("|")) {
+    const item = segment.trim();
+    if (!item) continue;
+    const comma = item.indexOf(",");
+    const datePart = (comma >= 0 ? item.slice(0, comma) : item).trim();
+    const tail = comma >= 0 ? item.slice(comma + 1).trim() : "";
+    const slash = tail.indexOf("/");
+    const status = (slash >= 0 ? tail.slice(slash + 1) : tail).trim();
+    months.push({ date: crifMonthDate(datePart), status });
+  }
+  return months;
+};
+
+const readTradeLines = (report: Record<string, unknown>): ReportTradeLine[] => {
+  const responses = asRecord(report.RESPONSES);
+  return recordList(responses?.RESPONSE)
+    .map((response) => asRecord(response["LOAN-DETAILS"]))
+    .filter((loan): loan is Record<string, unknown> => loan !== null)
+    .map((loan) => {
+      const installment = readInstallment(firstText(loan, ["INSTALLMENT-AMT"]));
+      return {
+        creditorName: firstText(loan, ["CREDIT-GUARANTOR"]),
+        accountNumber: firstText(loan, ["ACCT-NUMBER"]),
+        accountTypeCode: "",
+        accountTypeLabel: firstText(loan, ["ACCT-TYPE"]),
+        ownership: firstText(loan, ["OWNERSHIP-IND"]),
+        ownershipCode: "",
+        status: firstText(loan, ["ACCOUNT-STATUS"]),
+        subscriberCode: "",
+        statusDate: "",
+        dateOpened: crifDate(firstText(loan, ["DISBURSED-DT"])),
+        dateClosed: crifDate(firstText(loan, ["CLOSED-DATE"])),
+        dateLastPayment: crifDate(firstText(loan, ["LAST-PAYMENT-DATE"])),
+        dateReported: crifDate(firstText(loan, ["DATE-REPORTED"])),
+        highBalance: crifAmount(firstText(loan, ["DISBURSED-AMT"])),
+        currentBalance: crifAmount(firstText(loan, ["CURRENT-BAL"])),
+        emiAmount: installment.amount,
+        amountPastDue: crifAmount(firstText(loan, ["OVERDUE-AMT"])),
+        creditLimit: crifAmount(firstText(loan, ["CREDIT-LIMIT"])),
+        interestRate: firstText(loan, ["INTEREST-RATE"]),
+        tenureMonths: firstPositive(
+          firstText(loan, ["ORIGINAL-TERM"]),
+          firstText(loan, ["REPAYMENT-TENURE"]),
+          firstText(loan, ["TERM-TO-MATURITY"]),
+        ),
+        actualPaymentAmount: crifAmount(
+          firstText(loan, ["LAST-PAID-AMOUNT"]) || firstText(loan, ["ACTUAL-PAYMENT"]),
+        ),
+        paymentFrequency: installment.frequency,
+        paymentFrequencyCode: "",
+        cashLimit: crifAmount(firstText(loan, ["CASH-LIMIT"])),
+        settlementAmount: crifAmount(firstText(loan, ["SETTLEMENT-AMT"])),
+        writtenOffTotal: crifAmount(firstText(loan, ["WRITE-OFF-AMT"])),
+        writtenOffPrincipal: crifAmount(firstText(loan, ["PRINCIPAL-WRITE-OFF-AMT"])),
+        paymentHistory: readPaymentHistory(firstText(loan, ["COMBINED-PAYMENT-HISTORY"])),
+      };
+    })
+    .filter((line) => line.creditorName || line.accountNumber);
+};
+
+const readInquiries = (report: Record<string, unknown>): ReportInquiry[] => {
+  const block = asRecord(report["INQUIRY-HISTORY"]);
+  return recordList(block?.HISTORY)
+    .map((item) => {
+      const purpose = firstText(item, ["PURPOSE"]);
+      return {
+        date: crifDate(firstText(item, ["INQUIRY-DATE"])),
+        subscriberName: firstText(item, ["MEMBER-NAME"]),
+        amount: crifAmount(firstText(item, ["AMOUNT"])),
+        inquiryType: purpose,
+        purpose,
+        purposeCode: "",
+        controlNumber: "",
+      };
+    })
+    .filter((inquiry) => inquiry.subscriberName || inquiry.date);
+};
+
+const readAddresses = (
+  request: Record<string, unknown> | null,
+  report: Record<string, unknown>,
+): ReportAddress[] => {
+  const emptyAddress = (line: string, pincode: string, reportedDate: string): ReportAddress => ({
+    line,
+    addressType: "",
+    addressTypeCode: "",
+    residenceCode: "",
+    residenceCodeCode: "",
+    reportedBy: "",
+    pincode,
+    region: "",
+    reportedDate,
+  });
+  const pincodeOf = (line: string): string => /\b(\d{6})\b/.exec(line)?.[1] ?? "";
+  const variations = asRecord(asRecord(report["PERSONAL-INFO-VARIATION"])?.["ADDRESS-VARIATIONS"]);
+  const varied = recordList(variations?.VARIATION)
+    .map((item) => ({
+      line: normalizeAddress(firstText(item, ["VALUE"])),
+      reportedDate: crifDate(firstText(item, ["REPORTED-DATE"])),
+    }))
+    .filter((item) => item.line)
+    .sort((left, right) => right.reportedDate.localeCompare(left.reportedDate));
+
+  const addresses: ReportAddress[] = [];
+  const seen = new Set<string>();
+  const add = (line: string, reportedDate: string) => {
+    const key = line.toLowerCase();
+    if (!line || seen.has(key)) return;
+    seen.add(key);
+    addresses.push(emptyAddress(line, pincodeOf(line), reportedDate));
+  };
+
+  for (const item of varied) add(item.line, item.reportedDate);
+  add(normalizeAddress(firstText(request, ["ADDRESS-1"])), "");
+  return addresses;
+};
+
+const readFactors = (scoreRecord: Record<string, unknown> | null): ReportFactor[] =>
+  firstText(scoreRecord, ["SCORE-FACTORS"])
+    .split("|")
+    .map((code) => code.trim())
+    .filter(Boolean)
+    .map((code) => ({ title: `Factor code ${code}`, detail: "" }));
+
+const uniqueVariationValues = (report: Record<string, unknown>, key: string): string[] => {
+  const block = asRecord(asRecord(report["PERSONAL-INFO-VARIATION"])?.[key]);
+  return recordList(block?.VARIATION)
+    .map((item) => firstText(item, ["VALUE"]))
+    .filter(Boolean);
+};
+
+const readPersonalValues = (request: Record<string, unknown> | null, keys: readonly string[], fallback: readonly string[]): string[] => {
+  const primary = firstText(request, keys);
+  if (primary) return [primary];
+  return [...new Set(fallback)];
+};
+
+const readEmployment = (report: Record<string, unknown>) => {
+  const block = asRecord(report["EMPLOYMENT-DETAILS"]);
+  const entries = recordList(block?.["EMPLOYMENT-DETAIL"]);
+  const latest = [...entries].sort((left, right) =>
+    crifDate(firstText(right, ["DATE-REPORTED"])).localeCompare(crifDate(firstText(left, ["DATE-REPORTED"]))),
+  )[0];
+  return {
+    occupation: firstText(latest, ["OCCUPATION"]),
+    reportedDate: crifDate(firstText(latest, ["DATE-REPORTED"])),
+  };
+};
+
+export const isCrifReport = (reportData: unknown): boolean => readCrifReport(reportData) !== null;
+
+export const mapCrifReport = (reportData: unknown): CreditReportDetails | null => {
+  const root = asRecord(reportData);
+  const data = asRecord(root?.data);
+  const report = readCrifReport(reportData);
+  if (!root || !data || !report) return null;
+
+  const request = asRecord(report.REQUEST);
+  const scores = asRecord(report.SCORES);
+  const scoreRecord = asRecord(scores?.SCORE) ?? recordList(scores?.SCORE)[0] ?? null;
+  const employment = readEmployment(report);
+  const tradeLines = readTradeLines(report);
+  const occupation = employment.occupation;
+
+  return {
+    fullName: firstText(request, ["NAME"]) || asText(data.name),
+    dateOfBirth: crifDate(firstText(request, ["DOB"])),
+    gender: firstText(request, ["GENDER"]),
+    pan: firstText(request, ["PAN"]),
+    ckycId: "",
+    emails: readPersonalValues(
+      request,
+      ["EMAIL-1"],
+      uniqueVariationValues(report, "EMAIL-VARIATIONS"),
+    ),
+    phones: readPersonalValues(
+      request,
+      ["PHONE-1"],
+      uniqueVariationValues(report, "PHONE-NUMBER-VARIATIONS"),
+    ),
+    addresses: readAddresses(request, report),
+    occupation,
+    occupationCode: "",
+    employerName: "",
+    employmentReportedDate: employment.reportedDate,
+    scoreValue: firstText(scoreRecord, ["SCORE-VALUE"]),
+    scoreName: firstText(scoreRecord, ["SCORE-TYPE"]),
+    factors: readFactors(scoreRecord),
+    tradeLines,
+    inquiries: readInquiries(report),
+    htmlUrl: "",
+    pdfLink: asText(data.credit_report_link),
+    generatedAt: asText(root.timestamp),
+  };
+};

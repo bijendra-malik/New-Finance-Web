@@ -8,7 +8,7 @@ import {
 import type { CreditReportResult as Result } from "./creditReportStore";
 import { ReportAddressList, ReportPersonalIdentity } from "./ReportPersonalSection";
 import CreditReportDetailsView from "./CreditReportDetailsView";
-import { extractCreditReportDetails } from "./creditReportDetails";
+import { extractCreditReportDetails } from "./report/creditReportMapper";
 
 interface CreditReportResultProps {
   result: Result;

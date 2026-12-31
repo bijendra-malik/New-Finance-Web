@@ -1,7 +1,7 @@
 import { Landmark } from "lucide-react";
 import { InfoRow, ReportSection } from "./ReportSection";
 import { dash, formatReportAmount, formatReportDate, parseReportDate, show } from "./reportDetailsUi";
-import type { ReportInquiry } from "./creditReportDetails";
+import type { ReportInquiry } from "./report/reportTypes";
 
 interface ReportEnquiriesSectionProps {
   inquiries: readonly ReportInquiry[];

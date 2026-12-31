@@ -1,4 +1,4 @@
-import type { CreditReportDetails } from "./creditReportDetails";
+import type { CreditReportDetails } from "./report/reportTypes";
 import ReportAccountsSection from "./ReportAccountsSection";
 import ReportDocumentsSection from "./ReportDocumentsSection";
 import ReportEmploymentSection from "./ReportEmploymentSection";

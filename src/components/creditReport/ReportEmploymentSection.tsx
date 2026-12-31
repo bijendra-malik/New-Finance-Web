@@ -1,7 +1,7 @@
 import { Briefcase } from "lucide-react";
 import { InfoRow, ReportSection } from "./ReportSection";
 import { formatReportDate, show } from "./reportDetailsUi";
-import type { CreditReportDetails } from "./creditReportDetails";
+import type { CreditReportDetails } from "./report/reportTypes";
 
 interface ReportEmploymentSectionProps {
   details: CreditReportDetails;

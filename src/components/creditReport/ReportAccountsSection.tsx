@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ReportSection } from "./ReportSection";
 import ReportAccountRow from "./ReportAccountRow";
-import type { ReportTradeLine } from "./creditReportDetails";
+import type { ReportTradeLine } from "./report/reportTypes";
 
 interface ReportAccountsSectionProps {
   accounts: readonly ReportTradeLine[];

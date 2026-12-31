@@ -1,7 +1,7 @@
 import { Calendar, Mail, MapPin, Phone, User } from "lucide-react";
 import { InfoRow } from "./ReportSection";
 import { dash, formatReportDate, show } from "./reportDetailsUi";
-import type { CreditReportDetails } from "./creditReportDetails";
+import type { CreditReportDetails } from "./report/reportTypes";
 
 interface ReportPersonalSectionProps {
   details: CreditReportDetails;
@@ -119,14 +119,16 @@ export const ReportAddressList = ({ details }: ReportPersonalSectionProps) => (
                     )}
                   </span>
                 )}
-                <span className="inline-flex max-w-full items-center gap-1 rounded-xl bg-white px-2.5 py-1 text-left text-[10.5px] font-bold leading-snug text-slate-600 ring-1 ring-slate-200">
-                  Residence code {show(address.residenceCode)}
-                  {address.residenceCodeCode && (
-                    <span className="font-mono text-[10px] font-bold text-slate-500">
-                      ({address.residenceCodeCode})
-                    </span>
-                  )}
-                </span>
+                {(address.residenceCode || address.residenceCodeCode) && (
+                  <span className="inline-flex max-w-full items-center gap-1 rounded-xl bg-white px-2.5 py-1 text-left text-[10.5px] font-bold leading-snug text-slate-600 ring-1 ring-slate-200">
+                    Residence code {show(address.residenceCode)}
+                    {address.residenceCodeCode && (
+                      <span className="font-mono text-[10px] font-bold text-slate-500">
+                        ({address.residenceCodeCode})
+                      </span>
+                    )}
+                  </span>
+                )}
                 {address.reportedBy && (
                   <span className="inline-flex max-w-full items-center rounded-xl bg-white px-2.5 py-1 text-left text-[10.5px] font-bold leading-snug text-slate-600 ring-1 ring-slate-200">
                     Reported by {address.reportedBy}

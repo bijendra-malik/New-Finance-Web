@@ -1,168 +1,31 @@
-import { asRecord, asText } from "../../utils/objects";
-
-interface ReportAddress {
-  line: string;
-  addressType: string;
-  addressTypeCode: string;
-  residenceCode: string;
-  residenceCodeCode: string;
-  reportedBy: string;
-  pincode: string;
-  region: string;
-  reportedDate: string;
-}
-
-export interface ReportFactor {
-  title: string;
-  detail: string;
-}
-
-interface ReportPaymentMonth {
-  date: string;
-  status: string;
-}
-
-export interface ReportTradeLine {
-  creditorName: string;
-  accountNumber: string;
-  accountTypeCode: string;
-  accountTypeLabel: string;
-  ownership: string;
-  ownershipCode: string;
-  status: string;
-  subscriberCode: string;
-  statusDate: string;
-  dateOpened: string;
-  dateClosed: string;
-  dateLastPayment: string;
-  dateReported: string;
-  highBalance: string;
-  currentBalance: string;
-  emiAmount: string;
-  amountPastDue: string;
-  creditLimit: string;
-  interestRate: string;
-  tenureMonths: string;
-  actualPaymentAmount: string;
-  paymentFrequency: string;
-  paymentFrequencyCode: string;
-  cashLimit: string;
-  settlementAmount: string;
-  writtenOffTotal: string;
-  writtenOffPrincipal: string;
-  paymentHistory: ReportPaymentMonth[];
-}
-
-export interface ReportInquiry {
-  date: string;
-  subscriberName: string;
-  amount: string;
-  inquiryType: string;
-  purpose: string;
-  purposeCode: string;
-  controlNumber: string;
-}
-
-export interface CreditReportDetails {
-  fullName: string;
-  dateOfBirth: string;
-  gender: string;
-  pan: string;
-  ckycId: string;
-  emails: string[];
-  phones: string[];
-  addresses: ReportAddress[];
-  occupation: string;
-  occupationCode: string;
-  employerName: string;
-  employmentReportedDate: string;
-  scoreValue: string;
-  scoreName: string;
-  factors: ReportFactor[];
-  tradeLines: ReportTradeLine[];
-  inquiries: ReportInquiry[];
-  htmlUrl: string;
-  pdfLink: string;
-  generatedAt: string;
-}
-
-const asList = (value: unknown): unknown[] =>
-  Array.isArray(value) ? value : value == null ? [] : [value];
-
-const stripPrefix = (text: string): string => text.replace(/^(explain|factor)\s*:\s*/i, "").trim();
-
-const recordList = (value: unknown): Record<string, unknown>[] =>
-  asList(value)
-    .map((item) => asRecord(item))
-    .filter((item): item is Record<string, unknown> => item !== null);
-
-/** Every object inside the response, in breadth-first order. */
-const allRecords = (root: unknown): Record<string, unknown>[] => {
-  const found: Record<string, unknown>[] = [];
-  const queue: unknown[] = [root];
-  const seen = new Set<unknown>();
-  for (let index = 0; index < queue.length; index += 1) {
-    const current = queue[index];
-    if (current === null || typeof current !== "object" || seen.has(current)) continue;
-    seen.add(current);
-    if (Array.isArray(current)) {
-      queue.push(...current);
-      continue;
-    }
-    const record = current as Record<string, unknown>;
-    found.push(record);
-    for (const value of Object.values(record)) {
-      if (value !== null && typeof value === "object") queue.push(value);
-    }
-  }
-  return found;
-};
-
-/** First non-empty text stored under any of the given keys, at any depth. */
-const searchText = (records: readonly Record<string, unknown>[], keys: readonly string[]): string => {
-  for (const key of keys) {
-    for (const record of records) {
-      const text = asText(record[key]);
-      if (text) return text;
-    }
-  }
-  return "";
-};
-
-/** Every value stored under any of the given keys, at any depth. */
-const searchValues = (
-  records: readonly Record<string, unknown>[],
-  keys: readonly string[],
-): unknown[] => {
-  const values: unknown[] = [];
-  for (const key of keys) {
-    for (const record of records) {
-      if (key in record) values.push(...asList(record[key]));
-    }
-  }
-  return values;
-};
-
-const firstText = (value: unknown, keys: readonly string[]): string => {
-  const record = asRecord(value);
-  if (!record) return "";
-  for (const key of keys) {
-    const text = asText(record[key]);
-    if (text) return text;
-  }
-  return "";
-};
-
-const normalizeTextList = (values: readonly unknown[], keys: readonly string[]): string[] => {
-  const out: string[] = [];
-  for (const value of values) {
-    const text = typeof value === "string" || typeof value === "number"
-      ? asText(value)
-      : firstText(value, keys);
-    if (text && !out.includes(text)) out.push(text);
-  }
-  return out;
-};
+import { asRecord, asText } from "../../../utils/objects";
+import type {
+  CreditReportDetails,
+  ReportAddress,
+  ReportFactor,
+  ReportInquiry,
+  ReportPaymentMonth,
+  ReportTradeLine,
+} from "./reportTypes";
+import {
+  ADDRESS_TYPE_NAMES,
+  PAYMENT_FREQUENCY_NAMES,
+  RESIDENCE_CODE_NAMES,
+  accountTypeName,
+  codedName,
+  ownershipName,
+} from "./reportCodes";
+import {
+  allRecords,
+  asList,
+  firstText,
+  normalizeTextList,
+  readFactorText,
+  recordList,
+  searchText,
+  searchValues,
+  textAt,
+} from "./reportRecordUtils";
 
 const readCibilReport = (reportData: unknown): Record<string, unknown> | null => {
   const root = asRecord(reportData);
@@ -172,107 +35,6 @@ const readCibilReport = (reportData: unknown): Record<string, unknown> | null =>
   const success = asRecord(response?.GetCustomerAssetsSuccess);
   const asset = asRecord(success?.Asset);
   return asRecord(asset?.TrueLinkCreditReport);
-};
-
-const textAt = (record: Record<string, unknown> | null, ...path: string[]): string => {
-  let current: unknown = record;
-  for (const key of path) current = asRecord(current)?.[key];
-  return asText(current);
-};
-
-const readFactorText = (texts: readonly unknown[]): string => {
-  const cleaned = texts.map((entry) => asText(entry)).filter(Boolean);
-  const explain = cleaned.find((entry) => /^explain\s*:/i.test(entry)) ?? cleaned[0] ?? "";
-  return stripPrefix(explain);
-};
-
-const ACCOUNT_TYPE_NAMES: Readonly<Record<string, string>> = {
-  "01": "Auto Loan (Personal)",
-  "02": "Housing Loan",
-  "03": "Property Loan",
-  "04": "Loan Against Shares/Securities",
-  "05": "Personal Loan",
-  "06": "Consumer Loan",
-  "07": "Gold Loan",
-  "08": "Education Loan",
-  "09": "Loan to Professional",
-  "10": "Credit Card",
-  "11": "Leasing",
-  "12": "Overdraft",
-  "13": "Two-wheeler Loan",
-  "14": "Non-Funded Credit Facility",
-  "15": "Loan Against Bank Deposits",
-  "16": "Fleet Card",
-  "17": "Commercial Vehicle Loan",
-  "18": "Telco - Wireless",
-  "19": "Telco - Broadband",
-  "20": "Telco - Landline",
-  "21": "Seller Financing",
-  "22": "Seller Financing Soft",
-  "23": "GECL Loan Secured",
-  "24": "GECL Loan Unsecured",
-  "31": "Secured Credit Card",
-  "32": "Used Car Loan",
-  "33": "Construction Equipment Loan",
-  "34": "Tractor Loan",
-  "35": "Corporate Credit Card",
-  "36": "Kisan Credit Card",
-  "37": "Loan on Credit Card",
-  "38": "Prime Minister Jaan Dhan Yojana - Overdraft",
-  "39": "Mudra Loans - Shishu / Kishor / Tarun",
-  "40": "Microfinance - Business Loan",
-  "41": "Microfinance - Personal Loan",
-};
-
-const accountTypeName = (code: string): string => {
-  if (!code) return "";
-  return ACCOUNT_TYPE_NAMES[code.trim().padStart(2, "0")] ?? "";
-};
-
-const OWNERSHIP_NAMES: Readonly<Record<string, string>> = {
-  "1": "Individual",
-  "2": "Authorised User",
-  "3": "Guarantor",
-  "4": "Joint",
-  "5": "Deceased",
-};
-
-const ownershipName = (value: string): string => {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-  return OWNERSHIP_NAMES[trimmed] ?? trimmed;
-};
-
-const ADDRESS_TYPE_NAMES: Readonly<Record<string, string>> = {
-  "01": "Permanent Address",
-  "02": "Residence Address",
-  "03": "Office Address",
-  "04": "Not Categorized",
-  "05": "Mortgage Property Address",
-};
-
-const RESIDENCE_CODE_NAMES: Readonly<Record<string, string>> = {
-  "01": "Owned",
-  "02": "Rented",
-};
-
-const PAYMENT_FREQUENCY_NAMES: Readonly<Record<string, string>> = {
-  "01": "Weekly",
-  "02": "Fortnightly",
-  "03": "Monthly",
-  "04": "Quarterly",
-  "05": "Bullet payment",
-  "06": "Daily",
-  "07": "Half yearly",
-  "08": "Yearly",
-  "09": "On-demand",
-};
-
-const codedName = (value: string, names: Readonly<Record<string, string>>): string => {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-  if (!/^\d+$/.test(trimmed)) return trimmed;
-  return names[trimmed.padStart(2, "0")] ?? trimmed;
 };
 
 const normalizeAccountNumber = (value: string): string => value.replace(/\s+/g, "").toUpperCase();
@@ -483,7 +245,7 @@ const readFactors = (
   });
   const generic = searchValues(records, ["creditScoreFactors", "scoreFactors", "factors", "CreditScoreFactor", "adverseFactors"])
     .map((item, index) => {
-      if (typeof item === "string") return { title: `Factor ${index + 1}`, detail: stripPrefix(item) };
+      if (typeof item === "string") return { title: `Factor ${index + 1}`, detail: readFactorText([item]) };
       const record = asRecord(item);
       if (!record) return null;
       const detail = readFactorText(asList(record.FactorText))
@@ -496,8 +258,7 @@ const readFactors = (
     .filter((factor) => factor.detail);
 };
 
-/** Reads the useful parts of a bureau report. Accepts CIBIL, CRIF-like and partial response shapes. */
-export const extractCreditReportDetails = (reportData: unknown): CreditReportDetails | null => {
+export const mapCibilReport = (reportData: unknown): CreditReportDetails | null => {
   if (reportData === null || typeof reportData !== "object") return null;
 
   const records = allRecords(reportData);

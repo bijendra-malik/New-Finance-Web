@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { InfoRow } from "./ReportSection";
 import { dash, formatReportAmount, formatReportDate, formatReportMonth, show } from "./reportDetailsUi";
-import type { ReportTradeLine } from "./creditReportDetails";
+import type { ReportTradeLine } from "./report/reportTypes";
 
 interface ReportAccountRowProps {
   account: ReportTradeLine;
