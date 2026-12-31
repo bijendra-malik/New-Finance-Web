@@ -8,7 +8,7 @@ const ScoreFactorsSection = () => (
       <header className="max-w-2xl">
         <SectionEyebrow>What moves the needle</SectionEyebrow>
         <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
-          What lenders look at.
+          What Lenders Look At.
         </h2>
         <p className="mt-2.5 text-[15px] leading-7 text-slate-600">
           A credit score is a snapshot, not a verdict. These are the habits that shape it over

@@ -11,9 +11,9 @@ export const LOAN_AGAINST_SHARE_PAGE: DocumentPageContent = {
       id: "securities",
       title: "Securities & DEMAT Documents",
       docs: [
-        { name: "Demat Account Details", note: "Demat account statement and details of the securities proposed to be pledged" },
-        { name: "Shareholding / Investment Details", note: "Details of eligible shares and securities held by the applicant" },
-        { name: "Security / Pledge Documents", note: "Documents and declarations required for pledging the eligible shares" },
+        { name: "Demat Account Details", note: "Demat Account Statement and Details of the Securities Proposed to Be Pledged" },
+        { name: "Shareholding / Investment Details", note: "Details of Eligible Shares and Securities Held by the Applicant" },
+        { name: "Security / Pledge Documents", note: "Documents and Declarations Required for Pledging the Eligible Shares" },
       ],
     },
     {
@@ -21,9 +21,9 @@ export const LOAN_AGAINST_SHARE_PAGE: DocumentPageContent = {
       title: "Income & Financial Documents",
       docs: [
         { name: "Income Proof", note: "Salary slips, Income Tax Returns, bank statements, or other income-related documents, where applicable" },
-        { name: "Bank Statements", note: "Recent bank statements to assess financial transactions and repayment capacity" },
-        { name: "Financial Documents", note: "Relevant financial statements or other documents where required" },
-        { name: "Existing Loan Details", note: "Details of existing loans or financial obligations, where applicable" },
+        { name: "Bank Statements", note: "Recent Bank Statements to Assess Financial Transactions and Repayment Capacity" },
+        { name: "Financial Documents", note: "Relevant Financial Statements or Other Documents Where Required" },
+        { name: "Existing Loan Details", note: "Details of Existing Loans or Financial Obligations, Where Applicable" },
       ],
     },
     OTHER_SUPPORTING_SECTION,

@@ -11,7 +11,7 @@ import { INFO_GROUPS, USE_POINTS } from "./termsOfUseContent";
 /** "Who we are" through "Credit score, eligibility and lender decisions". */
 const TermsPrivacySections = () => (
   <>
-    <Section title="Who we are">
+    <Section title="Who We Are">
       <p>
         The website is operated by Indexia Finserve Pvt. Ltd. (Indexia Finance),
         an Indexia Group company, with its office at 213, Second Floor, Imperial
@@ -36,7 +36,7 @@ const TermsPrivacySections = () => (
       </p>
     </Section>
 
-    <Section title="Using this website">
+    <Section title="Using This Website">
       <Bullets
         items={[
           "You must be at least 18 years old and legally able to enter into a contract. Loan products are offered to applicants who meet the lender's eligibility and geographic criteria.",
@@ -48,7 +48,7 @@ const TermsPrivacySections = () => (
       />
     </Section>
 
-    <Section id="information-we-collect" title="Information we collect">
+    <Section id="information-we-collect" title="Information We Collect">
       <p>
         We collect only the information we need to provide the service you ask
         for. Most of it you give us directly in the forms on this site; some is
@@ -57,7 +57,7 @@ const TermsPrivacySections = () => (
 
       <LegalInfoGroups groups={INFO_GROUPS} />
 
-      <SubHeading>Documents and children's data</SubHeading>
+      <SubHeading>Documents and Children's Data</SubHeading>
       <p>
         This website does not currently accept document uploads. If you email
         documents to us or share them with our team, they form part of your
@@ -67,7 +67,7 @@ const TermsPrivacySections = () => (
       </p>
     </Section>
 
-    <Section id="how-we-use-information" title="How we use your information">
+    <Section id="how-we-use-information" title="How We Use Your Information">
       <p>We use the information described above to:</p>
       <Bullets items={USE_POINTS} />
       <p>
@@ -80,7 +80,7 @@ const TermsPrivacySections = () => (
       </p>
     </Section>
 
-    <Section title="How we share your information">
+    <Section title="How We Share Your Information">
       <p>We share personal data only as needed for the purposes above:</p>
       <LegalLeadList points={SHARING_POINTS} />
       <p>
@@ -89,7 +89,7 @@ const TermsPrivacySections = () => (
       </p>
     </Section>
 
-    <Section title="Credit score, eligibility and lender decisions">
+    <Section title="Credit Score, Eligibility and Lender Decisions">
       <p>
         As part of your application you enter the credit score shown on your
         credit report. The score can be entered only once for an application and

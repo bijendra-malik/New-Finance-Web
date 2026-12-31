@@ -25,7 +25,7 @@ const AdvertiseWithUsPage = () => {
         breadcrumb="Advertise With Us"
         title="Let's Join Hands and"
         highlight="Advertise With Us"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <main className="bg-white">
@@ -41,7 +41,7 @@ const AdvertiseWithUsPage = () => {
                 id="advertise-intro-heading"
                 className="mt-3 wrap-break-word text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl"
               >
-                Reach the right audience at the right cost
+                Reach the Right Audience at the Right Cost
               </h2>
               <span aria-hidden="true" className="mt-4 block h-1 w-12 rounded-full bg-(--brand-teal) sm:mt-5" />
               <div className="mt-5 space-y-4 sm:mt-6">
@@ -81,7 +81,7 @@ const AdvertiseWithUsPage = () => {
           <section aria-labelledby="ad-options-heading" className="border-t border-slate-200 pt-8 sm:pt-10 md:pt-14">
             <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mb-7">
               <h2 id="ad-options-heading" className={`${SECTION_HEADING} min-w-0`}>
-                Ad options on{" "}
+                Ad Options on{" "}
                 <span className="wrap-anywhere text-(--brand-teal-deep)">IndexiaFinance.com</span>
               </h2>
               <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />

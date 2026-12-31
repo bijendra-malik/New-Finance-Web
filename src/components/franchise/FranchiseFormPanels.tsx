@@ -43,7 +43,7 @@ export const SubmittedPanel = ({ values, selectedPlan, popup }: SubmittedPanelPr
       <div className="px-5 py-8 text-center sm:px-8">
         <SuccessIcon />
         <Eyebrow>Application Received</Eyebrow>
-        <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-slate-900">Application submitted</h3>
+        <h3 className="mt-1.5 text-xl font-extrabold tracking-tight text-slate-900">Application Submitted</h3>
         <p className="mx-auto mt-2 max-w-lg text-[13.5px] leading-relaxed text-slate-600">
           Your mobile number is verified and your franchise application has been received. Our team
           will review your details — once approved, sign in with your{" "}
@@ -111,7 +111,7 @@ export const OtpStagePanel = ({
         Verify your mobile
       </span>
       <h3 className="mt-2.5 text-[22px] font-extrabold leading-tight tracking-tight text-slate-900">
-        One step left — confirm your OTP
+        One Step Left — Confirm Your OTP
       </h3>
       <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">
         Your application has been received. Enter the OTP sent to your registered mobile number to verify your Franchisee access.

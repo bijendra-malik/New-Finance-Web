@@ -42,7 +42,7 @@ const FranchisePlans = ({
         Choose a Plan That <span className="text-(--brand-teal)">Fits Your Business</span>
       </>
     }
-    subtitle="Every plan is published with its fee, validity period and renewal terms. The longest tenure carries the lowest effective monthly cost; prices are exclusive of GST."
+    subtitle="Every Plan Is Published with Its Fee, Validity Period and Renewal Terms. The Longest Tenure Carries the Lowest Effective Monthly Cost; Prices Are Exclusive of GST."
   >
     {loading && (
       <div

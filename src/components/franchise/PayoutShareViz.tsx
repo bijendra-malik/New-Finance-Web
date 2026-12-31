@@ -67,7 +67,7 @@ const PayoutShareViz = ({ exampleTotal = 100000, className = "" }: PayoutShareVi
           <h3 className="mt-2 grid grid-cols-2 gap-3 text-slate-900 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4 sm:gap-y-1">
             <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 sm:whitespace-nowrap">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500 sm:text-[22px] sm:font-extrabold sm:normal-case sm:tracking-tight sm:text-slate-900 md:text-[26px]">
-                Your share
+                Your Share
               </span>
               <span
                 className="text-[26px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[22px] md:text-[26px] lg:text-[28px]"
@@ -78,7 +78,7 @@ const PayoutShareViz = ({ exampleTotal = 100000, className = "" }: PayoutShareVi
             </span>
             <span className="flex flex-col border-l border-slate-200 pl-3 text-left sm:flex-row sm:items-baseline sm:gap-1.5 sm:border-l-0 sm:pl-0 sm:whitespace-nowrap">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-slate-500 sm:text-[22px] sm:font-extrabold sm:normal-case sm:tracking-tight sm:text-slate-900 md:text-[26px]">
-                Indexia share
+                Indexia Share
               </span>
               <span
                 className="text-[26px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[22px] md:text-[26px] lg:text-[28px]"

@@ -66,7 +66,7 @@ const EligibilityResultPanel = ({
               <span className="whitespace-nowrap">{formatINRRounded(shownHeadline)}</span>
             </p>
           ) : (
-            <p className="mt-3 text-[24px] font-bold leading-tight sm:text-[28px]">We can't estimate an amount yet</p>
+            <p className="mt-3 text-[24px] font-bold leading-tight sm:text-[28px]">We Can't Estimate an Amount Yet</p>
           )}
 
           <p className="mt-2.5 text-[13px] font-medium leading-5 text-white/85">

@@ -31,7 +31,7 @@ const CONTACT_INFO: [string, string][] = [
   ["Phone", `${PHONE_LANDLINE} (landline) · ${PHONE_MOBILE} (mobile)`],
   ["Email", `${EMAIL_CONTACT} · ${EMAIL_SUPPORT}`],
   [
-    "Privacy requests and grievances",
+    "Privacy Requests and Grievances",
     `${EMAIL_CONTACT} — please put “Privacy request” or “Grievance” in the subject line`,
   ],
 ];
@@ -44,7 +44,7 @@ interface CollectGroup {
 
 const COLLECT_GROUPS: CollectGroup[] = [
   {
-    title: "Identity and contact details",
+    title: "Identity and Contact Details",
     items: [
       "Full name and date of birth",
       "Mobile number and email address",
@@ -53,7 +53,7 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Employment, business and income",
+    title: "Employment, Business and Income",
     items: [
       "Employment type, employer or business name, job title and business type",
       "Monthly net salary, whether it is received in cash or into a bank account, and the bank name",
@@ -63,15 +63,15 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Existing borrowings",
+    title: "Existing Borrowings",
     items: [
       "Total monthly EMI and total outstanding loan amount",
       "Names of your existing lenders and the types of loans you already hold",
     ],
   },
   {
-    title: "Loan-specific details",
-    note: "Only the fields relevant to the product you choose are requested.",
+    title: "Loan-Specific Details",
+    note: "Only the Fields Relevant to the Product You Choose Are Requested.",
     items: [
       "Loan amount required and the tenure you want",
       "Property type, age and location for home, loan against property, commercial purchase, lease rental discounting and OD/CC applications",
@@ -82,21 +82,21 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Credit and eligibility information",
+    title: "Credit and Eligibility Information",
     items: [
       "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
       "The eligibility outcome, the date of your application and any waiting period before you can apply again",
     ],
   },
   {
-    title: "Application and status records",
+    title: "Application and Status Records",
     items: [
       "Application reference number, product, amount and the details you filed",
       "Current status, stage, timeline, lender decision and any notes we share with you",
     ],
   },
   {
-    title: "Franchise and partner applications",
+    title: "Franchise and Partner Applications",
     items: [
       "Name, mobile number, email, date of birth, PAN and GSTIN",
       "Business name and type, years in business, address and location (continent, country, state, city, pincode)",
@@ -104,7 +104,7 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Enquiries, feedback and correspondence",
+    title: "Enquiries, Feedback and Correspondence",
     items: [
       "The name, mobile number, email, topic and message you submit through our enquiry or feedback form",
       "Emails, call notes and other correspondence with our support team",
@@ -112,8 +112,8 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Technical and usage information",
-    note: "Collected automatically when your browser requests a page.",
+    title: "Technical and Usage Information",
+    note: "Collected Automatically When Your Browser Requests a Page.",
     items: [
       "IP address, browser and device type, the pages requested, timestamps and error logs",
       "We use this to keep the site secure, diagnose faults and understand which pages are used. We do not use it to build advertising profiles.",
@@ -161,7 +161,7 @@ const PrivacyPolicyPage = () => {
         breadcrumb="Privacy Policy"
         title="Privacy"
         highlight="Policy"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <div className="bg-white">
@@ -172,7 +172,7 @@ const PrivacyPolicyPage = () => {
                 Policy
               </p>
               <span className="rounded-full bg-(--brand-teal-14) px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-(--brand-teal)">
-                Last updated: {LAST_UPDATED}
+                Last Updated: {LAST_UPDATED}
               </span>
             </div>
             <p className="mt-3 text-sm leading-7 text-gray-600 md:text-[15px]">
@@ -200,24 +200,24 @@ const PrivacyPolicyPage = () => {
           <LegalGlanceCards
             cards={[
               {
-                label: "What we collect",
+                label: "What We Collect",
                 text: "Your identity and contact details, PAN, employment or business and income details, existing borrowings, loan-specific details, the credit score you enter, and your application records.",
                 href: "#what-we-collect",
               },
               {
-                label: "How we use it",
+                label: "How We Use It",
                 text: "To verify you, prepare and assess your application, share it with matching banks and NBFCs, support you, prevent fraud and meet legal obligations.",
                 href: "#what-we-do",
               },
               {
-                label: "Your choices",
+                label: "Your Choices",
                 text: "Access, correct or erase your data, withdraw consent, opt out of marketing and raise a grievance. You can also clear the data this site stores in your browser.",
                 href: "#controlling-your-information",
               },
             ]}
           />
 
-          <Section title="Who we are">
+          <Section title="Who We Are">
             <p>
               This website is operated by Indexia Finserve Pvt. Ltd. (Indexia Finance),
               an Indexia Group company, with its office at 213, Second Floor, Imperial
@@ -233,7 +233,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section id="what-we-collect" title="What we collect">
+          <Section id="what-we-collect" title="What We Collect">
             <p>
               We collect only the information we need to provide the service you ask
               for. Most of it you give us directly in the forms on this site; some is
@@ -242,7 +242,7 @@ const PrivacyPolicyPage = () => {
 
             <LegalInfoGroups groups={COLLECT_GROUPS} />
 
-            <SubHeading>Documents and children's data</SubHeading>
+            <SubHeading>Documents and Children's Data</SubHeading>
             <p>
               This website does not currently accept document uploads. If you email
               documents to us or share them with our team, they form part of your
@@ -252,7 +252,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section id="what-we-do" title="What we do with the information we gather">
+          <Section id="what-we-do" title="What We Do with the Information We Gather">
             <p>
               We require this information to understand your needs and provide you with
               a better service, and in particular to:
@@ -268,7 +268,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="Credit information and lender decisions">
+          <Section title="Credit Information and Lender Decisions">
             <p>
               As part of your application you enter the credit score shown on your
               credit report. The score can be entered only once for an application and
@@ -289,7 +289,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="How we share your information">
+          <Section title="How We Share Your Information">
             <p>We share personal data only as needed for the purposes above:</p>
             <LegalLeadList points={SHARING_POINTS} />
             <p>
@@ -324,7 +324,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="How we use cookies and browser storage">
+          <Section title="How We Use Cookies and Browser Storage">
             <p>
               A cookie is a small file that a website asks your browser to store. Cookies
               and similar technologies can help a site remember your preferences or
@@ -345,7 +345,7 @@ const PrivacyPolicyPage = () => {
               storage through your browser settings, although some features may then not
               work.
             </p>
-            <SubHeading>Third-party content</SubHeading>
+            <SubHeading>Third-Party Content</SubHeading>
             <p>
               Some pages embed or link to third-party services — for example the Google
               Maps map on our Contact page, links to our social media profiles, and
@@ -355,7 +355,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="Links to other websites">
+          <Section title="Links to Other Websites">
             <p>
               Our website may contain links to other websites of interest. However, once
               you have used these links to leave our site, you should note that we do
@@ -367,7 +367,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="How long we keep information">
+          <Section title="How Long We Keep Information">
             <p>
               We keep account and application records for as long as your account is
               active and afterwards for as long as needed to meet legal, regulatory, tax,
@@ -390,7 +390,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section id="controlling-your-information" title="Controlling your personal information">
+          <Section id="controlling-your-information" title="Controlling Your Personal Information">
             <p>
               You may choose to restrict the collection or use of your personal
               information, and if you are in India the Digital Personal Data Protection
@@ -418,7 +418,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="Changes to this policy">
+          <Section title="Changes to This Policy">
             <p>
               Indexia Finance may change this policy from time to time by updating this
               page. You should check this page from time to time to ensure that you are
@@ -432,7 +432,7 @@ const PrivacyPolicyPage = () => {
             </p>
           </Section>
 
-          <Section title="Contacting us">
+          <Section title="Contacting Us">
             <p>
               If there are any questions regarding this privacy policy, or about the
               information we hold about you, you may contact us using the information

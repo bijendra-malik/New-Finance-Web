@@ -13,7 +13,7 @@ const FranchiseSignedOutView = ({ profileError }: FranchiseSignedOutViewProps) =
       breadcrumb="Franchisee Dashboard"
       title="Franchisee"
       highlight="Dashboard"
-      tagline="Partner workspace for Indexia Finance Franchisees"
+      tagline="Partner Workspace for Indexia Finance Franchisees"
     />
     <div className="bg-white">
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-8">
@@ -27,7 +27,7 @@ const FranchiseSignedOutView = ({ profileError }: FranchiseSignedOutViewProps) =
           >
             <FranchiseIcon name="lock" filled className="h-6 w-6" />
           </span>
-          <h1 className="mt-4 text-xl font-bold text-slate-800">Sign in to open your dashboard</h1>
+          <h1 className="mt-4 text-xl font-bold text-slate-800">Sign In to Open Your Dashboard</h1>
           <p className="mx-auto mt-2 text-[13px] leading-relaxed text-slate-600">
             Your dashboard holds your agreement status, registered customers and every loan filed under your
             franchise ID. Portal credentials are issued with your franchise agreement.

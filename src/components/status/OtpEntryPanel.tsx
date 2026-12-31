@@ -38,7 +38,7 @@ const OtpEntryPanel = ({
   return (
     <form onSubmit={onVerify} noValidate className="space-y-5">
       <div className="rounded-xl border border-(--brand-navy)/15 bg-(--brand-navy-14) px-4 py-3.5">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-(--brand-navy)">OTP sent</p>
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-(--brand-navy)">OTP Sent</p>
         <p className="mt-1 text-sm leading-6 text-slate-600">
           Enter the code sent to{" "}
           <strong className="font-bold text-slate-800">{maskedMobile || "your registered mobile number"}</strong>.

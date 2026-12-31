@@ -62,7 +62,7 @@ const CustomerRegistry = ({ customers, loading, error, onReload, onNotice, onApp
           style={{ background: "var(--form-error-bg, #fef2f2)", border: "1px solid var(--form-error-border, #fecaca)" }}
         >
           <p className="text-[12.5px] font-bold" style={{ color: "var(--form-error-text, #b91c1c)" }}>
-            Could not load your customers
+            Could Not Load Your Customers
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{error}</p>
           <Button variant="link" size="sm" onClick={onReload}>

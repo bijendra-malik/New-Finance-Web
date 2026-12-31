@@ -96,7 +96,7 @@ const CreditScorePage = () => {
         {!finalized && (
           <header className="mb-6">
             <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: C.teal }}>
-              Credit health check
+              Credit Health Check
             </p>
             {pendingDraft && deadline && (
               <section
@@ -120,7 +120,7 @@ const CreditScorePage = () => {
                   </div>
                   {!deadline.expired && (
                     <div className="shrink-0 rounded-lg bg-white px-3 py-2 text-center shadow-sm">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Time remaining</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Time Remaining</p>
                       <p className="font-mono text-xl font-extrabold tracking-wide" style={{ color: C.navy }}>{timeRemaining}</p>
                     </div>
                   )}
@@ -133,7 +133,7 @@ const CreditScorePage = () => {
               </div>
             )}
             <h1 className="mt-1 text-2xl font-extrabold md:text-3xl" style={{ color: C.dark }}>
-              Check your credit score
+              Check Your Credit Score
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6" style={{ color: C.gray }}>
               {productLabel
@@ -166,8 +166,8 @@ const CreditScorePage = () => {
             aria-labelledby="discard-application-title"
             className="w-full rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
           >
-            <p className="text-xs font-extrabold uppercase tracking-widest text-red-600">Permanent action</p>
-            <h2 id="discard-application-title" className="mt-1 text-xl font-extrabold text-slate-900">Discard this application?</h2>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-red-600">Permanent Action</p>
+            <h2 id="discard-application-title" className="mt-1 text-xl font-extrabold text-slate-900">Discard This Application?</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Once discarded, all application data will be permanently deleted. You will need to fill in the form again if you decide to apply for the same loan.
             </p>

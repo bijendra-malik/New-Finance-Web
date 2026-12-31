@@ -33,7 +33,7 @@ export const ExistingLoanExposureSection = ({
   const hasExposure = parseInt(form.existingEMI) > 0 || parseInt(form.existingLoanAmount) > 0;
 
   return (
-    <FormCard title="Existing Loan Exposure" subtitle="Fill 0 if you have no existing loans">
+    <FormCard title="Existing Loan Exposure" subtitle="Fill 0 If You Have No Existing Loans">
       <div className={`${FORM.grid} mb-6`}>
         <div id="existingEMI"><FieldLabel label={emiLabel} required/>
           <AmountField value={form.existingEMI} onChange={v=>set("existingEMI",v.replace(/\D/g,""))} placeholder="Enter Amount In INR" err={errors.existingEMI}/>

@@ -32,7 +32,7 @@ interface CoApplicantDetailsSectionProps {
 const CoApplicantDetailsSection = ({ form, set, errors }: CoApplicantDetailsSectionProps) => (
   <FormCard
     title="Co-Applicant Details"
-    subtitle="Required — enter the person who applies with you"
+    subtitle="Required — Enter the Person Who Applies with You"
   >
     <div className={FORM.grid}>
       <div id="coApplicantFullName">

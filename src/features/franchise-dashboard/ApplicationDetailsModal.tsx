@@ -121,7 +121,7 @@ const ApplicationDetailsModal = ({ open, loan, onClose }: ApplicationDetailsModa
           <>
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3">
               <div>
-                <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Current status</p>
+                <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Current Status</p>
                 <p className="mt-1 text-sm font-bold text-slate-700">{loanCustomerName(record) || "Customer"}</p>
               </div>
               <FranchiseStatusChip status={loanStatus(record)} size="md" />
@@ -144,7 +144,7 @@ const ApplicationDetailsModal = ({ open, loan, onClose }: ApplicationDetailsModa
                     id="filed-details-heading"
                     className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400"
                   >
-                    Details filed by Franchisee
+                    Details Filed by Franchisee
                   </h3>
                   <p className="text-[11px] font-semibold text-slate-400">
                     {fieldCount} field{fieldCount === 1 ? "" : "s"}

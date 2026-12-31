@@ -31,7 +31,7 @@ const TermsConditionsPage = () => {
         breadcrumb="Terms & Conditions"
         title="Terms &"
         highlight="Conditions"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <div className="bg-white">
@@ -39,10 +39,10 @@ const TermsConditionsPage = () => {
           {/* Owner / welcome block */}
           <section aria-labelledby="tnc-owner-heading" className="max-w-3xl">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
-              Our terms
+              Our Terms
             </p>
             <h2 id="tnc-owner-heading" className="mt-2 mb-4 text-2xl font-extrabold leading-tight text-slate-900 md:text-3xl">
-              Website owner &amp; scope
+              Website Owner &amp; Scope
             </h2>
             <div className="space-y-4 text-sm leading-7 text-gray-600 md:text-[15px]">
               <p>
@@ -78,7 +78,7 @@ const TermsConditionsPage = () => {
               id="tnc-conditions-heading"
               className="mb-5 text-2xl font-extrabold tracking-tight text-slate-900"
             >
-              The use of this website is subject to the following terms of use
+              The Use of This Website Is Subject to the Following Terms of Use
             </h2>
             <ol className="space-y-4">
               {TERMS.map((term, index) => (
@@ -103,7 +103,7 @@ const TermsConditionsPage = () => {
           {/* Boilerplate / card-liability clause */}
           <section aria-labelledby="tnc-card-heading" className="mt-10 border-t border-slate-200 pt-6">
             <h2 id="tnc-card-heading" className="mb-3 text-xl font-extrabold tracking-tight text-slate-900">
-              Card payment liability
+              Card Payment Liability
             </h2>
             <p className="max-w-3xl text-sm leading-7 text-gray-600 md:text-[15px]">
               "We, as a service provider, shall be under no liability whatsoever in

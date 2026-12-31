@@ -30,7 +30,7 @@ const ApplicationStatusPage = () => {
   const support = activePanel === "customer"
     ? {
         needs: ["Customer ID", "PAN number", "Registered mobile number"],
-        note: "Your customer ID was issued with your application.",
+        note: "Your Customer ID Was Issued with Your Application.",
         switchLead: "Applied to become a Franchisee instead?",
         switchAction: "Check your Franchisee application status",
         switchTo: "franchise" as const,
@@ -60,9 +60,9 @@ const ApplicationStatusPage = () => {
     <>
       <PageBanner
         breadcrumb="Check Application Status"
-        title="Track your"
+        title="Track Your"
         highlight="Application"
-        tagline="Verify your mobile number, then see the latest update on every application."
+        tagline="Verify Your Mobile Number, Then See the Latest Update on Every Application."
       />
       <section className="relative overflow-hidden bg-(--surface-muted)">
         <div
@@ -82,7 +82,7 @@ const ApplicationStatusPage = () => {
                   Good to know
                 </p>
                 <h2 className="mt-2.5 text-base font-extrabold leading-snug tracking-tight text-slate-900">
-                  Have these ready
+                  Have These Ready
                 </h2>
                 <ul className="mt-3.5 space-y-2.5">
                   {support.needs.map((item) => (

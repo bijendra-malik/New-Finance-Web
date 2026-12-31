@@ -20,7 +20,7 @@ const ChecklistOverview = ({ sections, totalDocs, onApply }: Props) => (
           <ListChecks size={16} strokeWidth={2.2} />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-bold text-slate-900">Checklist overview</p>
+          <p className="text-sm font-bold text-slate-900">Checklist Overview</p>
           <p className="text-xs text-slate-500">
             {sections.length} sections · {totalDocs} documents
           </p>

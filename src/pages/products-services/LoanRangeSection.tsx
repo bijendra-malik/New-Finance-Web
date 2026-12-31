@@ -28,8 +28,8 @@ const LoanRangeSection = () => (
           id="other-products-heading"
           className="wrap-break-word text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl md:text-3xl"
         >
-          Explore our full{" "}
-          <span className="text-(--brand-teal-deep)">product range</span>
+          Explore Our Full{" "}
+          <span className="text-(--brand-teal-deep)">Product Range</span>
         </h2>
       </div>
     </div>

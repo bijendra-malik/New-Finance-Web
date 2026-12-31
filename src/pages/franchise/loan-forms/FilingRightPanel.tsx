@@ -81,7 +81,7 @@ export const FilingRightPanel = ({
 
   const filingPanel = (
     <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">This filing</p>
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">This Filing</p>
       <div className="mt-3 flex items-center gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-lg" style={{ background: "var(--brand-navy-14)" }} aria-hidden="true">
           {product.icon}
@@ -106,7 +106,7 @@ export const FilingRightPanel = ({
         </div>
       </dl>
       <div className="mt-3.5 rounded-xl px-3 py-2.5" style={{ background: "var(--brand-navy-14)" }}>
-        <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Application state</p>
+        <p className="text-[10px] font-extrabold uppercase tracking-wider text-(--brand-navy)">Application State</p>
         <p className="mt-0.5 text-[12px] font-semibold text-slate-700">
           {finalized
             ? "Submitted — the lenders have it" : draftIsPending

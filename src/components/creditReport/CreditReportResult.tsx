@@ -42,13 +42,13 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5 sm:px-7 sm:py-4">
             <div className="min-w-0">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-(--brand-navy)">
-                Your credit report
+                Your Credit Report
               </p>
               <h2
                 id="credit-report-result-title"
                 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl"
               >
-                {result.bureauName} score
+                {result.bureauName} Score
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -85,7 +85,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
                 {meta.shortLabel} score
               </span>
               <h3 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-slate-900">
-                Your {result.shortName} score is {result.score}.
+                Your {result.shortName} Score Is {result.score}.
               </h3>
               <p className="mt-2.5 text-[15px] leading-7 text-slate-600">{meta.blurb}</p>
 
@@ -110,7 +110,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
               {bureau && (
                 <>
                   <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
-                    Included in this report
+                    Included in This Report
                   </p>
                   <ul className="mt-2 grid gap-x-5 gap-y-2 sm:grid-cols-2">
                     {bureau.advantages.map((advantage) => (

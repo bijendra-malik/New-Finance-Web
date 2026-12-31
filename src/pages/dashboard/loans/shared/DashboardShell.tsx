@@ -248,7 +248,7 @@ const DashboardShell = <T,>({
               {restartRequired ? (
                 <section className="rounded-(--form-card-radius) border border-amber-200 bg-white p-5 shadow-sm sm:p-6">
                   <h2 className="text-lg font-extrabold" style={{ color: C.dark }}>
-                    This application draft is no longer active
+                    This Application Draft Is No Longer Active
                   </h2>
                   <p className="mt-1 text-[12.5px] leading-6" style={{ color: C.gray }}>
                     The 24-hour window for your saved {productName} application has ended, so a fresh

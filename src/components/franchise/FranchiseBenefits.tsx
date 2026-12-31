@@ -14,7 +14,7 @@ const FranchiseBenefits = () => (
         Why Become an <span className="text-(--brand-teal)">Indexia Franchisee?</span>
       </>
     }
-    subtitle="What you actually get from the franchise — no income projections and no approval guarantees, just the working arrangement."
+    subtitle="What You Actually Get from the Franchise — No Income Projections and No Approval Guarantees, Just the Working Arrangement."
   >
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {BENEFITS.map((b) => (

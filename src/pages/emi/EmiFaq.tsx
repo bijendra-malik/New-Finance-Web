@@ -28,7 +28,7 @@ const EmiFaq = () => {
                 FAQs
               </span>
               <h3 className="mt-3 text-2xl font-extrabold leading-tight md:text-3xl" style={{ ...serif, color: T.ink }}>
-                Frequently asked questions
+                Frequently Asked Questions
               </h3>
             </div>
 

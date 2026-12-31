@@ -175,7 +175,7 @@ const NotificationBell = ({
         >
           <div className="border-b border-slate-100 px-4 py-3">
             <h2 id="franchise-updates-heading" className="text-[13px] font-extrabold text-slate-800">
-              Latest notifications
+              Latest Notifications
             </h2>
             <p className="mt-0.5 text-[11.5px] text-slate-500">
               {total > PREVIEW_COUNT

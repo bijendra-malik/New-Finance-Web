@@ -19,7 +19,7 @@ const FranchiseFAQ = () => {
           Franchise Questions, <span className="text-(--brand-teal)">Answered Directly</span>
         </>
       }
-      subtitle="Fees, payouts, guarantees and documentation — the same answers our team gives on a call."
+      subtitle="Fees, Payouts, Guarantees and Documentation — the Same Answers Our Team Gives on a Call."
       headerExtra={
         <div className="rounded-2xl border border-(--border-subtle) bg-(--surface-muted) p-5">
           <p className="text-sm leading-relaxed text-slate-600">

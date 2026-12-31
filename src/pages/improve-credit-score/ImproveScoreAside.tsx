@@ -7,7 +7,7 @@ const ImproveScoreAside = () => (
     <header>
       <SectionEyebrow>For a declined application</SectionEyebrow>
       <h2 className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl">
-        What actually moves your score
+        What Actually Moves Your Score
       </h2>
       <p className="mt-2 text-[13.5px] leading-6 text-slate-600">
         There is no legitimate way to jump a score overnight. The points below are the factors
@@ -19,7 +19,7 @@ const ImproveScoreAside = () => (
 
     <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
       <p className="border-b border-slate-100 bg-slate-50/70 px-3.5 py-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
-        At a glance
+        At a Glance
       </p>
       <ul className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1">
         {QUICK_POINTERS.map(({ icon: Icon, title, copy }) => (

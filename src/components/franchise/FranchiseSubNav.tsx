@@ -84,7 +84,7 @@ const FranchiseSubNav = () => {
     >
       <div className="mx-auto flex h-(--subnav-h) max-w-7xl items-center gap-3 px-6 md:px-8">
         <span className="hidden shrink-0 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-slate-400 sm:block">
-          On this page
+          On This Page
         </span>
 
         <ul

@@ -20,7 +20,7 @@ interface LoanRangeLink {
 export const SPOTLIGHT_SERVICES: SpotlightService[] = [
   {
     title: "Investor",
-    tagline: "Capital that grows with your business",
+    tagline: "Capital That Grows with Your Business",
     desc: "Structured investment and funding solutions that connect growing businesses with the right investors.",
     icon: TrendingUp,
     href: "/contact",
@@ -34,7 +34,7 @@ export const SPOTLIGHT_SERVICES: SpotlightService[] = [
   },
   {
     title: "NBFC Funding",
-    tagline: "Fast, flexible non-bank funding",
+    tagline: "Fast, Flexible Non-Bank Funding",
     desc: "Loan syndication through leading NBFCs for borrowers who need speed and flexibility over paperwork.",
     icon: Banknote,
     href: "/contact",
@@ -48,7 +48,7 @@ export const SPOTLIGHT_SERVICES: SpotlightService[] = [
   },
   {
     title: "Bank Funding",
-    tagline: "Right bank at your doorstep",
+    tagline: "Right Bank at Your Doorstep",
     desc: "Direct access to leading banks and their full product range at the most competitive terms.",
     icon: Landmark,
     href: "/contact",

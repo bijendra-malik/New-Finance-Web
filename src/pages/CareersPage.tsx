@@ -50,9 +50,9 @@ const CareersPage = () => {
     <>
       <PageBanner
         breadcrumb="Careers"
-        title="Build your career"
-        highlight="with us"
-        tagline="Lending that is fair, fast and human — built by people who care"
+        title="Build Your Career"
+        highlight="with Us"
+        tagline="Lending That Is Fair, Fast and Human — Built by People Who Care"
       />
 
       <main className="bg-white">
@@ -65,8 +65,8 @@ const CareersPage = () => {
                   Careers / Indexia Finance
                 </p>
                 <h2 className="mt-2 max-w-2xl wrap-break-word text-2xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-                  Work where the customer&apos;s{" "}
-                  <span className="text-(--brand-teal-deep)">file actually moves.</span>
+                  Work Where the Customer&apos;s{" "}
+                  <span className="text-(--brand-teal-deep)">File Actually Moves.</span>
                 </h2>
               </div>
               <p className="text-sm leading-relaxed text-slate-500 md:justify-self-end md:pb-1 md:text-right">
@@ -229,7 +229,7 @@ const CareersPage = () => {
           <section aria-labelledby="hiring-process">
             <div className="mb-6 flex items-center gap-4">
               <h2 id="hiring-process" className={SECTION_HEADING}>
-                How hiring works
+                How Hiring Works
               </h2>
               <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
             </div>
@@ -269,7 +269,7 @@ const CareersPage = () => {
             <div className="flex flex-col gap-5 px-5 py-7 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between md:gap-8">
               <div className="min-w-0">
                 <h2 id="careers-cta" className="text-lg font-extrabold tracking-tight sm:text-xl md:text-2xl">
-                  Ready to apply?
+                  Ready to Apply?
                 </h2>
                 <p className="mt-2 max-w-2xl wrap-break-word text-sm leading-relaxed text-white/80">
                   Send your application in two minutes, or write to{" "}

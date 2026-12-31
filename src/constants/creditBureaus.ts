@@ -19,7 +19,7 @@ export const CREDIT_BUREAUS: readonly CreditBureauOption[] = [
     price: 99,
     priceLabel: "₹99",
     badge: "Most used",
-    summary: "The CIBIL score that most banks and NBFCs check in India.",
+    summary: "The CIBIL Score That Most Banks and NBFCs Check in India.",
     advantages: [
       "Most widely accepted by Indian banks & NBFCs",
       "Best before home, personal, business, or auto loans",
@@ -35,7 +35,7 @@ export const CREDIT_BUREAUS: readonly CreditBureauOption[] = [
     price: 49,
     priceLabel: "₹49",
     badge: "Best price",
-    summary: "A full credit report at a lower price from an RBI-licensed bureau.",
+    summary: "A Full Credit Report at a Lower Price from an RBI-Licensed Bureau.",
     advantages: [
       "RBI-licensed full credit report at ₹49",
       "Strong retail, MSME & microfinance coverage",

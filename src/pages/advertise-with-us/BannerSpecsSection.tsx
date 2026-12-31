@@ -7,7 +7,7 @@ const BannerSpecsSection = () => (
   <section aria-labelledby="banner-specs-heading" className="border-t border-slate-200 pt-8 sm:pt-10 md:pt-14">
     <div className="mb-5 flex flex-col gap-1.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
       <h2 id="banner-specs-heading" className={SECTION_HEADING}>
-        Banner specifications
+        Banner Specifications
       </h2>
       <p className="text-xs text-slate-500 sm:text-sm">Size &amp; weight, all in 72 dpi.</p>
     </div>

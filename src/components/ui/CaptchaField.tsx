@@ -190,7 +190,7 @@ const CaptchaField = ({ captcha, idPrefix = "captcha", className = "", onVerifie
                     Security Check
                   </p>
                   <h2 id={titleId} className="mt-0.5 text-[17px] font-extrabold text-slate-900">
-                    Are you a robot?
+                    Are You a Robot?
                   </h2>
                   <p className="mt-0.5 text-[12px] leading-5 text-slate-500">
                     Answer the question below to prove you are human.

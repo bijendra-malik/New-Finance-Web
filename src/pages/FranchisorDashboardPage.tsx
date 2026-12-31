@@ -24,7 +24,7 @@ const FranchisorDashboardPage = () => {
   useSEO({
     title: "Franchisee Dashboard — Customers, Loans & Applications",
     description:
-      "The Indexia Finance Franchisee dashboard: agreement status, registered customers, every loan application filed under your franchise, and filing for a client — all in one workspace.",
+      "The Indexia Finance Franchisee Dashboard: agreement status, registered customers, every loan application filed under your franchise, and filing for a client — all in one workspace.",
     path: "/franchisor-dashboard",
   });
 

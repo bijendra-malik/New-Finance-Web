@@ -12,9 +12,9 @@ export const NPA_PAGE: DocumentPageContent = {
       id: "account",
       title: "Loan Account Documents",
       docs: [
-        { name: "Loan Account Details", note: "Details of the existing loan account classified as NPA" },
-        { name: "Sanction Letter / Loan Agreement", note: "Original sanction letter and loan agreement copies" },
-        { name: "Loan Account Statement", note: "Statement showing outstanding dues and overdue amount" },
+        { name: "Loan Account Details", note: "Details of the Existing Loan Account Classified as NPA" },
+        { name: "Sanction Letter / Loan Agreement", note: "Original Sanction Letter and Loan Agreement Copies" },
+        { name: "Loan Account Statement", note: "Statement Showing Outstanding Dues and Overdue Amount" },
       ],
     },
     {
@@ -22,7 +22,7 @@ export const NPA_PAGE: DocumentPageContent = {
       title: "Income & Financial Documents",
       docs: [
         { name: "Income Proof", note: "Salary slips, Income Tax Returns, bank statements, or other income-related documents, where applicable" },
-        { name: "Bank Statements", note: "Recent bank statements to assess financial standing and repayment capacity" },
+        { name: "Bank Statements", note: "Recent Bank Statements to Assess Financial Standing and Repayment Capacity" },
       ],
     },
     OTHER_SUPPORTING_SECTION,

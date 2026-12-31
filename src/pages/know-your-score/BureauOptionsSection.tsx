@@ -25,7 +25,7 @@ const BureauOptionsSection = ({
         <header className="max-w-2xl">
           <SectionEyebrow>RBI-licensed bureaus</SectionEyebrow>
           <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
-            Pick your credit report.
+            Pick Your Credit Report.
           </h2>
           <p className="mt-2.5 text-[15px] leading-7 text-slate-600">
             Both reports use a soft enquiry that never impacts your score.
@@ -101,7 +101,7 @@ const BureauOptionsSection = ({
                   </span>
                 ) : (
                   <span className="text-xs font-semibold text-slate-500">
-                    Soft enquiry · Zero score impact
+                    Soft Enquiry · Zero Score Impact
                   </span>
                 )}
                 <button

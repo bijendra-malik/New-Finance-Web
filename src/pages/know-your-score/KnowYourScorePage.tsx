@@ -135,7 +135,7 @@ const KnowYourScorePage = () => {
         breadcrumb="Know Your Score"
         title="Know Your"
         highlight="Credit Score"
-        tagline="A clear check. A clear next step."
+        tagline="A Clear Check. A Clear Next Step."
       />
 
       {order && (
@@ -148,7 +148,7 @@ const KnowYourScorePage = () => {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-(--brand-navy)">
-                  Order status
+                  Order Status
                 </p>
                 <h2
                   id="credit-report-order-status-title"

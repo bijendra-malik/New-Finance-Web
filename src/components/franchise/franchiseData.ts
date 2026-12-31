@@ -12,7 +12,7 @@ export const MAX_PAYOUTS = [
     icon: "unsecured",
     title: "Unsecured Loans",
     rate: "Up to 4.5%",
-    caption: "payout",
+    caption: "Payout",
     desc: "Personal, business, professional and other unsecured facilities placed with partner banks and NBFCs.",
   },
   {
@@ -20,7 +20,7 @@ export const MAX_PAYOUTS = [
     icon: "secured",
     title: "Secured Loans",
     rate: "Up to 2.5%",
-    caption: "payout",
+    caption: "Payout",
     desc: "Home, loan against property, gold, vehicle and other secured facilities placed with partner lenders.",
   },
 ] as const;

@@ -26,9 +26,9 @@ const ImproveCreditScorePage = () => {
     <>
       <PageBanner
         breadcrumb="Improve Your Credit Score"
-        title="How to improve your"
-        highlight="credit score"
-        tagline="Small, consistent habits — not shortcuts."
+        title="How to Improve Your"
+        highlight="Credit Score"
+        tagline="Small, Consistent Habits — Not Shortcuts."
       />
 
       <main className="bg-white">

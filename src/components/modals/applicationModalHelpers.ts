@@ -154,7 +154,7 @@ export const noticeForBlockedApplication = (
   if (rejected) {
     return {
       kind: "rejected",
-      title: "Your earlier application was not eligible",
+      title: "Your Earlier Application Was Not Eligible",
       body: `Our review of your earlier ${productName} application found it was not eligible for a loan.${from ? ` A new application can be filed from ${from}.` : " A new application is not open yet."
         }`,
       detail:
@@ -163,7 +163,7 @@ export const noticeForBlockedApplication = (
   }
   return {
     kind: "cooldown",
-    title: "You have already applied",
+    title: "You Have Already Applied",
     body: `${message?.trim() || `You have already applied for ${productName}.`}${from ? ` A new application can be filed from ${from}.` : ""
       }`,
     detail: "You can follow the application you have already submitted from My Applications.",

@@ -24,7 +24,7 @@ const CareerApplyForm = ({
   return (
     <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-(--shadow-sm) sm:p-6 md:p-8">
       <header className="mb-6 border-b border-slate-100 pb-5">
-        <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl md:text-2xl">Your application</h2>
+        <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl md:text-2xl">Your Application</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
           Fill the form and we will send your application straight to our HR team. Fields marked{" "}
           <span aria-hidden="true" className="font-bold text-(--form-error-text)">*</span> are required.

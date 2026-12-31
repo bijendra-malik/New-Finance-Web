@@ -70,7 +70,7 @@ export const FilingStepsAside = ({
   >
     <FranchiseHeader franchiseName={franchiseName} franchiseId={franchiseId} status={status} />
 
-    <nav aria-label="Filing steps" className="flex-1 px-3 py-4">
+    <nav aria-label="Filing Steps" className="flex-1 px-3 py-4">
       <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.3)" }}>
         Filing steps
       </p>

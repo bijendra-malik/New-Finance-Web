@@ -132,7 +132,7 @@ const CustomerDetailsModal = ({ open, customer, onClose, onApplyLoan }: Customer
             <div className="flex items-center gap-2">
               <FranchiseIcon name="doc" className="h-4 w-4 text-(--brand-navy)" />
               <h3 id="customer-details-heading" className="text-[13px] font-extrabold uppercase tracking-wider text-slate-500">
-                Registered details
+                Registered Details
               </h3>
             </div>
             <Button
@@ -161,7 +161,7 @@ const CustomerDetailsModal = ({ open, customer, onClose, onApplyLoan }: Customer
             <div className="flex items-center gap-2">
               <FranchiseIcon name="layers" className="h-4 w-4 text-(--brand-navy)" />
               <h3 id="customer-loans-heading" className="text-[13px] font-extrabold uppercase tracking-wider text-slate-500">
-                Loans filed
+                Loans Filed
               </h3>
             </div>
             <div className="flex items-center gap-2.5">

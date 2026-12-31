@@ -29,7 +29,7 @@ const ContactChannelsPanel = () => (
     <div className="relative flex flex-1 flex-col">
       <div className="flex flex-1 flex-col justify-center px-4 py-5 sm:px-6 md:px-7">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-(--brand-yellow)">
-          Direct lines
+          Direct Lines
         </p>
         <h2 id="contact-desk-heading" className="mt-1.5 text-[22px] font-extrabold leading-tight tracking-tight sm:text-2xl">
           Happy to Serve You at Your Doorstep.

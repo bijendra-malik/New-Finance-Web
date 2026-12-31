@@ -141,7 +141,7 @@ const sections = buildSections([
               "Private limited companies.",
               "Other eligible business entities.",
             ],
-            note: "Accepted applicant categories depend on the lender's product policy.",
+            note: "Accepted Applicant Categories Depend on the lender's Product Policy.",
           },
           {
             title: "Financial Eligibility",

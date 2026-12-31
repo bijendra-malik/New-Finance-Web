@@ -14,7 +14,7 @@ export const CREDIT_CARD_PAGE: DocumentPageContent = {
         { name: "Driving Licence" },
         { name: "Voter ID Card" },
         { name: "Aadhaar Card" },
-        { name: "Employee Identity Card", note: "For government employees" },
+        { name: "Employee Identity Card", note: "For Government Employees" },
       ],
     },
     {
@@ -27,7 +27,7 @@ export const CREDIT_CARD_PAGE: DocumentPageContent = {
         { name: "Ration Card" },
         { name: "Passport" },
         { name: "Driving Licence" },
-        { name: "Utility Bill", note: "Telephone / electricity / water / credit card bill" },
+        { name: "Utility Bill", note: "Telephone / Electricity / Water / Credit Card Bill" },
         { name: "Property Tax Receipt" },
       ],
     },
@@ -49,7 +49,7 @@ export const CREDIT_CARD_PAGE: DocumentPageContent = {
       title: "Income Proof — Salaried",
       docs: [
         { name: "Latest 3 Months Salary Slips" },
-        { name: "Salary Account Bank Statement", note: "Last 6 months" },
+        { name: "Salary Account Bank Statement", note: "Last 6 Months" },
       ],
     },
     {

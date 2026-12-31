@@ -11,9 +11,9 @@ export const GOLD_LOAN_PAGE: DocumentPageContent = {
       id: "gold",
       title: "Gold & Pledge Documents",
       docs: [
-        { name: "Gold Ornaments Details", note: "Details of the gold ornaments/jewellery proposed to be pledged" },
-        { name: "Gold Purchase Invoice / Valuation", note: "Purchase invoices or valuation report, where available" },
-        { name: "Pledge Declaration", note: "Declaration for pledging the gold as security for the loan" },
+        { name: "Gold Ornaments Details", note: "Details of the Gold ornaments/jewellery Proposed to Be Pledged" },
+        { name: "Gold Purchase Invoice / Valuation", note: "Purchase Invoices or Valuation Report, Where Available" },
+        { name: "Pledge Declaration", note: "Declaration for Pledging the Gold as Security for the Loan" },
       ],
     },
     {
@@ -21,7 +21,7 @@ export const GOLD_LOAN_PAGE: DocumentPageContent = {
       title: "Income & Financial Documents",
       docs: [
         { name: "Income Proof", note: "Salary slips, Income Tax Returns, bank statements, or other income-related documents, where applicable" },
-        { name: "Bank Statements", note: "Recent bank statements to assess financial transactions and repayment capacity" },
+        { name: "Bank Statements", note: "Recent Bank Statements to Assess Financial Transactions and Repayment Capacity" },
       ],
     },
     OTHER_SUPPORTING_SECTION,

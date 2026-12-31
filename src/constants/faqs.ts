@@ -20,7 +20,7 @@ export interface FaqGroup {
 export const FAQ_GROUPS: FaqGroup[] = [
   {
     id: "applying",
-    title: "Applying for a loan",
+    title: "Applying for a Loan",
     blurb: "From the first form to your eligibility result.",
     items: [
       {
@@ -74,7 +74,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "interest-fees",
-    title: "Interest, fees & EMI",
+    title: "Interest, Fees & EMI",
     blurb: "What you pay, and who decides it.",
     items: [
       {
@@ -105,7 +105,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "credit-score",
-    title: "Credit score & eligibility",
+    title: "Credit Score & Eligibility",
     blurb: "How your score shapes the estimate.",
     items: [
       {
@@ -132,7 +132,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "repayments",
-    title: "Tracking, repayments & support",
+    title: "Tracking, Repayments & Support",
     blurb: "After you submit — and who to call.",
     items: [
       {
@@ -159,7 +159,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "franchise",
-    title: "Franchisee programme",
+    title: "Franchisee Programme",
     blurb: "How the partner programme works, and how to apply.",
     items: [
       {

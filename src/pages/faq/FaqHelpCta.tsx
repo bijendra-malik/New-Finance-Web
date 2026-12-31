@@ -10,7 +10,7 @@ const FaqHelpCta = () => (
   >
     <div className="flex flex-col gap-5 px-6 py-7 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between">
       <div className="min-w-0">
-        <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">Still have questions?</h3>
+        <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">Still Have Questions?</h3>
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-white/75">
           <a
             href={PHONE_LANDLINE_HREF}

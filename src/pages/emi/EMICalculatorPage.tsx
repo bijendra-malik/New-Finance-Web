@@ -68,14 +68,14 @@ const EMICalculatorPage = () => {
               >
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em]" style={{ color: T.inkSoft }}>
-                    Loan type
+                    Loan Type
                   </p>
                   <h2
                     id="emi-loan-type"
                     className="mt-0.5 text-base font-bold leading-tight md:text-[17px]"
                     style={{ ...serif, color: T.ink }}
                   >
-                    What are you borrowing for?
+                    What Are You Borrowing For?
                   </h2>
                 </div>
 
@@ -128,7 +128,7 @@ const EMICalculatorPage = () => {
                     <span className="text-lg font-bold" style={{ color: T.gold }}>{"\u20B9"}</span>
                   </div>
                   <p className="mt-4 text-[15px] font-bold text-white">
-                    Your EMI will appear here
+                    Your EMI Will Appear Here
                   </p>
                   <p className="mx-auto mt-1 max-w-sm text-xs leading-5" style={{ color: T.onNavyMuted }}>
                     Your monthly instalment, principal and interest split, total repayment and year-by-year schedule will show in this panel.

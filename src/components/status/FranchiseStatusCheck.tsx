@@ -104,7 +104,7 @@ const FranchiseStatusCheck = () => {
     return (
       <section aria-live="polite" className="space-y-4">
         <StatusSummaryCard
-          eyebrow="Application status"
+          eyebrow="Application Status"
           title={result.franchise?.name?.trim() || "Franchisee application"}
           tone={tone}
           items={summaryItems}

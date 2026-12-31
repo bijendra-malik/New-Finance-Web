@@ -15,7 +15,7 @@ export const CONTACT_INFO: [string, string][] = [
   ["Phone", `${PHONE_LANDLINE} (landline) · ${PHONE_MOBILE} (mobile)`],
   ["Email", `${EMAIL_CONTACT} · ${EMAIL_LOANS}`],
   [
-    "Privacy and grievance requests",
+    "Privacy and Grievance Requests",
     `${EMAIL_CONTACT} — please put “Privacy request” or “Grievance” in the subject line`,
   ],
 ];
@@ -28,7 +28,7 @@ interface InfoGroup {
 
 export const INFO_GROUPS: InfoGroup[] = [
   {
-    title: "Identity and contact details",
+    title: "Identity and Contact Details",
     items: [
       "Full name and date of birth",
       "Mobile number and email address",
@@ -37,7 +37,7 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Account and verification",
+    title: "Account and Verification",
     items: [
       "The mobile number you register or sign in with, and the one-time passwords (OTPs) sent to verify it",
       "Your customer ID and account status",
@@ -45,7 +45,7 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Employment, business and income",
+    title: "Employment, Business and Income",
     items: [
       "Employment type, employer or business name, and company or business type",
       "Monthly net salary and whether it is received in cash or into a bank account, with the bank name",
@@ -55,15 +55,8 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Existing borrowings",
-    items: [
-      "Total monthly EMI and total outstanding loan amount",
-      "Names of your existing lenders and the types of loans you already hold",
-    ],
-  },
-  {
-    title: "Loan-specific details",
-    note: "Only the fields relevant to the product you choose are requested.",
+    title: "Loan-Specific Details",
+    note: "Only the Fields Relevant to the Product You Choose Are Requested.",
     items: [
       "Loan amount required and the tenure you want",
       "Property type, age and location — for home, loan against property, commercial purchase, lease rental discounting and OD/CC applications",
@@ -74,21 +67,28 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Eligibility and credit information",
+    title: "Existing Borrowings",
+    items: [
+      "Total monthly EMI and total outstanding loan amount",
+      "Names of your existing lenders and the types of loans you already hold",
+    ],
+  },
+  {
+    title: "Eligibility and Credit Information",
     items: [
       "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
       "The eligibility outcome, the date of your application, and any waiting period before you can apply again",
     ],
   },
   {
-    title: "Application and status records",
+    title: "Application and Status Records",
     items: [
       "Application reference number, product, amount and the details you filed",
       "Current status, stage, timeline, lender decision and any notes we share with you",
     ],
   },
   {
-    title: "Franchise and partner applications",
+    title: "Franchise and Partner Applications",
     items: [
       "Name, mobile number, email, date of birth, PAN and GSTIN",
       "Business name and type, years in business, address and location (continent, country, state, city, pincode)",
@@ -96,15 +96,15 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Enquiries and correspondence",
+    title: "Enquiries and Correspondence",
     items: [
       "The name, mobile number, email, topic and message you submit through our enquiry form",
       "Emails, call notes and other correspondence with our support team",
     ],
   },
   {
-    title: "Technical and usage information",
-    note: "Collected automatically when your browser requests a page.",
+    title: "Technical and Usage Information",
+    note: "Collected Automatically When Your Browser Requests a Page.",
     items: [
       "IP address, browser and device type, the pages requested, timestamps and error logs",
       "We use this to keep the site secure, diagnose faults and understand which pages are used. We do not use it to build advertising profiles.",

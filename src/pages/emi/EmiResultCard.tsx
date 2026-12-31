@@ -41,7 +41,7 @@ const EmiResultCard = ({
         <div>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <p className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: T.goldSoft }}>
-              Estimated monthly EMI
+              Estimated Monthly EMI
             </p>
             <span
               className="max-w-full truncate rounded-full px-2.5 py-1 text-[10.5px] font-bold leading-none"
@@ -125,7 +125,7 @@ const EmiResultCard = ({
               style={{ borderColor: "rgba(255,255,255,0.22)" }}
             >
               <span className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: T.onNavyMuted }}>
-                Total repayment
+                Total Repayment
               </span>
               <span className="text-sm font-bold tabular-nums">{fmt(totalAnimated)}</span>
             </div>

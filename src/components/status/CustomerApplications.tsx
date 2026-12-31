@@ -132,7 +132,7 @@ const StatusApplicationCard = ({
 
         {app.adminNote?.trim() && (
           <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12px] leading-5 text-amber-900">
-            <strong className="font-bold">Note from our team:</strong> {app.adminNote.trim()}
+            <strong className="font-bold">Note from Our Team:</strong> {app.adminNote.trim()}
           </p>
         )}
 
@@ -231,7 +231,7 @@ const CustomerApplications = ({
       <div className="rounded-2xl border border-(--brand-teal)/25 bg-(--brand-teal)/5 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Verified customer</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Verified Customer</p>
             <h2 className="mt-1 text-xl font-extrabold text-(--brand-navy)">
               {customer?.name?.trim() || "Your applications"}
             </h2>
@@ -252,7 +252,7 @@ const CustomerApplications = ({
 
         <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-white/80 px-4 py-3 ring-1 ring-slate-200/80">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Applications found</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Applications Found</p>
             <p className="mt-0.5 text-xs text-slate-500">
               {applications.length === 0
                 ? "Nothing filed under this customer ID yet"
@@ -295,7 +295,7 @@ const CustomerApplications = ({
 
       {applications.length === 0 ? (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-5">
-          <p className="text-sm font-bold text-amber-900">No applications found</p>
+          <p className="text-sm font-bold text-amber-900">No Applications Found</p>
           <p className="mt-1 text-sm leading-6 text-amber-800">
             Nothing has been filed under this customer ID yet. Apply for a loan first — it appears
             here as soon as it is submitted.
@@ -310,7 +310,7 @@ const CustomerApplications = ({
               className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3"
             >
               <span className="mr-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                Filter by status
+                Filter by Status
               </span>
               <button
                 type="button"

@@ -138,9 +138,9 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
                   </svg>
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">After analyzing your details</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">After Analyzing Your Details</p>
                   <h2 id="eligibility-result-title" className="mt-1 text-xl font-extrabold text-emerald-950 sm:text-2xl">
-                    Congratulation! You are eligible for this loan.
+                    Congratulation! You Are Eligible for This Loan.
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-emerald-900">
                     Kindly allow us 2-3 working days to complete the due diligence process.
@@ -153,7 +153,7 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
             </div>
 
             <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">What happens next</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">What Happens Next</p>
               <p className="mt-1.5 text-sm leading-6 text-slate-600">
                 These lenders will review your application and contact you on your registered
                 mobile number or email with the next steps. Please keep your KYC and income
@@ -211,9 +211,9 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
                 </svg>
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-red-700">After analyzing your details</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-red-700">After Analyzing Your Details</p>
                 <h2 id="eligibility-result-title" className="mt-1 text-xl font-extrabold text-red-950 sm:text-2xl">
-                  Your application is not eligible at this time
+                  Your Application Is Not Eligible at This Time
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-red-900">
                   We regret to inform you that your application is not eligible for a loan at this
@@ -227,7 +227,7 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
           </div>
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Before you apply again</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Before You Apply Again</p>
             <p className="mt-1.5 text-sm leading-6 text-slate-600">
               Clearing existing dues and keeping your repayments on time can strengthen a future
               application. You can also explore a different loan product that better matches your
@@ -265,10 +265,10 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
             {spinner}
           </span>
           <p className="mt-4 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.teal }}>
-            Analyzing your details
+            Analyzing Your Details
           </p>
           <h2 id="credit-score-analyzing-title" className="mt-1 text-xl font-extrabold" style={{ color: C.dark }}>
-            Checking your loan eligibility...
+            Checking Your Loan Eligibility...
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-6" style={{ color: C.gray }}>
             We are matching your application and credit score against the banks and NBFCs that
@@ -286,7 +286,7 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
     return (
       <section aria-labelledby="credit-score-empty-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 id="credit-score-empty-title" className="text-lg font-extrabold" style={{ color: C.dark }}>
-          No application is awaiting a credit check
+          No Application Is Awaiting a Credit Check
         </h2>
         <p className="mt-1 text-[12.5px] leading-6" style={{ color: C.gray }}>
           Your application may already have been finalised, or the draft was not saved. Start a
@@ -309,7 +309,7 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
     return (
       <section aria-labelledby="credit-score-expired-title" className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 id="credit-score-expired-title" className="text-lg font-extrabold text-red-900">
-          This application draft has expired
+          This Application Draft Has Expired
         </h2>
         <p className="mt-1 text-[12.5px] leading-6 text-red-800">
           The 24-hour window for your saved {productLabel} application has ended. Please start
@@ -332,8 +332,8 @@ const CreditScoreGate = ({ product, dashboardPath, onFinalized, onDiscard }: Cre
     <section aria-labelledby="credit-score-gate-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 id="credit-score-gate-title" className="text-lg font-extrabold text-(--brand-navy)">Last step to complete your application form</h2>
-            <h3 className="text-md font-bold text-(--brand-navy)">Kindly enter your credit score</h3>
+          <h2 id="credit-score-gate-title" className="text-lg font-extrabold text-(--brand-navy)">Last Step to Complete Your Application Form</h2>
+            <h3 className="text-md font-bold text-(--brand-navy)">Kindly Enter Your Credit Score</h3>
           <p className="mt-1 text-[12.5px] leading-6 text-slate-500">
             Your credit score could be entered only once, so please check it before submitting.
           </p>

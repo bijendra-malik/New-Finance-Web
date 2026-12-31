@@ -13,16 +13,16 @@ export const FDI_PAGE: DocumentPageContent = {
       title: "Entity & Investment Documents",
       docs: [
         { name: "Company / Entity Documents", note: "Certificate of incorporation, MOA/AOA, and other statutory registrations, where applicable" },
-        { name: "FDI Investment Details", note: "Details of the proposed foreign direct investment, sector, and structure" },
-        { name: "Shareholding Pattern", note: "Existing and proposed shareholding pattern of the Indian entity" },
+        { name: "FDI Investment Details", note: "Details of the Proposed Foreign Direct Investment, Sector, and Structure" },
+        { name: "Shareholding Pattern", note: "Existing and Proposed Shareholding Pattern of the Indian Entity" },
       ],
     },
     {
       id: "financial",
       title: "Financial & Compliance Documents",
       docs: [
-        { name: "Financial Statements", note: "Audited financial statements of the Indian entity, where applicable" },
-        { name: "Bank Statements / KYC of Investees", note: "Bank details and KYC documents of the parties involved" },
+        { name: "Financial Statements", note: "Audited Financial Statements of the Indian Entity, Where Applicable" },
+        { name: "Bank Statements / KYC of Investees", note: "Bank Details and KYC Documents of the Parties Involved" },
         { name: "Regulatory Approvals / Declarations", note: "FEMA/RBI-related declarations, approvals, or compliance documents, where required" },
       ],
     },
@@ -30,7 +30,7 @@ export const FDI_PAGE: DocumentPageContent = {
       id: "other",
       title: "Other Supporting Documents",
       docs: [
-        { name: "Other Supporting Documents", note: "Any additional documents required for verification and assessment" },
+        { name: "Other Supporting Documents", note: "Any Additional Documents Required for Verification and Assessment" },
       ],
     },
   ],

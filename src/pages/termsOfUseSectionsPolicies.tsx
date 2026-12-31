@@ -10,7 +10,7 @@ import { CONTACT_INFO, RIGHTS_POINTS } from "./termsOfUseContent";
 /** Storage, fees, rights, security and contact sections of the Terms of Use page. */
 const TermsPolicySections = () => (
   <>
-    <Section title="Cookies, local storage and third-party content">
+    <Section title="Cookies, Local Storage and Third-Party Content">
       <p>
         We do not use cookies for advertising, profiling or cross-site tracking,
         and this website does not load third-party analytics or advertising
@@ -25,7 +25,7 @@ const TermsPolicySections = () => (
         to us are not affected. You can block or delete browser storage through
         your browser settings, although some features may then not work.
       </p>
-      <SubHeading>Third-party content</SubHeading>
+      <SubHeading>Third-Party Content</SubHeading>
       <p>
         Some pages embed or link to third-party services — for example the Google
         Maps map on our Contact page, links to our social media profiles, and
@@ -36,7 +36,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Fees, cancellations and refunds">
+    <Section title="Fees, Cancellations and Refunds">
       <SubHeading>Fees</SubHeading>
       <p>
         Where Indexia Finance charges a fee for a service — for example a franchise
@@ -54,7 +54,7 @@ const TermsPolicySections = () => (
         it and report it to us.
       </p>
 
-      <SubHeading>Cancellation policy</SubHeading>
+      <SubHeading>Cancellation Policy</SubHeading>
       <p>
         We aim to help customers as far as possible and therefore keep a liberal
         cancellation policy. Under this policy:
@@ -71,7 +71,7 @@ const TermsPolicySections = () => (
         ]}
       />
 
-      <SubHeading>Refund policy</SubHeading>
+      <SubHeading>Refund Policy</SubHeading>
       <p>
         Fees paid to Indexia Finance are not automatically refundable. If you are
         not satisfied with a service, we will take the issue seriously and try to
@@ -94,7 +94,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Keeping your information secure">
+    <Section title="Keeping Your Information Secure">
       <p>
         We use technical and organisational measures to protect your information,
         including encrypted connections (HTTPS), OTP verification, token-based
@@ -111,7 +111,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="How long we keep information">
+    <Section title="How Long We Keep Information">
       <p>
         We keep account and application records for as long as your account is
         active and afterwards for as long as needed to meet legal, regulatory, tax,
@@ -134,7 +134,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section id="your-rights" title="Your rights and choices">
+    <Section id="your-rights" title="Your Rights and Choices">
       <p>
         If you are in India, the Digital Personal Data Protection Act, 2023 gives
         you the right to:
@@ -154,7 +154,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Marketing communications">
+    <Section title="Marketing Communications">
       <p>
         We send service messages about your application, OTPs and security notices
         as part of providing the service; you cannot opt out of these while you
@@ -165,7 +165,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Third-party links">
+    <Section title="Third-Party Links">
       <p>
         This website may link to websites we do not control, including lender,
         partner and social media sites. A link is provided for convenience and does
@@ -204,7 +204,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="BO clause">
+    <Section title="BO Clause">
       <p>
         We, as a service provider, are under no liability whatsoever in respect of
         any loss or damage arising directly or indirectly out of the decline of
@@ -214,7 +214,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Changes to these terms">
+    <Section title="Changes to These Terms">
       <p>
         We may update these terms and the privacy information on this page as our
         services, technology or the law change. The “last updated” date at the top
@@ -225,7 +225,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Governing law and disputes">
+    <Section title="Governing Law and Disputes">
       <p>
         These terms are governed by the laws of India. Subject to any right you have
         under consumer law, the courts at New Delhi have exclusive jurisdiction over
@@ -235,7 +235,7 @@ const TermsPolicySections = () => (
       </p>
     </Section>
 
-    <Section title="Contacting us">
+    <Section title="Contacting Us">
       <p>
         If you have any questions about these terms, the information we collect, or
         how we use it, please contact us:

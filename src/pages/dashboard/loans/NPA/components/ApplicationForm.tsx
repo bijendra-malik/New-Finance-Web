@@ -229,7 +229,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         }}
         requirements={{
           title: "New Loan Requirements",
-          subtitle: "How much do you need and for how long?",
+          subtitle: "How Much Do You Need and for How Long?",
           after: (
             <>
               <CollateralPropertySection
@@ -245,7 +245,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
           ),
         }}
         top={
-          <FormCard title="NPA Details" subtitle="Tell us about the current status of this NPA account">
+          <FormCard title="NPA Details" subtitle="Tell Us About the Current Status of This NPA Account">
             <div className={FORM.grid}>
               <SelectWithOther
                 id="npaStatus"
@@ -304,7 +304,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
           datePickerPortalId: "npa-business-established-datepicker-portal",
         }}
       >
-        <FormCard title="Existing Loan Exposure" subtitle="Fill 0 if you have no other existing loans">
+        <FormCard title="Existing Loan Exposure" subtitle="Fill 0 If You Have No Other Existing Loans">
           <div className={`${FORM.grid} mb-6`}>
             <div id="existingEMI">
               <FieldLabel label="Existing Loan EMI (Total)" required />

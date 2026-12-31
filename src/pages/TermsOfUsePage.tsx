@@ -19,7 +19,7 @@ const TermsOfUsePage = () => {
         breadcrumb="Terms of Use"
         title="Terms of"
         highlight="Use"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <div className="bg-white">
@@ -30,7 +30,7 @@ const TermsOfUsePage = () => {
                 Policy
               </p>
               <span className="rounded-full bg-(--brand-teal-14) px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-(--brand-teal)">
-                Last updated: {LAST_UPDATED}
+                Last Updated: {LAST_UPDATED}
               </span>
             </div>
             <p className="mt-3 text-sm leading-7 text-gray-600 md:text-[15px]">
@@ -46,19 +46,19 @@ const TermsOfUsePage = () => {
           <LegalGlanceCards
             cards={[
               {
-                label: "What we collect",
+                label: "What We Collect",
                 text: "Your identity and contact details, PAN, employment or business and income details, existing borrowings, loan-specific details, the credit score you enter, and your application records.",
                 href: "#information-we-collect",
                 cta: "See the full list",
               },
               {
-                label: "How we use it",
+                label: "How We Use It",
                 text: "To verify you, prepare and assess your application, share it with matching banks and NBFCs, support you, prevent fraud and meet legal obligations.",
                 href: "#how-we-use-information",
                 cta: "See how we use it",
               },
               {
-                label: "Your controls",
+                label: "Your Controls",
                 text: "Access, correct or erase your data, withdraw consent and raise a grievance. You can also clear the data this site stores in your browser.",
                 href: "#your-rights",
                 cta: "See your rights",

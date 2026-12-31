@@ -17,7 +17,7 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
         <header className="lg:self-start [@media(min-width:1024px)_and_(min-height:500px)]:sticky [@media(min-width:1024px)_and_(min-height:500px)]:top-[calc(var(--header-h)+1.5rem)]">
           <SectionEyebrow>Good to know</SectionEyebrow>
           <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
-            Questions, answered.
+            Questions, Answered.
           </h2>
           <p className="mt-2.5 max-w-sm text-[15px] leading-7 text-slate-600">
             A score is one part of your application. If you are unsure what fits your profile,

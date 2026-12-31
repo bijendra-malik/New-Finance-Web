@@ -111,7 +111,7 @@ const TermFields = ({ product, form, errors, set, occupation, occupationOptions,
                 <Building2 className="h-4 w-4" strokeWidth={1.9} />
               </span>
               <div className="min-w-0">
-                <p className="text-[13px] font-bold leading-5 text-(--text-strong)">Property details</p>
+                <p className="text-[13px] font-bold leading-5 text-(--text-strong)">Property Details</p>
                 <p className="mt-0.5 text-xs leading-4 text-slate-500">
                   The type and city set how much of the value a lender will fund.
                 </p>

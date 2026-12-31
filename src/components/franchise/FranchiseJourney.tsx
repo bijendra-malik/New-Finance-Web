@@ -12,11 +12,11 @@ import { JOURNEY_STEPS } from "./franchiseData";
 
 const LANES = [
   {
-    title: "You build the customer side",
+    title: "You Build the Customer Side",
     desc: "Your market, your customer relationships and the leads you submit.",
   },
   {
-    title: "Indexia runs the lender side",
+    title: "Indexia Runs the Lender Side",
     desc: "Product fit, lender coordination, documentation and processing through partner banks and NBFCs.",
   },
 ];
@@ -30,7 +30,7 @@ const FranchiseJourney = () => (
         How the <span className="text-(--brand-teal)">Franchise Model Works</span>
       </>
     }
-    subtitle="Six steps from application to payout. Step 5 depends on the customer and the lender, not on the Franchisee."
+    subtitle="Six Steps from Application to Payout. Step 5 Depends on the Customer and the Lender, Not on the Franchisee."
     tone="tint"
   >
     <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +64,7 @@ const FranchiseJourney = () => (
 
           {step.external && (
             <p className="mt-4 inline-flex w-fit items-center rounded-full bg-(--brand-navy-14) px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-(--brand-navy)">
-              Outside the Franchisee&apos;s control
+              Outside the Franchisee&apos;s Control
             </p>
           )}
         </li>

@@ -32,7 +32,7 @@ interface PersonalDetailsSectionProps {
 
 export const PersonalDetailsSection = ({
   form, set, errors, onPincodeResolved, states, residenceStatuses, loadCities,
-  title = "Personal Details", subtitle = "Basic details as per your official documents",
+  title = "Personal Details", subtitle = "Basic Details as per Your Official Documents",
   fullNamePlaceholder = "As per Aadhaar / PAN", dobLabel = "Date of Birth (as per PAN card)",
   panLabel = "PAN Number", panRequired = true,
 }: PersonalDetailsSectionProps) => {

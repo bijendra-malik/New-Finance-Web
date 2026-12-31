@@ -47,7 +47,7 @@ const CareersApplyPage = () => {
       <PageBanner
         breadcrumb="Careers / Apply"
         title={matchedJob || roleParam ? "Apply for" : "Apply with"}
-        highlight={matchedJob?.title || roleParam || "us"}
+        highlight={matchedJob?.title || roleParam || "Us"}
         tagline={matchedJob?.department || deptParam || "Send your resume and we will be in touch"}
       />
 
@@ -66,7 +66,7 @@ const CareersApplyPage = () => {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500">
                 <Check className="h-7 w-7 text-white" strokeWidth={3} aria-hidden="true" />
               </div>
-              <h2 className="text-xl font-extrabold tracking-tight text-emerald-900 sm:text-2xl">Application sent</h2>
+              <h2 className="text-xl font-extrabold tracking-tight text-emerald-900 sm:text-2xl">Application Sent</h2>
               <p className="mx-auto mt-2 max-w-md wrap-break-word text-sm leading-relaxed text-emerald-800">
                 Thank you, {form.fullName.split(" ")[0] || "candidate"}. Your application for{" "}
                 <strong>{effectiveRole}</strong> is with our HR team at {EMAIL_CAREERS}. We will get back to you

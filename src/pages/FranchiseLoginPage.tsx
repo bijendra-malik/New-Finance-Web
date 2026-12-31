@@ -67,7 +67,7 @@ const FranchiseLoginPage = () => {
       if (!res.success || !res.token) {
         setNotice({
           tone: "warn",
-          title: "Sign-in failed",
+          title: "Sign-In Failed",
           body: res.message || `These credentials were not accepted. Write to ${FRANCHISE_EMAIL} if your credentials need to be re-issued.`,
         });
         return;
@@ -76,7 +76,7 @@ const FranchiseLoginPage = () => {
       if (status === "rejected") {
         setNotice({
           tone: "error",
-          title: "Franchisee login is locked",
+          title: "Franchisee Login Is Locked",
           body: `Your franchise application was not approved. Contact ${FRANCHISE_EMAIL} if you would like to discuss your application.`,
         });
         return;
@@ -85,7 +85,7 @@ const FranchiseLoginPage = () => {
       if (!responseFranchiseId) {
         setNotice({
           tone: "warn",
-          title: "Verification incomplete",
+          title: "Verification Incomplete",
           body: "Your account was verified but no Franchisee ID was returned. Please contact the franchise team.",
         });
         return;
@@ -93,7 +93,7 @@ const FranchiseLoginPage = () => {
       if (responseFranchiseId.trim().toUpperCase() !== normalizedFranchiseId) {
         setNotice({
           tone: "warn",
-          title: "Sign-in failed",
+          title: "Sign-In Failed",
           body: "The Franchisee ID does not match the PAN on this account. Check both details and try again.",
         });
         return;
@@ -167,7 +167,7 @@ const FranchiseLoginPage = () => {
         breadcrumb="Franchisee Login"
         title="Franchisee"
         highlight="Login"
-        tagline="Partner portal access for Registered Franchisees"
+        tagline="Partner Portal Access for Registered Franchisees"
       />
 
       <div className="relative overflow-hidden bg-(--surface-muted)">
@@ -301,7 +301,7 @@ const FranchiseLoginPage = () => {
           </span>
           <div className="min-w-0">
             <h2 id="franchise-login-success" className="text-base font-extrabold text-slate-900">
-              Signed in successfully
+              Signed In Successfully
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
               {welcome?.name ? `Welcome back, ${welcome.name}. ` : "Welcome back. "}
@@ -325,7 +325,7 @@ const FranchiseLoginPage = () => {
 
 const DEFAULT_NOTICE: Notice = {
   tone: "info",
-  title: "Portal access is invitation-based",
+  title: "Portal Access Is Invitation-Based",
   body:
     "Sign in with your Franchisee ID and the PAN number from your Franchisee application. " +
     "Write to the franchise team if you need support.",

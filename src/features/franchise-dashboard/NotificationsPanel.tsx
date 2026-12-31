@@ -180,7 +180,7 @@ const NotificationsPanel = ({
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-100 px-5 py-3.5">
         <div className="min-w-0">
           <h2 id="notifications-heading" className="text-[15px] font-extrabold text-slate-800">
-            All notifications
+            All Notifications
           </h2>
           <p className="mt-0.5 text-[11.5px] text-slate-500">{summary}</p>
         </div>

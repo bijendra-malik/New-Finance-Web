@@ -16,7 +16,7 @@ const RepaymentSchedule = ({ rows, amount, totalInterest }: RepaymentSchedulePro
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-2xl font-extrabold leading-tight md:text-3xl" style={{ ...serif, color: T.ink }}>
-                Year-by-year repayment
+                Year-by-Year Repayment
               </h3>
               <p className="mt-1 text-sm" style={{ color: T.inkSoft }}>
                 How much you repay each year, and how much is still owed.
@@ -81,7 +81,7 @@ const RepaymentSchedule = ({ rows, amount, totalInterest }: RepaymentSchedulePro
                   Total
                 </span>
                 <span className="text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: T.inkSoft }}>
-                  Full repayment
+                  Full Repayment
                 </span>
               </div>
               <dl className="mt-2.5 grid grid-cols-2 gap-2">

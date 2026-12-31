@@ -156,10 +156,10 @@ const ReviewDialog = ({
         <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-6">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em]" style={{ color: C.teal }}>
-              Indexia Finance · Final review
+              Indexia Finance · Final Review
             </p>
             <h2 ref={headingRef} tabIndex={-1} id="application-review-title" className="mt-1 text-xl font-extrabold leading-tight outline-none sm:text-2xl">
-              Review your application
+              Review Your Application
             </h2>
             <p className="mt-1 max-w-xl text-[12.5px] leading-6 text-white/75">
               Please check every detail of your {productName} application. You can edit any
@@ -208,7 +208,7 @@ const ReviewDialog = ({
       <div className="shrink-0 border-t bg-white px-5 py-4 sm:px-6" style={{ borderColor: C.teal1f }}>
         <div className="rounded-xl border px-4 py-3" style={{ borderColor: C.teal33, background: C.teal14 }}>
           <p className="text-[12.5px] font-bold" style={{ color: C.dark }}>
-            Take a moment — this step is final
+            Take a Moment — This Step Is Final
           </p>
           <p className="mt-1 text-[12px] leading-5" style={{ color: C.gray }}>
             Once you proceed to the credit-score step, these details are submitted as final and

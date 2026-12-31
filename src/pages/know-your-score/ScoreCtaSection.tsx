@@ -26,7 +26,7 @@ const ScoreCtaSection = ({ onCheckReport }: ScoreCtaSectionProps) => (
           Next step
         </p>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">
-          Turn your score into a plan.
+          Turn Your Score into a Plan.
         </h2>
         <p className="mt-2.5 max-w-xl text-[15px] leading-7 text-white/80">
           Estimate what you may qualify for, compare the options, and apply only when the

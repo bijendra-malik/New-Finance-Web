@@ -12,10 +12,10 @@ import { useFaqNavigation } from "./useFaqNavigation";
 const FaqIntro = () => (
   <header className="border-t border-slate-200 pt-5">
     <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
-      Help centre / FAQs
+      Help Centre / FAQs
     </p>
     <h2 className="mt-2 text-3xl font-extrabold leading-[1.05] tracking-tight text-slate-900 md:text-4xl">
-      Straight answers, <span className="text-(--brand-teal)">no fine print.</span>
+      Straight Answers, <span className="text-(--brand-teal)">No Fine Print.</span>
     </h2>
     <p className="mt-3 text-sm leading-relaxed text-slate-500">
       The questions our customers and partners ask most, grouped so you can jump to
@@ -45,7 +45,7 @@ const FAQPage = () => {
         breadcrumb="FAQs"
         title="Frequently Asked"
         highlight="Questions"
-        tagline="Loans, documents, tracking and the franchisee programme"
+        tagline="Loans, Documents, Tracking and the Franchisee Programme"
       />
 
       <div className="bg-white">

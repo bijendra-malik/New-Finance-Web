@@ -93,7 +93,7 @@ const ApplicationModalNotices = ({
       >
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Already in our system</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Already in Our System</p>
           <p className="mt-1 text-sm leading-6 text-emerald-800">
             This mobile number is already registered with us, so we have moved you to
             sign in. The OTP for {productName} has been sent to this number — enter it

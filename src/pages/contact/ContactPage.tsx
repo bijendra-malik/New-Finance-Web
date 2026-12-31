@@ -23,7 +23,7 @@ const ContactPage = () => {
         breadcrumb="Contact Us"
         title="We're Here to"
         highlight="Serve You"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <div className="bg-white">
@@ -33,7 +33,7 @@ const ContactPage = () => {
             <div className="grid gap-3 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:items-end md:gap-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-(--brand-navy)">
-                  Contact / Loan help desk
+                  Contact / Loan Help Desk
                 </p>
                 <h2 className="mt-2 max-w-2xl text-[28px] font-extrabold leading-[1.08] tracking-tight text-(--text-strong) sm:text-3xl md:text-4xl">
                   Let Us Know About <span className="text-(--brand-teal-deep)">Your Query</span>
@@ -48,7 +48,7 @@ const ContactPage = () => {
           <div className="grid gap-4 sm:gap-6 lg:grid-cols-5">
             <ContactChannelsPanel />
 
-            {/* Enquiry form */}
+            {/* Enquiry Form */}
             <section aria-labelledby="enquiry-form-heading" className={`${PANEL_CLASS} lg:col-span-3`}>
               <div
                 className="h-1 w-full"
@@ -64,7 +64,7 @@ const ContactPage = () => {
                       id="enquiry-form-heading"
                       className="mt-1 text-xl font-extrabold tracking-tight text-(--text-strong)"
                     >
-                      Send An Enquiry
+                      Send an Enquiry
                     </h2>
                   </div>
                   <p className="max-w-60 text-xs leading-5 text-(--text-muted) sm:text-right">

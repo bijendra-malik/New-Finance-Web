@@ -73,7 +73,7 @@ const EligibilityCalculatorPage = () => {
           { text: "Can You" },
           { text: "Borrow?", accent: true },
         ]}
-        tagline="Answer a few questions and get an instant estimate result. No documents, no waiting."
+        tagline="Answer a Few Questions and Get an Instant Estimate Result. No Documents, No Waiting."
       />
 
       <Container>

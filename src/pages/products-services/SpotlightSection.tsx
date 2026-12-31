@@ -12,7 +12,7 @@ const SpotlightSection = () => (
         id="spotlight-heading"
         className="min-w-0 wrap-break-word text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl md:text-3xl"
       >
-        Our <span className="text-(--brand-teal-deep)">spotlight</span> services
+        Our <span className="text-(--brand-teal-deep)">Spotlight</span> Services
       </h2>
       <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-200 sm:block" />
     </div>

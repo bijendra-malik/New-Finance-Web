@@ -99,7 +99,7 @@ const CustomerStatusLookup = () => {
   if (stage === "result" && result) {
     const applications = result.applications ?? result.loans ?? [];
     const overall = result.customerStatus || result.status || "";
-    const tone = statusTone(overall || (applications.length ? "Applications found" : "No applications found"));
+    const tone = statusTone(overall || (applications.length ? "Applications Found" : "No Applications Found"));
     const customer = result.customer;
     const shownCustomerId = customer?.customerId || customerId.toUpperCase();
     const firstApplied = formatTimestamp(result.appliedAt);
@@ -114,7 +114,7 @@ const CustomerStatusLookup = () => {
     return (
       <section aria-live="polite" className="space-y-4">
         <StatusSummaryCard
-          eyebrow="Customer status"
+          eyebrow="Customer Status"
           title={customer?.name?.trim() || "Verified customer"}
           tone={tone}
           items={summaryItems}
@@ -141,7 +141,7 @@ const CustomerStatusLookup = () => {
 
         {applications.length > 0 ? (
           <div>
-            <h4 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Submitted applications</h4>
+            <h4 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">Submitted Applications</h4>
             <ul className="mt-2.5 space-y-2.5">
               {applications.map((application, index) => {
                 const applicationTone = statusTone(application.status);

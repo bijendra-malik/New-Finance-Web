@@ -152,11 +152,11 @@ const LABELS: Readonly<Record<string, string>> = {
 /** Groups in the order they are shown; only the ones with data are rendered. */
 const GROUPS: { title: string; keys: string[] }[] = [
   {
-    title: "Loan requirement",
+    title: "Loan Requirement",
     keys: ["loanAmount", "loanTenure", "creditScore", "creditEligible", "creditScoreCheckedAt"],
   },
   {
-    title: "Employment & income",
+    title: "Employment & Income",
     keys: [
       "employmentType", "profession", "professionOther",
       "companyName", "companyType", "businessName", "businessType",
@@ -170,7 +170,7 @@ const GROUPS: { title: string; keys: string[] }[] = [
     ],
   },
   {
-    title: "Property & collateral",
+    title: "Property & Collateral",
     keys: [
       "buyingPropertyType", "buyingPropertyMarketValue", "buyingPropertyAge",
       "buyingPropertyState", "buyingPropertyCity", "buyingPropertyPincode",
@@ -182,7 +182,7 @@ const GROUPS: { title: string; keys: string[] }[] = [
     ],
   },
   {
-    title: "Product details",
+    title: "Product Details",
     keys: [
       "typeOfLoan", "goldCarats", "goldWeight",
       "vehicleType", "manufacturer", "model", "fuelType", "transmissionType", "vehiclePurchaseType",
@@ -290,7 +290,7 @@ export const detailGroupsFromBag = (
     const value = formatValue(key, raw);
     if (value) extra.push({ label: labelFor(key), value });
   }
-  if (extra.length > 0) groups.push({ title: "Other details", rows: extra });
+  if (extra.length > 0) groups.push({ title: "Other Details", rows: extra });
 
   return groups;
 };

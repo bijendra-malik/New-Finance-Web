@@ -18,7 +18,7 @@ const GlobalResearchPage = () => {
         breadcrumb="Global Research"
         title="Global Financial"
         highlight="Research"
-        tagline="Insight, analyses and incisive views across our coverage footprint"
+        tagline="Insight, Analyses and Incisive Views Across Our Coverage Footprint"
       />
 
       <main className="bg-white">

@@ -233,7 +233,7 @@ const FranchiseFilingDashboard = () => {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 md:px-8">
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h1 className="text-lg font-extrabold text-slate-800">That product is not available</h1>
+          <h1 className="text-lg font-extrabold text-slate-800">That Product Is Not Available</h1>
           <p className="mt-1 text-[12.5px] leading-6 text-slate-500">
             “{productKey}” is not one of the products filed through the franchise portal. Pick a
             product from the Apply Loan section to start filing.

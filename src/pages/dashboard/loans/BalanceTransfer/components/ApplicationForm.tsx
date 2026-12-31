@@ -153,7 +153,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         }}
         requirements={{
           title: "Transfer Requirements",
-          subtitle: "Tell us about the loan you want to transfer",
+          subtitle: "Tell Us About the Loan You Want to Transfer",
           before: (
             <>
               <SelectWithOther

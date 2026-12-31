@@ -5,8 +5,8 @@ export const IDENTITY_ADDRESS_SECTION: DocSection = {
   id: "kyc",
   title: "Identification & Address Proof",
   docs: [
-    { name: "Identification Proof", note: "PAN Card, Aadhaar Card, passport, or other valid identity documents" },
-    { name: "Address Proof", note: "Utility bills, rental agreement, or other valid address documents" },
+    { name: "Identification Proof", note: "PAN Card, Aadhaar Card, Passport, or Other Valid Identity Documents" },
+    { name: "Address Proof", note: "Utility Bills, Rental Agreement, or Other Valid Address Documents" },
   ],
 };
 
@@ -15,6 +15,6 @@ export const OTHER_SUPPORTING_SECTION: DocSection = {
   id: "other",
   title: "Other Supporting Documents",
   docs: [
-    { name: "Other Supporting Documents", note: "Any additional documents required for verification and credit assessment" },
+    { name: "Other Supporting Documents", note: "Any Additional Documents Required for Verification and Credit Assessment" },
   ],
 };

@@ -36,7 +36,7 @@ const ParentDetailsSection = ({
   const parentCityOptions = useMemo(() => loadCities(form.parentState), [form.parentState, loadCities]);
 
   return (
-    <FormCard title="Personal Details (Parent)" subtitle="Co-applicant details as per official documents">
+    <FormCard title="Personal Details (Parent)" subtitle="Co-Applicant Details as per Official Documents">
       <div className={FORM.grid}>
         <SelectWithOther
           id="parentRelationship"

@@ -29,7 +29,7 @@ export const PortalBenefitsCard = () => (
       Portal benefits
     </p>
     <h2 className="mt-2.5 text-base font-extrabold leading-snug tracking-tight text-slate-900">
-      One desk for your franchise business
+      One Desk for Your Franchise Business
     </h2>
     <ul className="mt-4 space-y-3">
       {PORTAL_POINTS.map((point) => (
@@ -90,7 +90,7 @@ export const FranchiseHelpCard = () => (
       <FranchiseIcon name="mail" className="h-4.5 w-4.5" />
     </span>
     <h2 className="mt-3 text-base font-extrabold leading-snug tracking-tight text-slate-900">
-      Need help signing in?
+      Need Help Signing In?
     </h2>
     <p className="mt-1.5 text-[13px] leading-6 text-slate-600">
       Write to the franchise team if your credentials need to be re-issued.

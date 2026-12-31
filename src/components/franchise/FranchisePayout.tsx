@@ -14,7 +14,7 @@ const FranchisePayout = () => (
         What a <span className="text-(--brand-teal)">Payout</span> Looks Like
       </>
     }
-    subtitle="Payout rates are set by the lender and the product. Your share of an eligible payout is fixed at the split below."
+    subtitle="Payout Rates Are Set by the Lender and the Product. Your Share of an Eligible Payout Is Fixed at the Split Below."
     tone="tint"
   >
     {/* Ceiling rates */}

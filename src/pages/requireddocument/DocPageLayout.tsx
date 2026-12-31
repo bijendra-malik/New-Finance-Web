@@ -53,7 +53,7 @@ const DocPageLayout = ({
         bannerBg={bg}
         heroTitle={
           <>
-            Required Documents For <span className="text-(--brand-yellow)">{loanName}</span>
+            Required Documents for <span className="text-(--brand-yellow)">{loanName}</span>
           </>
         }
         productSwitcher={<ProductSwitcher currentSlug={currentSlug} options={productOptions} />}

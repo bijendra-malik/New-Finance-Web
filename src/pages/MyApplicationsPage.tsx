@@ -30,7 +30,7 @@ const MyApplicationsPage = () => {
         breadcrumb="My Applications"
         title="My"
         highlight="Applications"
-        tagline="Every application you have filed, with its live status and the details you submitted"
+        tagline="Every Application You Have Filed, with Its Live Status and the Details You Submitted"
       />
 
       <div className="bg-white">

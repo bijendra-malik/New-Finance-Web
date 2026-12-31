@@ -90,41 +90,41 @@ export const getPaymentErrorInfo = (status: string): PaymentErrorInfo => {
     normalized === "aborted"
   ) {
     return {
-      title: "Payment cancelled",
+      title: "Payment Cancelled",
       message: "Your payment was cancelled. No amount was charged. Please try again to view your credit score.",
     };
   }
 
   if (normalized === "failed" || normalized === "payment_failed" || normalized === "bounced") {
     return {
-      title: "Payment failed",
+      title: "Payment Failed",
       message: "Your payment failed. Please try again or use a different payment method.",
     };
   }
 
   if (normalized === "declined") {
     return {
-      title: "Payment declined",
+      title: "Payment Declined",
       message: "Your bank or payment provider declined the transaction. Please try again.",
     };
   }
 
   if (normalized === "expired" || normalized === "timeout" || normalized === "timed_out") {
     return {
-      title: "Payment expired",
+      title: "Payment Expired",
       message: "Your payment session timed out before completion. Please start a new payment.",
     };
   }
 
   if (normalized === "pending_payment" || normalized === "pending" || normalized === "initiated") {
     return {
-      title: "Payment pending",
+      title: "Payment Pending",
       message: "Your payment is still pending. Please complete payment to view your credit score.",
     };
   }
 
   return {
-    title: "Payment not completed",
+    title: "Payment Not Completed",
     message: `Payment could not be verified (status: ${formatOrderStatus(status)}). Please try again.`,
   };
 };

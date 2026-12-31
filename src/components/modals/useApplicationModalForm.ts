@@ -233,7 +233,7 @@ export const useApplicationModalForm = ({
         dob,
         panNumber: pan,
       },
-      note: "Your details are carried into the application form. You can review them there.",
+      note: "Your Details Are Carried into the Application Form. You Can Review Them There.",
       authoritative: false,
     });
     resetAll();

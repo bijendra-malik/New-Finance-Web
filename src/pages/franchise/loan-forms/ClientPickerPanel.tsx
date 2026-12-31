@@ -43,7 +43,7 @@ const ClientPickerPanel = ({
     <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-extrabold text-slate-800">Who is this {productName} for?</h2>
+          <h2 className="text-lg font-extrabold text-slate-800">Who Is This {productName} For?</h2>
           <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-slate-500">
             Pick one of your registered clients. Their identity details are taken from the
             customer record and locked in the form — the application is filed under your
@@ -85,7 +85,7 @@ const ClientPickerPanel = ({
             style={{ background: "var(--form-error-bg, #fef2f2)", border: "1px solid var(--form-error-border, #fecaca)" }}
           >
             <p className="text-[12.5px] font-bold" style={{ color: "var(--form-error-text, #b91c1c)" }}>
-              Could not load your customers
+              Could Not Load Your Customers
             </p>
             <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{error}</p>
             <Button variant="link" size="sm" onClick={onReload}>

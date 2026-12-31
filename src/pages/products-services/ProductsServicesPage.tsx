@@ -18,7 +18,7 @@ const ProductsServicesPage = () => {
         breadcrumb="Product & Services"
         title="Product &"
         highlight="Services"
-        tagline="Now, Right Bank will come at your doorstep"
+        tagline="Now, Right Bank Will Come at Your Doorstep"
       />
 
       <main className="bg-white">
@@ -27,7 +27,7 @@ const ProductsServicesPage = () => {
           <header className="border-t border-slate-200 pt-5">
             <SectionEyebrow>An entire loan destination</SectionEyebrow>
             <h2 className="mt-3 wrap-break-word text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-              Every funding need, <span className="text-(--brand-teal-deep)">one destination</span>
+              Every Funding Need, <span className="text-(--brand-teal-deep)">One Destination</span>
             </h2>
             <span aria-hidden="true" className="mt-4 block h-1 w-12 rounded-full bg-(--brand-teal) sm:mt-5" />
             <p className="mt-4 wrap-break-word text-sm leading-7 text-slate-600 sm:mt-5 sm:text-[15px] md:text-base">

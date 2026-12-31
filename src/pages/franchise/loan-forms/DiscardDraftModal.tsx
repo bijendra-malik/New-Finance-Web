@@ -24,10 +24,10 @@ export const DiscardDraftModal = ({
   >
     <div className="px-5 pt-5">
       <p className="text-[11px] font-extrabold uppercase tracking-widest text-red-600">
-        Permanent action
+        Permanent Action
       </p>
       <h2 id="discard-draft-confirm-title" className="mt-1 text-xl font-extrabold text-slate-900">
-        Discard this draft?
+        Discard This Draft?
       </h2>
       <p className="mt-3 text-sm leading-6 text-slate-600">
         Once discarded, the saved draft for {customerName ?? "this customer"} will be

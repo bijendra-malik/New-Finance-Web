@@ -83,7 +83,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
           maxYears: EDUCATION_LOAN_MAX_TENURE_YEARS,
         }}
         requirements={{
-          subtitle: "Tell us about the course you're financing",
+          subtitle: "Tell Us About the Course You're Financing",
           after: (
             <EducationFieldsSection form={form} errors={errors} set={set} masters={masters} />
           ),
@@ -91,7 +91,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         income={{
           mode: "section",
           title: "Income Details (Self/Father/Mother)",
-          subtitle: "Tell us about the co-applicant's employment",
+          subtitle: "Tell Us About the Co-Applicant's Employment",
           employmentTypeOptions: masters.homeEmploymentTypes,
           datePickerPortalId: "educationloan-business-established-datepicker-portal",
         }}

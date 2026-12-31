@@ -10,10 +10,10 @@ export const BUSINESS_LOAN_PAGE: DocumentPageContent = {
       id: "common",
       title: "Common Documents",
       docs: [
-        { name: "2 Photographs", note: "Of each applicant & co-applicant" },
-        { name: "PAN Card Copy", note: "Each applicant & co-applicant" },
-        { name: "Aadhaar Card", note: "Each applicant & co-applicant" },
-        { name: "Utility Bill", note: "Of office and current residence — latest month, each applicant & co-applicant" },
+        { name: "2 Photographs", note: "Of Each Applicant & Co-Applicant" },
+        { name: "PAN Card Copy", note: "Each Applicant & Co-Applicant" },
+        { name: "Aadhaar Card", note: "Each Applicant & Co-Applicant" },
+        { name: "Utility Bill", note: "Of Office and Current Residence — Latest Month, Each Applicant & Co-Applicant" },
       ],
     },
     {
@@ -21,10 +21,10 @@ export const BUSINESS_LOAN_PAGE: DocumentPageContent = {
       title: "Income Documents",
       docs: [
         { name: "3 Years ITR & Computation of Income", note: "P&L, Balance Sheet, all annexures & schedules, Dr. & Cr. List — self & CA attested" },
-        { name: "Sales & Purchase Summary", note: "Last 3 years (till date)" },
-        { name: "Dr. & Cr. List", note: "Last 3 years (till date)" },
-        { name: "Last 12 Months Bank Statement", note: "Company account — all EMI reflections if any loans are ongoing" },
-        { name: "Sanction Letter of All Loans & OD/CC", note: "If applicable" },
+        { name: "Sales & Purchase Summary", note: "Last 3 Years (Till Date)" },
+        { name: "Dr. & Cr. List", note: "Last 3 Years (Till Date)" },
+        { name: "Last 12 Months Bank Statement", note: "Company Account — All EMI Reflections If Any Loans Are Ongoing" },
+        { name: "Sanction Letter of All Loans & OD/CC", note: "If Applicable" },
       ],
     },
     {

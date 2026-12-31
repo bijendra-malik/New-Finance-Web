@@ -92,7 +92,7 @@ export const DetailDialog = ({
             </span>
             <div className="min-w-0">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/75">
-                Know the details
+                Know the Details
               </span>
               <h3 id={titleId} className="mt-1 text-lg font-extrabold leading-snug md:text-xl">
                 {detail.heading}

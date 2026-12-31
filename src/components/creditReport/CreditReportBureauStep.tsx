@@ -30,7 +30,7 @@ const CreditReportBureauStep = ({
         </p>
       )}
       <fieldset>
-        <legend className="sr-only">Choose a credit bureau</legend>
+        <legend className="sr-only">Choose a Credit Bureau</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {liveBureaus.map((bureau, index) => {
             const isSelected = selectedId === bureau.id;
@@ -67,7 +67,7 @@ const CreditReportBureauStep = ({
                     </div>
                     <div className="w-[58px] shrink-0 text-right sm:w-auto">
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                        Report price
+                        Report Price
                       </p>
                       <p className="mt-0.5 text-[23px] font-extrabold leading-none text-(--brand-navy) sm:text-[26px]">
                         {bureau.priceLabel}

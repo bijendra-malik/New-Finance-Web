@@ -13,7 +13,7 @@ export const ApplyActionCards = ({ to }: { to?: string }) => {
         <ActionCardBody
           icon={ClipboardCheck}
           title="Apply Now"
-          description="Start your online application in a few simple steps."
+          description="Start Your Online Application in a Few Simple Steps."
           label="Start application"
         />
       </button>
@@ -22,7 +22,7 @@ export const ApplyActionCards = ({ to }: { to?: string }) => {
           <ActionCardBody
             icon={Gauge}
             title="Check Eligibility"
-            description="Get an indicative range for your profile before you apply."
+            description="Get an Indicative Range for Your Profile Before You Apply."
             label="Open tool"
           />
         </Link>

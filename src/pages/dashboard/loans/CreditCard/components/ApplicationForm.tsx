@@ -118,7 +118,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         mergeForm={mergeForm}
         requirements={false}
         top={
-          <FormCard title="Credit Card Details" subtitle="Tell us about your credit card preferences">
+          <FormCard title="Credit Card Details" subtitle="Tell Us About Your Credit Card Preferences">
             <div className={FORM.grid}>
               <div id="hasActiveCard">
                 <FieldLabel label="Do You Have Any Active Credit Card at Present?" required />

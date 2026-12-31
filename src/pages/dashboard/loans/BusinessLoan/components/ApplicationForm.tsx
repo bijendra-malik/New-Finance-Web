@@ -106,7 +106,7 @@ const ApplicationForm = ({ userName = "", userEmail = "", onSubmit }: Applicatio
         tenure={{ options: masters.businessLoanTenureYears, maxYears: BUSINESS_LOAN_MAX_TENURE_YEARS }}
         income={{
           mode: "custom",
-          subtitle: "Tell us about your business and income",
+          subtitle: "Tell Us About Your Business and Income",
           node: (
             <BusinessIncomeSection
               form={form}
