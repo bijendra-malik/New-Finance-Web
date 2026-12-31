@@ -57,7 +57,7 @@ const CreditReportResult = ({ result }: CreditReportResultProps) => {
             </div>
           </div>
 
-          <div className="grid min-w-0 gap-5 px-4 py-5 sm:px-7 sm:py-6 lg:grid-cols-[minmax(230px,270px)_minmax(0,1fr)] lg:items-center lg:gap-8">
+          <div className="grid min-w-0 gap-5 px-4 py-5 sm:px-7 sm:py-6 lg:grid-cols-[minmax(240px,300px)_minmax(0,1fr)] lg:items-center lg:gap-8">
             <div className="flex justify-center lg:border-r lg:border-slate-100 lg:pr-8">
               <ScoreDial
                 progress={(result.score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)}

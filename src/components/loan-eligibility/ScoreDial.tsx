@@ -131,6 +131,7 @@ const ScoreDial = ({
   const arcGlowId = `score-arc-glow-${uid}`;
   const markerGlowId = `score-marker-glow-${uid}`;
   const markerShadowId = `score-marker-shadow-${uid}`;
+  const scoreKnockoutId = `score-text-knockout-${uid}`;
 
   const target = Math.max(0, Math.min(1, progress));
   const [fill, setFill] = useState(0);
@@ -258,6 +259,9 @@ const ScoreDial = ({
             <filter id={markerShadowId} x="-150%" y="-150%" width="400%" height="400%">
               <feDropShadow dx="0" dy="1" stdDeviation="3" floodOpacity="0.25" />
             </filter>
+            <filter id={scoreKnockoutId} x="-40%" y="-60%" width="180%" height="220%">
+              <feGaussianBlur stdDeviation="9" />
+            </filter>
           </defs>
 
           {/* Empty track */}
@@ -293,6 +297,16 @@ const ScoreDial = ({
               strokeLinejoin="round"
             />
           )}
+
+          {/* Soft white knockout so the needle does not cross the score text */}
+          <ellipse
+            cx={CX}
+            cy={SCORE_TOP + 28}
+            rx="74"
+            ry="36"
+            fill="#ffffff"
+            filter={`url(#${scoreKnockoutId})`}
+          />
 
           {/* Hub the needle pivots on */}
           <circle cx={CX} cy={CY} r={HUB_RADIUS} fill="#ffffff" filter={`url(#${markerShadowId})`} />
@@ -331,7 +345,7 @@ const ScoreDial = ({
           style={{ top: `${(SCORE_TOP / SVG_H) * 100}%` }}
         >
           <span
-            className="text-[clamp(28px,17.5cqw,56px)] font-bold leading-none tabular-nums"
+            className="text-[clamp(24px,17.5cqw,56px)] font-bold leading-none tabular-nums"
             style={{
               color: accentColor,
               fontFamily: "var(--font-serif)",
@@ -346,7 +360,7 @@ const ScoreDial = ({
           className="pointer-events-none absolute inset-x-0 flex flex-col items-center"
           style={{ top: `${(BAND_TOP / SVG_H) * 100}%` }}
         >
-          <span className="mb-[1.9cqw] text-[clamp(9px,3.1cqw,10px)] font-semibold uppercase tracking-[0.2em] text-slate-400">
+          <span className="mb-[1.9cqw] max-w-full whitespace-nowrap px-2 text-center text-[clamp(7px,3.2cqw,10px)] font-semibold uppercase tracking-[0.16em] text-slate-400">
             Your credit score is
           </span>
 
@@ -368,14 +382,14 @@ const ScoreDial = ({
                 onFocus={() => setTipOpen(true)}
                 onBlur={() => setTipOpen(false)}
                 onClick={() => setTipOpen((open) => !open)}
-                className="pointer-events-auto flex h-[6.3cqw] w-[6.3cqw] cursor-pointer items-center justify-center rounded-full text-[#3b9dff] transition-colors hover:text-[#6fb8ff]"
+                className="pointer-events-auto flex h-[clamp(18px,6.3cqw,24px)] w-[clamp(18px,6.3cqw,24px)] shrink-0 cursor-pointer items-center justify-center rounded-full text-[#3b9dff] transition-colors hover:text-[#6fb8ff]"
               >
-                <Info className="h-[5cqw] w-[5cqw]" strokeWidth={2.4} aria-hidden="true" />
+                <Info className="h-[clamp(14px,5cqw,18px)] w-[clamp(14px,5cqw,18px)]" strokeWidth={2.4} aria-hidden="true" />
               </button>
             )}
 
             {tip && tipOpen && (
-              <div className="absolute left-1/2 top-full z-(--z-popover) mt-2 w-56 -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-[11px] font-medium leading-relaxed text-slate-700 shadow-xl ring-1 ring-black/5">
+              <div className="absolute left-1/2 top-full z-(--z-popover) mt-2 w-[min(14rem,80cqw)] -translate-x-1/2 rounded-xl bg-white px-3 py-2 text-[11px] font-medium leading-relaxed text-slate-700 shadow-xl ring-1 ring-black/5">
                 {tip}
               </div>
             )}
