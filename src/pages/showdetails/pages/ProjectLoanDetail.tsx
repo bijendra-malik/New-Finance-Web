@@ -26,11 +26,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Project Loan in India",
+    heading: "Project Loan",
     blocks: [
       { p: "Planning a new project or expanding an existing business requires careful financial planning and access to suitable funding. Whether you are developing a real estate project, setting up a manufacturing unit, constructing commercial infrastructure or expanding industrial operations, the right financing structure can help meet your capital requirements." },
       { p: "Indexia Finance assists businesses, companies, MSMEs, developers and project promoters in exploring project finance options from banks and Non-Banking Financial Companies (NBFCs)." },
-      { p: "From understanding your funding requirements to facilitating connections with potential lending partners, we help you navigate the application process. Financing availability, eligibility, interest rates, security requirements and final approval depend on the lender's assessment of the project and applicant." },
+      { p: "From understanding your funding requirements to facilitating connections with potential lending partners, we help you navigate the application process. Financing availability, eligibility, interest rates, security requirements and final approval depend on the lender's assessment of the project and applicant. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/project-loan"),
       },
@@ -55,6 +55,13 @@ const sections = buildSections([
         ],
       },
       { p: "The financing structure depends on the project's nature, cost, implementation stage, expected revenue and lender policies." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Project Loan Near Me",
+    blocks: [
+      { p: "Looking for the best project loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -335,13 +342,6 @@ const sections = buildSections([
     blocks: [
       { p: "Have a project that requires funding? Submit your enquiry to explore potential funding options for construction, real estate, infrastructure, manufacturing, industrial development and business expansion." },
       { p: "Apply Now or discuss your project funding requirements with our team." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Project Loan Near Me",
-    blocks: [
-      { p: "Looking for the best project loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

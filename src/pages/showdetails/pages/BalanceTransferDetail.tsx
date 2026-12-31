@@ -27,11 +27,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Transfer Your Loan in India",
+    heading: "Transfer Your Loan",
     blocks: [
       { p: "Already repaying a loan? You may be able to transfer your outstanding balance to another bank or financial institution offering terms that suit you better." },
       { p: "The process allows eligible borrowers to move an existing loan from one lender to another. Depending on the loan type, outstanding balance, repayment history and lender policies, it may help reduce the overall interest cost or make repayments more manageable. It does not guarantee savings or approval." },
-      { p: "Indexia Finance helps borrowers explore options to transfer home loans and personal loans from banks and NBFCs. Submit your requirements to understand available options and applicable eligibility conditions." },
+      { p: "Indexia Finance helps borrowers explore options to transfer home loans and personal loans from banks and NBFCs. Submit your requirements to understand available options and applicable eligibility conditions. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: [EMI_TOOL_CARD],
       },
@@ -55,6 +55,13 @@ const sections = buildSections([
         ],
       },
       { p: "A transfer does not automatically guarantee savings. Compare the interest rate, processing fees, foreclosure or prepayment charges, remaining tenure and other costs before making a decision." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Loan Balance Transfer Near Me",
+    blocks: [
+      { p: "Looking for the best loan balance transfer near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -207,13 +214,6 @@ const sections = buildSections([
     blocks: [
       { p: "Considering transferring your existing home loan or personal loan?" },
       { p: "Share your loan details with Indexia Finance to explore available options. Review the applicable interest rates, charges, repayment terms and eligibility requirements before proceeding." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Loan Balance Transfer Near Me",
-    blocks: [
-      { p: "Looking for the best loan balance transfer near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

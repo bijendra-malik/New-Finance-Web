@@ -25,11 +25,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Non-Performing Assets (NPA) in India",
+    heading: "Non-Performing Assets (NPA)",
     blocks: [
       { p: "Non-Performing Assets (NPAs) are an important indicator of financial stress in the banking and lending sector. They arise when borrowers fail to meet repayment obligations according to the applicable terms and regulatory classification requirements." },
       { p: "Understanding the classification, its impact on borrowers and lenders, and the available resolution mechanisms can help individuals and businesses make informed financial decisions." },
-      { p: "This guide explains what they mean, their types, classification, causes, consequences and possible resolution approaches in India." },
+      { p: "This guide explains what they mean, their types, classification, causes, consequences and possible resolution approaches. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
     ],
   },
   {
@@ -39,6 +39,13 @@ const sections = buildSections([
       { p: "A Non-Performing Asset (NPA) is a loan or advance that has stopped generating the expected income for a lender because the borrower has not met the required repayment obligations." },
       { p: "For banks, a term loan is generally classified as non-performing when the principal or interest remains overdue for more than 90 days. Different classification criteria apply to certain facilities, including overdrafts, cash credit accounts and agricultural advances." },
       { p: "The classification is governed by applicable regulatory directions and the lender's account records. It is not simply a label that a borrower can apply for or choose." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best NPA Near Me",
+    blocks: [
+      { p: "Looking for NPA help near you? An NPA is a loan classification, not a product you can choose. If your loan account is classified as an NPA, contact your lender to understand your account status and the options available. You can also speak with a qualified professional before agreeing to restructuring, settlement or any other resolution. Indexia Finance helps applicants explore new financing options through participating lenders, subject to eligibility and lender approval." },
     ],
   },
   {
@@ -246,13 +253,6 @@ const sections = buildSections([
       { p: "Borrowers can also reduce repayment risk by maintaining emergency reserves, avoiding excessive debt and communicating financial difficulties to lenders promptly." },
       { link: { before: "For general guidance on credit health, see", label: "how to improve your credit score", to: "/how-to-improve-credit-score", after: "and track your loan application at" } },
       { link: { before: "", label: "application status", to: "/application-status", after: "." } },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best NPA Near Me",
-    blocks: [
-      { p: "Looking for NPA help near you? An NPA is a loan classification, not a product you can choose. If your loan account is classified as an NPA, contact your lender to understand your account status and the options available. You can also speak with a qualified professional before agreeing to restructuring, settlement or any other resolution. Indexia Finance helps applicants explore new financing options through participating lenders, subject to eligibility and lender approval." },
     ],
   },
   faqSection(faqs),

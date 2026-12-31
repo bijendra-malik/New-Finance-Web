@@ -30,11 +30,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Foreign Direct Investment (FDI) in India",
+    heading: "Foreign Direct Investment (FDI)",
     blocks: [
       { p: "Foreign Direct Investment (FDI) plays an important role in bringing international capital, technology, expertise and business opportunities into India. It enables eligible foreign investors to invest in Indian companies and other permitted entities, subject to applicable investment policies and regulatory requirements." },
       { p: "Whether you are an overseas investor exploring the Indian market or an Indian business looking to raise foreign capital, understanding the framework is an important step before structuring an investment." },
-      { p: "Indexia helps businesses and investors explore foreign investment opportunities and understand the broad requirements involved in the investment process." },
+      { p: "Indexia helps businesses and investors explore foreign investment opportunities and understand the broad requirements involved in the investment process. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
     ],
   },
   {
@@ -56,6 +56,13 @@ const sections = buildSections([
       },
       { p: "It may involve establishing a new business, investing in an existing Indian company, acquiring an eligible stake or participating in a joint venture." },
       { p: "The permitted investment structure depends on the investor's residency, business sector, ownership and control arrangements, investment instrument and applicable regulations." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best FDI Near Me",
+    blocks: [
+      { p: "Looking for FDI guidance near you? The right structure depends on your business activity, sector and investment plan. Indexia Finance helps businesses and investors understand broad requirements and explore foreign investment options. Check the applicable sectoral rules and get advice from qualified professionals before you invest. Indexia is not a regulator, law firm or investment adviser, and it does not guarantee approval." },
     ],
   },
   {
@@ -299,13 +306,6 @@ const sections = buildSections([
       { p: "Are you an overseas investor exploring opportunities in India or an Indian business considering foreign investment?" },
       { p: "Connect with Indexia to discuss your proposed investment requirement and explore the broad options available." },
       { link: { before: "Reach us through our", label: "contact page", to: "/contact", after: "to make a foreign investment enquiry and understand the next steps." } },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best FDI Near Me",
-    blocks: [
-      { p: "Looking for FDI guidance near you? The right structure depends on your business activity, sector and investment plan. Indexia Finance helps businesses and investors understand broad requirements and explore foreign investment options. Check the applicable sectoral rules and get advice from qualified professionals before you invest. Indexia is not a regulator, law firm or investment adviser, and it does not guarantee approval." },
     ],
   },
   faqSection(faqs),

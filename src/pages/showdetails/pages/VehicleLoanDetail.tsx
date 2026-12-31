@@ -33,11 +33,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Vehicle Loan in India",
+    heading: "Vehicle Loan",
     blocks: [
       { p: "Planning to purchase a new car, a pre-owned vehicle, a two-wheeler or a commercial vehicle for your business? A suitable loan can help you finance the purchase while spreading the cost across manageable monthly instalments." },
       { p: "Indexia Finance helps individuals, professionals and businesses explore vehicle financing options from banks and NBFCs. Whether you need a new car, a used vehicle, a two-wheeler or a commercial vehicle, you can submit your requirements and explore potentially suitable options." },
-      { p: "Compare applicable interest rates, repayment tenures, eligibility conditions and other charges before choosing a loan." },
+      { p: "Compare applicable interest rates, repayment tenures, eligibility conditions and other charges before choosing a loan. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/vehicle-loan"),
       },
@@ -62,6 +62,13 @@ const sections = buildSections([
         ],
       },
       { p: "The loan amount, interest rate, down payment, repayment tenure and eligibility criteria depend on the vehicle, applicant profile and lender policies." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Vehicle Loan Near Me",
+    blocks: [
+      { p: "Looking for the best vehicle loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -431,13 +438,6 @@ const sections = buildSections([
       { p: "Submit your vehicle financing enquiry through Indexia Finance and explore available options from banks and NBFCs." },
       { p: "Check your estimated EMI, compare applicable interest rates, understand the documentation requirements and review the lender's terms before proceeding." },
       { p: "Apply online for vehicle finance with Indexia Finance." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Vehicle Loan Near Me",
-    blocks: [
-      { p: "Looking for the best vehicle loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

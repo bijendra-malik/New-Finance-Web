@@ -7,10 +7,10 @@ import bannerBg from "../../../assets/product-pages/LeaseRentalDiscounting.webp"
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro, toolCardsWide: true,
-    heading: "Lease Rental Discounting (LRD) in India",
+    heading: "Lease Rental Discounting (LRD)",
     blocks: [
       { p: "Lease Rental Discounting lets a commercial property owner borrow against future rent. Indexia Finance helps property owners explore this financing option through banks and NBFCs. The loan is based on the rent agreement, tenant profile and lease tenure. You keep ownership of the property." },
-      { p: "Banks and NBFCs offer LRD to eligible owners of rented commercial property. The terms depend on the lender's assessment of the lease and the borrower." },
+      { p: "Banks and NBFCs offer LRD to eligible owners of rented commercial property. The terms depend on the lender's assessment of the lease and the borrower. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/lease-rental-discounting"),
       },
@@ -38,6 +38,13 @@ const sections = buildSections([
       { p: "The lender checks the lease agreement, tenant rating and rent, then sets the loan amount. Rent is paid to the lender until the loan is repaid." },
       { p: "LRD uses rent income, while a loan against property uses the property value. Choose LRD when your commercial property has a strong lease." },
       { p: "The lender applies a discount to future rent to fix the loan amount. Our team can help you estimate it." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Lease Rental Discounting Near Me",
+    blocks: [
+      { p: "Looking for lease rental discounting options near you? Indexia Finance helps property owners explore LRD options from participating banks and NBFCs. Lenders assess the property, tenant profile and lease terms, along with your financial profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The final decision rests with the lender." },
     ],
   },
   {
@@ -108,13 +115,6 @@ const sections = buildSections([
       },
     ],
   },
-  {
-    id: "near-me",
-    heading: "Best Lease Rental Discounting Near Me",
-    blocks: [
-      { p: "Looking for lease rental discounting options near you? Indexia Finance helps property owners explore LRD options from participating banks and NBFCs. Lenders assess the property, tenant profile and lease terms, along with your financial profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The final decision rests with the lender." },
-    ],
-  },
 ]);
 
 const LeaseRentalDetail = () => (
@@ -130,7 +130,7 @@ const LeaseRentalDetail = () => (
     docsHref="/requireddocument/lease-rental"
     applySlug="lease-rental"
     seoPath="/lease-rental/"
-    previewCount={4}
+    previewCount={5}
     sections={sections}
   />
 );

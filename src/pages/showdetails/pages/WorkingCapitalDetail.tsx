@@ -31,11 +31,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Working Capital Loan in India",
+    heading: "Working Capital Loan",
     blocks: [
       { p: "Every business needs sufficient funds to manage its day-to-day operations. From purchasing raw materials and maintaining inventory to paying suppliers, managing salaries and meeting operational expenses, funding plays an important role in keeping a business running smoothly." },
       { p: "A working capital loan helps businesses manage short-term financial requirements arising from their operating cycle. Whether you operate a small business, manufacturing unit, trading firm, wholesale business or established company, suitable finance can help address temporary cash flow gaps and support business continuity. A working capital facility can bridge the gap between sales and payments." },
-      { p: "Indexia Finance facilitates loan enquiries by connecting businesses with potential banks and Non-Banking Financial Companies (NBFCs). Explore financing options based on your business profile, funding requirement and lender eligibility criteria." },
+      { p: "Indexia Finance facilitates loan enquiries by connecting businesses with potential banks and Non-Banking Financial Companies (NBFCs). Explore financing options based on your business profile, funding requirement and lender eligibility criteria. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/working-capital"),
       },
@@ -71,6 +71,13 @@ const sections = buildSections([
         ],
       },
       { p: "The suitable financing structure depends on the business's operating cycle, financial position, turnover, credit history and lender policies." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Working Capital Loan Near Me",
+    blocks: [
+      { p: "Looking for the best working capital loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -345,13 +352,6 @@ const sections = buildSections([
       { link: { before: "For other business funding needs, see our", label: "Business Loan", to: "/business-loan", after: "page." } },
       { link: { before: "For a defined capital project, see our", label: "Project Loan", to: "/project-loan", after: "page." } },
       { link: { before: "For funding against rental income, see our", label: "Lease Rental Discounting", to: "/lease-rental", after: "page." } },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Working Capital Loan Near Me",
-    blocks: [
-      { p: "Looking for the best working capital loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

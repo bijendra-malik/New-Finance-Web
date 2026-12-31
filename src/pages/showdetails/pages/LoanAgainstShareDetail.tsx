@@ -29,11 +29,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Loan Against Shares in India",
+    heading: "Loan Against Shares",
     blocks: [
       { p: "Need funds but don't want to sell your existing share investments? A loan against shares (LAS) allows eligible investors to borrow money by pledging approved shares as collateral with a bank or Non-Banking Financial Company (NBFC)." },
       { p: "Instead of liquidating your investment portfolio, you may be able to access funds against its eligible value while continuing to hold the underlying investments, subject to the lender's terms and the rights attached to pledged securities." },
-      { p: "Indexia Finance helps individuals, investors, promoters and eligible business owners explore loans against shares and other securities-backed financing options through participating lending partners." },
+      { p: "Indexia Finance helps individuals, investors, promoters and eligible business owners explore loans against shares and other securities-backed financing options through participating lending partners. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/loan-against-shares"),
       },
@@ -58,6 +58,13 @@ const sections = buildSections([
         ],
       },
       { p: "The exact securities accepted and lending terms vary between banks and NBFCs." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Loan Against Shares Near Me",
+    blocks: [
+      { p: "Looking for the best loan against shares near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -376,13 +383,6 @@ const sections = buildSections([
     blocks: [
       { p: "Need liquidity without immediately selling your investment portfolio? Indexia Finance helps eligible applicants explore loans against shares and other securities-backed financing options through participating lending partners." },
       { p: "Submit an enquiry to understand eligible securities, available loan structures, interest rates, LTV requirements and documentation." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Loan Against Shares Near Me",
-    blocks: [
-      { p: "Looking for the best loan against shares near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

@@ -29,11 +29,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro, toolCardsWide: true,
-    heading: "OD/CC Limit in India",
+    heading: "OD/CC Limit",
     blocks: [
       { p: "Businesses often need funds to manage inventory, pay suppliers, meet operating expenses and handle delays in customer payments. An OD / CC Limit can provide access to working capital within a limit sanctioned by a bank or eligible lending institution." },
       { p: "Indexia Finance helps businesses, traders, manufacturers, MSMEs and other eligible applicants explore OD and CC limit options through participating lending partners. Businesses can use these facilities to manage short-term cash-flow needs." },
-      { p: "Explore available facilities, understand eligibility requirements and compare financing terms before choosing a suitable working-capital arrangement." },
+      { p: "Explore available facilities, understand eligibility requirements and compare financing terms before choosing a suitable working-capital arrangement. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/od-cc-limit"),
       },
@@ -46,6 +46,13 @@ const sections = buildSections([
       { p: "An OD limit is a working-capital credit facility that allows an eligible business to access funds up to a sanctioned limit, subject to the lender's terms and conditions." },
       { p: "Unlike a conventional term loan, where the borrower receives a fixed amount and repays it through scheduled instalments, OD and CC facilities generally operate as revolving credit arrangements. Businesses can utilise funds when required and repay the outstanding amount through business receipts or other available funds." },
       { p: "The lender determines the sanctioned limit, applicable security, drawing conditions, interest rate and repayment requirements." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best OD/CC Limit Near Me",
+    blocks: [
+      { p: "Looking for the best OD/CC limit near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -361,13 +368,6 @@ const sections = buildSections([
     blocks: [
       { p: "Looking for working-capital finance for your business? Indexia Finance helps businesses explore OD and CC options through participating banks and lending institutions." },
       { p: "Submit an enquiry to discuss your business requirements, understand documentation and explore available financing options." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best OD/CC Limit Near Me",
-    blocks: [
-      { p: "Looking for the best OD/CC limit near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

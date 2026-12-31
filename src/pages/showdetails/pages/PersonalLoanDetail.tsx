@@ -23,11 +23,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Personal Loan in India",
+    heading: "Personal Loan",
     blocks: [
       { p: "Looking for a convenient way to manage planned purchases or unexpected financial requirements? A personal loan can help you arrange funds without pledging property or other assets as collateral. Whether you need financial support for medical bills, education, home improvements, travel, weddings or other personal requirements, exploring the right borrowing option is an important first step." },
       { p: "Indexia Finance helps individuals explore suitable personal loan options from banks and NBFCs based on their income, employment profile, credit history and repayment capacity. With our loan assistance service, you can understand available lending options, review applicable terms and receive assistance throughout the application process." },
-      { p: "Explore your options and take the first step towards your financial requirements with Indexia Finance." },
+      { p: "Explore your options and take the first step towards your financial requirements with Indexia Finance. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator"),
       },
@@ -50,6 +50,13 @@ const sections = buildSections([
         ],
       },
       { p: "The loan amount, interest rate, repayment tenure and eligibility conditions depend on the respective lender's policies and the applicant's financial profile." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Personal Loan Near Me",
+    blocks: [
+      { p: "Looking for the best personal loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -267,13 +274,6 @@ const sections = buildSections([
         ],
       },
       { p: "Avoid submitting multiple applications without reviewing eligibility requirements. Multiple credit enquiries may affect your credit profile depending on the circumstances." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Personal Loan Near Me",
-    blocks: [
-      { p: "Looking for the best personal loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

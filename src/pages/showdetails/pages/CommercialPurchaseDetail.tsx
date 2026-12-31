@@ -26,12 +26,12 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Commercial Property Purchase Loan in India",
+    heading: "Commercial Property Purchase Loan",
     blocks: [
       { p: "Looking to purchase an office, retail shop, showroom, warehouse or other commercial property? A commercial property purchase loan can help eligible individuals and businesses finance the acquisition of premises for business operations, investment or rental income." },
       { p: "Whether you are planning to establish a new business location, expand your existing operations or acquire commercial real estate, choosing an appropriate financing option is an important part of the purchase process." },
-      { p: "Indexia Finance facilitates commercial property purchase loan enquiries by connecting applicants with potential banks and NBFCs. Explore commercial property loan options in India based on your property, financial profile and funding requirements." },
-      { p: "Loan eligibility, interest rates, loan amount, tenure and approval are determined by the respective lending institution." },
+      { p: "Indexia Finance facilitates commercial property purchase loan enquiries by connecting applicants with potential banks and NBFCs. Explore commercial property loan options based on your property, financial profile and funding requirements." },
+      { p: "Loan eligibility, interest rates, loan amount, tenure and approval are determined by the respective lending institution. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/commercial-purchase"),
       },
@@ -57,6 +57,13 @@ const sections = buildSections([
       { p: "The lender generally evaluates the applicant's repayment capacity, property value, legal ownership, property usage, location and other relevant factors before deciding the financing terms." },
       { p: "A commercial property purchase loan is different from a loan against property. In a purchase loan, financing is sought to acquire a property. In a loan against property, an existing property is offered as security to obtain funds." },
       { link: { before: "If you already own a property, see our", label: "Loan Against Property", to: "/loan-against-property", after: "page." } },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Commercial Property Purchase Loan Near Me",
+    blocks: [
+      { p: "Looking for a commercial property purchase loan near you? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity. The final decision rests with the lender." },
     ],
   },
   {
@@ -206,13 +213,6 @@ const sections = buildSections([
       {
         steps: onlineApplicationSteps("Enter the loan amount and tenure. Add property type, market value, age and location, income details, co-applicant, residence and existing loans."),
       },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Commercial Property Purchase Loan Near Me",
-    blocks: [
-      { p: "Looking for a commercial property purchase loan near you? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity. The final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

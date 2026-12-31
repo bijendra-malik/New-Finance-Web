@@ -33,11 +33,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Apply for a Credit Card Online in India",
+    heading: "Apply for a Credit Card Online",
     blocks: [
       { p: "Looking for a credit card for everyday purchases, shopping, travel, fuel expenses or business payments? The right card can help you manage eligible purchases, access issuer-provided benefits and build a credit history through responsible usage." },
       { p: "Indexia Finance helps individuals and business owners explore card options offered by banks and financial institutions. Whether you are applying for your first card or looking for a card with cashback, reward points, travel benefits or business-related features, you can share your requirements and explore potentially suitable options." },
-      { p: "Our online card application process is simple. Share your requirements and compare the cards available for your profile. Check eligibility criteria, joining fees, annual charges, interest rates, reward conditions and other applicable terms before choosing a card." },
+      { p: "Our online card application process is simple. Share your requirements and compare the cards available for your profile. Check eligibility criteria, joining fees, annual charges, interest rates, reward conditions and other applicable terms before choosing a card. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: [EMI_TOOL_CARD],
       },
@@ -63,6 +63,13 @@ const sections = buildSections([
         ],
       },
       { p: "Benefits, fees, exclusions and reward conditions vary across issuers and card variants." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Credit Card Near Me",
+    blocks: [
+      { p: "Looking for the best credit card near me? Indexia Finance helps you explore card options from banks and financial institutions based on your location and profile. Compare joining fees, annual charges, reward terms and interest rates before you choose. The right card depends on your spending habits and repayment capacity. The issuer makes the final decision." },
     ],
   },
   {
@@ -413,13 +420,6 @@ const sections = buildSections([
       },
       { p: "Our application support team helps with forms and document checks." },
       { p: "Indexia Finance does not issue cards or independently determine credit limits, interest rates, fees or approvals. The issuing bank or financial institution evaluates each application and makes the final decision." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Credit Card Near Me",
-    blocks: [
-      { p: "Looking for the best credit card near me? Indexia Finance helps you explore card options from banks and financial institutions based on your location and profile. Compare joining fees, annual charges, reward terms and interest rates before you choose. The right card depends on your spending habits and repayment capacity. The issuer makes the final decision." },
     ],
   },
   faqSection(faqs),

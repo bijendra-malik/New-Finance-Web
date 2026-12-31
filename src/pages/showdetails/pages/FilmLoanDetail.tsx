@@ -26,11 +26,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Film Loan in India",
+    heading: "Film Loan",
     blocks: [
       { p: "Planning a film requires more than a creative vision. From pre-production and shooting to editing, marketing and distribution, each stage involves financial commitments. Suitable film financing can help producers and production companies organise these expenses and move their projects forward." },
-      { p: "Indexia Finance helps filmmakers, film producers and production companies explore potential financing options in India. Whether you are planning a feature film, short film, documentary, regional film or web series, you can submit your project details to explore suitable financing possibilities based on your requirements. You can also use this page to explore finance for film production and funding for filmmakers." },
-      { p: "Financing availability, eligibility, loan amount, interest rate, security and repayment terms depend on the lender's assessment and the proposed funding structure." },
+      { p: "Indexia Finance helps filmmakers, film producers and production companies explore potential financing options. Whether you are planning a feature film, short film, documentary, regional film or web series, you can submit your project details to explore suitable financing possibilities based on your requirements. You can also use this page to explore finance for film production and funding for filmmakers." },
+      { p: "Financing availability, eligibility, loan amount, interest rate, security and repayment terms depend on the lender's assessment and the proposed funding structure. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: [EMI_TOOL_CARD],
       },
@@ -43,6 +43,13 @@ const sections = buildSections([
       { p: "It is a form of debt financing used to meet eligible expenses associated with film production or related activities. Depending on the arrangement, financing may support pre-production, production, post-production or other approved project expenses." },
       { p: "Unlike equity investment, a loan generally has to be repaid according to agreed terms, irrespective of whether the film generates the expected commercial returns." },
       { p: "Film financing may also involve other arrangements, such as producer contributions, private investment, distribution advances and pre-sale agreements. These are different from conventional loans and may be combined to fund a project. In simple terms, movie financing may include a Movie Production Loan or other approved funding arrangements." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Film Loan Near Me",
+    blocks: [
+      { p: "Looking for the best film loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -209,13 +216,6 @@ const sections = buildSections([
       { p: "Have a film project planned and need to understand potential funding options? Submit your enquiry with the project budget, production details and funding requirement." },
       { p: "Indexia Finance can help you explore potential financing routes based on your submitted information and available partner options. Financing options may include loans, project finance or other arrangements offered by participating lenders." },
       { p: "Apply Now or discuss your film financing requirement with our team." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Film Loan Near Me",
-    blocks: [
-      { p: "Looking for the best film loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

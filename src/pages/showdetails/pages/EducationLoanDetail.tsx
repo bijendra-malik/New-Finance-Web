@@ -35,11 +35,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Education Loan in India",
+    heading: "Education Loan",
     blocks: [
-      { p: "Planning to pursue higher education in India or overseas? A loan can help finance tuition fees, accommodation, academic expenses and other eligible costs associated with your studies." },
+      { p: "Planning to pursue higher education domestically or overseas? A loan can help finance tuition fees, accommodation, academic expenses and other eligible costs associated with your studies." },
       { p: "Indexia Finance helps students and families explore education financing options from banks and NBFCs. Whether you are planning an MBA, MS, engineering, medical or other professional course, you can submit your requirements and explore potentially suitable loan options." },
-      { p: "From domestic education financing to overseas education loans for destinations such as the USA, UK, Canada and Australia, explore available options based on your course, institution, financial profile and lender requirements." },
+      { p: "From domestic education financing to overseas education loans for destinations such as the USA, UK, Canada and Australia, explore available options based on your course, institution, financial profile and lender requirements. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/education-loan"),
       },
@@ -65,6 +65,13 @@ const sections = buildSections([
         ],
       },
       { p: "The approved loan amount depends on the total eligible education cost, course and institution, applicant's profile, co-applicant's financial position, available security and lender policies." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Education Loan Near Me",
+    blocks: [
+      { p: "Looking for the best education loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -396,13 +403,6 @@ const sections = buildSections([
         ],
       },
       { p: "The most suitable loan depends on the student's requirements, the total cost of education and the lender's terms." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Education Loan Near Me",
-    blocks: [
-      { p: "Looking for the best education loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

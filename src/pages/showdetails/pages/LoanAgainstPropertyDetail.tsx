@@ -27,11 +27,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Loan Against Property in India",
+    heading: "Loan Against Property",
     blocks: [
       { p: "Your property can be more than a valuable asset. It can also help you access funds for important personal and business requirements. A loan against property (LAP) allows eligible property owners to borrow money by offering their residential or commercial property as security to a bank or NBFC." },
       { p: "Whether you need funds for business expansion, working capital, education, medical expenses or other financial requirements, this facility can provide access to financing based on your property's eligible value and repayment capacity." },
-      { p: "Indexia Finance helps individuals, property owners, entrepreneurs and businesses explore potential property-backed financing options through participating banks and NBFCs." },
+      { p: "Indexia Finance helps individuals, property owners, entrepreneurs and businesses explore potential property-backed financing options through participating banks and NBFCs. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/loan-against-property"),
       },
@@ -58,6 +58,13 @@ const sections = buildSections([
         ],
       },
       { p: "The loan amount, interest rate, tenure and other conditions depend on the lender's assessment and applicable policies. Lenders do not permit use of funds for speculative, gambling or unlawful purposes. Confirm the permitted end-use in the sanction terms." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Loan Against Property Near Me",
+    blocks: [
+      { p: "Looking for the best loan against property near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -192,13 +199,6 @@ const sections = buildSections([
     blocks: [
       { p: "Whether you need financing against residential or commercial property for business use, working capital or a balance transfer, Indexia Finance can help you explore potential lending options." },
       { p: "Start by reviewing your eligibility, estimating your EMI and understanding the costs involved." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Loan Against Property Near Me",
-    blocks: [
-      { p: "Looking for the best loan against property near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

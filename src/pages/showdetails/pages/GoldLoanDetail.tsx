@@ -26,11 +26,11 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Gold Loan in India",
+    heading: "Gold Loan",
     blocks: [
       { p: "A gold loan allows you to access funds by pledging eligible gold jewellery, ornaments or coins as collateral with a bank or Non-Banking Financial Company (NBFC). The loan amount is determined by factors such as gold purity, net gold weight, prevailing reference prices, applicable Loan-to-Value (LTV) limits and the lender's assessment." },
       { p: "Indexia Finance helps individuals, salaried professionals, self-employed applicants and business owners explore loan options from lending partners. Submit an enquiry to understand the available financing options, eligibility requirements and repayment terms." },
-      { p: "You can use the Apply Online option on this page to start your enquiry. Final eligibility, loan amount, interest rate and approval are decided by the bank or NBFC." },
+      { p: "You can use the Apply Online option on this page to start your enquiry. Final eligibility, loan amount, interest rate and approval are decided by the bank or NBFC. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/gold-loan"),
       },
@@ -54,6 +54,13 @@ const sections = buildSections([
         ],
       },
       { p: "The permitted end-use and loan structure depend on the lender and applicable regulations." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Gold Loan Near Me",
+    blocks: [
+      { p: "Looking for the best gold loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -306,13 +313,6 @@ const sections = buildSections([
     blocks: [
       { p: "Whether you are a salaried applicant, self-employed professional or business owner, Indexia Finance can help you explore gold loan options from participating banks and NBFCs." },
       { p: "Submit your enquiry to understand available products, eligibility requirements, interest rates and repayment structures." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Gold Loan Near Me",
-    blocks: [
-      { p: "Looking for the best gold loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

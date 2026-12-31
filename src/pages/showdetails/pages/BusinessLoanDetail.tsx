@@ -26,12 +26,12 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Business Loan in India",
+    heading: "Business Loan",
     blocks: [
       { p: "Every business needs financial resources to operate, manage expenses and explore new growth opportunities. Whether you are running a small shop, managing a manufacturing unit, operating a trading business or expanding an established enterprise, the right financing facility can help you meet your financial requirements." },
       { p: "Indexia Finance helps business owners, entrepreneurs, traders, manufacturers and self-employed individuals explore potential financing options from participating banks and NBFCs." },
       { p: "From MSME finance to working capital and expansion funding, our platform helps you understand available lending options based on your business profile, financial records and funding requirements." },
-      { p: "Looking for business funding in India? Start by exploring your eligibility and understanding the financing options available for your business." },
+      { p: "Looking for business funding? Start by exploring your eligibility and understanding the financing options available for your business. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/business-loan"),
       },
@@ -58,6 +58,13 @@ const sections = buildSections([
         ],
       },
       { p: "The type of loan, amount, interest rate, tenure and security requirements depend on the lender and the applicant's financial profile." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Business Loan Near Me",
+    blocks: [
+      { p: "Looking for the best business loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -377,13 +384,6 @@ const sections = buildSections([
       },
       { p: "Before selecting a facility, evaluate the urgency of the requirement, expected business cash flow and ability to meet repayment obligations." },
       { p: "Choose a financing option that addresses the immediate need without creating an unsustainable repayment burden." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Business Loan Near Me",
-    blocks: [
-      { p: "Looking for the best business loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),

@@ -23,12 +23,12 @@ const faqs: FaqList = [
 const sections = buildSections([
   {
     id: COMMON_SECTION_IDS.intro,
-    heading: "Home Loan in India",
+    heading: "Home Loan",
     blocks: [
       { p: "Buying a home is an important financial decision that requires careful planning, suitable financing and long-term financial commitment. Whether you are purchasing your first home, buying a residential flat, constructing a house or looking to transfer an existing loan, choosing the right financing option can make a significant difference." },
       { p: "Indexia Finance helps individuals explore suitable options through participating banks and NBFCs. From understanding your borrowing eligibility to reviewing available interest rates and completing documentation, our team provides assistance throughout the application journey." },
       { p: "Whether you are a salaried employee, self-employed professional or first-time homebuyer, explore home financing options that align with your income, property requirements and repayment capacity." },
-      { p: "Start exploring your options with Indexia Finance." },
+      { p: "Start exploring your options with Indexia Finance. Our locations span India (Delhi, Mumbai, Chennai, Kolkata), Europe (Switzerland, Zurich), North America (USA, New York), South America (Ecuador, Quito), the United Kingdom (UK, London), and Asia (China, Beijing)." },
       {
         toolCards: loanToolCards("/eligibility-calculator/home-loan"),
       },
@@ -54,6 +54,13 @@ const sections = buildSections([
         ],
       },
       { p: "The loan amount, interest rate, repayment tenure and margin requirements depend on the property, applicant's financial profile and the lending institution's policies." },
+    ],
+  },
+  {
+    id: "near-me",
+    heading: "Best Home Loan Near Me",
+    blocks: [
+      { p: "Looking for the best home loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   {
@@ -340,13 +347,6 @@ const sections = buildSections([
         ],
       },
       { p: "The right loan is one that fits your financial capacity, property requirements and long-term repayment plans." },
-    ],
-  },
-  {
-    id: "near-me",
-    heading: "Best Home Loan Near Me",
-    blocks: [
-      { p: "Looking for the best home loan near me? Indexia Finance helps you explore options from participating banks and NBFCs based on your location and profile. Compare interest rates, fees, eligibility and repayment terms before you choose. The right option depends on your needs and repayment capacity, and the final decision rests with the lender." },
     ],
   },
   faqSection(faqs),
