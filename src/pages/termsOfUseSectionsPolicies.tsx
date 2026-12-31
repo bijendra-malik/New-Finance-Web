@@ -61,13 +61,13 @@ const TermsPolicySections = () => (
       </p>
       <Bullets
         items={[
-          "A cancellation request for a service you paid Indexia Finance for is accepted only if we receive it within 72 hours of the payment. We cannot cancel once your details have been passed to a bank, NBFC, vendor or other third party and that party has begun processing; in that case the third party's terms apply.",
-          "Same-day services cannot be cancelled.",
           "Offers and promotions run on special occasions carry the validity and cancellation terms stated with the offer.",
-          "If a service is not as described or does not meet your expectations, tell us within 24 hours of receiving it. Our support team will review your complaint and decide what is appropriate.",
           "If you are charged for something you did not request, report it within 21 days of the charge so we can investigate.",
+          "If a service is not as described or does not meet your expectations, tell us within 24 hours of receiving it. Our support team will review your complaint and decide what is appropriate.",
           "To cancel, email contactus@indexiafinance.com with your name, registered mobile number, payment reference and the service concerned.",
           "These timelines do not limit any right you have under consumer law.",
+          "Same-day services cannot be cancelled.",
+          "A cancellation request for a service you paid Indexia Finance for is accepted only if we receive it within 72 hours of the payment. We cannot cancel once your details have been passed to a bank, NBFC, vendor or other third party and that party has begun processing; in that case the third party's terms apply.",
         ]}
       />
 

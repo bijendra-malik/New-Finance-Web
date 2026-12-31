@@ -52,14 +52,11 @@ const COLLECT_GROUPS: CollectGroup[] = [
       "Residential address — state, city and pincode — and the status of your residence",
     ],
   },
-  {
-    title: "Employment, Business and Income",
+      {
+    title: "Credit and Eligibility Information",
     items: [
-      "Employment type, employer or business name, job title and business type",
-      "Monthly net salary, whether it is received in cash or into a bank account, and the bank name",
-      "Profession, turnover and net income for the current and previous years, and how long the business has been running",
-      "GSTIN, nature of business, industry and sub-industry, and the banks you transact with",
-      "Business address, business premises status and years in business",
+      "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
+      "The eligibility outcome, the date of your application and any waiting period before you can apply again",
     ],
   },
   {
@@ -70,29 +67,20 @@ const COLLECT_GROUPS: CollectGroup[] = [
     ],
   },
   {
-    title: "Loan-Specific Details",
-    note: "Only the Fields Relevant to the Product You Choose Are Requested.",
-    items: [
-      "Loan amount required and the tenure you want",
-      "Property type, age and location for home, loan against property, commercial purchase, lease rental discounting and OD/CC applications",
-      "Vehicle type, transmission, manufacturer, model, fuel type and whether the vehicle is new or used",
-      "Course, institution, study country and parent or co-applicant details for education loans",
-      "Gold, security, share portfolio and pledge details for gold and loan-against-shares applications",
-      "Project, film, FDI, NPA and credit-card information where that product applies",
-    ],
-  },
-  {
-    title: "Credit and Eligibility Information",
-    items: [
-      "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
-      "The eligibility outcome, the date of your application and any waiting period before you can apply again",
-    ],
-  },
-  {
     title: "Application and Status Records",
     items: [
       "Application reference number, product, amount and the details you filed",
       "Current status, stage, timeline, lender decision and any notes we share with you",
+    ],
+  },
+  {
+    title: "Employment, Business and Income",
+    items: [
+      "Employment type, employer or business name, job title and business type",
+      "Monthly net salary, whether it is received in cash or into a bank account, and the bank name",
+      "Profession, turnover and net income for the current and previous years, and how long the business has been running",
+      "GSTIN, nature of business, industry and sub-industry, and the banks you transact with",
+      "Business address, business premises status and years in business",
     ],
   },
   {
@@ -119,6 +107,18 @@ const COLLECT_GROUPS: CollectGroup[] = [
       "We use this to keep the site secure, diagnose faults and understand which pages are used. We do not use it to build advertising profiles.",
     ],
   },
+  {
+    title: "Loan-Specific Details",
+    note: "Only the Fields Relevant to the Product You Choose Are Requested.",
+    items: [
+      "Loan amount required and the tenure you want",
+      "Property type, age and location for home, loan against property, commercial purchase, lease rental discounting and OD/CC applications",
+      "Vehicle type, transmission, manufacturer, model, fuel type and whether the vehicle is new or used",
+      "Course, institution, study country and parent or co-applicant details for education loans",
+      "Gold, security, share portfolio and pledge details for gold and loan-against-shares applications",
+      "Project, film, FDI, NPA and credit-card information where that product applies",
+    ],
+  },
 ];
 
 const USE_POINTS = [
@@ -127,24 +127,24 @@ const USE_POINTS = [
   "Prepare, save, review and submit your loan application, including prefilling details you have already given us.",
   "Run the initial eligibility assessment and match your application with banks and NBFCs whose criteria fit your profile.",
   "Share your application with the lender or lenders so they can assess it, make a credit decision and contact you about the next steps.",
-  "Let you track your application and see its status, stage and timeline.",
   "Process franchise and partner applications, onboard partners, calculate payouts and manage the partner relationship.",
+  "Let you track your application and see its status, stage and timeline.",
   "Respond to enquiries and feedback, provide support and resolve complaints.",
-  "Verify identity, prevent fraud and misuse, secure the site and enforce our terms.",
   "Meet legal, regulatory, tax, audit, KYC and anti-money-laundering obligations that apply to us or to the lenders we work with, and establish, exercise or defend legal claims.",
-  "Improve our forms, products and website, using aggregated or de-identified information wherever possible.",
   "Send you service messages about your application and, where you have opted in or the law permits, promotional messages about products, offers or group and partner services.",
+  "Improve our forms, products and website, using aggregated or de-identified information wherever possible.",
   "Contact you for market research — by email, phone, SMS or messaging apps — and customise the website around the products you are interested in.",
+  "Verify identity, prevent fraud and misuse, secure the site and enforce our terms.",
 ];
 
 const RIGHTS_POINTS = [
   "Access a summary of the personal data we hold about you and how we process it.",
-  "Ask us to correct, complete or update information that is inaccurate or out of date.",
-  "Ask us to erase personal data that we no longer need, subject to records we must keep by law.",
-  "Withdraw a consent you have given at any time. Withdrawal does not affect processing already carried out, and may mean we can no longer continue an application.",
-  "Opt out of promotional messages at any time without affecting service messages about your application.",
   "Raise a grievance about how we have handled your data and receive a response.",
+  "Ask us to erase personal data that we no longer need, subject to records we must keep by law.",
+  "Opt out of promotional messages at any time without affecting service messages about your application.",
+  "Ask us to correct, complete or update information that is inaccurate or out of date.",
   "Nominate another person to exercise your rights in the event of your death or incapacity.",
+  "Withdraw a consent you have given at any time. Withdrawal does not affect processing already carried out, and may mean we can no longer continue an application.",
 ];
 
 const PrivacyPolicyPage = () => {
@@ -165,8 +165,8 @@ const PrivacyPolicyPage = () => {
       />
 
       <div className="bg-white">
-        <div className="mx-auto max-w-4xl px-6 py-12 md:px-8">
-          <header className="max-w-3xl">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 md:px-8 md:py-12">
+          <header className="w-full">
             <div className="flex flex-wrap items-center gap-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
                 Policy

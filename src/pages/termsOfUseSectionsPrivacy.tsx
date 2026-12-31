@@ -42,8 +42,8 @@ const TermsPrivacySections = () => (
           "You must be at least 18 years old and legally able to enter into a contract. Loan products are offered to applicants who meet the lender's eligibility and geographic criteria.",
           "Information you give us must be true, accurate, current and your own. Submitting another person's PAN or mobile number, or false income or employment details, is a misuse of the service and may amount to an offence.",
           "Keep your OTPs, account access and device secure. You are responsible for activity carried out through your account or device. Tell us immediately if you suspect unauthorised access.",
-          "Do not scrape or copy the site, attempt to reverse engineer it, introduce malware, probe or bypass security or rate limits, or use the site for any unlawful purpose.",
           "We may refuse, suspend or withdraw access to the site or an application where we suspect fraud, misuse or a breach of these terms, or where a legal or regulatory requirement makes it necessary.",
+          "Do not scrape or copy the site, attempt to reverse engineer it, introduce malware, probe or bypass security or rate limits, or use the site for any unlawful purpose.",
         ]}
       />
     </Section>

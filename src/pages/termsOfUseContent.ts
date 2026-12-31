@@ -74,25 +74,25 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Eligibility and Credit Information",
-    items: [
-      "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
-      "The eligibility outcome, the date of your application, and any waiting period before you can apply again",
-    ],
-  },
-  {
     title: "Application and Status Records",
     items: [
       "Application reference number, product, amount and the details you filed",
       "Current status, stage, timeline, lender decision and any notes we share with you",
     ],
   },
-  {
-    title: "Franchise and Partner Applications",
+    {
+    title: "Eligibility and Credit Information",
     items: [
-      "Name, mobile number, email, date of birth, PAN and GSTIN",
-      "Business name and type, years in business, address and location (continent, country, state, city, pincode)",
-      "The plan you select, and — if you are onboarded — the agreement, onboarding and payout records you give us",
+      "The credit score you enter for your application (it can be entered once and cannot be changed after submission)",
+      "The eligibility outcome, the date of your application, and any waiting period before you can apply again",
+    ],
+  },
+    {
+    title: "Technical and Usage Information",
+    note: "Collected Automatically When Your Browser Requests a Page.",
+    items: [
+      "IP address, browser and device type, the pages requested, timestamps and error logs",
+      "We use this to keep the site secure, diagnose faults and understand which pages are used. We do not use it to build advertising profiles.",
     ],
   },
   {
@@ -103,34 +103,34 @@ export const INFO_GROUPS: InfoGroup[] = [
     ],
   },
   {
-    title: "Technical and Usage Information",
-    note: "Collected Automatically When Your Browser Requests a Page.",
+    title: "Franchise and Partner Applications",
     items: [
-      "IP address, browser and device type, the pages requested, timestamps and error logs",
-      "We use this to keep the site secure, diagnose faults and understand which pages are used. We do not use it to build advertising profiles.",
+      "Name, mobile number, email, date of birth, PAN and GSTIN",
+      "Business name and type, years in business, address and location (continent, country, state, city, pincode)",
+      "The plan you select, and — if you are onboarded — the agreement, onboarding and payout records you give us",
     ],
   },
 ];
 
 export const USE_POINTS = [
   "Create and verify your account, send OTPs and keep you signed in securely.",
+  "Let you track your application and see its status, stage and timeline.",
   "Prepare, save, review and submit your loan application, including prefilling details you have already given us.",
   "Run the initial eligibility assessment and match your application with banks and NBFCs whose product criteria fit your profile.",
   "Share your application with the lender or lenders so they can assess it and contact you about the next steps.",
-  "Let you track your application and see its status, stage and timeline.",
   "Process franchise and partner applications, onboard partners, calculate payouts and manage the partner relationship.",
   "Respond to enquiries, provide support and resolve complaints.",
   "Verify identity, prevent fraud and misuse, secure the site and enforce these terms.",
-  "Meet legal, regulatory, tax, audit, KYC and anti-money-laundering obligations that apply to us or to the lenders we work with, and establish, exercise or defend legal claims.",
   "Improve our forms, products and website, using aggregated or de-identified information wherever possible.",
   "Send you service messages about your application and, where you have opted in or the law permits, information about products and offers.",
+  "Meet legal, regulatory, tax, audit, KYC and anti-money-laundering obligations that apply to us or to the lenders we work with, and establish, exercise or defend legal claims.",
 ];
 
 export const RIGHTS_POINTS = [
   "Access a summary of the personal data we hold about you and how we process it.",
   "Ask us to correct, complete or update information that is inaccurate or out of date.",
   "Ask us to erase personal data that we no longer need, subject to records we must keep by law.",
-  "Withdraw a consent you have given at any time. Withdrawal does not affect processing already carried out, and may mean we can no longer continue an application.",
   "Raise a grievance about how we have handled your data and receive a response.",
+  "Withdraw a consent you have given at any time. Withdrawal does not affect processing already carried out, and may mean we can no longer continue an application.",
   "Nominate another person to exercise your rights in the event of your death or incapacity.",
 ];

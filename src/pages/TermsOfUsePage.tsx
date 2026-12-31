@@ -23,8 +23,8 @@ const TermsOfUsePage = () => {
       />
 
       <div className="bg-white">
-        <div className="mx-auto max-w-4xl px-6 py-12 md:px-8">
-          <header className="max-w-3xl">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 md:px-8 md:py-12">
+          <header className="w-full">
             <div className="flex flex-wrap items-center gap-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-(--brand-navy)">
                 Policy
