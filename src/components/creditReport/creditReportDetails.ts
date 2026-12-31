@@ -2,6 +2,11 @@ import { asRecord, asText } from "../../utils/objects";
 
 interface ReportAddress {
   line: string;
+  addressType: string;
+  addressTypeCode: string;
+  residenceCode: string;
+  residenceCodeCode: string;
+  reportedBy: string;
   pincode: string;
   region: string;
   reportedDate: string;
@@ -22,7 +27,11 @@ export interface ReportTradeLine {
   accountNumber: string;
   accountTypeCode: string;
   accountTypeLabel: string;
+  ownership: string;
+  ownershipCode: string;
   status: string;
+  subscriberCode: string;
+  statusDate: string;
   dateOpened: string;
   dateClosed: string;
   dateLastPayment: string;
@@ -35,6 +44,12 @@ export interface ReportTradeLine {
   interestRate: string;
   tenureMonths: string;
   actualPaymentAmount: string;
+  paymentFrequency: string;
+  paymentFrequencyCode: string;
+  cashLimit: string;
+  settlementAmount: string;
+  writtenOffTotal: string;
+  writtenOffPrincipal: string;
   paymentHistory: ReportPaymentMonth[];
 }
 
@@ -43,6 +58,8 @@ export interface ReportInquiry {
   subscriberName: string;
   amount: string;
   inquiryType: string;
+  purpose: string;
+  purposeCode: string;
   controlNumber: string;
 }
 
@@ -51,10 +68,12 @@ export interface CreditReportDetails {
   dateOfBirth: string;
   gender: string;
   pan: string;
+  ckycId: string;
   emails: string[];
   phones: string[];
   addresses: ReportAddress[];
   occupation: string;
+  occupationCode: string;
   employerName: string;
   employmentReportedDate: string;
   scoreValue: string;
@@ -167,6 +186,127 @@ const readFactorText = (texts: readonly unknown[]): string => {
   return stripPrefix(explain);
 };
 
+const ACCOUNT_TYPE_NAMES: Readonly<Record<string, string>> = {
+  "01": "Auto Loan (Personal)",
+  "02": "Housing Loan",
+  "03": "Property Loan",
+  "04": "Loan Against Shares/Securities",
+  "05": "Personal Loan",
+  "06": "Consumer Loan",
+  "07": "Gold Loan",
+  "08": "Education Loan",
+  "09": "Loan to Professional",
+  "10": "Credit Card",
+  "11": "Leasing",
+  "12": "Overdraft",
+  "13": "Two-wheeler Loan",
+  "14": "Non-Funded Credit Facility",
+  "15": "Loan Against Bank Deposits",
+  "16": "Fleet Card",
+  "17": "Commercial Vehicle Loan",
+  "18": "Telco - Wireless",
+  "19": "Telco - Broadband",
+  "20": "Telco - Landline",
+  "21": "Seller Financing",
+  "22": "Seller Financing Soft",
+  "23": "GECL Loan Secured",
+  "24": "GECL Loan Unsecured",
+  "31": "Secured Credit Card",
+  "32": "Used Car Loan",
+  "33": "Construction Equipment Loan",
+  "34": "Tractor Loan",
+  "35": "Corporate Credit Card",
+  "36": "Kisan Credit Card",
+  "37": "Loan on Credit Card",
+  "38": "Prime Minister Jaan Dhan Yojana - Overdraft",
+  "39": "Mudra Loans - Shishu / Kishor / Tarun",
+  "40": "Microfinance - Business Loan",
+  "41": "Microfinance - Personal Loan",
+};
+
+const accountTypeName = (code: string): string => {
+  if (!code) return "";
+  return ACCOUNT_TYPE_NAMES[code.trim().padStart(2, "0")] ?? "";
+};
+
+const OWNERSHIP_NAMES: Readonly<Record<string, string>> = {
+  "1": "Individual",
+  "2": "Authorised User",
+  "3": "Guarantor",
+  "4": "Joint",
+  "5": "Deceased",
+};
+
+const ownershipName = (value: string): string => {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  return OWNERSHIP_NAMES[trimmed] ?? trimmed;
+};
+
+const ADDRESS_TYPE_NAMES: Readonly<Record<string, string>> = {
+  "01": "Permanent Address",
+  "02": "Residence Address",
+  "03": "Office Address",
+  "04": "Not Categorized",
+  "05": "Mortgage Property Address",
+};
+
+const RESIDENCE_CODE_NAMES: Readonly<Record<string, string>> = {
+  "01": "Owned",
+  "02": "Rented",
+};
+
+const PAYMENT_FREQUENCY_NAMES: Readonly<Record<string, string>> = {
+  "01": "Weekly",
+  "02": "Fortnightly",
+  "03": "Monthly",
+  "04": "Quarterly",
+  "05": "Bullet payment",
+  "06": "Daily",
+  "07": "Half yearly",
+  "08": "Yearly",
+  "09": "On-demand",
+};
+
+const codedName = (value: string, names: Readonly<Record<string, string>>): string => {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (!/^\d+$/.test(trimmed)) return trimmed;
+  return names[trimmed.padStart(2, "0")] ?? trimmed;
+};
+
+const normalizeAccountNumber = (value: string): string => value.replace(/\s+/g, "").toUpperCase();
+
+const decodeOriginalRecords = (
+  report: Record<string, unknown> | null,
+  records: readonly Record<string, unknown>[],
+): Record<string, unknown>[] => {
+  const encoded = textAt(asRecord(report?.Sources), "Source", "OriginalData")
+    || searchText(records, ["OriginalData"]);
+  if (!encoded) return [];
+  try {
+    const binary = atob(encoded);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const text = new TextDecoder().decode(bytes);
+    return allRecords(JSON.parse(text) as unknown);
+  } catch {
+    return [];
+  }
+};
+
+const ownershipByAccount = (
+  report: Record<string, unknown> | null,
+  records: readonly Record<string, unknown>[],
+): Map<string, string> => {
+  const map = new Map<string, string>();
+  for (const record of decodeOriginalRecords(report, records)) {
+    const accountNumber = firstText(record, ["accountNumber", "accountNo", "loanAccountNumber"]);
+    const ownership = firstText(record, ["ownershipIndicator", "ownership", "ownershipType", "ownershipCode", "ownershipDescription"]);
+    if (accountNumber && ownership) map.set(normalizeAccountNumber(accountNumber), ownership);
+  }
+  return map;
+};
+
 const readPaymentHistory = (line: Record<string, unknown>, records: readonly Record<string, unknown>[]): ReportPaymentMonth[] => {
   const granted = asRecord(line.GrantedTrade);
   const history = asRecord(granted?.PayStatusHistory);
@@ -206,19 +346,36 @@ const readTradeLines = (
         return { line, partition: record };
       });
 
+  const ownership = ownershipByAccount(report, records);
+
   return sources.map(({ line, partition }) => {
     const granted = asRecord(line.GrantedTrade);
     const dateClosed = firstText(line, ["dateClosed", "closedDate", "closureDate"]);
     const statusFromApi = firstText(line, ["status", "accountStatus", "accountState"]);
     const typeCode = firstText(line, ["accountTypeSymbol", "accountTypeCode", "typeCode"])
       || firstText(partition, ["accountTypeSymbol", "accountTypeCode", "typeCode"]);
+    const accountNumber = firstText(line, ["accountNumber", "accountNo", "loanAccountNumber", "account_number"]);
+    const rawTypeLabel = firstText(line, ["accountTypeDescription", "accountTypeName", "accountType", "type", "facility"])
+      || firstText(partition, ["accountTypeDescription", "accountTypeName", "accountType", "type"]);
+    const ownershipValue = firstText(line, ["ownershipIndicator", "ownership", "ownershipType", "ownershipCode", "ownershipDescription"])
+      || firstText(partition, ["ownershipIndicator", "ownership", "ownershipType", "ownershipCode", "ownershipDescription"])
+      || ownership.get(normalizeAccountNumber(accountNumber))
+      || "";
+    const paymentFrequencyValue = asText(asRecord(granted?.PaymentFrequency)?.symbol)
+      || firstText(granted, ["paymentFrequency", "PaymentFrequency"])
+      || firstText(line, ["paymentFrequency"]);
     return {
       creditorName: firstText(line, ["creditorName", "lenderName", "institution", "memberName", "bankName", "subscriberName"]),
-      accountNumber: firstText(line, ["accountNumber", "accountNo", "loanAccountNumber", "account_number"]),
+      accountNumber,
       accountTypeCode: typeCode,
-      accountTypeLabel: firstText(line, ["accountTypeDescription", "accountType", "type", "facility"])
-        || firstText(partition, ["accountTypeDescription", "accountType", "type"]),
+      accountTypeLabel: rawTypeLabel
+        ? (accountTypeName(rawTypeLabel) || rawTypeLabel)
+        : accountTypeName(typeCode),
+      ownership: ownershipName(ownershipValue),
+      ownershipCode: /^\d+$/.test(ownershipValue.trim()) ? ownershipValue.trim() : "",
       status: statusFromApi || (dateClosed ? "Closed" : firstText(line, ["dateOpened", "openedDate", "openDate", "sanctionDate"]) ? "Open" : ""),
+      subscriberCode: firstText(line, ["subscriberCode", "memberCode", "subscriberNumber"]),
+      statusDate: firstText(line, ["dateAccountStatus", "accountStatusDate"]),
       dateOpened: firstText(line, ["dateOpened", "openedDate", "openDate", "sanctionDate"]),
       dateClosed,
       dateLastPayment: firstText(line, ["dateLastPayment", "lastPaymentDate"])
@@ -238,6 +395,13 @@ const readTradeLines = (
         || firstText(granted, ["termMonths", "tenureMonths"]),
       actualPaymentAmount: firstText(line, ["actualPaymentAmount", "lastPaymentAmount"])
         || firstText(granted, ["actualPaymentAmount"]),
+      paymentFrequency: codedName(paymentFrequencyValue, PAYMENT_FREQUENCY_NAMES),
+      paymentFrequencyCode: /^\d+$/.test(paymentFrequencyValue.trim()) ? paymentFrequencyValue.trim() : "",
+      cashLimit: firstText(granted, ["CashLimit", "cashLimit"]),
+      settlementAmount: firstText(line, ["settlementAmount", "settledAmount"])
+        || firstText(granted, ["settlementAmount", "settledAmount"]),
+      writtenOffTotal: firstText(line, ["writtenOffAmtTotal", "writtenOffAmount", "writtenOffTotal"]),
+      writtenOffPrincipal: firstText(line, ["writtenOffPrincipal", "writtenOffAmtPrincipal"]),
       paymentHistory: readPaymentHistory(line, records),
     };
   }).filter((line) => line.creditorName || line.accountNumber);
@@ -252,13 +416,19 @@ const readInquiries = (
     : searchValues(records, ["inquiries", "enquiries", "InquiryPartition", "creditEnquiries"])
       .map((item) => asRecord(item)?.Inquiry ?? asRecord(item) ?? {});
 
-  return raw.map((inquiry) => ({
-    date: firstText(inquiry, ["inquiryDate", "date", "enquiryDate"]),
-    subscriberName: firstText(inquiry, ["subscriberName", "lenderName", "memberName", "institution", "name"]),
-    amount: firstText(inquiry, ["amount", "inquiryAmount"]),
-    inquiryType: firstText(inquiry, ["inquiryType", "purpose", "type"]),
-    controlNumber: firstText(inquiry, ["enqControlNum", "controlNumber", "referenceNumber"]),
-  })).filter((inquiry) => inquiry.subscriberName || inquiry.date);
+  return raw.map((inquiry) => {
+    const inquiryType = firstText(inquiry, ["inquiryType", "purpose", "type"]);
+    const isCode = /^\d+$/.test(inquiryType.trim());
+    return {
+      date: firstText(inquiry, ["inquiryDate", "date", "enquiryDate"]),
+      subscriberName: firstText(inquiry, ["subscriberName", "lenderName", "memberName", "institution", "name"]),
+      amount: firstText(inquiry, ["amount", "inquiryAmount"]),
+      inquiryType,
+      purpose: isCode ? accountTypeName(inquiryType) : inquiryType,
+      purposeCode: isCode ? inquiryType.trim() : "",
+      controlNumber: firstText(inquiry, ["enqControlNum", "controlNumber", "referenceNumber"]),
+    };
+  }).filter((inquiry) => inquiry.subscriberName || inquiry.date);
 };
 
 const readAddresses = (
@@ -272,15 +442,31 @@ const readAddresses = (
       const item = asRecord(value) ?? {};
       return { item, address: asRecord(value) ?? {} };
     });
-  return sources.map(({ item, address }) => ({
-    line: firstText(address, ["StreetAddress", "streetAddress", "line1", "addressLine", "address", "fullAddress"])
-      || [firstText(address, ["building", "locality"]), firstText(address, ["City", "city"]), firstText(address, ["State", "state"])]
-        .filter(Boolean)
-        .join(", "),
-    pincode: firstText(address, ["PostalCode", "pincode", "pinCode", "postalCode", "zipCode"]),
-    region: firstText(address, ["Region", "region", "state", "State"]),
-    reportedDate: firstText(item, ["dateReported", "reportedDate", "reportedOn"]),
-  })).filter((address) => address.line || address.pincode);
+  return sources.map(({ item, address }) => {
+    const addressTypeValue =
+      firstText(asRecord(item.Dwelling), ["symbol", "description"])
+      || firstText(item, ["addressCategory", "addressType", "dwelling"])
+      || firstText(address, ["AddressType", "addressCategory", "addressType"]);
+    const residenceCodeValue =
+      firstText(asRecord(item.Ownership), ["symbol", "description"])
+      || firstText(item, ["residenceCode", "residence", "ownershipCode"])
+      || firstText(address, ["ResidenceCode", "residenceCode"]);
+    return {
+      line: firstText(address, ["StreetAddress", "streetAddress", "line1", "addressLine", "address", "fullAddress"])
+        || [firstText(address, ["building", "locality"]), firstText(address, ["City", "city"]), firstText(address, ["State", "state"])]
+          .filter(Boolean)
+          .join(", "),
+      addressType: codedName(addressTypeValue, ADDRESS_TYPE_NAMES),
+      addressTypeCode: /^\d+$/.test(addressTypeValue.trim()) ? addressTypeValue.trim() : "",
+      residenceCode: codedName(residenceCodeValue, RESIDENCE_CODE_NAMES),
+      residenceCodeCode: /^\d+$/.test(residenceCodeValue.trim()) ? residenceCodeValue.trim() : "",
+      reportedBy: firstText(asRecord(item.Origin), ["symbol", "description"])
+        || firstText(item, ["reportedBy", "origin", "memberName", "subscriberName"]),
+      pincode: firstText(address, ["PostalCode", "pincode", "pinCode", "postalCode", "zipCode"]),
+      region: firstText(address, ["Region", "region", "state", "State"]),
+      reportedDate: firstText(item, ["dateReported", "reportedDate", "reportedOn"]),
+    };
+  }).filter((address) => address.line || address.pincode);
 };
 
 const readFactors = (
@@ -330,11 +516,15 @@ export const extractCreditReportDetails = (reportData: unknown): CreditReportDet
     || firstLast;
 
   const identifiers = recordList(asRecord(borrower?.IdentifierPartition)?.Identifier);
-  const cibilPan = asText(
-    asRecord(identifiers.find((item) => asText(asRecord(item.ID)?.IdentifierName).toLowerCase() === "taxid")?.ID)?.Id,
-  );
+  const identifierValue = (name: string): string =>
+    asText(
+      asRecord(identifiers.find((item) => asText(asRecord(item.ID)?.IdentifierName).toLowerCase() === name)?.ID)?.Id,
+    );
+  const cibilPan = identifierValue("taxid");
+  const ckycId = identifierValue("ckycid")
+    || searchText(records, ["ckycId", "ckycNumber", "CKYC"]);
 
-  const cibilEmails = recordList(borrower?.EmailAddress).map((item) => asText(item.Email)).filter(Boolean);
+  const cibilEmails = [...new Set(recordList(borrower?.EmailAddress).map((item) => asText(item.Email)).filter(Boolean))];
   const genericEmails = normalizeTextList(
     searchValues(records, ["emails", "emailAddresses", "EmailAddress"]),
     ["Email", "email", "emailAddress", "address"],
@@ -346,9 +536,13 @@ export const extractCreditReportDetails = (reportData: unknown): CreditReportDet
       ? genericEmails
       : emailText ? [emailText] : [];
 
-  const cibilPhones = recordList(borrower?.BorrowerTelephone)
-    .map((item) => asText(asRecord(item.PhoneNumber)?.Number))
-    .filter(Boolean);
+  const cibilPhones = [
+    ...new Set(
+      recordList(borrower?.BorrowerTelephone)
+        .map((item) => asText(asRecord(item.PhoneNumber)?.Number))
+        .filter(Boolean),
+    ),
+  ];
   const genericPhones = normalizeTextList(
     searchValues(records, ["phones", "phoneNumbers", "mobileNumbers", "BorrowerTelephone", "PhoneNumber"]),
     ["Number", "number", "phone", "mobile", "phoneNumber", "mobileNumber"],
@@ -363,6 +557,8 @@ export const extractCreditReportDetails = (reportData: unknown): CreditReportDet
   const addresses = readAddresses(borrower, records);
   const occupation = textAt(employer, "OccupationCode", "description")
     || searchText(records, ["occupation", "occupationDescription", "occupationType"]);
+  const occupationCode = asText(asRecord(employer?.OccupationCode)?.symbol)
+    || searchText(records, ["occupationCode"]);
   const employerName = asText(employer?.name)
     || searchText(records, ["employerName", "employer", "employerCompanyName"]);
   const employmentReportedDate = asText(employer?.dateReported)
@@ -379,10 +575,12 @@ export const extractCreditReportDetails = (reportData: unknown): CreditReportDet
       || searchText(records, ["dateOfBirth", "dob", "birthDate", "birthDateString"]),
     gender: asText(borrower?.Gender) || searchText(records, ["gender"]),
     pan: cibilPan || searchText(records, ["pan", "panNumber", "PAN", "taxId", "taxIdentifier"]),
+    ckycId,
     emails,
     phones,
     addresses,
     occupation,
+    occupationCode,
     employerName,
     employmentReportedDate,
     scoreValue,

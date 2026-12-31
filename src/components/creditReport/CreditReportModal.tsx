@@ -14,6 +14,7 @@ import {
   extractOrderDetails,
   mergeCreditScoreProducts,
   saveCreditOrderReturnPath,
+  savePendingPayment,
   submitPayuCheckout,
   type CreditReportOrder,
 } from "./creditReportStore";
@@ -135,6 +136,7 @@ const CreditReportModalBody = ({
       redirecting = true;
       setSubmitStage("redirecting");
       saveCreditOrderReturnPath(window.location.pathname + window.location.search);
+      savePendingPayment(order.orderId, order.payuAction, order.payuParams);
       submitPayuCheckout(order.payuAction, order.payuParams);
     } catch (error) {
       redirecting = false;

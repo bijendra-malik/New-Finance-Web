@@ -1,0 +1,158 @@
+import { ChevronDown } from "lucide-react";
+import { InfoRow } from "./ReportSection";
+import { dash, formatReportAmount, formatReportDate, formatReportMonth, show } from "./reportDetailsUi";
+import type { ReportTradeLine } from "./creditReportDetails";
+
+interface ReportAccountRowProps {
+  account: ReportTradeLine;
+  expanded: boolean;
+  onToggle: () => void;
+  panelId: string;
+}
+
+const isValidAmount = (value: string): boolean => value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0;
+
+/** One credit account: summary columns on the surface, full details when expanded. */
+const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccountRowProps) => (
+  <li>
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={expanded}
+      aria-controls={panelId}
+      className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal)/40 sm:items-center"
+    >
+      <span className="grid flex-1 grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-[1.3fr_1fr_1.3fr_0.9fr] sm:items-center sm:gap-3">
+        <span className="min-w-0">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+            Member Name
+          </span>
+          <span className="block wrap-break-word text-[12.5px] font-extrabold text-slate-900 sm:text-[13px]">
+            {show(account.creditorName)}
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+            Account Type
+          </span>
+          <span className="block wrap-break-word text-[13px] font-semibold text-slate-700">
+            {account.accountTypeLabel || (account.accountTypeCode ? `Type code ${account.accountTypeCode}` : dash)}
+            {account.accountTypeLabel && account.accountTypeCode && (
+              <span className="ml-1 font-mono text-[11px] font-semibold text-slate-500">
+                ({account.accountTypeCode})
+              </span>
+            )}
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+            Account Number
+          </span>
+          <span className="block wrap-break-word font-mono text-[12px] font-semibold text-slate-700">
+            {show(account.accountNumber)}
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+            Ownership
+          </span>
+          <span className="block wrap-break-word text-[13px] font-semibold text-slate-700">
+            {show(account.ownership)}
+            {account.ownershipCode && (
+              <span className="ml-1 font-mono text-[11px] font-semibold text-slate-500">
+                ({account.ownershipCode})
+              </span>
+            )}
+          </span>
+        </span>
+      </span>
+      <ChevronDown
+        className={`mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 sm:mt-0 ${
+          expanded ? "rotate-180" : ""
+        }`}
+        aria-hidden="true"
+      />
+    </button>
+
+    {expanded && (
+      <div id={panelId} className="border-t border-slate-100 bg-slate-50/60 px-4 pb-4 pt-3.5">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <InfoRow label="Date Reported" value={formatReportDate(account.dateReported)} />
+          <InfoRow label="Date Opened" value={formatReportDate(account.dateOpened)} />
+          <InfoRow label="Sanction Amount" value={formatReportAmount(account.highBalance)} />
+          <InfoRow label="Current Balance" value={formatReportAmount(account.currentBalance)} />
+          <InfoRow label="EMI Amount" value={formatReportAmount(account.emiAmount)} />
+          <InfoRow label="Overdue" value={formatReportAmount(account.amountPastDue)} />
+          <InfoRow label="Credit Limit" value={formatReportAmount(account.creditLimit)} />
+          <InfoRow label="Actual Payment" value={formatReportAmount(account.actualPaymentAmount)} />
+          <InfoRow label="Status Date" value={formatReportDate(account.statusDate)} />
+          <InfoRow
+            label="Payment Frequency"
+            value={
+              account.paymentFrequency ? (
+                <>
+                  {account.paymentFrequency}
+                  {account.paymentFrequencyCode && (
+                    <span className="ml-1 font-mono text-[11px] font-semibold text-slate-500">
+                      ({account.paymentFrequencyCode})
+                    </span>
+                  )}
+                </>
+              ) : (
+                show(account.paymentFrequencyCode)
+              )
+            }
+          />
+          <InfoRow label="Subscriber Code" value={show(account.subscriberCode)} />
+          <InfoRow
+            label="Interest Rate"
+            value={Number(account.interestRate) >= 0 ? `${account.interestRate}%` : dash}
+          />
+          <InfoRow
+            label="Tenure"
+            value={Number(account.tenureMonths) > 0 ? `${account.tenureMonths} months` : dash}
+          />
+          <InfoRow label="Last Payment" value={formatReportDate(account.dateLastPayment)} />
+          <InfoRow label="Closed On" value={formatReportDate(account.dateClosed)} />
+          {isValidAmount(account.cashLimit) && (
+            <InfoRow label="Cash Limit" value={formatReportAmount(account.cashLimit)} />
+          )}
+          {isValidAmount(account.settlementAmount) && (
+            <InfoRow label="Settlement Amount" value={formatReportAmount(account.settlementAmount)} />
+          )}
+          {isValidAmount(account.writtenOffTotal) && (
+            <InfoRow label="Written Off (Total)" value={formatReportAmount(account.writtenOffTotal)} />
+          )}
+          {isValidAmount(account.writtenOffPrincipal) && (
+            <InfoRow label="Written Off (Principal)" value={formatReportAmount(account.writtenOffPrincipal)} />
+          )}
+        </dl>
+
+        {account.paymentHistory.length > 0 && (
+          <>
+            <p className="mt-3.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">
+              Payment history (month · bureau status value)
+            </p>
+            <ul className="mt-1.5 flex flex-wrap gap-1.5">
+              {account.paymentHistory.map((month, monthIndex) => (
+                <li
+                  key={`${month.date || "month"}-${monthIndex}`}
+                  className="min-w-16 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center"
+                >
+                  <p className="text-[10px] font-bold text-slate-500">
+                    {formatReportMonth(month.date)}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-extrabold text-slate-700">
+                    {show(month.status)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    )}
+  </li>
+);
+
+export default ReportAccountRow;

@@ -11,7 +11,13 @@ import type {
   PayuParams,
 } from "../../api/creditScore";
 import { isValidScore } from "../loan-eligibility/creditScoreEvaluation";
-import { readStorage, writeStorage } from "../../utils/storage";
+import {
+  readSession,
+  readStorage,
+  removeSession,
+  writeSession,
+  writeStorage,
+} from "../../utils/storage";
 
 export interface CreditReportResult {
   bureauId: CreditBureauId;
@@ -54,6 +60,51 @@ export interface CreditReportOrder {
 }
 
 const RETURN_PATH_KEY = "indexia_credit_report_return_path";
+const PENDING_PAYMENT_KEY = "indexia_credit_report_pending_payment";
+
+export interface PendingPaymentCheckout {
+  orderId: string;
+  payuAction: string;
+  payuParams: PayuParams;
+}
+
+export const savePendingPayment = (
+  orderId: string,
+  payuAction: string,
+  payuParams: PayuParams,
+): void => {
+  if (!orderId) return;
+  writeSession(PENDING_PAYMENT_KEY, JSON.stringify({ orderId, payuAction, payuParams }));
+};
+
+export const readPendingPayment = (orderId: string): PendingPaymentCheckout | null => {
+  if (!orderId) return null;
+  const raw = readSession(PENDING_PAYMENT_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PendingPaymentCheckout>;
+    if (
+      parsed.orderId === orderId &&
+      typeof parsed.payuAction === "string" &&
+      parsed.payuAction &&
+      parsed.payuParams &&
+      typeof parsed.payuParams === "object"
+    ) {
+      return { orderId, payuAction: parsed.payuAction, payuParams: parsed.payuParams };
+    }
+  } catch {
+    // Ignore malformed saved payment details.
+  }
+  return null;
+};
+
+export const clearPendingPayment = (orderId?: string): void => {
+  if (orderId) {
+    const saved = readPendingPayment(orderId);
+    if (!saved) return;
+  }
+  removeSession(PENDING_PAYMENT_KEY);
+};
 
 export const saveCreditOrderReturnPath = (path: string): void => {
   const safePath = path.startsWith("/") && !path.startsWith("/know-your-score") ? path : "/";
@@ -269,6 +320,14 @@ export const mergeOrderStatus = (
         ? response.band.label
         : existing.bandLabel,
     reportData: response.reportData !== undefined ? response.reportData : existing.reportData,
+    payuAction:
+      typeof response.payuAction === "string" && response.payuAction
+        ? response.payuAction
+        : existing.payuAction,
+    payuParams:
+      response.payuParams && typeof response.payuParams === "object"
+        ? (response.payuParams as PayuParams)
+        : existing.payuParams,
     message: typeof response.message === "string" ? response.message : existing.message,
     updatedAt: new Date().toISOString(),
   };

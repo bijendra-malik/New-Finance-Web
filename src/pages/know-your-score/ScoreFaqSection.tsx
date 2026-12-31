@@ -1,14 +1,9 @@
 import { useState } from "react";
-import { ArrowRight, Plus, ShieldCheck } from "lucide-react";
+import { Plus, ShieldCheck } from "lucide-react";
 import { SCORE_FAQS } from "./knowYourScoreData";
 import SectionEyebrow from "../../components/common/SectionEyebrow";
 
-interface ScoreFaqSectionProps {
-  onChooseBureau: () => void;
-}
-
-/** FAQ accordion with a helper card to open the bureau popup. */
-const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
+const ScoreFaqSection = () => {
   const [openFaq, setOpenFaq] = useState<string | null>(SCORE_FAQS[0].question);
 
   return (
@@ -20,10 +15,10 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
             Questions, Answered.
           </h2>
           <p className="mt-2.5 max-w-2xl text-[15px] leading-7 text-slate-600 lg:max-w-sm">
-            A score is one part of your application. If you are unsure what fits your profile,
-            our team can help you work through the options.
+            A credit report shows what lenders see when you apply for credit. Use it to check
+            your score, active accounts, repayment history and recent enquiries.
           </p>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-linear-to-br from-white to-(--surface-muted) p-4 shadow-[0_12px_30px_-26px_rgba(6,106,156,0.45)] md:flex md:items-center md:justify-between md:gap-5 lg:block">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-linear-to-br from-white to-(--surface-muted) p-4 shadow-[0_12px_30px_-26px_rgba(6,106,156,0.45)]">
             <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
@@ -33,21 +28,14 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
               </span>
               <div className="min-w-0">
                 <p className="text-[13.5px] font-bold text-slate-800">
-                  Ready to check your standing?
+                  Your report is a snapshot.
                 </p>
                 <p className="mt-1 text-[13px] leading-5 text-slate-600">
-                  Pull a soft-enquiry credit report without impacting your score.
+                  Lenders send updates to bureaus over time. Check a new report before a major
+                  credit application.
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={onChooseBureau}
-              className="mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-4 text-[13px] font-bold whitespace-nowrap text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2 md:mt-0 md:w-auto md:shrink-0 lg:mt-3.5 lg:w-full"
-            >
-              Choose a Bureau
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
           </div>
         </aside>
 

@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import { AlertCircle, CheckCircle2, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { getCreditScoreOrderStatus, readCreditScoreError } from "../../api/creditScore";
 import {
+  clearPendingPayment,
   getPaymentErrorInfo,
   isPaymentSuccessful,
   mergeOrderStatus,
   readCreditOrderReturnPath,
+  readPendingPayment,
+  submitPayuCheckout,
   toCreditReportResult,
   type CreditReportOrder,
   type CreditReportResult,
+  type PendingPaymentCheckout,
 } from "../../components/creditReport/creditReportStore";
 import { creditBureauById } from "../../constants/creditBureaus";
 import { ROUTES } from "../../constants/routes";
@@ -40,6 +44,7 @@ const PaymentVerificationPage = () => {
   const [creditStep, setCreditStep] = useState<StepStatus>("pending");
   const [headline, setHeadline] = useState("Verifying your payment…");
   const [message, setMessage] = useState("Please wait while we confirm your payment status.");
+  const [retryPayment, setRetryPayment] = useState<PendingPaymentCheckout | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +53,7 @@ const PaymentVerificationPage = () => {
 
     const returnPath = readCreditOrderReturnPath();
     const orderId = searchParams.get("orderId")?.trim() || "";
+    const savedPayment = readPendingPayment(orderId);
 
     const schedule = (callback: () => void, delayMs: number) => {
       const id = window.setTimeout(() => {
@@ -77,10 +83,19 @@ const PaymentVerificationPage = () => {
       schedule(() => navigate(to, { replace: true, state }), REDIRECT_DELAY_MS);
     };
 
-    const failAndReturn = (title: string, errorMessage: string) => {
+    const failAndReturn = (
+      title: string,
+      errorMessage: string,
+      payment: PendingPaymentCheckout | null = null,
+    ) => {
       runAfterMinLoader(() => {
         setPaymentStep("error");
         setHeadline(title);
+        if (payment) {
+          setMessage(errorMessage);
+          setRetryPayment(payment);
+          return;
+        }
         setMessage(`${errorMessage} Redirecting you back…`);
         scheduleRedirect(returnPath, {
           paymentErrorTitle: title,
@@ -141,9 +156,15 @@ const PaymentVerificationPage = () => {
         if (!isPaymentSuccessful(updated.status)) {
           const info = getPaymentErrorInfo(updated.status);
           const apiMessage = readResponseErrorMessage(response);
-          failAndReturn(info.title, apiMessage || info.message);
+          const retry =
+            updated.payuAction && updated.payuParams
+              ? { orderId, payuAction: updated.payuAction, payuParams: updated.payuParams }
+              : savedPayment;
+          failAndReturn(info.title, apiMessage || info.message, retry);
           return;
         }
+
+        clearPendingPayment(orderId);
 
         if (updated.status.trim().toLowerCase() === "processing" && attempt < MAX_PROCESSING_RETRIES) {
           setPaymentStep("done");
@@ -212,6 +233,17 @@ const PaymentVerificationPage = () => {
             <span>Fetching credit report from bureau</span>
           </li>
         </ol>
+
+        {retryPayment && (
+          <button
+            type="button"
+            onClick={() => submitPayuCheckout(retryPayment.payuAction, retryPayment.payuParams)}
+            className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2"
+          >
+            Complete Payment
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
     </section>
   );

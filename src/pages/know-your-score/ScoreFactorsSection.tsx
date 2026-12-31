@@ -6,13 +6,13 @@ const ScoreFactorsSection = () => (
   <section className="bg-slate-50 px-6 py-10 md:px-8 md:py-12">
     <div className="mx-auto max-w-6xl">
       <header className="max-w-2xl">
-        <SectionEyebrow>What moves the needle</SectionEyebrow>
+        <SectionEyebrow>What shapes your score</SectionEyebrow>
         <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
           What Lenders Look At.
         </h2>
         <p className="mt-2.5 text-[15px] leading-7 text-slate-600">
-          A credit score is a snapshot, not a verdict. These are the habits that shape it over
-          time.
+          Your score is based on how you manage credit. Lenders also check your income, existing
+          debts and repayment record when they review an application.
         </p>
       </header>
 

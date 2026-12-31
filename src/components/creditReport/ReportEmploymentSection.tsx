@@ -17,6 +17,11 @@ const ReportEmploymentSection = ({ details }: ReportEmploymentSectionProps) => (
           <span className="inline-flex items-center gap-1.5">
             <Briefcase className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
             {show(details.occupation)}
+            {details.occupationCode && (
+              <span className="ml-0.5 font-mono text-[11px] font-semibold text-slate-500">
+                ({details.occupationCode})
+              </span>
+            )}
           </span>
         }
       />
