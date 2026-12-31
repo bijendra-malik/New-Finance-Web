@@ -3,7 +3,7 @@ import { QUICK_POINTERS } from "./improveCreditScoreData";
 
 /** Sticky summary rail: page intro plus the three quick pointers. */
 const ImproveScoreAside = () => (
-  <aside className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky [@media(min-width:1024px)_and_(min-height:620px)]:top-[calc(var(--header-h)+0.75rem)]">
+  <aside className="lg:[@media(min-height:620px)]:sticky lg:[@media(min-height:620px)]:top-[calc(var(--header-h)+0.75rem)]">
     <header>
       <SectionEyebrow>For a declined application</SectionEyebrow>
       <h2 className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl">

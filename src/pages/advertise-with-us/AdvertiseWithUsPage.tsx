@@ -60,7 +60,7 @@ const AdvertiseWithUsPage = () => {
               </div>
             </div>
 
-            <figure className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none [@media(min-width:1024px)_and_(min-height:620px)]:sticky [@media(min-width:1024px)_and_(min-height:620px)]:top-[calc(var(--header-h)+1.5rem)]">
+            <figure className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:[@media(min-height:620px)]:sticky lg:[@media(min-height:620px)]:top-[calc(var(--header-h)+1.5rem)]">
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-(--surface-muted) p-2 shadow-(--shadow-xs) sm:rounded-3xl sm:p-4">
                 <img
                   src={ADVERTISE_START_IMAGE}

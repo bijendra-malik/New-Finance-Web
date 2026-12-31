@@ -35,7 +35,7 @@ const SectionShell = ({
 
   const header = (
     <header
-      className="[@media(min-width:1024px)_and_(min-height:560px)]:sticky [@media(min-width:1024px)_and_(min-height:560px)]:top-[calc(var(--header-h)+var(--subnav-h)+1.5rem)]"
+      className="lg:[@media(min-height:560px)]:sticky lg:[@media(min-height:560px)]:top-[calc(var(--header-h)+var(--subnav-h)+1.5rem)]"
     >
       <div className="flex items-center gap-2.5">
         <span

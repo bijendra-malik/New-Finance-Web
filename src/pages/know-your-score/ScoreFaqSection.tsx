@@ -9,7 +9,7 @@ const ScoreFaqSection = () => {
   return (
     <section className="bg-white px-4 py-10 sm:px-6 md:px-8 md:py-12">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-10">
-        <aside className="static min-w-0 lg:self-start [@media(min-width:1024px)_and_(min-height:500px)]:sticky [@media(min-width:1024px)_and_(min-height:500px)]:top-[calc(var(--header-h)+1.5rem)]">
+        <aside className="static min-w-0 lg:self-start lg:[@media(min-height:500px)]:sticky lg:[@media(min-height:500px)]:top-[calc(var(--header-h)+1.5rem)]">
           <SectionEyebrow>Good to know</SectionEyebrow>
           <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
             Questions, Answered.
