@@ -67,9 +67,8 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
         </span>
       </span>
       <ChevronDown
-        className={`mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 sm:mt-0 ${
-          expanded ? "rotate-180" : ""
-        }`}
+        className={`mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 sm:mt-0 ${expanded ? "rotate-180" : ""
+          }`}
         aria-hidden="true"
       />
     </button>
@@ -125,6 +124,63 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           )}
           {isValidAmount(account.writtenOffPrincipal) && (
             <InfoRow label="Written Off (Principal)" value={formatReportAmount(account.writtenOffPrincipal)} />
+          )}
+          {account.creditGuarantorGroup && (
+            <InfoRow label="Guarantor Group" value={show(account.creditGuarantorGroup)} />
+          )}
+          {account.creditGuarantorType && (
+            <InfoRow label="Guarantor Type" value={show(account.creditGuarantorType)} />
+          )}
+          {account.matchedType && (
+            <InfoRow label="Matched Type" value={show(account.matchedType)} />
+          )}
+          {account.securityStatus && (
+            <InfoRow label="Security Status" value={show(account.securityStatus)} />
+          )}
+          {account.securityType && (
+            <InfoRow label="Security Type" value={show(account.securityType)} />
+          )}
+          {account.obligation && isValidAmount(account.obligation) && (
+            <InfoRow label="Obligation" value={formatReportAmount(account.obligation)} />
+          )}
+          {Number(account.originalTerm) > 0 && (
+            <InfoRow label="Original Term" value={`${account.originalTerm} months`} />
+          )}
+          {Number(account.termToMaturity) > 0 && (
+            <InfoRow label="Term to Maturity" value={`${account.termToMaturity} months`} />
+          )}
+          {Number(account.repaymentTenure) > 0 && (
+            <InfoRow label="Repayment Tenure" value={`${account.repaymentTenure} months`} />
+          )}
+          {account.occupation && (
+            <InfoRow label="Occupation" value={show(account.occupation)} />
+          )}
+          {account.incomeFrequency && (
+            <InfoRow label="Income Frequency" value={show(account.incomeFrequency)} />
+          )}
+          {isValidAmount(account.incomeAmount ?? "") && (
+            <InfoRow label="Income Amount" value={formatReportAmount(account.incomeAmount ?? "")} />
+          )}
+          {account.accountRemarks && (
+            <InfoRow label="Account Remarks" value={show(account.accountRemarks)} />
+          )}
+          {account.accountInDispute && (
+            <InfoRow label="In Dispute" value={show(account.accountInDispute)} />
+          )}
+          {account.suitFiledStatus && (
+            <InfoRow label="Suit / Wilful Default" value={show(account.suitFiledStatus)} />
+          )}
+          {account.writtenOffSettledStatus && (
+            <InfoRow label="Written Off / Settled" value={show(account.writtenOffSettledStatus)} />
+          )}
+          {account.writeOffDate && (
+            <InfoRow label="Write-off Date" value={formatReportDate(account.writeOffDate)} />
+          )}
+          {account.suitFiledDate && (
+            <InfoRow label="Suit Filed Date" value={formatReportDate(account.suitFiledDate)} />
+          )}
+          {account.linkedAccounts && (
+            <InfoRow label="Linked Accounts" value={show(account.linkedAccounts)} />
           )}
         </dl>
 

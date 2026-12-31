@@ -49,6 +49,25 @@ export interface ReportTradeLine {
   writtenOffTotal: string;
   writtenOffPrincipal: string;
   paymentHistory: ReportPaymentMonth[];
+  creditGuarantorGroup?: string;
+  creditGuarantorType?: string;
+  matchedType?: string;
+  linkedAccounts?: string;
+  securityStatus?: string;
+  securityType?: string;
+  accountRemarks?: string;
+  accountInDispute?: string;
+  suitFiledStatus?: string;
+  writtenOffSettledStatus?: string;
+  writeOffDate?: string;
+  suitFiledDate?: string;
+  obligation?: string;
+  originalTerm?: string;
+  termToMaturity?: string;
+  repaymentTenure?: string;
+  occupation?: string;
+  incomeFrequency?: string;
+  incomeAmount?: string;
 }
 
 export interface ReportInquiry {
@@ -61,7 +80,30 @@ export interface ReportInquiry {
   controlNumber: string;
 }
 
+export interface ReportScorePoint {
+  date: string;
+  value: string;
+}
+
+export interface ReportSummaryField {
+  label: string;
+  value: string;
+  kind?: "text" | "amount";
+}
+
+export interface ReportSummaryGroup {
+  title: string;
+  fields: ReportSummaryField[];
+}
+
 export interface CreditReportDetails {
+  reportId?: string;
+  batchId?: string;
+  reportStatus?: string;
+  requestedOn?: string;
+  issuedOn?: string;
+  scoreHistory?: ReportScorePoint[];
+  accountSummary?: ReportSummaryGroup[];
   fullName: string;
   dateOfBirth: string;
   gender: string;

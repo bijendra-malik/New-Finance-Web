@@ -5,14 +5,12 @@ import type {
   ReportFactor,
   ReportInquiry,
   ReportPaymentMonth,
+  ReportScorePoint,
+  ReportSummaryField,
+  ReportSummaryGroup,
   ReportTradeLine,
 } from "./reportTypes";
 import { firstText, recordList } from "./reportRecordUtils";
-
-/**
- * Reads CRIF High Mark reports.
- * Path: reportData.data.credit_report -> HEADER / REQUEST / RESPONSES / INQUIRY-HISTORY ...
- */
 
 const CRIF_MONTHS: Readonly<Record<string, string>> = {
   JAN: "01",
@@ -99,6 +97,9 @@ const readTradeLines = (report: Record<string, unknown>): ReportTradeLine[] => {
     .filter((loan): loan is Record<string, unknown> => loan !== null)
     .map((loan) => {
       const installment = readInstallment(firstText(loan, ["INSTALLMENT-AMT"]));
+      const security = recordList(
+        asRecord(loan["SECURITY-DETAILS"])?.["SECURITY-DETAIL"],
+      )[0] ?? null;
       return {
         creditorName: firstText(loan, ["CREDIT-GUARANTOR"]),
         accountNumber: firstText(loan, ["ACCT-NUMBER"]),
@@ -134,6 +135,25 @@ const readTradeLines = (report: Record<string, unknown>): ReportTradeLine[] => {
         writtenOffTotal: crifAmount(firstText(loan, ["WRITE-OFF-AMT"])),
         writtenOffPrincipal: crifAmount(firstText(loan, ["PRINCIPAL-WRITE-OFF-AMT"])),
         paymentHistory: readPaymentHistory(firstText(loan, ["COMBINED-PAYMENT-HISTORY"])),
+        creditGuarantorGroup: firstText(loan, ["CREDIT-GRANTOR-GROUP"]),
+        creditGuarantorType: firstText(loan, ["CREDIT-GRANTOR-TYPE"]),
+        matchedType: firstText(loan, ["MATCHED-TYPE"]),
+        linkedAccounts: firstText(loan, ["LINKED-ACCOUNTS"]),
+        securityStatus: firstText(loan, ["SECURITY-STATUS"]),
+        securityType: firstText(security, ["SECURITY-TYPE"]),
+        accountRemarks: firstText(loan, ["ACCOUNT-REMARKS"]),
+        accountInDispute: firstText(loan, ["ACCT-IN-DISPUTE"]),
+        suitFiledStatus: firstText(loan, ["SUIT-FILED-WILFUL-DEFAULT-STATUS"]),
+        writtenOffSettledStatus: firstText(loan, ["WRITTEN-OFF-SETTLED-STATUS"]),
+        writeOffDate: crifDate(firstText(loan, ["WRITE-OFF-DT"])),
+        suitFiledDate: crifDate(firstText(loan, ["SUIT-FILED-DT"])),
+        obligation: crifAmount(firstText(loan, ["OBLIGATION"])),
+        originalTerm: crifAmount(firstText(loan, ["ORIGINAL-TERM"])),
+        termToMaturity: crifAmount(firstText(loan, ["TERM-TO-MATURITY"])),
+        repaymentTenure: crifAmount(firstText(loan, ["REPAYMENT-TENURE"])),
+        occupation: firstText(loan, ["OCCUPATION"]),
+        incomeFrequency: firstText(loan, ["INCOME-FREQUENCY"]),
+        incomeAmount: crifAmount(firstText(loan, ["INCOME-AMOUNT"])),
       };
     })
     .filter((line) => line.creditorName || line.accountNumber);
@@ -196,6 +216,100 @@ const readAddresses = (
   return addresses;
 };
 
+const ACCOUNT_SUMMARY_FIELDS: readonly {
+  suffix: string;
+  label: string;
+  kind: "text" | "amount";
+}[] = [
+  { suffix: "NUMBER-OF-ACCOUNTS", label: "Number of accounts", kind: "text" },
+  { suffix: "ACTIVE-NUMBER-OF-ACCOUNTS", label: "Active accounts", kind: "text" },
+  { suffix: "OVERDUE-NUMBER-OF-ACCOUNTS", label: "Overdue accounts", kind: "text" },
+  { suffix: "SECURED-NUMBER-OF-ACCOUNTS", label: "Secured accounts", kind: "text" },
+  { suffix: "UNSECURED-NUMBER-OF-ACCOUNTS", label: "Unsecured accounts", kind: "text" },
+  { suffix: "UNTAGGED-NUMBER-OF-ACCOUNTS", label: "Untagged accounts", kind: "text" },
+  { suffix: "CURRENT-BALANCE", label: "Current balance", kind: "amount" },
+  { suffix: "SANCTIONED-AMOUNT", label: "Sanctioned amount", kind: "amount" },
+  { suffix: "DISBURSED-AMOUNT", label: "Disbursed amount", kind: "amount" },
+  { suffix: "OVERDUE-AMOUNT", label: "Overdue amount", kind: "amount" },
+];
+
+const periodText = (years: string, months: string): string => {
+  const parts: string[] = [];
+  if (years && Number(years) > 0) parts.push(`${years} yr`);
+  if (months && Number(months) > 0) parts.push(`${months} mo`);
+  return parts.join(" ") || "0 mo";
+};
+
+const readSummaryGroup = (
+  value: unknown,
+  prefix: string,
+  title: string,
+): ReportSummaryGroup | null => {
+  const record = asRecord(value);
+  if (!record) return null;
+  const fields: ReportSummaryField[] = [];
+  for (const meta of ACCOUNT_SUMMARY_FIELDS) {
+    const raw = asText(record[`${prefix}${meta.suffix}`]);
+    if (!raw) continue;
+    fields.push({
+      label: meta.label,
+      value: meta.kind === "amount" ? crifAmount(raw) : raw,
+      kind: meta.kind,
+    });
+  }
+  return fields.length ? { title, fields } : null;
+};
+
+const readAccountSummary = (report: Record<string, unknown>): ReportSummaryGroup[] => {
+  const summary = asRecord(report["ACCOUNTS-SUMMARY"]);
+  if (!summary) return [];
+  const groups: ReportSummaryGroup[] = [];
+
+  const derived = asRecord(summary["DERIVED-ATTRIBUTES"]);
+  if (derived) {
+    const fields: ReportSummaryField[] = [];
+    const inquiries = firstText(derived, ["INQURIES-IN-LAST-SIX-MONTHS"]);
+    if (inquiries) fields.push({ label: "Inquiries in last six months", value: inquiries });
+    const creditYears = firstText(derived, ["LENGTH-OF-CREDIT-HISTORY-YEAR"]);
+    const creditMonths = firstText(derived, ["LENGTH-OF-CREDIT-HISTORY-MONTH"]);
+    if (creditYears || creditMonths) {
+      fields.push({ label: "Length of credit history", value: periodText(creditYears, creditMonths) });
+    }
+    const ageYears = firstText(derived, ["AVERAGE-ACCOUNT-AGE-YEAR"]);
+    const ageMonths = firstText(derived, ["AVERAGE-ACCOUNT-AGE-MONTH"]);
+    if (ageYears || ageMonths) {
+      fields.push({ label: "Average account age", value: periodText(ageYears, ageMonths) });
+    }
+    const newAccounts = firstText(derived, ["NEW-ACCOUNTS-IN-LAST-SIX-MONTHS"]);
+    if (newAccounts) fields.push({ label: "New accounts in last six months", value: newAccounts });
+    const delinquent = firstText(derived, ["NEW-DELINQ-ACCOUNT-IN-LAST-SIX-MONTHS"]);
+    if (delinquent) fields.push({ label: "New delinquent accounts in last six months", value: delinquent });
+    if (fields.length) groups.push({ title: "Derived attributes", fields });
+  }
+
+  const primary = readSummaryGroup(summary["PRIMARY-ACCOUNTS-SUMMARY"], "PRIMARY-", "Primary accounts");
+  if (primary) groups.push(primary);
+  const secondary = readSummaryGroup(summary["SECONDARY-ACCOUNTS-SUMMARY"], "SECONDARY-", "Secondary accounts");
+  if (secondary) groups.push(secondary);
+  return groups;
+};
+
+const readScoreHistory = (report: Record<string, unknown>): ReportScorePoint[] => {
+  const trends = asRecord(report.TRENDS);
+  if (!trends) return [];
+  const dates = asText(trends.DATES).split("|");
+  const values = asText(trends.VALUES).split("|");
+  const points: ReportScorePoint[] = [];
+  dates.forEach((date, index) => {
+    const cleanDate = date.trim();
+    const value = (values[index] ?? "").trim();
+    const score = Number(value);
+    if (!cleanDate || !value || !Number.isFinite(score) || score < 300) return;
+    points.push({ date: crifDate(cleanDate), value });
+  });
+  return points;
+};
+
 const readFactors = (scoreRecord: Record<string, unknown> | null): ReportFactor[] =>
   firstText(scoreRecord, ["SCORE-FACTORS"])
     .split("|")
@@ -237,6 +351,7 @@ export const mapCrifReport = (reportData: unknown): CreditReportDetails | null =
   if (!root || !data || !report) return null;
 
   const request = asRecord(report.REQUEST);
+  const header = asRecord(report.HEADER);
   const scores = asRecord(report.SCORES);
   const scoreRecord = asRecord(scores?.SCORE) ?? recordList(scores?.SCORE)[0] ?? null;
   const employment = readEmployment(report);
@@ -244,6 +359,13 @@ export const mapCrifReport = (reportData: unknown): CreditReportDetails | null =
   const occupation = employment.occupation;
 
   return {
+    reportId: firstText(header, ["REPORT-ID"]),
+    batchId: firstText(header, ["BATCH-ID"]),
+    reportStatus: firstText(header, ["STATUS"]),
+    requestedOn: crifDate(firstText(header, ["DATE-OF-REQUEST"])),
+    issuedOn: crifDate(firstText(header, ["DATE-OF-ISSUE"])),
+    scoreHistory: readScoreHistory(report),
+    accountSummary: readAccountSummary(report),
     fullName: firstText(request, ["NAME"]) || asText(data.name),
     dateOfBirth: crifDate(firstText(request, ["DOB"])),
     gender: firstText(request, ["GENDER"]),

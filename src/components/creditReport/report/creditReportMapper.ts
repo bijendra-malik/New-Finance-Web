@@ -8,6 +8,8 @@ export type {
   ReportFactor,
   ReportInquiry,
   ReportPaymentMonth,
+  ReportScorePoint,
+  ReportSummaryGroup,
   ReportTradeLine,
 } from "./reportTypes";
 

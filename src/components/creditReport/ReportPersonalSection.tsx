@@ -1,4 +1,4 @@
-import { Calendar, Mail, MapPin, Phone, User } from "lucide-react";
+import { Calendar, CreditCard, IdCard, Mail, MapPin, Phone, User } from "lucide-react";
 import { InfoRow } from "./ReportSection";
 import { dash, formatReportDate, show } from "./reportDetailsUi";
 import type { CreditReportDetails } from "./report/reportTypes";
@@ -52,8 +52,32 @@ export const ReportPersonalIdentity = ({ details }: ReportPersonalSectionProps) 
     </div>
 
     <div className="mt-4 grid min-w-0 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
-      <InfoRow label="PAN" value={show(details.pan)} />
-      <InfoRow label="CKYC ID" value={show(details.ckycId)} />
+      <InfoRow
+        label="PAN"
+        value={
+          details.pan ? (
+            <span className="flex min-w-0 max-w-full items-start gap-1.5">
+              <CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <span className="min-w-0 wrap-break-word">{details.pan}</span>
+            </span>
+          ) : (
+            dash
+          )
+        }
+      />
+      <InfoRow
+        label="CKYC ID"
+        value={
+          details.ckycId ? (
+            <span className="flex min-w-0 max-w-full items-start gap-1.5">
+              <IdCard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <span className="min-w-0 wrap-break-word">{details.ckycId}</span>
+            </span>
+          ) : (
+            dash
+          )
+        }
+      />
       <InfoRow
         label="Email"
         value={
