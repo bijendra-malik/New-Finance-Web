@@ -1,4 +1,5 @@
 export const ACCOUNT_TYPE_NAMES: Readonly<Record<string, string>> = {
+  "00": "Other",
   "01": "Auto Loan (Personal)",
   "02": "Housing Loan",
   "03": "Property Loan",
@@ -78,6 +79,30 @@ export const PAYMENT_FREQUENCY_NAMES: Readonly<Record<string, string>> = {
   "07": "Half yearly",
   "08": "Yearly",
   "09": "On-demand",
+};
+
+export const ACCOUNT_CONDITION_NAMES: Readonly<Record<string, string>> = {
+  "00": "Restructured Loan",
+  "01": "Restructured Loan (Govt. Mandated)",
+  "02": "Written-off",
+  "03": "Settled",
+  "04": "Post (WO) Settled",
+  "05": "Account Sold",
+  "06": "Written Off and Account Sold",
+  "07": "Account Purchased",
+  "08": "Account Purchased and Written Off",
+  "09": "Account Purchased and Settled",
+  "10": "Account Purchased and Restructured",
+  "11": "Restructured due to Natural Calamity",
+  "12": "Restructured due to COVID-19",
+};
+
+export const COLLATERAL_TYPE_NAMES: Readonly<Record<string, string>> = {
+  "00": "No Collateral",
+  "01": "Property",
+  "02": "Gold",
+  "03": "Shares",
+  "04": "Saving Account and Fixed Deposit",
 };
 
 export const codedName = (value: string, names: Readonly<Record<string, string>>): string => {

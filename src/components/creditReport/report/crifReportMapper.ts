@@ -58,8 +58,16 @@ const firstPositive = (...values: readonly string[]): string => {
   return "";
 };
 
-const normalizeAddress = (value: string): string =>
-  value.replace(/\s+/g, " ").replace(/\s*,\s*/g, ", ").trim().replace(/,\s*$/, "");
+const normalizeAddress = (value: string): string => {
+  const cleaned = value
+    .replace(/\s+/g, " ")
+    .replace(/(?:^|,)\s*-+(?=\s*,|$)/g, "")
+    .replace(/\s*,\s*/g, ", ")
+    .replace(/^(?:,\s*)+/, "")
+    .replace(/(?:,\s*)+$/, "")
+    .trim();
+  return /[A-Za-z0-9]/.test(cleaned) ? cleaned : "";
+};
 
 interface InstallmentDetails {
   amount: string;
@@ -73,7 +81,7 @@ const readInstallment = (value: string): InstallmentDetails => {
   return { amount: crifAmount(amount), frequency };
 };
 
-/** COMBINED-PAYMENT-HISTORY looks like "Aug:2026,000/STD|Jul:2026,000/XXX|". */
+/** COMBINED-PAYMENT-HISTORY looks like "Aug:2026,000/STD|Nov:2026,030/STD|". Keep DPD + status. */
 const readPaymentHistory = (value: string): ReportPaymentMonth[] => {
   if (!value) return [];
   const months: ReportPaymentMonth[] = [];
@@ -82,9 +90,7 @@ const readPaymentHistory = (value: string): ReportPaymentMonth[] => {
     if (!item) continue;
     const comma = item.indexOf(",");
     const datePart = (comma >= 0 ? item.slice(0, comma) : item).trim();
-    const tail = comma >= 0 ? item.slice(comma + 1).trim() : "";
-    const slash = tail.indexOf("/");
-    const status = (slash >= 0 ? tail.slice(slash + 1) : tail).trim();
+    const status = (comma >= 0 ? item.slice(comma + 1) : "").trim();
     months.push({ date: crifMonthDate(datePart), status });
   }
   return months;
@@ -141,6 +147,7 @@ const readTradeLines = (report: Record<string, unknown>): ReportTradeLine[] => {
         linkedAccounts: firstText(loan, ["LINKED-ACCOUNTS"]),
         securityStatus: firstText(loan, ["SECURITY-STATUS"]),
         securityType: firstText(security, ["SECURITY-TYPE"]),
+        securityValue: crifAmount(firstText(security, ["SECURITY-VALUE"])),
         accountRemarks: firstText(loan, ["ACCOUNT-REMARKS"]),
         accountInDispute: firstText(loan, ["ACCT-IN-DISPUTE"]),
         suitFiledStatus: firstText(loan, ["SUIT-FILED-WILFUL-DEFAULT-STATUS"]),
@@ -324,10 +331,45 @@ const uniqueVariationValues = (report: Record<string, unknown>, key: string): st
     .filter(Boolean);
 };
 
-const readPersonalValues = (request: Record<string, unknown> | null, keys: readonly string[], fallback: readonly string[]): string[] => {
-  const primary = firstText(request, keys);
-  if (primary) return [primary];
-  return [...new Set(fallback)];
+const readEmails = (request: Record<string, unknown> | null, report: Record<string, unknown>): string[] => {
+  const candidates = [
+    firstText(request, ["EMAIL-1", "EMAIL-2", "EMAIL-3"]),
+    ...uniqueVariationValues(report, "EMAIL-VARIATIONS"),
+  ];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of candidates) {
+    const email = raw.trim();
+    if (!email) continue;
+    const key = email.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(email);
+  }
+  return out;
+};
+
+const readPhones = (
+  request: Record<string, unknown> | null,
+  report: Record<string, unknown>,
+  fallbackMobile: string,
+): string[] => {
+  const candidates = [
+    firstText(request, ["PHONE-1", "PHONE-2", "PHONE-3"]) || fallbackMobile,
+    ...uniqueVariationValues(report, "PHONE-NUMBER-VARIATIONS"),
+  ];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of candidates) {
+    const cleaned = raw.replace(/\s+/g, " ").trim();
+    const digits = cleaned.replace(/\D/g, "");
+    if (digits.length < 8) continue;
+    const canonical = digits.length > 10 && digits.startsWith("91") ? digits.slice(-10) : digits;
+    if (seen.has(canonical)) continue;
+    seen.add(canonical);
+    out.push(cleaned);
+  }
+  return out;
 };
 
 const readEmployment = (report: Record<string, unknown>) => {
@@ -367,20 +409,14 @@ export const mapCrifReport = (reportData: unknown): CreditReportDetails | null =
     scoreHistory: readScoreHistory(report),
     accountSummary: readAccountSummary(report),
     fullName: firstText(request, ["NAME"]) || asText(data.name),
-    dateOfBirth: crifDate(firstText(request, ["DOB"])),
+    dateOfBirth: crifDate(
+      firstText(request, ["DOB"]) || uniqueVariationValues(report, "DATE-OF-BIRTH-VARIATIONS")[0] || "",
+    ),
     gender: firstText(request, ["GENDER"]),
-    pan: firstText(request, ["PAN"]),
+    pan: firstText(request, ["PAN"]) || uniqueVariationValues(report, "PAN-VARIATIONS")[0] || "",
     ckycId: "",
-    emails: readPersonalValues(
-      request,
-      ["EMAIL-1"],
-      uniqueVariationValues(report, "EMAIL-VARIATIONS"),
-    ),
-    phones: readPersonalValues(
-      request,
-      ["PHONE-1"],
-      uniqueVariationValues(report, "PHONE-NUMBER-VARIATIONS"),
-    ),
+    emails: readEmails(request, report),
+    phones: readPhones(request, report, asText(data.mobile)),
     addresses: readAddresses(request, report),
     occupation,
     occupationCode: "",

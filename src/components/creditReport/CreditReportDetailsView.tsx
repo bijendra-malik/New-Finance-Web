@@ -27,6 +27,9 @@ const CreditReportDetailsView = ({ details, reportUrl }: CreditReportDetailsView
       reportStatus={details.reportStatus}
       requestedOn={details.requestedOn}
       issuedOn={details.issuedOn}
+      reportExpiresOn={details.reportExpiresOn}
+      populationRank={details.populationRank}
+      transactionId={details.transactionId}
     />
     <ReportDocumentsSection
       reportUrl={reportUrl}

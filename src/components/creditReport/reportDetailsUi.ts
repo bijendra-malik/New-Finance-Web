@@ -1,4 +1,4 @@
-import { formatINR } from "../../utils/formatters";
+import { formatMoney } from "../../utils/formatters";
 
 export const dash = "—";
 
@@ -30,6 +30,6 @@ export const formatReportMonth = (value: string): string => {
 export const formatReportAmount = (value: string): string => {
   if (!value) return dash;
   const numeric = Number(value);
-  if (!Number.isFinite(numeric) || numeric < 0) return dash;
-  return formatINR(numeric);
+  if (!Number.isFinite(numeric)) return dash;
+  return formatMoney(numeric) ?? dash;
 };

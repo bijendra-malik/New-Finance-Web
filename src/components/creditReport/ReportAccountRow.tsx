@@ -105,7 +105,13 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           <InfoRow label="Subscriber Code" value={show(account.subscriberCode)} />
           <InfoRow
             label="Interest Rate"
-            value={Number(account.interestRate) >= 0 ? `${account.interestRate}%` : dash}
+            value={
+              account.interestRate !== "" &&
+              Number.isFinite(Number(account.interestRate)) &&
+              Number(account.interestRate) > 0
+                ? `${account.interestRate}%`
+                : dash
+            }
           />
           <InfoRow
             label="Tenure"
@@ -139,6 +145,9 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           )}
           {account.securityType && (
             <InfoRow label="Security Type" value={show(account.securityType)} />
+          )}
+          {isValidAmount(account.securityValue ?? "") && (
+            <InfoRow label="Security Value" value={formatReportAmount(account.securityValue ?? "")} />
           )}
           {account.obligation && isValidAmount(account.obligation) && (
             <InfoRow label="Obligation" value={formatReportAmount(account.obligation)} />

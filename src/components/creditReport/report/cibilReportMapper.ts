@@ -8,7 +8,9 @@ import type {
   ReportTradeLine,
 } from "./reportTypes";
 import {
+  ACCOUNT_CONDITION_NAMES,
   ADDRESS_TYPE_NAMES,
+  COLLATERAL_TYPE_NAMES,
   PAYMENT_FREQUENCY_NAMES,
   RESIDENCE_CODE_NAMES,
   accountTypeName,
@@ -27,14 +29,51 @@ import {
   textAt,
 } from "./reportRecordUtils";
 
-const readCibilReport = (reportData: unknown): Record<string, unknown> | null => {
+interface CibilEnvelope {
+  response: Record<string, unknown> | null;
+  asset: Record<string, unknown> | null;
+  report: Record<string, unknown> | null;
+}
+
+const readCibilEnvelope = (reportData: unknown): CibilEnvelope => {
   const root = asRecord(reportData);
   const data = asRecord(root?.data);
   const cibil = asRecord(data?.cibilData);
   const response = asRecord(cibil?.GetCustomerAssetsResponse);
   const success = asRecord(response?.GetCustomerAssetsSuccess);
   const asset = asRecord(success?.Asset);
-  return asRecord(asset?.TrueLinkCreditReport);
+  const report = asRecord(asset?.TrueLinkCreditReport);
+  return { response, asset, report };
+};
+
+const stripCibilSentinel = (value: string): string => {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  const num = Number(trimmed);
+  if (Number.isFinite(num) && num < 0) return "";
+  return trimmed;
+};
+
+const canonicalPhone = (value: string): string => {
+  const digits = value.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+};
+
+const dedupePhones = (values: string[]): string[] => {
+  const byCanonical = new Map<string, string>();
+  for (const raw of values) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const key = canonicalPhone(trimmed);
+    if (!key) continue;
+    const existing = byCanonical.get(key);
+    if (!existing || (trimmed.length === 10 && existing.length > 10)) {
+      byCanonical.set(key, trimmed);
+    }
+  }
+  return [...byCanonical.values()];
 };
 
 const normalizeAccountNumber = (value: string): string => value.replace(/\s+/g, "").toUpperCase();
@@ -126,6 +165,14 @@ const readTradeLines = (
     const paymentFrequencyValue = asText(asRecord(granted?.PaymentFrequency)?.symbol)
       || firstText(granted, ["paymentFrequency", "PaymentFrequency"])
       || firstText(line, ["paymentFrequency"]);
+    const collateralTypeValue = asText(asRecord(granted?.CollateralType)?.symbol)
+      || firstText(granted, ["collateralType", "CollateralType"]);
+    const collateralValue = stripCibilSentinel(
+      firstText(granted, ["collateral", "collateralValue", "securityValue"])
+      || firstText(line, ["collateral", "collateralValue", "securityValue"]),
+    );
+    const accountConditionValue = asText(asRecord(line.AccountCondition)?.symbol)
+      || firstText(line, ["creditFacilityStatus", "writtenOffSettledStatus"]);
     return {
       creditorName: firstText(line, ["creditorName", "lenderName", "institution", "memberName", "bankName", "subscriberName"]),
       accountNumber,
@@ -143,27 +190,44 @@ const readTradeLines = (
       dateLastPayment: firstText(line, ["dateLastPayment", "lastPaymentDate"])
         || firstText(granted, ["dateLastPayment"]),
       dateReported: firstText(line, ["dateReported", "reportedDate"]),
-      highBalance: firstText(line, ["highBalance", "highCreditAmount", "sanctionedAmount"]),
+      highBalance: stripCibilSentinel(firstText(line, ["highBalance", "highCreditAmount", "sanctionedAmount"])),
       currentBalance: firstText(line, ["currentBalance", "balance", "outstandingAmount"]),
-      emiAmount: firstText(granted, ["EMIAmount", "emiAmount", "emi"])
+      emiAmount: stripCibilSentinel(
+        firstText(granted, ["EMIAmount", "emiAmount", "emi"])
         || firstText(line, ["EMIAmount", "emiAmount", "emi"]),
-      amountPastDue: firstText(line, ["amountPastDue", "overdueAmount"])
+      ),
+      amountPastDue: stripCibilSentinel(
+        firstText(line, ["amountPastDue", "overdueAmount"])
         || firstText(granted, ["amountPastDue", "overdueAmount"]),
-      creditLimit: firstText(granted, ["CreditLimit", "creditLimit"])
+      ),
+      creditLimit: stripCibilSentinel(
+        firstText(granted, ["CreditLimit", "creditLimit"])
         || firstText(line, ["CreditLimit", "creditLimit"]),
-      interestRate: firstText(line, ["interestRate", "rateOfInterest"])
+      ),
+      interestRate: stripCibilSentinel(
+        firstText(line, ["interestRate", "rateOfInterest"])
         || firstText(granted, ["interestRate", "rateOfInterest"]),
-      tenureMonths: firstText(line, ["tenureMonths", "termMonths", "tenure"])
+      ),
+      tenureMonths: stripCibilSentinel(
+        firstText(line, ["tenureMonths", "termMonths", "tenure"])
         || firstText(granted, ["termMonths", "tenureMonths"]),
-      actualPaymentAmount: firstText(line, ["actualPaymentAmount", "lastPaymentAmount"])
+      ),
+      actualPaymentAmount: stripCibilSentinel(
+        firstText(line, ["actualPaymentAmount", "lastPaymentAmount"])
         || firstText(granted, ["actualPaymentAmount"]),
+      ),
       paymentFrequency: codedName(paymentFrequencyValue, PAYMENT_FREQUENCY_NAMES),
       paymentFrequencyCode: /^\d+$/.test(paymentFrequencyValue.trim()) ? paymentFrequencyValue.trim() : "",
-      cashLimit: firstText(granted, ["CashLimit", "cashLimit"]),
-      settlementAmount: firstText(line, ["settlementAmount", "settledAmount"])
+      cashLimit: stripCibilSentinel(firstText(granted, ["CashLimit", "cashLimit"])),
+      settlementAmount: stripCibilSentinel(
+        firstText(line, ["settlementAmount", "settledAmount"])
         || firstText(granted, ["settlementAmount", "settledAmount"]),
-      writtenOffTotal: firstText(line, ["writtenOffAmtTotal", "writtenOffAmount", "writtenOffTotal"]),
-      writtenOffPrincipal: firstText(line, ["writtenOffPrincipal", "writtenOffAmtPrincipal"]),
+      ),
+      writtenOffTotal: stripCibilSentinel(firstText(line, ["writtenOffAmtTotal", "writtenOffAmount", "writtenOffTotal"])),
+      writtenOffPrincipal: stripCibilSentinel(firstText(line, ["writtenOffPrincipal", "writtenOffAmtPrincipal"])),
+      securityType: codedName(collateralTypeValue, COLLATERAL_TYPE_NAMES),
+      securityValue: collateralValue,
+      writtenOffSettledStatus: codedName(accountConditionValue, ACCOUNT_CONDITION_NAMES),
       paymentHistory: readPaymentHistory(line, records),
     };
   }).filter((line) => line.creditorName || line.accountNumber);
@@ -231,38 +295,48 @@ const readAddresses = (
   }).filter((address) => address.line || address.pincode);
 };
 
+const isPlaceholderFactor = (code: string, detail: string): boolean =>
+  code.trim() === "00" || /no valid factors/i.test(detail);
+
 const readFactors = (
   creditScore: Record<string, unknown> | null,
   records: readonly Record<string, unknown>[],
 ): ReportFactor[] => {
-  const fromCibil = recordList(creditScore?.CreditScoreFactor).map((item, index) => {
-    const detail = readFactorText(asList(item.FactorText));
-    const code = asText(item.bureauCode);
-    return {
-      title: code ? `Factor code ${code}` : `Factor ${index + 1}`,
-      detail,
-    };
-  });
+  const fromCibil = recordList(creditScore?.CreditScoreFactor)
+    .map((item, index) => {
+      const detail = readFactorText(asList(item.FactorText));
+      const code = asText(item.bureauCode);
+      if (isPlaceholderFactor(code, detail)) return null;
+      return {
+        title: code ? `Factor code ${code}` : `Factor ${index + 1}`,
+        detail,
+      };
+    })
+    .filter((factor): factor is ReportFactor => Boolean(factor && factor.detail));
   const generic = searchValues(records, ["creditScoreFactors", "scoreFactors", "factors", "CreditScoreFactor", "adverseFactors"])
     .map((item, index) => {
-      if (typeof item === "string") return { title: `Factor ${index + 1}`, detail: readFactorText([item]) };
+      if (typeof item === "string") {
+        const detail = readFactorText([item]);
+        if (isPlaceholderFactor("", detail)) return null;
+        return { title: `Factor ${index + 1}`, detail };
+      }
       const record = asRecord(item);
       if (!record) return null;
       const detail = readFactorText(asList(record.FactorText))
         || firstText(record, ["text", "description", "detail", "reason", "factorText", "factor"]);
       const code = firstText(record, ["bureauCode", "factorCode", "code"]);
+      if (isPlaceholderFactor(code, detail)) return null;
       return { title: code ? `Factor code ${code}` : `Factor ${index + 1}`, detail };
     })
     .filter((factor): factor is ReportFactor => Boolean(factor && factor.detail));
-  return (fromCibil.filter((factor) => factor.detail).length > 0 ? fromCibil : generic)
-    .filter((factor) => factor.detail);
+  return fromCibil.length > 0 ? fromCibil : generic;
 };
 
 export const mapCibilReport = (reportData: unknown): CreditReportDetails | null => {
   if (reportData === null || typeof reportData !== "object") return null;
 
   const records = allRecords(reportData);
-  const report = readCibilReport(reportData);
+  const { response, asset, report } = readCibilEnvelope(reportData);
   const borrower = asRecord(report?.Borrower);
   const creditScore = asRecord(borrower?.CreditScore);
   const employer = asRecord(borrower?.Employer);
@@ -284,6 +358,8 @@ export const mapCibilReport = (reportData: unknown): CreditReportDetails | null 
   const cibilPan = identifierValue("taxid");
   const ckycId = identifierValue("ckycid")
     || searchText(records, ["ckycId", "ckycNumber", "CKYC"]);
+  const voterId = identifierValue("voterid");
+  const socialId = identifierValue("socialid");
 
   const cibilEmails = [...new Set(recordList(borrower?.EmailAddress).map((item) => asText(item.Email)).filter(Boolean))];
   const genericEmails = normalizeTextList(
@@ -297,17 +373,15 @@ export const mapCibilReport = (reportData: unknown): CreditReportDetails | null 
       ? genericEmails
       : emailText ? [emailText] : [];
 
-  const cibilPhones = [
-    ...new Set(
-      recordList(borrower?.BorrowerTelephone)
-        .map((item) => asText(asRecord(item.PhoneNumber)?.Number))
-        .filter(Boolean),
-    ),
-  ];
-  const genericPhones = normalizeTextList(
+  const cibilPhones = dedupePhones(
+    recordList(borrower?.BorrowerTelephone)
+      .map((item) => asText(asRecord(item.PhoneNumber)?.Number))
+      .filter(Boolean),
+  );
+  const genericPhones = dedupePhones(normalizeTextList(
     searchValues(records, ["phones", "phoneNumbers", "mobileNumbers", "BorrowerTelephone", "PhoneNumber"]),
     ["Number", "number", "phone", "mobile", "phoneNumber", "mobileNumber"],
-  );
+  ));
   const phoneText = searchText(records, ["mobile", "phone", "phoneNumber", "mobileNumber"]);
   const phones = cibilPhones.length > 0
     ? cibilPhones
@@ -324,19 +398,41 @@ export const mapCibilReport = (reportData: unknown): CreditReportDetails | null 
     || searchText(records, ["employerName", "employer", "employerCompanyName"]);
   const employmentReportedDate = asText(employer?.dateReported)
     || searchText(records, ["employmentReportedDate", "employerReportedDate"]);
+  const incomeAmount = stripCibilSentinel(asText(employer?.income));
+  const incomeFrequency = textAt(employer, "IncomeFreqIndicator", "description")
+    || textAt(employer, "IncomeFreqIndicator", "symbol");
+  const netGrossIndicator = textAt(employer, "NetGrossIndicator", "description")
+    || textAt(employer, "NetGrossIndicator", "symbol");
 
   const scoreValue = asText(creditScore?.riskScore)
     || searchText(records, ["riskScore", "score", "creditScore", "scoreValue"]);
-  const scoreName = textAt(creditScore, "CreditScoreModel", "scoreName")
+  const scoreName = asText(creditScore?.scoreName)
+    || textAt(creditScore, "CreditScoreModel", "scoreName")
+    || textAt(creditScore, "CreditScoreModel", "symbol")
     || searchText(records, ["scoreName", "scoreModel", "modelName"]);
+  const populationRank = asText(creditScore?.populationRank);
+
+  const reportId = asText(report?.ReferenceKey)
+    || asText(asset?.AssetId)
+    || searchText(records, ["ReferenceKey", "AssetId", "reportId"]);
+  const reportStatus = asText(response?.ResponseStatus)
+    || searchText(records, ["ResponseStatus"]);
+  const reportExpiresOn = asText(asset?.ExpirationDate);
+  const transactionId = textAt(asRecord(reportData), "transaction_id");
 
   return {
+    reportId,
+    reportStatus,
+    reportExpiresOn,
+    transactionId,
     fullName,
     dateOfBirth: textAt(borrower, "Birth", "date")
       || searchText(records, ["dateOfBirth", "dob", "birthDate", "birthDateString"]),
     gender: asText(borrower?.Gender) || searchText(records, ["gender"]),
     pan: cibilPan || searchText(records, ["pan", "panNumber", "PAN", "taxId", "taxIdentifier"]),
     ckycId,
+    voterId,
+    socialId,
     emails,
     phones,
     addresses,
@@ -344,8 +440,12 @@ export const mapCibilReport = (reportData: unknown): CreditReportDetails | null 
     occupationCode,
     employerName,
     employmentReportedDate,
+    incomeAmount,
+    incomeFrequency,
+    netGrossIndicator,
     scoreValue,
     scoreName,
+    populationRank,
     factors: readFactors(creditScore, records),
     tradeLines: readTradeLines(report, records),
     inquiries: readInquiries(report, records),

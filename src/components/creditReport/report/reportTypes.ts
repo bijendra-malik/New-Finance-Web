@@ -55,6 +55,7 @@ export interface ReportTradeLine {
   linkedAccounts?: string;
   securityStatus?: string;
   securityType?: string;
+  securityValue?: string;
   accountRemarks?: string;
   accountInDispute?: string;
   suitFiledStatus?: string;
@@ -109,6 +110,8 @@ export interface CreditReportDetails {
   gender: string;
   pan: string;
   ckycId: string;
+  voterId?: string;
+  socialId?: string;
   emails: string[];
   phones: string[];
   addresses: ReportAddress[];
@@ -116,8 +119,14 @@ export interface CreditReportDetails {
   occupationCode: string;
   employerName: string;
   employmentReportedDate: string;
+  incomeAmount?: string;
+  incomeFrequency?: string;
+  netGrossIndicator?: string;
   scoreValue: string;
   scoreName: string;
+  populationRank?: string;
+  reportExpiresOn?: string;
+  transactionId?: string;
   factors: ReportFactor[];
   tradeLines: ReportTradeLine[];
   inquiries: ReportInquiry[];
