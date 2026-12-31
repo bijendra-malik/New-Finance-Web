@@ -37,7 +37,7 @@ const BureauOptionsSection = ({
           className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2"
         >
           <ShieldCheck className="h-4 w-4 text-(--brand-yellow)" aria-hidden="true" />
-          Compare &amp; get report
+          Compare &amp; Get Report
         </button>
       </div>
 
@@ -113,7 +113,7 @@ const BureauOptionsSection = ({
                       : "bg-(--brand-navy) text-white shadow-sm hover:bg-(--brand-navy-deep) hover:shadow-md active:bg-(--brand-teal-deep)"
                   }`}
                 >
-                  {isSelected ? "Refresh report" : `Get ${bureau.shortName}`}
+                  {isSelected ? "Refresh Report" : `Get ${bureau.shortName}`}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>

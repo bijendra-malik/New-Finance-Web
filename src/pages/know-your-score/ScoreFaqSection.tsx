@@ -45,7 +45,7 @@ const ScoreFaqSection = ({ onChooseBureau }: ScoreFaqSectionProps) => {
               onClick={onChooseBureau}
               className="mt-3.5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-(--brand-navy) px-4 text-[13px] font-bold whitespace-nowrap text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-navy-deep) hover:shadow-md active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-deep) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/45 focus-visible:ring-offset-2 md:mt-0 md:w-auto md:shrink-0 lg:mt-3.5 lg:w-full"
             >
-              Choose a bureau
+              Choose a Bureau
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

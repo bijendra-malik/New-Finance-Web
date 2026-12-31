@@ -165,10 +165,10 @@ const CreditReportDetailsForm = ({
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {submitStage === "redirecting"
-            ? "Opening payment gateway…"
+            ? "Opening Payment Gateway…"
             : submitStage === "creating"
-              ? "Creating order…"
-              : `Create order · ${selected?.priceLabel ?? ""}`}
+              ? "Creating Order…"
+              : `Create Order · ${selected?.priceLabel ?? ""}`}
         </button>
       </div>
     </div>

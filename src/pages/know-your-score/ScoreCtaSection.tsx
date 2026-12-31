@@ -39,13 +39,13 @@ const ScoreCtaSection = ({ onCheckReport }: ScoreCtaSectionProps) => (
           onClick={onCheckReport}
           className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/20 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
-          Check credit report
+          Check Credit Report
         </button>
         <Link
           to={DEFAULT_ELIGIBILITY_PATH}
           className="group relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-(--brand-navy) shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-yellow)"
         >
-          Estimate my eligibility
+          Estimate My Eligibility
           <ArrowRight
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden="true"

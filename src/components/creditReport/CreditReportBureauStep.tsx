@@ -129,7 +129,7 @@ const CreditReportBureauStep = ({
             background: "linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-navy) 100%)",
           }}
         >
-          {selected ? `Continue with ${selected.shortName} · ${selected.priceLabel}` : "Choose a bureau"}
+          {selected ? `Continue with ${selected.shortName} · ${selected.priceLabel}` : "Choose a Bureau"}
         </button>
       </div>
     </div>

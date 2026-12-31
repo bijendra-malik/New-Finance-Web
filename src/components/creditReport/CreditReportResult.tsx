@@ -85,7 +85,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
                 className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-(--brand-navy) transition-colors hover:border-(--brand-teal) hover:bg-(--brand-teal-14) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal)/40 focus-visible:ring-offset-1"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                Check another bureau
+                Check Another Bureau
               </button>
             </div>
           </div>
@@ -154,7 +154,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
                     background: "linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%)",
                   }}
                 >
-                  Estimate my eligibility
+                  Estimate My Eligibility
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -164,7 +164,7 @@ const CreditReportResult = ({ result, onChooseAnother }: CreditReportResultProps
                   to="/how-to-improve-credit-score"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-(--brand-teal) bg-white px-5 text-[13px] font-bold text-(--brand-navy) transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--brand-teal-20) active:translate-y-0 active:scale-[0.98] active:bg-(--brand-teal-26) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-teal-33) focus-visible:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
-                  How to improve my score
+                  How to Improve My Score
                 </Link>
               </div>
             </div>
