@@ -17,11 +17,11 @@ const ReportFactorsSection = ({ factors }: ReportFactorsSectionProps) => {
             key={`${factor.title}-${index}`}
             className="rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-3"
           >
-            <p className="flex items-center gap-2 text-[12px] font-extrabold text-slate-800">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-              {factor.title}
+            <p className="flex items-start gap-2 text-[12px] font-extrabold text-slate-800">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+              <span className="min-w-0 wrap-break-word">{factor.title}</span>
             </p>
-            <p className="mt-1.5 text-[12.5px] leading-5 text-slate-600">{factor.detail}</p>
+            <p className="mt-1.5 wrap-break-word text-[12.5px] leading-5 text-slate-600">{factor.detail}</p>
           </li>
         ))}
       </ol>

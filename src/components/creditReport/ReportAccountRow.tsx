@@ -20,11 +20,11 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
       onClick={onToggle}
       aria-expanded={expanded}
       aria-controls={panelId}
-      className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal)/40 sm:items-center"
+      className="flex w-full items-start gap-2.5 px-3 py-3.5 text-left transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-(--brand-teal)/40 sm:gap-3 sm:px-4 md:items-center"
     >
-      <span className="grid flex-1 grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-[1.3fr_1fr_1.3fr_0.9fr] sm:items-center sm:gap-3">
+      <span className="grid min-w-0 flex-1 grid-cols-1 gap-x-3 gap-y-2 md:grid-cols-[1.3fr_1fr_1.3fr_0.9fr] md:items-center md:gap-3">
         <span className="min-w-0">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
             Member Name
           </span>
           <span className="block wrap-break-word text-[12.5px] font-extrabold text-slate-900 sm:text-[13px]">
@@ -32,7 +32,7 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           </span>
         </span>
         <span className="min-w-0">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
             Account Type
           </span>
           <span className="block wrap-break-word text-[13px] font-semibold text-slate-700">
@@ -45,7 +45,7 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           </span>
         </span>
         <span className="min-w-0">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
             Account Number
           </span>
           <span className="block wrap-break-word font-mono text-[12px] font-semibold text-slate-700">
@@ -53,7 +53,7 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
           </span>
         </span>
         <span className="min-w-0">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+          <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
             Ownership
           </span>
           <span className="block wrap-break-word text-[13px] font-semibold text-slate-700">
@@ -75,8 +75,8 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
     </button>
 
     {expanded && (
-      <div id={panelId} className="border-t border-slate-100 bg-slate-50/60 px-4 pb-4 pt-3.5">
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div id={panelId} className="border-t border-slate-100 bg-slate-50/60 px-3 pb-4 pt-3.5 sm:px-4">
+        <dl className="grid grid-cols-2 gap-1.5 sm:gap-2 md:grid-cols-3 lg:grid-cols-4">
           <InfoRow label="Date Reported" value={formatReportDate(account.dateReported)} />
           <InfoRow label="Date Opened" value={formatReportDate(account.dateOpened)} />
           <InfoRow label="Sanction Amount" value={formatReportAmount(account.highBalance)} />
@@ -137,7 +137,7 @@ const ReportAccountRow = ({ account, expanded, onToggle, panelId }: ReportAccoun
               {account.paymentHistory.map((month, monthIndex) => (
                 <li
                   key={`${month.date || "month"}-${monthIndex}`}
-                  className="min-w-16 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center"
+                  className="min-w-14 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center sm:min-w-16"
                 >
                   <p className="text-[10px] font-bold text-slate-500">
                     {formatReportMonth(month.date)}

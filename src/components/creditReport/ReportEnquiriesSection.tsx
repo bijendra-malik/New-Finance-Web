@@ -71,7 +71,7 @@ const ReportEnquiriesSection = ({ inquiries, generatedAt }: ReportEnquiriesSecti
           <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">
             Enquiry Summary
           </p>
-          <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             <InfoRow label="Total Enquiries" value={String(summary.total)} />
             <InfoRow label="Past 30 Days" value={summary.past30Days} />
             <InfoRow label="Past 12 Months" value={summary.past12Months} />
@@ -83,8 +83,8 @@ const ReportEnquiriesSection = ({ inquiries, generatedAt }: ReportEnquiriesSecti
             The purpose shows the value the bank gave when you applied for a credit facility.
           </p>
 
-          <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
-            <div className="hidden border-b border-slate-100 bg-slate-50 px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-600 sm:grid sm:grid-cols-[1.2fr_1fr_1.2fr_1fr] sm:gap-3">
+          <div className="mt-3 min-w-0 overflow-hidden rounded-2xl border border-slate-200">
+            <div className="hidden border-b border-slate-100 bg-slate-50 px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-600 md:grid md:grid-cols-[1.2fr_1fr_1.2fr_1fr] md:gap-3">
               <span>Member Name</span>
               <span>Enquiry Date</span>
               <span>Enquiry Purpose</span>
@@ -95,20 +95,20 @@ const ReportEnquiriesSection = ({ inquiries, generatedAt }: ReportEnquiriesSecti
               {inquiries.map((inquiry, index) => (
                 <li
                   key={`${inquiry.subscriberName}-${inquiry.date}-${index}`}
-                  className="grid grid-cols-1 gap-x-3 gap-y-2 px-4 py-3.5 sm:grid-cols-[1.2fr_1fr_1.2fr_1fr] sm:items-center sm:gap-3"
+                  className="grid grid-cols-1 gap-x-3 gap-y-2 px-3 py-3.5 sm:px-4 md:grid-cols-[1.2fr_1fr_1.2fr_1fr] md:items-center md:gap-3"
                 >
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
                       Member Name
                     </span>
-                    <span className="flex items-center gap-2 wrap-break-word text-[13px] font-extrabold text-slate-900">
+                    <span className="flex min-w-0 items-center gap-2 wrap-break-word text-[13px] font-extrabold text-slate-900">
                       <Landmark className="h-4 w-4 shrink-0 text-(--brand-navy)" aria-hidden="true" />
                       {show(inquiry.subscriberName)}
                     </span>
                   </div>
 
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
                       Enquiry Date
                     </span>
                     <span className="block text-[13px] font-semibold text-slate-700">
@@ -117,7 +117,7 @@ const ReportEnquiriesSection = ({ inquiries, generatedAt }: ReportEnquiriesSecti
                   </div>
 
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
                       Enquiry Purpose
                     </span>
                     <span className="block wrap-break-word text-[13px] font-semibold text-slate-700">
@@ -130,8 +130,8 @@ const ReportEnquiriesSection = ({ inquiries, generatedAt }: ReportEnquiriesSecti
                     </span>
                   </div>
 
-                  <div className="min-w-0 sm:text-right">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:hidden">
+                  <div className="min-w-0 md:text-right">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 md:hidden">
                       Enquiry Amount
                     </span>
                     <span className="block text-[13px] font-semibold text-slate-700">

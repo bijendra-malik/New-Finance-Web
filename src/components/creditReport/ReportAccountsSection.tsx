@@ -50,7 +50,7 @@ const ReportAccountsSection = ({ accounts }: ReportAccountsSectionProps) => {
           {groups.map((group) => (
             <div
               key={group.label}
-              className="overflow-hidden rounded-2xl border border-slate-200"
+              className="min-w-0 overflow-hidden rounded-2xl border border-slate-200"
             >
               <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
                 <span
@@ -69,7 +69,7 @@ const ReportAccountsSection = ({ accounts }: ReportAccountsSectionProps) => {
                 </span>
               </div>
 
-              <div className="hidden border-b border-slate-100 bg-white px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-600 sm:grid sm:grid-cols-[1.3fr_1fr_1.3fr_0.9fr_1rem] sm:gap-3">
+              <div className="hidden border-b border-slate-100 bg-white px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.08em] text-slate-600 md:grid md:grid-cols-[1.3fr_1fr_1.3fr_0.9fr_1rem] md:gap-3">
                 <span>Member Name</span>
                 <span>Account Type</span>
                 <span>Account Number</span>

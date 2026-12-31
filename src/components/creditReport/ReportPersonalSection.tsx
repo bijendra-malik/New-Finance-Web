@@ -51,16 +51,16 @@ export const ReportPersonalIdentity = ({ details }: ReportPersonalSectionProps) 
       </div>
     </div>
 
-    <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-4 grid min-w-0 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
       <InfoRow label="PAN" value={show(details.pan)} />
       <InfoRow label="CKYC ID" value={show(details.ckycId)} />
       <InfoRow
         label="Email"
         value={
           details.emails.length ? (
-            <span className="inline-flex items-start gap-1.5">
+            <span className="flex min-w-0 max-w-full items-start gap-1.5">
               <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-              <span className="wrap-break-word">{details.emails.join(", ")}</span>
+              <span className="min-w-0 break-all">{details.emails.join(", ")}</span>
             </span>
           ) : (
             dash
@@ -71,9 +71,9 @@ export const ReportPersonalIdentity = ({ details }: ReportPersonalSectionProps) 
         label="Phone"
         value={
           details.phones.length ? (
-            <span className="inline-flex items-start gap-1.5">
+            <span className="flex min-w-0 max-w-full items-start gap-1.5">
               <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-              <span>{details.phones.join(", ")}</span>
+              <span className="min-w-0 wrap-break-word">{details.phones.join(", ")}</span>
             </span>
           ) : (
             dash
@@ -85,7 +85,7 @@ export const ReportPersonalIdentity = ({ details }: ReportPersonalSectionProps) 
 );
 
 export const ReportAddressList = ({ details }: ReportPersonalSectionProps) => (
-  <div className="border-t border-slate-100 px-5 py-4 sm:px-7">
+  <div className="min-w-0 border-t border-slate-100 px-4 py-4 sm:px-7">
     <div className="flex items-center justify-between gap-2">
       <h4 className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
         Addresses on record
@@ -104,7 +104,7 @@ export const ReportAddressList = ({ details }: ReportPersonalSectionProps) => (
         {details.addresses.map((address, index) => (
           <li
             key={`${address.line}-${index}`}
-            className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-3"
+            className="flex min-w-0 items-start gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:px-3.5 sm:py-3"
           >
             <MapPin className="mt-0.5 hidden h-4 w-4 shrink-0 text-(--brand-teal-deep) sm:block" aria-hidden="true" />
             <div className="min-w-0 flex-1">
